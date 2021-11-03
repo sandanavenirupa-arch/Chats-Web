@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="automation-classplus-chats" thread-count="2"
+	parallel="classes">
+
+		<parameter name="mobilenumber" value="8076767315" />
+		<parameter name="otp" value="1234" />
+		<parameter name="deviceName" value="vivo 1820" />
+		<parameter name="udid" value="5965AAIVGMLZIJW4" />
+		<parameter name="platformName" value="Android" />
+		<parameter name="platformVersion" value="8.1.0" />
+	
+	 <listeners>
+		<listener class-name="com.classplus.util.TestListener"></listener>
+	</listeners> 
+	
+	<test name="classplus chats automation">
+		<classes>
+
+			<class name="com.classplus.livestack.test.TutorLoginTest" />
+			<class name="com.classplus.livestack.test.StudentLoginTest" />
+			<class name="com.classplus.livestac
+			k.tutor.test.TutorGoLive" />
+			<class
+				name="com.classplus.livestack.student.test.StudentJoinLiveTest" />
+			<class
+				name="com.classplus.livestack.tutor.test.GoLiveBiDirectionalImplementation" />
+			<class
+				name="com.classplus.livestack.tutor.test.TutorAttendanceTest" />
+		</classes>
+	</test>
+</suite>
