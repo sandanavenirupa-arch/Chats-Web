@@ -1,31 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="automation-classplus-chats" thread-count="2"
-	parallel="classes">
+<!-- <!DOCTYPE suite SYSTEM "testng-1.0.dtd"> -->
+<suite name="automation-classplus-chats" parallel = "classes" thread = "2">
 
-		<parameter name="mobilenumber" value="8076767315" />
-		<parameter name="otp" value="1234" />
-		<parameter name="deviceName" value="vivo 1820" />
-		<parameter name="udid" value="5965AAIVGMLZIJW4" />
-		<parameter name="platformName" value="Android" />
-		<parameter name="platformVersion" value="8.1.0" />
-	
-	 <listeners>
+	<parameter name="isBaseImage" value="false" />
+	<parameter name="expected" value="0.15" />
+
+<!--  <listeners>
 		<listener class-name="com.classplus.util.TestListener"></listener>
 	</listeners> 
 	
+	-->
+	  	
+	  	<parameter name="tutorMobileNumber" value="8076767315" />
+		<parameter name="tutorOtp" value="1234" />
+		<parameter name="deviceName1" value="Redmi 9" />
+		<parameter name="udid1" value="9TNV5PU8JFUOVOE6" />
+		<parameter name="platformName1" value="Android" />
+		<parameter name="platformVersion1" value="10.0" />
+		<parameter name="studentMobileNumber" value="9885672408" />
+		<parameter name="studentOtp" value="1234" />
+		<parameter name="deviceName2" value="Redmi 9i" />
+		<parameter name="udid2" value="IVQS69OFZ9GY55XK" />
+		<parameter name="platformName2" value="Android" />
+		<parameter name="platformVersion2" value="10" />
+	
+		
 	<test name="classplus chats automation">
-		<classes>
+		
+		<classes>	
 
-			<class name="com.classplus.livestack.test.TutorLoginTest" />
-			<class name="com.classplus.livestack.test.StudentLoginTest" />
-			<class name="com.classplus.livestac
-			k.tutor.test.TutorGoLive" />
-			<class
-				name="com.classplus.livestack.student.test.StudentJoinLiveTest" />
-			<class
-				name="com.classplus.livestack.tutor.test.GoLiveBiDirectionalImplementation" />
-			<class
-				name="com.classplus.livestack.tutor.test.TutorAttendanceTest" />
-		</classes>
+		<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
+				
+					
+					<!-- 
+						
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToFacultyConversationTest" /> 
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToParentConversationTest" /> 
+						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToStudentConversationTest" /> 
+						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToParentConversationTest" /> 
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest" /> 
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
+					
+					 -->	
+						
+						
+		</classes>	
+		
 	</test>
+	
 </suite>
