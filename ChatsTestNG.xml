@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- <!DOCTYPE suite SYSTEM "testng-1.0.dtd"> -->
+<suite name="automation-classplus-chats" >
+
+	<parameter name="isBaseImage" value="false" />
+	<parameter name="expected" value="0.15" />
+
+<!--  <listeners>
+		<listener class-name="com.classplus.util.TestListener"></listener>
+	</listeners> 
+	
+	-->
+	  	<parameter name="tutorMobileNumber" value="8076767315" />
+		<parameter name="tutorOtp" value="1234" />
+		<parameter name="deviceName" value="Redmi 9" />
+		<parameter name="udid" value="9TNV5PU8JFUOVOE6" />
+		<parameter name="platformName" value="Android" />
+		<parameter name="platformVersion" value="10.0" />
+		
+	<test name="classplus chats automation">
+		
+		<classes>	
+
+						<class name="com.classplusapp.chats.tutor.test.NewGroupChatTest" /> 
+						
+		</classes>	
+		
+	</test>
+	
+</suite>

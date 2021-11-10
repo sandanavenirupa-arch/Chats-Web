@@ -88,7 +88,7 @@ public class StudentInBatchChatGroupPage{
 	private By threedotsicon4 = By
 			.xpath("//android.view.ViewGroup/android.widget.RelativeLayout/android.widget.ImageView");
 
-	private By muteOrUnmuteConversation = By.xpath("//android.widget.TextView[@text = 'Unmute conversation']");
+	private By muteOrUnmuteConversation = By.id("co.classplus.app.test:id/tv_option_2");
 
 	private By cancel2 = By.id("co.classplus.app.test:id/tv_cancel");
 

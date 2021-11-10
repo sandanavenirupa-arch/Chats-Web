@@ -368,8 +368,8 @@ public class BatchChatGroupPage {
 
 		driver.findElement(searchByName).click();
 		
-		driver.findElement(specificGroup).sendKeys(searchParticipant);
-		
+		driver.findElement(specificGroup).sendKeys("Roopa");
+	
 		driver.findElement(specificUserProfile).click();
 				
 		logger.info("Ending of clickOnSearchParticipant method");
