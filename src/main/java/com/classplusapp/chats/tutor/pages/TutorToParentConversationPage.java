@@ -16,20 +16,20 @@ import io.appium.java_client.touch.offset.ElementOption;
 
 public class TutorToParentConversationPage {
 
-	private By chatsIcon =  By.xpath("//android.widget.FrameLayout[4]/android.widget.ImageView");
-	//android.widget.FrameLayout[2]/android.widget.ImageView
+	private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
+
 	private By moreOptionsIcon =  By.id("co.classplus.app.test:id/fabChat");
 	
 	private By startConversation = By.xpath("//android.widget.TextView[@text = 'Start a Conversation']");
 	
 	private By searchParent = By.xpath("//android.widget.EditText[@text = 'Search by name or number']");
 
-	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Rajeshwari']");
+	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'ShivamParent']");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
 	
-	private By staggingClassplusAllowButton1 = By.id("com.android.packageinstaller:id/permission_allow_button");
-	
+	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
+
 	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
 
 	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[2]/android.widget.CheckBox");
@@ -94,8 +94,6 @@ public class TutorToParentConversationPage {
 	
 	private By clearConversation =  By.id("co.classplus.app.test:id/tv_option_3");
 	
-	private By groupInformation =  By.id("co.classplus.app.test:id/tv_option_5");
-	
 	private By deleteConversation = By.id("co.classplus.app.test:id/tv_option_4");
 	  
 	private By deleteButton = By.id("co.classplus.app.test:id/tv_done");
@@ -106,10 +104,8 @@ public class TutorToParentConversationPage {
 	
 	private By reportSubmitButton = By.id("co.classplus.app.test:id/btn_submit");
 	
-	private By backIcon =  By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
-	
-	private By popUp = By.xpath("android:id/content");
-	
+	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
+		
 	private AppiumDriver<MobileElement> driver = null;
 
 	private static final Logger logger = Logger.getLogger(TutorToParentConversationPage.class.getName());

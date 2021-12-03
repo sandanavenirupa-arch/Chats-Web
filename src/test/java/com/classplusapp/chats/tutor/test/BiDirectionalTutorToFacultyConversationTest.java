@@ -385,58 +385,7 @@ public class BiDirectionalTutorToFacultyConversationTest extends BaseMobileAutom
 
 	}
 	
-	/*@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 28, description = "Tutor tries to TurnOffReplies for Specific Faculty")
-	public void clickOnTurnOffReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOffReplies method");
-		
-		tutorToFacultyConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToFacultyConversationPage.clickOnTurnOffOnReplies();
-		tutorToFacultyConversationPage.clickOnBackIcon();
-		
-		logger.info("Ending of clickOnTurnOffReplies method");
-
-	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 29, description = "Click on Tutor Message Card to chech whether replies are turned off ")
-	public void clickOnSpecificTutorMessageCard3(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		facultyToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		facultyToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 30, description = "Tutor tries to TurnOnReplies for Specific Student")
-	public void clickOnTurnOnReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOnReplies method");
-
-		tutorToFacultyConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToFacultyConversationPage.clickOnTurnOffOnReplies();
-		tutorToFacultyConversationPage.clickOnBackIcon();
-		
-		logger.info("Ending of clickOnTurnOnReplies method");
-
-	}
-	
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 31, description = "Click on Tutor Message Card to chech whether replies are turned on")
-	public void clickOnSpecificTutorMessageCard4(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		facultyToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		facultyToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Faculty.For.TurnOn.Operation"));
-		facultyToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
-	}	
-	*/
 	
 	@Parameters({ "deviceName1", "udid1" })
 	@Test(priority = 28, description = "Tutor tries to Attach Document File to Specific Student")

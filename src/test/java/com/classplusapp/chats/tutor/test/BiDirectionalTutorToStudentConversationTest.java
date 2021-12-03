@@ -288,7 +288,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	
 	@Parameters({ "deviceName2", "udid2" })
 	@Test(priority = 20, description = "Click on Chats at Student Page")
-	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {
+	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {	
 		logger.info("Starting of clickOnChats method");
 
 		studentToTutorConversationPage.clickOnChatsIcon();
@@ -314,6 +314,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
+		
 
 		logger.info("Ending of clickOnSendTextMessage method");
 
@@ -447,7 +448,8 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		logger.info("Ending of clickOnAttachDocumentFile method");
 
 	}
-		
+
+
 	@Parameters({ "deviceName2", "udid2" })
 	@Test(priority = 33, description = "Student tries to Attach Document File to Specific Tutor")
 	public void clickOnAttachDocumentFileToTutor(String deviceName2, String udid2) {
@@ -653,10 +655,11 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 			e.printStackTrace();
 		}
 	}
-	
+
 	/*
+	
 	 
-	 *	@Parameters({ "deviceName2", "udid2" })
+	@Parameters({ "deviceName2", "udid2" })
 	@Test(priority = 24, description = "Click on Document to view its content sent by pro tutor")
 	public void clickOnDocumentFileStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnDocumentFile method");
@@ -691,7 +694,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	}
 	
 	 
-	 
 	@Parameters({ "deviceName1", "udid1" })
 	@Test(priority = 33, description = "Click on Document to view its content sent by Student")
 	public void clickOnDocumentFileTutorEnd(String deviceName1, String udid1) {
@@ -725,8 +727,19 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		logger.info("Ending of clickOnDocumentFile method");
 
 	}
-	*/
 	
+		@Parameters({ "deviceName1", "udid1" })
+	@Test(priority = 16, description = "selectMessageToDelete")
+	public void selectMessageToDelete(String deviceName1, String udid1) {
+		logger.info("Starting of selectMessageToDelete method");
+
+		tutorToStudentConversationPage.selectMessageToDelete();
+
+		logger.info("Ending of selectMessageToDelete method");
+
+	}
+	
+	*/
 }
 
 

@@ -103,6 +103,14 @@ public class TutorToStudentConversationPage {
 	private By reportSubmitButton = By.id("co.classplus.app.test:id/btn_submit");
 	  
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
+	
+	private By selectMessage = By.xpath("//android.widget.TextView[@text = 'hai']");
+	
+	private By deleteMessage = By.id("co.classplus.app.test:id/tv_option_1");
+	
+	//private By copyMessage = By.xpath("co.classplus.app.test:id/tv_option_2");
+	
+	
 	 
 	private AppiumDriver<MobileElement> driver = null;
 	
@@ -510,6 +518,28 @@ public class TutorToStudentConversationPage {
 			e.printStackTrace();
 		}
 
+		logger.info("Ending of clickAudioFile method");
+	}
+	
+	public void selectMessageToDelete() {
+		logger.info("Starting of clickOnBackIcon method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		WebElement holdElement= driver.findElement(selectMessage);
+		AndroidTouchAction t = new AndroidTouchAction(driver);   
+		
+		 t.longPress(LongPressOptions.longPressOptions()
+				  .withElement(ElementOption.element(holdElement))
+				  .withDuration(Duration.ofMillis(3000)))
+				  .release()
+				  .perform();
+		 
+		 
+		 driver.findElement(threeDotsIcon).click();
+			
+		 driver.findElement(deleteMessage).click();
+			
 		logger.info("Ending of clickAudioFile method");
 	}
 	

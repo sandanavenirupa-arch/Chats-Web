@@ -39,6 +39,10 @@ public class FacultyLoginPage {
 	
 	private By baseUrl = By.xpath("//android.widget.RadioButton[@text = 'https://wl-aws-eks.staging.classplus.co/']");
 	
+	private By	chatUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-api.staging.classplus.co']");
+	
+	private By	chatSocketUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-socket.staging.classplus.co']"); 
+	
 	private By saveButton = By.id("co.classplus.app.test:id/bt_save");
 	
 	private By signOutButton = By.xpath("//android.widget.TextView[@text = 'Sign Out']");
@@ -99,8 +103,6 @@ public class FacultyLoginPage {
 		
 		driver.findElement(baseUrl).click();
 		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		try {
 
 			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
@@ -109,6 +111,14 @@ public class FacultyLoginPage {
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(chatUrl).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(chatSocketUrl).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		

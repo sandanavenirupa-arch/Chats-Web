@@ -59,7 +59,7 @@ public class FacultyToTutorConversationPage {
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'ceda7ece-20bd-4944-bccc-24626c5536bf']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
 
 	private By doneButton = By.id("co.classplus.app.test:id/action_done");
 	

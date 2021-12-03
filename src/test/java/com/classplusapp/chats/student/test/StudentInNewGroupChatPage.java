@@ -1,4 +1,4 @@
-package com.classplusapp.chats.student.pages;
+package com.classplusapp.chats.student.test;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
@@ -6,7 +6,8 @@ import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.touch.TouchActions;
+
+import com.classplusapp.chats.student.pages.StudentNewGroupChatPage;
 
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
@@ -16,12 +17,31 @@ import io.appium.java_client.touch.offset.ElementOption;
 
 public class StudentInNewGroupChatPage {
 
-	
 private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 	
-	private By moreOptionsIcon =  By.id("co.classplus.app.test:id/fabChat");
+	private By moreOptionsIcon = By.id("co.classplus.app.test:id/fabChat");
 	
 	private By newGroupChat =  By.xpath("//android.widget.TextView[@text = 'New group chat']");
+	
+	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
+
+	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
+
+	private By applyButton = By.xpath("//android.widget.Button[@text = 'APPLY']");
+	
+	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
+	
+	private By addParticipantCheckBox =  By.xpath("//android.widget.TextView[@text = 'Rajitha']");
+	
+	private By addParticipantCheckBox1 =  By.xpath("//android.widget.TextView[@text = 'Mallesh']");
+	
+	private By nextButton =  By.xpath("//android.widget.Button[@text = 'Next']");
+	
+	private By entergroupName =  By.xpath("//android.widget.EditText[@text = 'Enter group name (required)']");
+	
+	private By createGroup =  By.id("co.classplus.app.test:id/btn_done");
+	
+	private By newGroupChatName = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
 	
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
 
@@ -37,9 +57,9 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'ceda7ece-20bd-4944-bccc-24626c5536bf']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
 
-	private By doneButton = By.id("co.classplus.app.test:id/action_done");
+	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 
 	private By selectImage = By.id("co.classplus.app.test:id/tv_option_2");
 
@@ -53,25 +73,10 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 	private By recordButton = By.xpath("//android.widget.Button[@text = 'TAP AND HOLD TO RECORD']");
 	
-	
-	private By addParticipant1CheckBox =  By.xpath("//android.widget.LinearLayout[1]/android.widget.LinearLayout/android.widget.CheckBox");
-
-	private By addParticipant2CheckBox = By.xpath("//android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.CheckBox");
-
-	private By addParticipant3CheckBox = By.xpath("//android.widget.LinearLayout[3]//android.widget.CheckBox");
-	
-	private By nextButton =  By.xpath("//android.widget.Button[@text = 'Next']");
-	
-	private By entergroupName =  By.xpath("//android.widget.EditText[@text = 'Enter group name (required)']");
-	
-	private By createGroup =  By.id("co.classplus.app.test:id/btn_done");
-	
-	private By newGroupChatName = By.xpath("//android.widget.TextView[@text = 'sciencegrp']");
-	
-	private By newGroupChatNewName = By.xpath("//android.widget.TextView[@text = 'ScienceGrp']");
-	
 	private By threeDotsIcon = By.id("co.classplus.app.test:id/imageViewInfo");
 	
+	private By threeDotsIconInGroup = By.id("co.classplus.app.test:id/ivOptions");
+
 	private By turnOffOrOnReplies =  By.id("co.classplus.app.test:id/tv_option_1");
 	
 	private By muteOrUnmuteConversation =  By.id("co.classplus.app.test:id/tv_option_2");
@@ -79,6 +84,12 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 	private By clearConversation =  By.id("co.classplus.app.test:id/tv_option_3");
 	
 	private By groupInformation =  By.id("co.classplus.app.test:id/tv_option_5");
+	
+	private By editButton = By.id("co.classplus.app.test:id/tv_edit");
+	
+	private By enterGroupName = By.id("co.classplus.app.test:id/et_grp_name");
+	
+	private By saveButton = By.id("co.classplus.app.test:id/tv_edit");
 	
 	private By deleteGroup =  By.id("co.classplus.app.test:id/tv_option_6");
 	
@@ -92,7 +103,7 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 	
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
-	private By okayButton = By.id("co.classplus.app.test:id/tv_done");
+	private By backIconInGroup =By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
 	
 	private AppiumDriver<MobileElement> driver = null;
 
@@ -109,35 +120,100 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(chatsIcon).click();
 		
-		try {
-			Thread.sleep(15000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		driver.findElement(chatsIcon).click();
 
 		logger.info("Ending of clickOnChatsIcon method");
 	}
 	
-	public void clickOnNewGroupChatCreatedByTutor(){
-		logger.info("Starting of clickOnNewGroupChatCreatedByTutor method");
+	public void clickOnMoreOptionsIcon()
+	{
+		logger.info("Starting of clickOnMoreOptionsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(newGroupChatName).click();
+		
+		driver.findElement(moreOptionsIcon).click();
 
-		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
+		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
 	
-	public void clickOnNewGroupChatNameCreatedByTutor()
+	public void clickOnNewGroupChat()
 	{
-		logger.info("Starting of clickOnNewGroupChatNameCreatedByTutor method");
+		logger.info("Starting of clickOnNewGroupChat method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(newGroupChatNewName).click();
+		
+		driver.findElement(newGroupChat).click();
 
-		logger.info("Ending of clickOnNewGroupChatNameCreatedByTutor method");
+		logger.info("Ending of clickOnNewGroupChat method");
+	}
+	
+	public void clickOnAddParticipantCheckBox(String studentName1,String studentName2)
+	{
+		logger.info("Starting of clickOnaddParticipantCheckBox method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(searchStudent).sendKeys(studentName1);
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		driver.findElement(addParticipantCheckBox).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(searchStudent).clear();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(searchStudent).sendKeys(studentName2);
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(addParticipantCheckBox1).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(searchStudent).clear();
+		
+		logger.info("Ending of clickOnaddParticipantCheckBox method");
+	}
+	
+	public void clickOnNextButton()
+	{
+		logger.info("Starting of clickOnNextButton method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(nextButton).click();
+
+		logger.info("Ending of clickOnNextButton method");
+	}
+	
+	public void clickOnEnterGroupName(String newGroupName)
+	{
+		logger.info("Starting of clickOnGroupName method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(entergroupName).sendKeys(newGroupName);
+
+		logger.info("Ending of clickOnGroupName method");
+	}
+	
+	public void clickOnCreateGroup()
+	{
+		logger.info("Starting of clickOnCreateGroup method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(createGroup).click();
+
+		logger.info("Ending of clickOnCreateGroup method");
 	}
 	
 	public void clickOnSendTextMessage(String message){
@@ -221,8 +297,8 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(fabSendButton).click();	
-
+		driver.findElement(fabSendButton).click();
+		
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
@@ -231,6 +307,20 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 		}
 
 		logger.info("Ending of clickOnAttachImageFile method");
+	}
+
+	public void clickOnCancelButton(){
+		logger.info("Starting of clickOnCancelButton method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(attachFile).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(cancelButton).click();
+
+		logger.info("Ending of clickOnCancelButton method");
 	}
 
 	public void clickOnAudioRecordButton(){
@@ -260,19 +350,15 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
 	
-	public void clickOnCancelButton(){
-		logger.info("Starting of clickOnCancelButton method");
+	public void clickOnNewGroupChatCreatedByStudent(){
+		logger.info("Starting of clickOnNewGroupChatCreatedByTutor method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(newGroupChatName).click();
 
-		driver.findElement(attachFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(cancelButton).click();
-
-		logger.info("Ending of clickOnCancelButton method");
+		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
 	}
+	
 	public void clickOnBackIcon() {
 		logger.info("Starting of clickOnBackIcon method");
 		
@@ -282,28 +368,54 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 		logger.info("Ending of clickAudioFile method");
 	}
-	public void clickOnTurnOffOrOnReplies()
-	{
-		logger.info("Starting of clickOnTurnOffOrOnReplies method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(threeDotsIcon).click();
-		driver.findElement(turnOffOrOnReplies).click();
-		driver.findElement(threeDotsIcon).click();
-		driver.findElement(turnOffOrOnReplies).click();
+	
+	public void clickOnBackIconInGroup() {
 		
-		logger.info("Ending of clickOnTurnOffOrOnReplies method");
+	logger.info("Starting of clickOnBackIcon method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(backIconInGroup).click();
+
+		logger.info("Ending of clickAudioFile method");
 	}
-	public void clickOnMuteOrUnmuteConversation()
+	public void clickOnTurnOffOnReplies(){ 
+		 logger.info("Starting of clickOnTurnOffOnReplies method");
+			
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(threeDotsIcon).click();
+		 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(turnOffOrOnReplies).click();
+			
+		 logger.info("Starting of clickOnTurnOffOnReplies method");	
+	}
+	
+	public void clickOnIndividualTurnOffOnReplies()
 	{
+		 logger.info("Starting of clickOnIndividualTurnOffOnReplies method");
+			
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		 
+		 driver.findElement(addParticipantCheckBox).click();
+		
+		 driver.findElement(turnOffOrOnReplies).click();
+			
+		 logger.info("Starting of clickOnIndividualTurnOffOnReplies method");	
+	}
+
+	public void clickOnMuteOrUnmuteConversation()
+	{ 
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+	
 		driver.findElement(threeDotsIcon).click();
+	
 		driver.findElement(muteOrUnmuteConversation).click();
-		driver.findElement(threeDotsIcon).click();
-		driver.findElement(muteOrUnmuteConversation).click();
-		
+	
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 	}
 	public void clickOnClearConversation()
@@ -323,11 +435,34 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(threeDotsIcon).click();
 		driver.findElement(groupInformation).click();
-		driver.findElement(backIcon).click();
 
 		logger.info("Ending of clickOnGroupInformation method");
 	}
 	
+	public void clickOnEditGroupName(String newGroupName)
+	{
+		
+		logger.info("Starting of clickOnEditGroupName method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(editButton).click();
+		driver.findElement(enterGroupName).sendKeys(newGroupName);
+		driver.findElement(saveButton).click();
+		
+		logger.info("Ending of clickOnEditGroupName method");
+		
+	}
+	
+	public void clickOnSearchParticipant(String searchParticipant)
+	{
+		logger.info("Starting of clickOnSearchParticipant method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(searchStudent).sendKeys(searchParticipant);
+				
+		logger.info("Ending of clickOnSearchParticipant method");
+	}
 	public void clickOnDeleteGroup()
 	{
 		logger.info("Starting of clickOnDeleteGroup method");
@@ -352,15 +487,4 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
-	
-	public void clickOnDeleteConversationStudentEnd(){
-		 logger.info("Starting of clickOnDeleteConversationStudentEnd method");
-			 
-		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-			
-		 driver.findElement(okayButton).click();
-			
-		 logger.info("Ending of clickOnDeleteConversationStudentEnd method"); 
-	}
-		
 }

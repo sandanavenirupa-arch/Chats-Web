@@ -40,13 +40,14 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
+
 	@Parameters({ "deviceName", "udid" })
 	@Test(priority = 1, description = "Click on None Of The Above Popup")
 	public void noneOfTheAbovePopup(String deviceName, String udid) {
 
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		parentLoginPage	`.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName);
+		parentLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName);
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}

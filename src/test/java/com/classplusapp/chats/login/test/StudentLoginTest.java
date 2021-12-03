@@ -107,20 +107,6 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of verifyOTP method");
 
 	}
-	
-	
-	
-	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 6, description = "Click on Chats")
-	public void clickOnChats(String deviceName, String udid) {
-
-		logger.info("Starting of clickOnChats method");
-
-		studentLoginPage.clickOnChatsIcon();
-
-		logger.info("Ending of clickOnChats method");
-
-	}
 
 	@AfterClass
 	@Parameters({ "deviceName", "udid" })

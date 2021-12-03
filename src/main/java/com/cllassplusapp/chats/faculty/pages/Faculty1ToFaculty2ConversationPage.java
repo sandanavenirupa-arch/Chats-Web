@@ -2,38 +2,27 @@ package com.cllassplusapp.chats.faculty.pages;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-
-import com.classplusapp.chats.tutor.pages.TutorToStudentConversationPage;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.android.AndroidTouchAction;
 import io.appium.java_client.touch.LongPressOptions;
 import io.appium.java_client.touch.offset.ElementOption;
 
-public class FacultyToStudentConversationPage {
+public class Faculty1ToFaculty2ConversationPage {
 
-	
 	private By chatsIcon = By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 
 	private By moreOptionsIcon = By.id("co.classplus.app.test:id/fabChat");
 
 	private By startConversation = By.xpath("//android.widget.TextView[@text = 'Start a Conversation']");
 
-	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
+	private By searchUser = By.id("co.classplus.app.test:id/et_search");
 
-	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
-
-	private By applyButton = By.xpath("//android.widget.Button[@text = 'APPLY']");
-
-	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
-
-	private By specificUserProfile = By	.xpath("//android.widget.TextView[@text = 'Roopa']");
-
+	private By specificUserProfile1 = By.xpath("//android.widget.TextView[@text = 'Raghuna']");
+	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
 
 	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
@@ -48,8 +37,8 @@ public class FacultyToStudentConversationPage {
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'a7ed97cc-e8cf-4ea5-af5d-743c3919be39']");
-
+	private By selectTextFile1 = By.xpath("//android.widget.TextView[@text = 'a7ed97cc-e8cf-4ea5-af5d-743c3919be39']");
+	
 	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 
 	private By selectImage = By.id("co.classplus.app.test:id/tv_option_2");
@@ -110,9 +99,9 @@ public class FacultyToStudentConversationPage {
 	
 
 
-	private static final Logger logger = Logger.getLogger(FacultyToStudentConversationPage.class.getName());
+	private static final Logger logger = Logger.getLogger(Faculty1ToFaculty2ConversationPage.class.getName());
 
-	public FacultyToStudentConversationPage(AppiumDriver<MobileElement> driver) {
+	public Faculty1ToFaculty2ConversationPage(AppiumDriver<MobileElement> driver) {
 
 		this.driver = driver;
 
@@ -148,30 +137,12 @@ public class FacultyToStudentConversationPage {
 		logger.info("Ending of clickOnStartConversation method");
 	}
 
-	public void clickOnFiltersIcon(){
-		logger.info("Starting of clickOnFiltersIcon method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(filtersIcon).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectRecipient).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(applyButton).click();
-
-		logger.info("Ending of clickOnFiltersIcon method");
-	}
-
-	public void clickOnSearchForStudent(String studentName){
+	public void clickOnSearchForFaculty(String facultyName){
 		logger.info("Starting of clickOnSearchForStudent method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(searchStudent).sendKeys(studentName);
+		driver.findElement(searchUser).sendKeys(facultyName);
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
@@ -182,7 +153,7 @@ public class FacultyToStudentConversationPage {
 			e.printStackTrace();
 		}
 
-		driver.findElement(specificUserProfile).click();
+		driver.findElement(specificUserProfile1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
@@ -198,7 +169,7 @@ public class FacultyToStudentConversationPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(specificUserProfile).click();
+		driver.findElement(specificUserProfile1).click();
 
 		logger.info("Ending of clickOnSearchForStudent method");
 	}
@@ -231,11 +202,7 @@ public class FacultyToStudentConversationPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-	//	driver.findElement(textFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectTextFile).click();
+		driver.findElement(selectTextFile1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
@@ -251,6 +218,7 @@ public class FacultyToStudentConversationPage {
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
+	
 	public void clickOnAttachImageFile(){
 		logger.info("Starting of clickOnAttachImageFile method");
 
@@ -341,7 +309,7 @@ public class FacultyToStudentConversationPage {
 			e.printStackTrace();
 		}
 
-		driver.findElement(specificUserProfile).click();
+		driver.findElement(specificUserProfile1).click();
 
 		logger.info("Ending of clickOnChatsIcon method");
 	}
@@ -524,4 +492,7 @@ public class FacultyToStudentConversationPage {
 
 		logger.info("Ending of clickAudioFile method");
 	}
+	
+
+		
 }

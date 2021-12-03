@@ -1,4 +1,4 @@
-package com.classplusapp.chats.faculty.test;
+package com.classplusapp.chats.tutor.test;
 
 import org.apache.log4j.Logger;
 import org.testng.Assert;
@@ -6,24 +6,25 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
 import com.classplusapp.chats.login.pages.ParentLoginPage;
+import com.classplusapp.chats.login.pages.StudentLoginPage;
 import com.classplusapp.chats.login.pages.TutorLoginPage;
+import com.classplusapp.chats.login.pages.VisualComparisionPage;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest;
-import com.classplusapp.chats.login.test.BaseMobileAutomationTest.SCREEN_ID;
-import com.classplusapp.chats.parent.pages.ParentToFacultyConversationPage;
+import com.classplusapp.chats.login.test.StudentLoginTest;
 import com.classplusapp.chats.parent.pages.ParentToTutorConversationPage;
+import com.classplusapp.chats.login.test.BaseMobileAutomationTest.SCREEN_ID;
+import com.classplusapp.chats.student.pages.StudentToTutorConversationPage;
 import com.classplusapp.chats.tutor.pages.TutorToParentConversationPage;
-import com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest;
+import com.classplusapp.chats.tutor.pages.TutorToStudentConversationPage;
 import com.classplusapp.vo.MobileConfigurationVO;
-import com.cllassplusapp.chats.faculty.pages.FacultyToParentConversationPage;
 
-public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAutomationTest {
+public class BiDirectionalTutorToParentConversationTest extends BaseMobileAutomationTest {
 
 	
-	private FacultyToParentConversationPage facultyToParentConversationPage = null;
+	private TutorToParentConversationPage tutorToParentConversationPage = null;
 	
-	private ParentToFacultyConversationPage parentToFacultyConversationPage = null;
+	private ParentToTutorConversationPage parentToTutorConversationPage = null;
 	
 	private TutorLoginPage tutorLoginPage = null;
 	
@@ -52,10 +53,10 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 		
 		this.parentLoginPage = new ParentLoginPage(this.getMobileDriver(udid2));
 	
-		this.facultyToParentConversationPage = new FacultyToParentConversationPage(this.getMobileDriver(udid1));
+		this.tutorToParentConversationPage = new TutorToParentConversationPage(this.getMobileDriver(udid1));
 
-		this.parentToFacultyConversationPage = new ParentToFacultyConversationPage(this.getMobileDriver(udid2));
-		
+		this.parentToTutorConversationPage = new ParentToTutorConversationPage(this.getMobileDriver(udid2));
+
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
@@ -71,7 +72,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	
 	@Parameters({ "deviceName2", "udid2" })
 //	@Test(priority = 2, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopupStudentrEnd(String deviceName2, String udid2) {
+	public void noneOfTheAbovePopupParentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
 		parentLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName2);
@@ -80,7 +81,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon  at Tutor Page")
+	@Test(priority = 2, description = "Click On clickOnInformationIcon  at Parent Page")
 	public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
@@ -90,8 +91,8 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 3, description = "Click On clickOnInformationIcon at StudentPage")
-	public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
+	@Test(priority = 3, description = "Click On clickOnInformationIcon at Parent end")
+	public void clickOnInformationIconParentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
 		parentLoginPage.clickOnInformationIcon();
@@ -111,8 +112,8 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 5, description = "Click On clickOnChangeEvironment at Student Page")
-	public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
+	@Test(priority = 5, description = "Click On clickOnChangeEvironment at Parent Page")
+	public void clickOnChangeEnvironmentParentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
 		parentLoginPage.clickOnChangeEnvironment();
@@ -122,7 +123,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 6, description = "Set Mobile number atTutor Page")
+	@Test(priority = 6, description = "Set Mobile number at Tutor Page")
 	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
@@ -136,8 +137,8 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 7, description = "Set Mobile number at Student Page")
-	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
+	@Test(priority = 7, description = "Set Mobile number at Parent Page")
+	public void loginWithMobileNumberParentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
 		parentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.parent.mobile.number"),
@@ -164,8 +165,8 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 9, description = "Verify your Mobile Number at Student Page")
-	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
+	@Test(priority = 9, description = "Verify your Mobile Number at Parent Page")
+	public void verifyOTPParentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
 		parentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.parent.otp"),
@@ -192,7 +193,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnChats method");
 
-		facultyToParentConversationPage.clickOnChatsIcon();
+		tutorToParentConversationPage.clickOnChatsIcon();
 
 		logger.info("Ending of clickOnChats method");
 
@@ -203,7 +204,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnMoreOptionsIcon(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
-		facultyToParentConversationPage.clickOnMoreOptionsIcon();
+		tutorToParentConversationPage.clickOnMoreOptionsIcon();
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 
@@ -214,7 +215,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnStartConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnStartConversation method");
 
-		facultyToParentConversationPage.clickOnStartConversation();
+		tutorToParentConversationPage.clickOnStartConversation();
 
 		logger.info("Ending of clickOnStartConversation method");
 
@@ -225,7 +226,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnFiltersIcon(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnFiltersIcon method");
 
-		facultyToParentConversationPage.clickOnFiltersIcon();
+		tutorToParentConversationPage.clickOnFiltersIcon();
 
 		logger.info("Ending of clickOnFiltersIcon method");
 
@@ -236,7 +237,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnSearchForStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSearchForStudent method");
 
-		facultyToParentConversationPage.clickOnSearchForStudent(testDataProp.getProperty("search.parentName"));
+		tutorToParentConversationPage.clickOnSearchForStudent(testDataProp.getProperty("search.parentName"));
 
 		logger.info("Ending of clickOnSearchForStudent method");
 
@@ -247,7 +248,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnClearConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClearConversation method");
 
-		facultyToParentConversationPage.clickOnClearConversation();
+		tutorToParentConversationPage.clickOnClearConversation();
 
 		logger.info("Ending of clickOnClearConversation method");
 
@@ -258,7 +259,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnReportConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnReportConversation method");
 
-		facultyToParentConversationPage.clickOnReportConversation();
+		tutorToParentConversationPage.clickOnReportConversation();
 
 		logger.info("Ending of clickOnReportConversation method");
 
@@ -270,7 +271,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnSendTextMessageToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
-		facultyToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
+		tutorToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
 
 		logger.info("Ending of clickOnSendTextMessage method");
 
@@ -281,18 +282,18 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnBackIconTutorPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnBackIcon method");
 
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnBackIcon method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 20, description = "Click on Chats at Student Page")
+	@Test(priority = 20, description = "Click on Chats at Parent Page")
 	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnChats method");
 
-		parentToFacultyConversationPage.clickOnChatsIcon();
+		parentToTutorConversationPage.clickOnChatsIcon();
 
 		logger.info("Ending of clickOnChats method");
 
@@ -303,18 +304,18 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnSpecificTutorMessageCard(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 22, description = "Send Text Message to Tutor by Specific Student")
+	@Test(priority = 22, description = "Send Text Message to Tutor by Specific Parent")
 	public void clickOnSendTextMessageToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
-		parentToFacultyConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Parent"));
+		parentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Parent"));
 
 		logger.info("Ending of clickOnSendTextMessage method");
 
@@ -325,7 +326,7 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnBackIconStudentPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnBackIcon method");
 
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnBackIcon method");
 
@@ -337,9 +338,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnMuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnMuteOrUnmuteConversation();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnMuteOrUnmuteConversation();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 
@@ -350,73 +351,73 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnSpecificTutorMessageCard1(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 26, description = "Tutor tries to UnmuteConversation for Specific Student")
+	@Test(priority = 26, description = "Tutor tries to UnmuteConversation for Specific Parent")
 	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnMuteOrUnmuteConversation();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnMuteOrUnmuteConversation();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 27, description = "Click on Student Message Card to send message while Unmute conversation")
+	@Test(priority = 27, description = "Click on Parent Message Card to send message while Unmute conversation")
 	public void clickOnSpecificTutorMessageCard2(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 28, description = "Tutor tries to TurnOffReplies for Specific Student")
+	@Test(priority = 28, description = "Tutor tries to TurnOffReplies for Specific Parent")
 	public void clickOnTurnOffReplies(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOffReplies method");
 		
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnTurnOffOnReplies();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnTurnOffOnReplies();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnTurnOffReplies method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 29, description = "Click on Student Message Card to chech whether replies are turned off ")
+	@Test(priority = 29, description = "Click on Parent Message Card to chech whether replies are turned off ")
 	public void clickOnSpecificTutorMessageCard3(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 30, description = "Tutor tries to TurnOnReplies for Specific Student")
+	@Test(priority = 30, description = "Tutor tries to TurnOnReplies for Specific Parent")
 	public void clickOnTurnOnReplies(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOnReplies method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnTurnOffOnReplies();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnTurnOffOnReplies();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnTurnOnReplies method");
 
@@ -424,13 +425,13 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 31, description = "Click on Student Message Card to chech whether replies are turned on")
+	@Test(priority = 31, description = "Click on Parent Message Card to chech whether replies are turned on")
 	public void clickOnSpecificTutorMessageCard4(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
@@ -441,9 +442,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnAttachDocumentFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnAttachDocumentFile();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnAttachDocumentFile();
+		tutorToParentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachDocumentFile method");
 
@@ -454,9 +455,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnAttachDocumentFileToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnAttachDocumentFile();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnAttachDocumentFile();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 
 		logger.info("Ending of clickOnAttachDocumentFile method");
@@ -469,9 +470,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnAttachImageFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachImageFile method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnAttachImageFile();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnAttachImageFile();
+		tutorToParentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachImageFile method");
 
@@ -479,13 +480,13 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
  
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 35, description = "Student tries to Attach Image File to Specific Tutor")
+	@Test(priority = 35, description = "Parent tries to Attach Image File to Specific Tutor")
 	public void clickOnAttachImageFileToTutor(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachImageFile method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnAttachImageFile();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnAttachImageFile();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachImageFile method");
 
@@ -496,9 +497,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnAudioRecordButtonToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAudioRecordButton method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnAudioRecordButton();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnAudioRecordButton();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnAudioRecordButton method");
 
@@ -506,13 +507,13 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 37, description = "Student tries to Attach Audio File to Specific Tutor")
+	@Test(priority = 37, description = "Parent tries to Attach Audio File to Specific Tutor")
 	public void clickOnAudioRecordButtonToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnAudioRecordButton method");
 	
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnAudioRecordButton();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnAudioRecordButton();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAudioRecordButton method");
 
@@ -523,9 +524,9 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	public void clickOnCancelButtonAtStudentPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnCancelButton method");
 		
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnCancelButton();
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnCancelButton();
+		tutorToParentConversationPage.clickOnBackIcon();
 		
 
 		logger.info("Ending of clickOnCancelButton method");
@@ -533,100 +534,100 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 39, description = "Student tries to Cancel Button in Attach Icon")
+	@Test(priority = 39, description = "Parent tries to Cancel Button in Attach Icon")
 	public void clickOnCancelButtonToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnCancelButton method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnCancelButton();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnCancelButton();
+		parentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnCancelButton method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 40, description = "Student tries to MuteConversation for Specific Tutor")
+	@Test(priority = 40, description = "Parent tries to MuteConversation for Specific Tutor")
 	public void clickOnMuteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnMuteOrUnmuteConversation();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnMuteOrUnmuteConversation();
+		parentToTutorConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 41, description = "Click on Student Message Card to send message while mute conversation by Tutor")
+	@Test(priority = 41, description = "Click on Parent Message Card to send message while mute conversation by Tutor")
 	public void clickOnSpecificTutorMessageCard5(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
+		tutorToParentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 42, description = "Student tries to UnmuteConversation for Specific Tutor")
+	@Test(priority = 42, description = "Parent tries to UnmuteConversation for Specific Tutor")
 	public void clickOnUnmuteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnMuteOrUnmuteConversation();
-		parentToFacultyConversationPage.clickOnBackIcon();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnMuteOrUnmuteConversation();
+		parentToTutorConversationPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 43, description = "Click on Student Message Card to send message while Unmute conversation by Tutor")
+	@Test(priority = 43, description = "Click on Parent Message Card to send message while Unmute conversation by Tutor")
 	public void clickOnSpecificTutorMessageCard6(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
-		facultyToParentConversationPage.clickOnBackIcon();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
+		tutorToParentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 44, description = "clickO n ReportConversation at Student End")
+	@Test(priority = 44, description = "clickO n ReportConversation at Parent End")
 	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnReportConversation method");
 
-		parentToFacultyConversationPage.clickOnSpecificTutorMessageCard();
-		parentToFacultyConversationPage.clickOnReportConversation();
+		parentToTutorConversationPage.clickOnSpecificTutorMessageCard();
+		parentToTutorConversationPage.clickOnReportConversation();
 
 		logger.info("Ending of clickOnReportConversation method");
 
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 45, description = "click On Clea rConversation at Student End")
+	@Test(priority = 45, description = "click On Clea rConversation at Parent End")
 	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnClearConversation method");
 
-		parentToFacultyConversationPage.clickOnClearConversation();
+		parentToTutorConversationPage.clickOnClearConversation();
 
 		logger.info("Ending of clickOnClearConversation method");
 
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 46, description = "Tutor tries to Delete Student Conversation")
+	@Test(priority = 46, description = "Tutor tries to Delete Parent Conversation")
 	public void clickOnDeleteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnDeleteConversation method");
 
-		facultyToParentConversationPage.clickOnSpecificStudentMessageCard();
-		facultyToParentConversationPage.clickOnDeleteConversation();
+		tutorToParentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToParentConversationPage.clickOnDeleteConversation();
 
 		logger.info("Ending of clickOnDeleteConversation method");
 
@@ -634,11 +635,11 @@ public class BiDirectionalFacultyToParentConversationTest extends BaseMobileAuto
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 47, description = "Student tries to cofirm by clicking ok button")
+	@Test(priority = 47, description = "Parent tries to cofirm by clicking ok button")
 	public void clickOnDeleteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnDeleteConversationStudentEnd method");
 
-		parentToFacultyConversationPage.clickOnDeleteConversationStudentEnd();
+		parentToTutorConversationPage.clickOnDeleteConversationStudentEnd();
 
 		logger.info("Ending of clickOnDeleteConversation method");
 

@@ -6,37 +6,25 @@ import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-
-import com.classplusapp.chats.tutor.pages.TutorToParentConversationPage;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.android.AndroidTouchAction;
 import io.appium.java_client.touch.LongPressOptions;
 import io.appium.java_client.touch.offset.ElementOption;
 
-public class FacultyToParentConversationPage {
+public class Faculty2ToFaculty1ConversationPage {
 
+	private By chatsIcon = By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 
-	private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
-	//android.widget.FrameLayout[2]/android.widget.ImageView
 	private By moreOptionsIcon =  By.id("co.classplus.app.test:id/fabChat");
 	
 	private By startConversation = By.xpath("//android.widget.TextView[@text = 'Start a Conversation']");
-	
-	private By searchParent = By.xpath("//android.widget.EditText[@text = 'Search by name or number']");
 
-	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Srijay Rao']");
+	private By specificUserProfile2 = By.xpath("//android.widget.TextView[@text = 'Swapna']");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
-	
-	private By staggingClassplusAllowButton1 = By.id("com.android.packageinstaller:id/permission_allow_button");
-	
-	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
 
-	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[2]/android.widget.CheckBox");
-	
-	private By applyButton = By.xpath("//android.widget.Button[@text = 'APPLY']");
+	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
 	
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
 	
@@ -50,8 +38,8 @@ public class FacultyToParentConversationPage {
 	
 	private By textFile = By.xpath("//android.widget.TextView[@text = 'TXT']");
 	
-	private By selectTextFile = By.xpath("//androidx.viewpager.widget.ViewPager/android.widget.RelativeLayout");
-	
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
+
 	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 	
 	private By selectImage = By.id("co.classplus.app.test:id/tv_option_2");
@@ -96,8 +84,6 @@ public class FacultyToParentConversationPage {
 	
 	private By clearConversation =  By.id("co.classplus.app.test:id/tv_option_3");
 	
-	private By groupInformation =  By.id("co.classplus.app.test:id/tv_option_5");
-	
 	private By deleteConversation = By.id("co.classplus.app.test:id/tv_option_4");
 	  
 	private By deleteButton = By.id("co.classplus.app.test:id/tv_done");
@@ -108,15 +94,15 @@ public class FacultyToParentConversationPage {
 	
 	private By reportSubmitButton = By.id("co.classplus.app.test:id/btn_submit");
 	
-	private By backIcon =  By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
+	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
-	private By popUp = By.xpath("android:id/content");
+	private By okayButton = By.id("co.classplus.app.test:id/tv_done");
 	
 	private AppiumDriver<MobileElement> driver = null;
 
-	private static final Logger logger = Logger.getLogger(FacultyToParentConversationPage.class.getName());
+	private static final Logger logger = Logger.getLogger(Faculty2ToFaculty1ConversationPage.class.getName());
 	
-	public FacultyToParentConversationPage(AppiumDriver<MobileElement> driver) {
+	public Faculty2ToFaculty1ConversationPage(AppiumDriver<MobileElement> driver) {
 		
 		this.driver = driver;
 		
@@ -152,61 +138,23 @@ public class FacultyToParentConversationPage {
 		logger.info("Ending of clickOnStartConversation method");
 	}
 
-	public void clickOnFiltersIcon(){
-		logger.info("Starting of clickOnFiltersIcon method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(filtersIcon).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectRecipient).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(applyButton).click();
-
-		logger.info("Ending of clickOnFiltersIcon method");
-	}
-
-	public void clickOnSearchForStudent(String parentName){
-		logger.info("Starting of clickOnSearchForStudent method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(searchParent).sendKeys(parentName);
+	public void clickOnSpecificFacultyMessageCard(){
+		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		try {
-			Thread.sleep(3000);
+			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
+		driver.findElement(specificUserProfile2).click();
 
-		driver.findElement(specificUserProfile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(enablePermissionsAcceptButton).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(specificUserProfile).click();
-
-		logger.info("Ending of clickOnSearchForStudent method");
+		logger.info("Ending of clickOnChatsIcon method");
 	}
-
+	
 	public void clickOnSendTextMessage(String message){
 		logger.info("Starting of clickOnSendTextMessage method");
 
@@ -235,8 +183,15 @@ public class FacultyToParentConversationPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-	//	driver.findElement(textFile).click();
+		driver.findElement(enablePermissionsAcceptButton).click();
 
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(staggingClassplusAllowButton1).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(staggingClassplusAllowButton1).click();
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(selectTextFile).click();
@@ -345,7 +300,7 @@ public class FacultyToParentConversationPage {
 			e.printStackTrace();
 		}
 
-		driver.findElement(specificUserProfile).click();
+		driver.findElement(specificUserProfile2).click();
 
 		logger.info("Ending of clickOnChatsIcon method");
 	}
@@ -517,6 +472,16 @@ public class FacultyToParentConversationPage {
 		}
 
 		logger.info("Ending of clickAudioFile method");
+	}
+	
+	public void clickOnDeleteConversationStudentEnd(){
+		 logger.info("Starting of clickOnDeleteConversationStudentEnd method");
+			 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+			
+		 driver.findElement(okayButton).click();
+			
+		 logger.info("Ending of clickOnDeleteConversationStudentEnd method"); 
 	}
 	
 	public void clickOnBackIcon() {

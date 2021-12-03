@@ -6,13 +6,13 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
 import com.classplusapp.chats.login.pages.StudentLoginPage;
 import com.classplusapp.chats.login.pages.TutorLoginPage;
 import com.classplusapp.chats.login.pages.VisualComparisionPage;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest.SCREEN_ID;
-import com.classplusapp.chats.student.pages.StudentInNewGroupChatPage;
+
+import com.classplusapp.chats.student.pages.StudentInTutorCreatedNewGroupChatPage;
 import com.classplusapp.chats.tutor.pages.NewGroupChatPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 
@@ -24,7 +24,7 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 	
 	private NewGroupChatPage newGroupChatPage = null;
 	
-	private StudentInNewGroupChatPage studentInNewGroupChatPage = null;
+	private StudentInTutorCreatedNewGroupChatPage studentInNewGroupChatPage = null;
 
 	public static final Logger logger = Logger.getLogger(BiDirectionalNewGroupChatTest.class.getName());
 
@@ -52,7 +52,7 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 		
 		this.newGroupChatPage = new NewGroupChatPage(this.getMobileDriver(udid1));
 		
-		this.studentInNewGroupChatPage =new StudentInNewGroupChatPage(this.getMobileDriver(udid2));
+		this.studentInNewGroupChatPage =new StudentInTutorCreatedNewGroupChatPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in NewGroupChatTest");
 	}

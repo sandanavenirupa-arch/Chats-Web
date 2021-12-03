@@ -19,10 +19,12 @@ public class BatchChatGroupPage {
 	private By chatsIcon = By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 
 	private By searchByName = By.id("co.classplus.app.test:id/tv_search");
+	
+	private By searchParticipants = By.id("co.classplus.app.test:id/et_search");
 
 	private By specificGroup = By.id("co.classplus.app.test:id/search_src_text");
 
-	private By specificBatchChatGroup = By.xpath("//android.widget.TextView[@text = 'Organic']");
+	private By specificBatchChatGroup = By.xpath("//android.widget.TextView[@text = 'Rupa Batch']");
 
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
 
@@ -119,7 +121,7 @@ public class BatchChatGroupPage {
 
 		driver.findElement(searchByName).click();
 		
-		driver.findElement(specificGroup).sendKeys("Organic");
+		driver.findElement(specificGroup).sendKeys("Rupa Batch");
 		
 		driver.findElement(specificBatchChatGroup).click();
 
@@ -297,6 +299,8 @@ public class BatchChatGroupPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(backIcon).click();
+		
+		driver.hideKeyboard();
 
 		logger.info("Ending of clickAudioFile method");
 	}
@@ -366,11 +370,11 @@ public class BatchChatGroupPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(searchByName).click();
+	//	driver.findElement(searchByName).click();
 		
-		driver.findElement(specificGroup).sendKeys("Roopa");
+		driver.findElement(searchParticipants).sendKeys(searchParticipant);
 	
-		driver.findElement(specificUserProfile).click();
+	//	driver.findElement(specificUserProfile).click();
 				
 		logger.info("Ending of clickOnSearchParticipant method");
 	}

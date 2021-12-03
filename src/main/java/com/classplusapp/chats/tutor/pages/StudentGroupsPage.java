@@ -14,9 +14,9 @@ public class StudentGroupsPage {
 	
 	private By studentGroups = By.id("co.classplus.app.test:id/tvStudentGroups");
 
-	private By searchStudent = By.xpath("//android.widget.EditText[@text = 'Search by name or number']");
-	
-	private By specificUserProfile = By.xpath("//android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout/android.widget.TextView[@text = 'CHAT FILERS TEST 2']");
+	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
+
+	private By studentGrp = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
 	
@@ -72,7 +72,9 @@ public class StudentGroupsPage {
 	
 	private By reportSubmitButton = By.id("co.classplus.app.test:id/btn_submit");
 	
-	private By backIcon =  By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
+	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
+	
+	private By backIconInGroup =By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
 	
 	private AppiumDriver<MobileElement> driver = null;
 
@@ -104,20 +106,26 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnStudentGroups method");
 	}
 	
-	public void clickOnSearchForStudent()
+	public void clickOnSearchForStudentGroup()
 	{
 		logger.info("Starting of tutorStudentChat method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		/*driver.findElement(searchElement).click();
-		driver.findElement(searchStudent).sendKeys("hi test");
-		driver.findElement(specificUserProfile).click();
-		driver.findElement(enablePermissionsAcceptButton).click();
-		driver.findElement(staggingClassplusAllowButton1).click();
-		driver.findElement(staggingClassplusAllowButton1).click();*/
-		driver.findElement(specificUserProfile).click();
+		
+		driver.findElement(searchStudent).sendKeys("OrangeGrp");
 		
 		logger.info("Ending of tutorStudentChat method");
+	}
+	
+	public void clickOnStudentGroup()
+	{
+		logger.info("Starting of clickOnStudentGroup method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(studentGrp).click();
+		
+		logger.info("Ending of clickOnStudentGroup method");
 	}
 	
 	public void clickOnMuteOrUnmuteConversation()
@@ -127,8 +135,7 @@ public class StudentGroupsPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(threeDotsIcon).click();
 		driver.findElement(muteOrUnmuteConversation).click();
-		driver.findElement(threeDotsIcon).click();
-		driver.findElement(muteOrUnmuteConversation).click();
+	
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 	}
@@ -164,7 +171,7 @@ public class StudentGroupsPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(threeDotsIcon).click();
 		driver.findElement(groupInformation).click();
-		driver.findElement(backIcon).click();
+		driver.findElement(backIconInGroup).click();
 
 		logger.info("Ending of clickOnGroupInformation method");
 	}
@@ -203,5 +210,15 @@ public class StudentGroupsPage {
 		driver.findElement(cancelButton).click();
 
 		logger.info("Ending of clickOnCancelButton method");
+	}
+	
+	public void clickOnBackIcon() {
+		logger.info("Starting of clickOnBackIcon method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(backIcon).click();
+
+		logger.info("Ending of clickAudioFile method");
 	}
 }

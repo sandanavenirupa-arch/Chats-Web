@@ -17,11 +17,11 @@ import io.appium.java_client.touch.offset.ElementOption;
 
 public class ParentToTutorConversationPage {
 
-	private By chatsIcon = By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
+	private By chatsIcon = By.xpath("//android.widget.FrameLayout[4]/android.widget.ImageView");
 
 	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
 
-	private By specificUserProfile = By	.xpath("//android.widget.TextView[@text = 'Gunjan Gupta']");
+	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Gunjan Gupta']");
 	
 	private By downloadDocFile = By.xpath("	//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
 	
@@ -59,7 +59,7 @@ public class ParentToTutorConversationPage {
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'ceda7ece-20bd-4944-bccc-24626c5536bf']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
 
 	private By doneButton = By.id("co.classplus.app.test:id/action_done");
 	

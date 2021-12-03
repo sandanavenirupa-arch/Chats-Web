@@ -24,19 +24,19 @@ public class StudentToTutorConversationPage{
 
 	private By specificUserProfile = By	.xpath("//android.widget.TextView[@text = 'Gunjan Gupta']");
 	
-	private By downloadDocFile = By.xpath("	//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
+	private By downloadDocFile = By.id("co.classplus.app.test:id/imageView_download_left");
 	
 	private By downloadImgFile = By.xpath("	//android.widget.RelativeLayout[2]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
 	
 	private By downloadAudioFile = By.xpath("	//android.widget.RelativeLayout[3]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
 
-	private By viewDocFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
+	private By viewDocFile = By.id("co.classplus.app.test:id/message_left");
 
 	private By viewImgFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
 	
 	private By viewAudioFile = By.xpath("//android.widget.RelativeLayout[3]//android.widget.ImageView");
 
-	private By openDocFile = By.xpath("//android.widget.RelativeLayout[4]//android.widget.ImageView");
+	private By openDocFile = By.xpath("//android.widget.TextView[@text = 'Drive PDF Viewer']");
 	
 	private By openImgFile = By.xpath("//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
 	
@@ -60,7 +60,7 @@ public class StudentToTutorConversationPage{
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'ceda7ece-20bd-4944-bccc-24626c5536bf']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
 
 	private By doneButton = By.id("co.classplus.app.test:id/action_done");
 	
@@ -91,6 +91,8 @@ public class StudentToTutorConversationPage{
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
 	private By okayButton = By.id("co.classplus.app.test:id/tv_done");
+	
+	private By studentGrp = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
 	
 	private AppiumDriver<MobileElement> driver = null;
 	
@@ -355,11 +357,11 @@ public class StudentToTutorConversationPage{
 		
 		//driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-	//	driver.findElement(viewDocFile).click();
+		driver.findElement(viewDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(openDocFile).click();
+		//driver.findElement(openDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
@@ -441,5 +443,17 @@ public class StudentToTutorConversationPage{
 		driver.findElement(backIcon).click();
 
 		logger.info("Ending of clickAudioFile method");
+	}
+	
+	//student group card
+	public void clickOnStudentGroup()
+	{
+		logger.info("Starting of clickOnStudentGroup method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(studentGrp).click();
+		
+		logger.info("Ending of clickOnStudentGroup method");
 	}
 }
