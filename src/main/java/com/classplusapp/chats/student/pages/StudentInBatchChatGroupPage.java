@@ -20,10 +20,6 @@ public class StudentInBatchChatGroupPage{
 
 	private By chatsIcon = By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 
-	private By searchByName = By.id("co.classplus.app.test:id/tv_search");
-
-	private By specificGroup = By.id("co.classplus.app.test:id/search_src_text");
-
 	private By specificBatchChatGroup = By.xpath("//android.widget.TextView[@text = 'Rupa Batch']");
 
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
@@ -61,15 +57,7 @@ public class StudentInBatchChatGroupPage{
 	private By reportCheckBox = By.xpath("//android.view.ViewGroup[1]/android.widget.CheckBox");
 
 	private By reportSubmitButton = By.xpath("//android.widget.Button[@text = 'Submit']");
-
-	private By threedotsicon1 = By
-			.xpath("//android.view.ViewGroup/android.widget.RelativeLayout/android.widget.ImageView");
-
-	private By clearConversation = By.xpath("//android.widget.TextView[@text = 'Clear conversation']");
-
-	private By threedotsicon2 = By
-			.xpath("//android.view.ViewGroup/android.widget.RelativeLayout/android.widget.ImageView");
-
+	
 	private By batchInformation = By.xpath("//android.widget.TextView[@text = 'Batch Information']");
 
 	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Roopa']");
@@ -78,19 +66,9 @@ public class StudentInBatchChatGroupPage{
 
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 
-	private By threedotsicon3 = By
-			.xpath("//android.view.ViewGroup/android.widget.RelativeLayout/android.widget.ImageView");
-
 	private By turnOffOrOnReplies = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By cancel1 = By.id("co.classplus.app.test:id/tv_cancel");
-
-	private By threedotsicon4 = By
-			.xpath("//android.view.ViewGroup/android.widget.RelativeLayout/android.widget.ImageView");
-
 	private By muteOrUnmuteConversation = By.id("co.classplus.app.test:id/tv_option_2");
-
-	private By cancel2 = By.id("co.classplus.app.test:id/tv_cancel");
 
 	private AppiumDriver<MobileElement> driver = null;
 

@@ -18,39 +18,9 @@ public class StudentGroupsPage {
 
 	private By studentGrp = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
 	
-	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
-	
-	private By staggingClassplusAllowButton1 = By.id("com.android.packageinstaller:id/permission_allow_button");
-	
-	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
-	
-	private By sendButton = By.id("co.classplus.app.test:id/layoutSendChatMessage");
-	
-	private By attachFile = By.id("co.classplus.app.test:id/layoutAttachment");
-	
-	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
-	
-	private By textFile = By.xpath("//android.widget.TextView[@text = 'TXT']");
-	
-	private By selectTextFile = By.xpath("//androidx.viewpager.widget.ViewPager/android.widget.RelativeLayout");
-	
-	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
-	
-	private By selectImage = By.id("co.classplus.app.test:id/tv_option_2");
-	
-	private By selectMedia = By.xpath("//android.widget.RelativeLayout[2]/android.view.View");
-	
-	private By selectimageFromMedia = By.xpath("//android.widget.RelativeLayout[3]/android.widget.ImageView");
-	
 	private By cancelButton = By.id("co.classplus.app.test:id/tv_cancel");
-	 
-	private By audioRecordButton = By.xpath("//android.widget.LinearLayout[2]/android.widget.ImageView");
-	
-	private By recordButton = By.xpath("//android.widget.Button[@text = 'TAP AND HOLD TO RECORD']");
 	
 	private By threeDotsIcon = By.id("co.classplus.app.test:id/imageViewInfo");
-
-	private By turnOffOrOnReplies =  By.id("co.classplus.app.test:id/tv_option_1");
 	
 	private By muteOrUnmuteConversation =  By.id("co.classplus.app.test:id/tv_option_2");
 	
@@ -91,6 +61,7 @@ public class StudentGroupsPage {
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+	
 		driver.findElement(chatsIcon).click();
 		
 		logger.info("Ending of clickOnChatsIcon method");
@@ -101,6 +72,7 @@ public class StudentGroupsPage {
 		logger.info("Starting of clickOnStudentGroups method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
 		driver.findElement(studentGroups).click();
 		
 		logger.info("Ending of clickOnStudentGroups method");
@@ -133,7 +105,9 @@ public class StudentGroupsPage {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+	
 		driver.findElement(threeDotsIcon).click();
+	
 		driver.findElement(muteOrUnmuteConversation).click();
 	
 		
