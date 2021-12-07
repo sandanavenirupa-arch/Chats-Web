@@ -14,8 +14,8 @@ public class StudentGroupsPage {
 	
 	private By studentGroups = By.id("co.classplus.app.test:id/tvStudentGroups");
 
-	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
-
+	private By searchStudent = By.id("co.classplus.app.test:id/search_src_text");
+	
 	private By studentGrp = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
 	
 	private By cancelButton = By.id("co.classplus.app.test:id/tv_cancel");

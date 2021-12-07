@@ -110,8 +110,14 @@ public class TutorToStudentConversationPage {
 	
 	//private By copyMessage = By.xpath("co.classplus.app.test:id/tv_option_2");
 	
+	private By searchForBatch = By.id("co.classplus.app.test:id/search_src_text");
 	
+	private By specificBatch = By.xpath("//android.widget.TextView[@text = 'Rupa Batch']");
+	
+	private By studentsTab = By.xpath("//android.widget.TextView[@text = 'STUDENTS']");
 	 
+	private By chatIconInProfile  = By.xpath("co.classplus.app.test:id/item_start_conversation");
+	
 	private AppiumDriver<MobileElement> driver = null;
 	
 
@@ -133,7 +139,58 @@ public class TutorToStudentConversationPage {
 
 		logger.info("Ending of clickOnChatsIcon method");
 	}
+	
+	public void clickOnSearchForBatch(){
+		logger.info("Starting of clickOnSearchForBatch method");
 
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(searchForBatch).sendKeys("Rupa Batch");
+
+		logger.info("Ending of clickOnSearchForBatch method");
+	}
+	
+	public void clickOnSpecificBatch(){
+		logger.info("Starting of clickOnSpecificBatch method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(specificBatch).click();
+
+		logger.info("Ending of clickOnSpecificBatch method");
+	}
+	
+	public void clickOnStudentsTab(){
+		logger.info("Starting of clickOnStudentsTab method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(studentsTab).click();
+
+		logger.info("Ending of clickOnStudentsTab method");
+	}
+	
+	public void clickOnStudentProfile(){
+		logger.info("Starting of clickOnStudentProfile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(specificUserProfile).click();
+
+		logger.info("Ending of clickOnStudentProfile method");
+	}
+	
+	public void clickOnChatIconInProfile(){
+		logger.info("Starting of clickOnChatIconInProfile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(chatIconInProfile).click();
+
+		logger.info("Ending of clickOnChatIconInProfile method");
+	}
+	
+	
 	public void clickOnMoreOptionsIcon(){
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 

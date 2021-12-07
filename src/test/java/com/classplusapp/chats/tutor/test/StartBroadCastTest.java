@@ -188,7 +188,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	}
 	
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 13, description ="setSendTextMessage")
+	@Test(priority = 14, description ="setSendTextMessage")
 	public void setTextMessage(String deviceName, String udid) {
 		logger.info("Starting of setSendTextMessage method");
 

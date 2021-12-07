@@ -330,7 +330,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 23, description = "clickOnLeaveGroup")
+	//@Test(priority = 23, description = "clickOnLeaveGroup")
 	public void clickOnLeaveGroup(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnLeaveGroup method");
 
@@ -341,7 +341,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-//	@Test(priority = 14, description = "clickOnDeleteGroup")
+	@Test(priority = 23, description = "clickOnDeleteGroup")
 	public void clickOnDeleteGroup(String deviceName, String udid) {
 		logger.info("Starting of clickOnDeleteGroup method");
 
@@ -350,8 +350,6 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		logger.info("Ending of clickOnDeleteGroup method");
 
 	}
-	
-	
 	
 	@AfterClass
 	@Parameters({ "deviceName", "udid" })
