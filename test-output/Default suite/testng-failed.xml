@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Default test(failed)">
+    <classes>
+      <class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest">
+        <methods>
+          <include name="clickOnTurnOnRepliesParticipant"/>
+          <include name="clickOnEnterGroupName"/>
+          <include name="clickOnTurnOnReplies"/>
+          <include name="clickOnGroupInformation"/>
+          <include name="clickOnMuteConversation"/>
+          <include name="verifyOTPStudentEnd"/>
+          <include name="clickOnNewGroupChatCreatedByTutor"/>
+          <include name="loginWithMobileNumberTutorEnd"/>
+          <include name="clickOnChatsTutorEnd"/>
+          <include name="clickOnReportConversation"/>
+          <include name="initClass"/>
+          <include name="clickOnChangeEnvironmentTutorEnd"/>
+          <include name="clickOnMoreOptionsIcon"/>
+          <include name="clickOnSendTextMessageInGroup"/>
+          <include name="clickOnUnmuteConversation"/>
+          <include name="clickOnTurnOffRepliesParticipant"/>
+          <include name="initApplication"/>
+          <include name="clickOnInformationIconStudentEnd"/>
+          <include name="clickOnSearchParticipant"/>
+          <include name="clickOnChatsStudentEnd"/>
+          <include name="clickOnFiltersIcon"/>
+          <include name="clickOnSendTextMessageInGroupTutorEnd"/>
+          <include name="clickOnCloseTutorEnd"/>
+          <include name="clickOnDeleteConversationStudentEnd"/>
+          <include name="clickOnChangeEnvironmentStudentEnd"/>
+          <include name="clickOnClearConversation"/>
+          <include name="clickOnNewGroupChat"/>
+          <include name="clickOnSpecificTutorMessageCard3"/>
+          <include name="noneOfTheAboveopupTutorEnd"/>
+          <include name="clickOnSpecificTutorMessageCard2"/>
+          <include name="clickOnDeleteGroup"/>
+          <include name="clickOnSpecificTutorMessageCard5"/>
+          <include name="clickOnCreateGroup"/>
+          <include name="clickOnSpecificTutorMessageCard6"/>
+          <include name="clickOnEditGroupName"/>
+          <include name="clickOnTurnOffReplies"/>
+          <include name="clickOnAddParticipant"/>
+          <include name="quitDriver"/>
+          <include name="verifyOTPTutorEnd"/>
+          <include name="clickOnSpecificTutorMessageCard4"/>
+          <include name="clickOnInformationIconTutorEnd"/>
+          <include name="clickOnNextButton"/>
+          <include name="loginWithMobileNumberStudentEnd"/>
+          <include name="clickOnSpecificTutorMessageCard1"/>
+        </methods>
+      </class> <!-- com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest -->
+    </classes>
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

@@ -310,7 +310,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnMuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnMuteOrUnmuteConversation();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 		
@@ -336,7 +336,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnMuteOrUnmuteConversation();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 		
@@ -362,7 +362,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnAttachDocumentFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnAttachDocumentFile();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 
@@ -390,7 +390,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnAttachImageFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachImageFile method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnAttachImageFile();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 
@@ -417,7 +417,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnAudioRecordButtonToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAudioRecordButton method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnAudioRecordButton();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 		
@@ -444,7 +444,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnCancelButtonAtStudentPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnCancelButton method");
 		
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnCancelButton();
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 		
@@ -484,7 +484,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnSpecificTutorMessageCard5(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 
@@ -510,7 +510,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnSpecificTutorMessageCard6(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
 		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
 
@@ -546,7 +546,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnDeleteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnDeleteConversation method");
 
-		faculty1ToFaculty2ConversationPage.clickOnSpecificStudentMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 		faculty1ToFaculty2ConversationPage.clickOnDeleteConversation();
 
 		logger.info("Ending of clickOnDeleteConversation method");

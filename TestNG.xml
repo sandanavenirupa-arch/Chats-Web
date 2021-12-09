@@ -29,19 +29,19 @@
 		
 		<classes>	
 
-		<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
-				
-					
+								<class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest" /> 
 					<!-- 
 						
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToParentConversationTest" /> 
-						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToStudentConversationTest" /> 
-						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToParentConversationTest" /> 
+						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToFacultyConversationTest" /> 
+						<class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
-					
+						<class name="com.classplusapp.chats.tutor.test.BiDirectionalStartBroadCastTest" /> 
+						<class name="com.classplusapp.chats.tutor.test.StudentGroupsTest" /> 
+						<class name="com.classplusapp.chats.student.test.BiDirectionalNewGroupChatTest" /> 
 					 -->	
 						
 						

@@ -53,6 +53,8 @@ public class StudentInBatchChatGroupPage{
     private By threeDotsIcon =  By.id("co.classplus.app.test:id/imageViewInfo");
 
 	private By reportConversation = By.xpath("//android.widget.TextView[@text = 'Report conversation']");
+	
+	private By clearConversation =  By.id("co.classplus.app.test:id/tv_option_3");
 
 	private By reportCheckBox = By.xpath("//android.view.ViewGroup[1]/android.widget.CheckBox");
 

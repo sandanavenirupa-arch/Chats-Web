@@ -39,11 +39,11 @@ public class TutorLoginPage {
 	
 	private By staggingEnvironment = By.xpath("//android.widget.RadioButton[@text = 'STAGING']");
 	
-	private By baseUrl = By.xpath("//android.widget.RadioButton[@text = 'https://wl-aws-eks.staging.classplus.co/']");
+	private By baseUrl = By.xpath("	//android.widget.RadioButton[@text = 'https://wl-gcp-staging.classplus.co/']");
+
+	private By	chatUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-api-staging.classplus.co/']");
 	
-	private By	chatUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-api.staging.classplus.co']");
-	
-	private By	chatSocketUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-socket.staging.classplus.co']"); 
+	private By	chatSocketUrl = By.xpath("//android.widget.RadioButton[@text = 'https://chat-socket-staging.classplusapp.com/']"); 
 		
 	private By saveButton = By.id("co.classplus.app.test:id/bt_save");
 	

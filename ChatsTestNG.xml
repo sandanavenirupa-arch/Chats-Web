@@ -21,8 +21,8 @@
 		
 		<classes>	
 
-						<class name="com.classplusapp.chats.tutor.test.NewGroupChatTest" /> 
-						
+				<class name="com.classplusapp.chats.login.test.TutorLoginTest" /> 
+							
 		</classes>	
 		
 	</test>

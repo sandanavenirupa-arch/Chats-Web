@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="classes" name="Failed suite [automation-classplus-chats]">
+  <parameter name="deviceName2" value="Redmi 9i"/>
+  <parameter name="deviceName1" value="Redmi 9"/>
+  <parameter name="studentOtp" value="1234"/>
+  <parameter name="expected" value="0.15"/>
+  <parameter name="tutorMobileNumber" value="8076767315"/>
+  <parameter name="platformName1" value="Android"/>
+  <parameter name="platformName2" value="Android"/>
+  <parameter name="platformVersion1" value="10.0"/>
+  <parameter name="tutorOtp" value="1234"/>
+  <parameter name="studentMobileNumber" value="9885672408"/>
+  <parameter name="platformVersion2" value="10"/>
+  <parameter name="udid2" value="IVQS69OFZ9GY55XK"/>
+  <parameter name="udid1" value="9TNV5PU8JFUOVOE6"/>
+  <parameter name="isBaseImage" value="false"/>
+  <test thread-count="5" parallel="classes" name="classplus chats automation(failed)">
+    <classes>
+      <class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest">
+        <methods>
+          <include name="clickOnChangeEnvironmentTutorEnd" invocation-numbers="0"/>
+          <include name="initClass"/>
+          <include name="initApplication"/>
+          <include name="clickOnAttachFile" invocation-numbers="0"/>
+          <include name="clickOnChangeEnvironmentStudentEnd" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest -->
+    </classes>
+  </test> <!-- classplus chats automation(failed) -->
+</suite> <!-- Failed suite [automation-classplus-chats] -->

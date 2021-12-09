@@ -111,6 +111,13 @@ public class Faculty1ToFaculty2ConversationPage {
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 		driver.findElement(chatsIcon).click();
 
@@ -296,23 +303,6 @@ public class Faculty1ToFaculty2ConversationPage {
 		  
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
-	
-	public void clickOnSpecificStudentMessageCard(){
-		logger.info("Starting of clickOnChatsIcon method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		driver.findElement(specificUserProfile1).click();
-
-		logger.info("Ending of clickOnChatsIcon method");
-	}
 
 	public void clickOnMuteOrUnmuteConversation(){
 		  logger.info("Starting of clickOnMuteOrUnmuteConversation method");
@@ -491,6 +481,25 @@ public class Faculty1ToFaculty2ConversationPage {
 		driver.findElement(backIcon).click();
 
 		logger.info("Ending of clickAudioFile method");
+	}
+
+	public void clickOnSpecificFacultyMessageCard() {
+		
+		logger.info("Starting of clickOnChatsIcon method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		driver.findElement(specificUserProfile1).click();
+
+		logger.info("Ending of clickOnChatsIcon method");
+		
 	}
 	
 
