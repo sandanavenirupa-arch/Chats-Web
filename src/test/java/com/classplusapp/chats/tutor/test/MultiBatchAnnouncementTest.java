@@ -53,7 +53,7 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 	public void noneOfTheAbovePopup(String deviceName, String udid) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		tutorLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName);
+		tutorLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -84,8 +84,7 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 	public void loginWithMobileNumber(String deviceName, String udid) {
 		logger.info("Starting of login method");
 
-		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName);
+		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -98,8 +97,7 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 	public void verifyOTP(String deviceName, String udid) {
 		logger.info("Starting of verifyOTP method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName);
+		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
@@ -132,7 +130,7 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 	public void clickOnMoreOptionsIcon(String deviceName, String udid) {
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
-		multiBatchAnnouncementPage.clickOnmoreOptionsIcon();
+		multiBatchAnnouncementPage.clickOnMoreOptionsIcon();
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}

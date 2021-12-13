@@ -11,7 +11,7 @@ import com.classplusapp.chats.login.pages.StudentLoginPage;
 import com.classplusapp.chats.login.pages.TutorLoginPage;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest.SCREEN_ID;
-
+import com.classplusapp.chats.student.pages.StudentInNewGroupChatPage;
 import com.classplusapp.chats.student.pages.StudentNewGroupChatPage;
 import com.classplusapp.chats.tutor.pages.NewGroupChatPage;
 
@@ -63,7 +63,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void noneOfTheAboveopupStudent1End(String deviceName1, String udid1) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		studentLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName1);
+		studentLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -73,7 +73,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void noneOfTheAbovePopupStudent2End(String deviceName2, String udid2) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		studentLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName2);
+		studentLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -125,8 +125,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void loginWithMobileNumberStudent1End(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
-		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student1.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName1);
+		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student1.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -139,8 +138,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void loginWithMobileNumberStudent2End(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
-		student1LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student2.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName2);
+		student1LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student2.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -153,8 +151,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void verifyOTPStudent1End(String deviceName1, String udid1) {
 		logger.info("Starting of verifyOTP method");
 
-		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName1);
+		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
@@ -167,8 +164,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void verifyOTPStudent2End(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
-		student1LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName2);
+		student1LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));

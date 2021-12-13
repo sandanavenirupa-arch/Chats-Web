@@ -1,95 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="18" passed="15" failed="3" skipped="0">
+<testng-results ignored="0" total="15" passed="0" failed="15" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2021-12-09T17:23:34 IST" name="automation-classplus-chats" finished-at="2021-12-09T17:26:48 IST" duration-ms="194562">
+  <suite started-at="2021-12-13T11:43:27 IST" name="automation-classplus-chats" finished-at="2021-12-13T11:43:28 IST" duration-ms="415">
     <groups>
     </groups>
-    <test started-at="2021-12-09T17:23:34 IST" name="classplus chats automation" finished-at="2021-12-09T17:26:48 IST" duration-ms="194562">
-      <class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest">
-        <test-method is-config="true" signature="initApplication()[pri:0, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:23:34 IST" name="initApplication" finished-at="2021-12-09T17:23:34 IST" duration-ms="13" status="PASS">
+    <test started-at="2021-12-13T11:43:27 IST" name="classplus chats automation" finished-at="2021-12-13T11:43:28 IST" duration-ms="415">
+      <class name="com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest">
+        <test-method is-config="true" signature="initApplication()[pri:0, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:27 IST" name="initApplication" finished-at="2021-12-13T11:43:27 IST" duration-ms="22" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initApplication -->
-        <test-method is-config="true" signature="initClass(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)[pri:0, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:23:34 IST" name="initClass" finished-at="2021-12-09T17:24:01 IST" duration-ms="27353" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[10.0]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[Redmi 9i]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[IVQS69OFZ9GY55XK]]>
-              </value>
-            </param>
-            <param index="6">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="7">
-              <value>
-                <![CDATA[10]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initClass -->
-        <test-method signature="noneOfTheAboveopupTutorEnd(java.lang.String, java.lang.String)[pri:1, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:24:01 IST" name="noneOfTheAboveopupTutorEnd" description="Click on None Of The Above Popup at Tutor Page" finished-at="2021-12-09T17:24:03 IST" duration-ms="1608" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- noneOfTheAboveopupTutorEnd -->
-        <test-method signature="clickOnInformationIconTutorEnd(java.lang.String, java.lang.String)[pri:2, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:24:03 IST" name="clickOnInformationIconTutorEnd" description="Click On clickOnInformationIcon  at Tutor Page" finished-at="2021-12-09T17:24:04 IST" duration-ms="903" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clickOnInformationIconTutorEnd -->
-        <test-method signature="clickOnInformationIconStudentEnd(java.lang.String, java.lang.String)[pri:3, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:24:04 IST" name="clickOnInformationIconStudentEnd" description="Click On clickOnInformationIcon at StudentPage" finished-at="2021-12-09T17:24:04 IST" duration-ms="439" status="PASS">
+        <test-method signature="noneOfTheAbovePopup(java.lang.String, java.lang.String)[pri:1, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:27 IST" name="noneOfTheAbovePopup" description="Click on None Of The Above Popup" finished-at="2021-12-13T11:43:27 IST" duration-ms="81" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -102,67 +24,13 @@
               </value>
             </param>
           </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clickOnInformationIconStudentEnd -->
-        <test-method signature="clickOnChangeEnvironmentTutorEnd(java.lang.String, java.lang.String)[pri:4, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:24:04 IST" name="clickOnChangeEnvironmentTutorEnd" description="Click On clickOnChangeEvironment at Tutor Page" finished-at="2021-12-09T17:24:40 IST" duration-ms="36354" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
+          <exception class="java.lang.NullPointerException">
             <message>
-              <![CDATA[An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9, platformName: android, platformVersion: 10.0, udid: 9TNV5PU8JFUOVOE6}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3MII, deviceName: 9TNV5PU8JFUOVOE6, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: 9TNV5PU8JFUOVOE6, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: 9TNV5PU8JFUOVOE6, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: 9bce4108-c9ee-498e-be5d-2212cead33b5
-*** Element info: {Using=xpath, value=//android.widget.RadioButton[@text = 'https://wl-gcp-staging.classplus.co/']}]]>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnNoneOfTheAbove(java.lang.Enum, String)" because "this.tutorLoginPage" is null]]>
             </message>
             <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9, platformName: android, platformVersion: 10.0, udid: 9TNV5PU8JFUOVOE6}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3MII, deviceName: 9TNV5PU8JFUOVOE6, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: 9TNV5PU8JFUOVOE6, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: 9TNV5PU8JFUOVOE6, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: 9bce4108-c9ee-498e-be5d-2212cead33b5
-*** Element info: {Using=xpath, value=//android.widget.RadioButton[@text = 'https://wl-gcp-staging.classplus.co/']}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
-at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
-at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.chats.login.pages.FacultyLoginPage.clickOnChangeEnvironment(FacultyLoginPage.java:104)
-at com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest.clickOnChangeEnvironmentTutorEnd(BiDirectionalStartBroadCastTest.java:106)
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnNoneOfTheAbove(java.lang.Enum, String)" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.noneOfTheAbovePopup(MultiBatchAnnouncementTest.java:56)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
 at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -175,16 +43,29 @@ at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java
 at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
 at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
 at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
-at java.base/java.lang.Thread.run(Thread.java:832)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
 ]]>
             </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnChangeEnvironmentTutorEnd -->
-        <test-method signature="clickOnChangeEnvironmentStudentEnd(java.lang.String, java.lang.String)[pri:5, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:24:40 IST" name="clickOnChangeEnvironmentStudentEnd" description="Click On clickOnChangeEvironment at Student Page" finished-at="2021-12-09T17:25:17 IST" duration-ms="36226" status="FAIL">
+        </test-method> <!-- noneOfTheAbovePopup -->
+        <test-method signature="clickOnInformationIcon(java.lang.String, java.lang.String)[pri:2, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:27 IST" name="clickOnInformationIcon" description="Click On clickOnInformationIcon Number" finished-at="2021-12-13T11:43:27 IST" duration-ms="5" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -197,51 +78,13 @@ at java.base/java.lang.Thread.run(Thread.java:832)
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
+          <exception class="java.lang.NullPointerException">
             <message>
-              <![CDATA[An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9i, platformName: android, platformVersion: 10, udid: IVQS69OFZ9GY55XK}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3LII, deviceName: IVQS69OFZ9GY55XK, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: IVQS69OFZ9GY55XK, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: IVQS69OFZ9GY55XK, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: d995d2b9-cb74-4f47-b6ba-2aebefeaea12
-*** Element info: {Using=xpath, value=//android.widget.RadioButton[@text = 'https://wl-gcp-staging.classplus.co/']}]]>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnInformationIcon()" because "this.tutorLoginPage" is null]]>
             </message>
             <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9i, platformName: android, platformVersion: 10, udid: IVQS69OFZ9GY55XK}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3LII, deviceName: IVQS69OFZ9GY55XK, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: IVQS69OFZ9GY55XK, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: IVQS69OFZ9GY55XK, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: d995d2b9-cb74-4f47-b6ba-2aebefeaea12
-*** Element info: {Using=xpath, value=//android.widget.RadioButton[@text = 'https://wl-gcp-staging.classplus.co/']}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
-at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
-at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.chats.login.pages.FacultyLoginPage.clickOnChangeEnvironment(FacultyLoginPage.java:104)
-at com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest.clickOnChangeEnvironmentStudentEnd(BiDirectionalStartBroadCastTest.java:117)
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnInformationIcon()" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnInformationIcon(MultiBatchAnnouncementTest.java:66)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
 at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -254,32 +97,29 @@ at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java
 at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
 at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
 at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
-at java.base/java.lang.Thread.run(Thread.java:832)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
 ]]>
             </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnChangeEnvironmentStudentEnd -->
-        <test-method signature="loginWithMobileNumberTutorEnd(java.lang.String, java.lang.String)[pri:6, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:17 IST" name="loginWithMobileNumberTutorEnd" description="Set Mobile number atTutor Page" finished-at="2021-12-09T17:25:24 IST" duration-ms="7345" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginWithMobileNumberTutorEnd -->
-        <test-method signature="loginWithMobileNumberStudentEnd(java.lang.String, java.lang.String)[pri:7, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:24 IST" name="loginWithMobileNumberStudentEnd" description="Set Mobile number at Student Page" finished-at="2021-12-09T17:25:33 IST" duration-ms="8790" status="PASS">
+        </test-method> <!-- clickOnInformationIcon -->
+        <test-method signature="clickOnChangeEnvironment(java.lang.String, java.lang.String)[pri:3, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:27 IST" name="clickOnChangeEnvironment" description="Click On clickOnChangeEvironment Number" finished-at="2021-12-13T11:43:27 IST" duration-ms="5" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -292,26 +132,48 @@ at java.base/java.lang.Thread.run(Thread.java:832)
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnChangeEnvironment()" because "this.tutorLoginPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnChangeEnvironment()" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnChangeEnvironment(MultiBatchAnnouncementTest.java:76)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- loginWithMobileNumberStudentEnd -->
-        <test-method signature="verifyOTPTutorEnd(java.lang.String, java.lang.String)[pri:8, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:33 IST" name="verifyOTPTutorEnd" description="Verify your Mobile Number at Tutor Page" finished-at="2021-12-09T17:25:36 IST" duration-ms="3100" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyOTPTutorEnd -->
-        <test-method signature="verifyOTPStudentEnd(java.lang.String, java.lang.String)[pri:9, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:36 IST" name="verifyOTPStudentEnd" description="Verify your Mobile Number at Student Page" finished-at="2021-12-09T17:25:40 IST" duration-ms="3814" status="PASS">
+        </test-method> <!-- clickOnChangeEnvironment -->
+        <test-method signature="loginWithMobileNumber(java.lang.String, java.lang.String)[pri:4, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:27 IST" name="loginWithMobileNumber" description="Set Mobile number" finished-at="2021-12-13T11:43:27 IST" duration-ms="7" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -324,147 +186,283 @@ at java.base/java.lang.Thread.run(Thread.java:832)
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.setMobileNumber(String, java.lang.Enum, String)" because "this.tutorLoginPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.setMobileNumber(String, java.lang.Enum, String)" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.loginWithMobileNumber(MultiBatchAnnouncementTest.java:87)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyOTPStudentEnd -->
-        <test-method signature="clickOnChatsTutorEnd(java.lang.String, java.lang.String)[pri:11, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:40 IST" name="clickOnChatsTutorEnd" description="Click on Chats at Tutor Page " finished-at="2021-12-09T17:25:41 IST" duration-ms="1327" status="PASS">
+        </test-method> <!-- loginWithMobileNumber -->
+        <test-method signature="verifyOTP(java.lang.String, java.lang.String)[pri:5, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="verifyOTP" description="Verify your Mobile Number Page" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA[Redmi 9]]>
+                <![CDATA[Redmi 9i]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.verifyYourMobileNumberPage(String, java.lang.Enum, String)" because "this.tutorLoginPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.verifyYourMobileNumberPage(String, java.lang.Enum, String)" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.verifyOTP(MultiBatchAnnouncementTest.java:101)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnChatsTutorEnd -->
-        <test-method signature="clickOnMoreOptionsIcon(java.lang.String, java.lang.String)[pri:12, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:41 IST" name="clickOnMoreOptionsIcon" description="Click On MoreOptionsIcon at Tutor Page" finished-at="2021-12-09T17:25:43 IST" duration-ms="1651" status="PASS">
+        </test-method> <!-- verifyOTP -->
+        <test-method signature="clickOnClose(java.lang.String, java.lang.String)[pri:6, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnClose" description="close popup" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA[Redmi 9]]>
+                <![CDATA[Redmi 9i]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnClose()" because "this.tutorLoginPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.login.pages.TutorLoginPage.clickOnClose()" because "this.tutorLoginPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnClose(MultiBatchAnnouncementTest.java:115)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnClose -->
+        <test-method signature="clickOnChats(java.lang.String, java.lang.String)[pri:7, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnChats" description="clickonChats" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnChatsIcon()" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnChatsIcon()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnChats(MultiBatchAnnouncementTest.java:125)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnChats -->
+        <test-method signature="clickOnMoreOptionsIcon(java.lang.String, java.lang.String)[pri:8, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnMoreOptionsIcon" description="clickOnMoreOptionsIcon" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnMoreOptionsIcon()" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnMoreOptionsIcon()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnMoreOptionsIcon(MultiBatchAnnouncementTest.java:135)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clickOnMoreOptionsIcon -->
-        <test-method signature="clickOnStartBroadCast(java.lang.String, java.lang.String)[pri:13, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:43 IST" name="clickOnStartBroadCast" description="startBroadCast" finished-at="2021-12-09T17:25:46 IST" duration-ms="3518" status="PASS">
+        <test-method signature="clickOnMultiBatchAnnocument(java.lang.String, java.lang.String)[pri:9, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnMultiBatchAnnocument" description="multiBatchAnnocument" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA[Redmi 9]]>
+                <![CDATA[Redmi 9i]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
               </value>
             </param>
           </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clickOnStartBroadCast -->
-        <test-method signature="clickOnSelectRecipients(java.lang.String, java.lang.String)[pri:15, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:46 IST" name="clickOnSelectRecipients" description="clickOnSelectRecipients" finished-at="2021-12-09T17:25:50 IST" duration-ms="4174" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clickOnSelectRecipients -->
-        <test-method signature="clickOnAddRecipients(java.lang.String, java.lang.String)[pri:16, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:50 IST" name="clickOnAddRecipients" description="ApplyButton" finished-at="2021-12-09T17:25:57 IST" duration-ms="6884" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clickOnAddRecipients -->
-        <test-method signature="clickOnAttachFile(java.lang.String, java.lang.String)[pri:17, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:25:57 IST" name="clickOnAttachFile" description="AttachFile" finished-at="2021-12-09T17:26:35 IST" duration-ms="37327" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
+          <exception class="java.lang.NullPointerException">
             <message>
-              <![CDATA[An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9, platformName: android, platformVersion: 10.0, udid: 9TNV5PU8JFUOVOE6}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3MII, deviceName: 9TNV5PU8JFUOVOE6, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: 9TNV5PU8JFUOVOE6, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: 9TNV5PU8JFUOVOE6, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: 9bce4108-c9ee-498e-be5d-2212cead33b5
-*** Element info: {Using=xpath, value=//android.widget.TextView[@text = 'DONE']}]]>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnmultiBatchAnnocument()" because "this.multiBatchAnnouncementPage" is null]]>
             </message>
             <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.1.68', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: Redmi 9, platformName: android, platformVersion: 10.0, udid: 9TNV5PU8JFUOVOE6}, deviceApiLevel: 29, deviceManufacturer: Xiaomi, deviceModel: M2006C3MII, deviceName: 9TNV5PU8JFUOVOE6, deviceScreenDensity: 320, deviceScreenSize: 720x1600, deviceUDID: 9TNV5PU8JFUOVOE6, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2, platform: LINUX, platformName: Android, platformVersion: 10, statBarHeight: 55, takesScreenshot: true, udid: 9TNV5PU8JFUOVOE6, viewportRect: {height: 1394, left: 0, top: 55, width: 720}, warnings: {}, webStorageEnabled: false}
-Session ID: 9bce4108-c9ee-498e-be5d-2212cead33b5
-*** Element info: {Using=xpath, value=//android.widget.TextView[@text = 'DONE']}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
-at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
-at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.cllassplusapp.chats.faculty.pages.StartBroadCastPage.clickOnAttachFile(StartBroadCastPage.java:158)
-at com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest.clickOnAttachFile(BiDirectionalStartBroadCastTest.java:236)
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnmultiBatchAnnocument()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnMultiBatchAnnocument(MultiBatchAnnouncementTest.java:145)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
 at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -477,32 +475,29 @@ at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java
 at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
 at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
 at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
-at java.base/java.lang.Thread.run(Thread.java:832)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
 ]]>
             </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnAttachFile -->
-        <test-method signature="setTextMessage(java.lang.String, java.lang.String)[pri:18, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:26:35 IST" name="setTextMessage" description="setSendTextMessage" finished-at="2021-12-09T17:26:36 IST" duration-ms="1377" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[Redmi 9]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9TNV5PU8JFUOVOE6]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setTextMessage -->
-        <test-method signature="clickOnChatsStudentEnd(java.lang.String, java.lang.String)[pri:19, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:26:36 IST" name="clickOnChatsStudentEnd" description="Click on Chats at Student page Page " finished-at="2021-12-09T17:26:43 IST" duration-ms="6733" status="PASS">
+        </test-method> <!-- clickOnMultiBatchAnnocument -->
+        <test-method signature="clickOnSelectBatches(java.lang.String, java.lang.String)[pri:10, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnSelectBatches" description="clickOnSelectBatches" finished-at="2021-12-13T11:43:28 IST" duration-ms="3" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -515,10 +510,48 @@ at java.base/java.lang.Thread.run(Thread.java:832)
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSelectBatches(String)" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSelectBatches(String)" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnSelectBatches(MultiBatchAnnouncementTest.java:154)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnChatsStudentEnd -->
-        <test-method signature="clickOnSpecificTutorMessageCard(java.lang.String, java.lang.String)[pri:20, instance:com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest@49b2a47d]" started-at="2021-12-09T17:26:43 IST" name="clickOnSpecificTutorMessageCard" description="Click on Tutor Message Card" finished-at="2021-12-09T17:26:48 IST" duration-ms="5484" status="PASS">
+        </test-method> <!-- clickOnSelectBatches -->
+        <test-method signature="clickOnSelectAddBatches(java.lang.String, java.lang.String)[pri:11, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnSelectAddBatches" description="clickOnSelectAddBatches" finished-at="2021-12-13T11:43:28 IST" duration-ms="5" status="FAIL">
           <params>
             <param index="0">
               <value>
@@ -531,10 +564,264 @@ at java.base/java.lang.Thread.run(Thread.java:832)
               </value>
             </param>
           </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSelectAddBatches(String)" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSelectAddBatches(String)" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnSelectAddBatches(MultiBatchAnnouncementTest.java:163)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clickOnSpecificTutorMessageCard -->
-      </class> <!-- com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest -->
+        </test-method> <!-- clickOnSelectAddBatches -->
+        <test-method signature="clickOnAttachDocumentFile(java.lang.String, java.lang.String)[pri:12, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnAttachDocumentFile" description="addAttachment" finished-at="2021-12-13T11:43:28 IST" duration-ms="5" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAttachDocumentFile()" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAttachDocumentFile()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnAttachDocumentFile(MultiBatchAnnouncementTest.java:173)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnAttachDocumentFile -->
+        <test-method signature="clickOnAttachImageFile(java.lang.String, java.lang.String)[pri:13, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnAttachImageFile" description="SelectImage" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAttachImageFile()" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAttachImageFile()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnAttachImageFile(MultiBatchAnnouncementTest.java:182)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnAttachImageFile -->
+        <test-method signature="clickOnAudioRecordButton(java.lang.String, java.lang.String)[pri:14, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnAudioRecordButton" description="audioRecordButton" finished-at="2021-12-13T11:43:28 IST" duration-ms="5" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAudioRecordButton()" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnAudioRecordButton()" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnAudioRecordButton(MultiBatchAnnouncementTest.java:192)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnAudioRecordButton -->
+        <test-method signature="clickOnSendTextMsg(java.lang.String, java.lang.String)[pri:15, instance:com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest@415b0b49]" started-at="2021-12-13T11:43:28 IST" name="clickOnSendTextMsg" description="textMsg" finished-at="2021-12-13T11:43:28 IST" duration-ms="4" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Redmi 9i]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IVQS69OFZ9GY55XK]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSendTextMsg(String)" because "this.multiBatchAnnouncementPage" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage.clickOnSendTextMsg(String)" because "this.multiBatchAnnouncementPage" is null
+at com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest.clickOnSendTextMsg(MultiBatchAnnouncementTest.java:201)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:132)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:599)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:174)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:822)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:147)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:764)
+at org.testng.TestRunner.run(TestRunner.java:585)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:384)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:378)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:337)
+at org.testng.SuiteRunner.run(SuiteRunner.java:286)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1218)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1140)
+at org.testng.TestNG.runSuites(TestNG.java:1069)
+at org.testng.TestNG.run(TestNG.java:1037)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnSendTextMsg -->
+      </class> <!-- com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest -->
     </test> <!-- classplus chats automation -->
   </suite> <!-- automation-classplus-chats -->
 </testng-results>

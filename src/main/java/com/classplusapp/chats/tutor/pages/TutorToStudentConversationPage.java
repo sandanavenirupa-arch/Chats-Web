@@ -609,5 +609,30 @@ public class TutorToStudentConversationPage {
 
 		logger.info("Ending of clickAudioFile method");
 	}
+
+	public void selectMessageToCopy() {
+		// TODO Auto-generated method stub
+		
+	logger.info("Starting of clickOnBackIcon method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		WebElement holdElement= driver.findElement(selectMessage);
+		AndroidTouchAction t = new AndroidTouchAction(driver);   
+		
+		 t.longPress(LongPressOptions.longPressOptions()
+				  .withElement(ElementOption.element(holdElement))
+				  .withDuration(Duration.ofMillis(3000)))
+				  .release()
+				  .perform();
+		 
+		 
+		 driver.findElement(threeDotsIcon).click();
+			
+		 driver.findElement(deleteMessage).click();
+			
+		logger.info("Ending of clickAudioFile method");
+		
+	}
 }
 

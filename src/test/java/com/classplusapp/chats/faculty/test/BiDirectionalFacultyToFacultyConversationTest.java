@@ -58,7 +58,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void noneOfTheAboveopupTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		faculty1LoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName1);
+		faculty1LoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -68,7 +68,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void noneOfTheAbovePopupStudentrEnd(String deviceName2, String udid2) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		faculty2LoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName2);
+		faculty2LoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -120,8 +120,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
-		faculty1LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.faculty.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName1);
+		faculty1LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.faculty.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -134,8 +133,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
-		faculty2LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.faculty1.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName2);
+		faculty2LoginPage.setMobileNumber(testDataProp.getProperty("login.chats.faculty1.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -148,8 +146,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void verifyOTPTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of verifyOTP method");
 
-		faculty1LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.faculty.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName1);
+		faculty1LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.faculty.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
@@ -162,8 +159,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
-		faculty2LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.faculty.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName2);
+		faculty2LoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.faculty.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));

@@ -47,7 +47,7 @@ public class FacultyLoginTest extends BaseMobileAutomationTest{
 
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		facultyLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName);
+		facultyLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -84,8 +84,7 @@ public class FacultyLoginTest extends BaseMobileAutomationTest{
 
 		logger.info("Starting of login method");
 
-		facultyLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName);
+		facultyLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -99,8 +98,7 @@ public class FacultyLoginTest extends BaseMobileAutomationTest{
 
 		logger.info("Starting of verifyOTP method");
 
-		facultyLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName);
+		facultyLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));

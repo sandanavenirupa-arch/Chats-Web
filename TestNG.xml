@@ -30,7 +30,7 @@
 		<classes>	
 
 								<class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest" /> 
-					<!-- 
+					<!-- e
 						
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToFacultyConversationTest" /> 

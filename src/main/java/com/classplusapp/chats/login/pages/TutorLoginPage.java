@@ -130,13 +130,9 @@ public class TutorLoginPage {
 		logger.info("Ending of changeEnvironment method");	
 	}
 	
-	public void clickOnWithDifferentUser(Enum<?> SCREEN_ID, String pDeviceName) {
+	public void clickOnWithDifferentUser() {
 		logger.info("Starting of clickOnWithDifferentUser method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 	
-		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
-		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
 		driver.findElement(loginWithDifferentUser).click();
@@ -144,12 +140,8 @@ public class TutorLoginPage {
 		logger.info("Ending of clickOnWithDifferentUser method");
 	}
 
-	public void clickOnNoneOfTheAbove(Enum<?> SCREEN_ID, String pDeviceName) {
+	public void clickOnNoneOfTheAbove() {
 		logger.info("Starting of clickOnNoneOfTheAbove method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
@@ -159,12 +151,8 @@ public class TutorLoginPage {
 
 	}
 
-	public void setMobileNumber(String mobilenumber, Enum<?> SCREEN_ID, String pDeviceName) {
+	public void setMobileNumber(String mobilenumber) {
 		logger.info("Starting of setMobileNumber method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
-		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
@@ -185,13 +173,9 @@ public class TutorLoginPage {
 		logger.info("Ending of setMobileNumber method");
 	}
 
-	public void verifyYourMobileNumberPage(String otp, Enum<?> SCREEN_ID, String pDeviceName) {
+	public void verifyYourMobileNumberPage(String otp) {
 		logger.info("Starting of verifyYourMobileNumberPage method");
 
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
-		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
-		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 	
 		driver.findElement(otpField).sendKeys(otp);

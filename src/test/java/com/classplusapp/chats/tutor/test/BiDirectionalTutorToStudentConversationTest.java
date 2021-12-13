@@ -63,7 +63,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void noneOfTheAboveopupTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		tutorLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName1);
+		tutorLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -73,7 +73,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void noneOfTheAbovePopupStudentrEnd(String deviceName2, String udid2) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		studentLoginPage.clickOnNoneOfTheAbove(SCREEN_ID.NONE_OF_THE_ABOVE, deviceName2);
+		studentLoginPage.clickOnNoneOfTheAbove();
 
 		logger.info("Ending of noneOfTheAbovePopup method");
 	}
@@ -125,8 +125,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
-		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName1);
+		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -139,8 +138,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
-		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student.mobile.number"),
-				SCREEN_ID.CLASSPLUS_LOGIN, deviceName2);
+		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student.mobile.number"));
 
 		String actualTitle = "Verify your mobile number";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
@@ -153,8 +151,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void verifyOTPTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of verifyOTP method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName1);
+		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
@@ -167,8 +164,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
-		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"),
-				SCREEN_ID.VERIFY_MOBILE_NUMBER, deviceName2);
+		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
 
 		String actualTitle = "CLASSPLUS";
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
@@ -598,8 +594,33 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 
 	}
 	
+	@Parameters({ "deviceName1", "udid1" })
+	@Test(priority = 44, description = "selectMessageToCopy")
+	public void selectMessageToCopy(String deviceName1, String udid1) {
+		logger.info("Starting of selectMessageToCopy method");
+
+		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
+		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
+		tutorToStudentConversationPage.selectMessageToCopy();
+
+		logger.info("Ending of selectMessageToCopy method");
+
+	}
+	
+	@Parameters({ "deviceName1", "udid1" })
+	@Test(priority = 45, description = "selectMessageToDelete")
+	public void selectMessageToDelete(String deviceName1, String udid1) {
+		logger.info("Starting of selectMessageToDelete method");
+
+		tutorToStudentConversationPage.selectMessageToDelete();
+		tutorToStudentConversationPage.clickOnBackIcon();
+
+		logger.info("Ending of selectMessageToDelete method");
+
+	}
+	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 44, description = "clickO n ReportConversation at Student End")
+	@Test(priority = 46, description = "clickO n ReportConversation at Student End")
 	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnReportConversation method");
 
@@ -611,7 +632,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 45, description = "click On Clea rConversation at Student End")
+	@Test(priority = 47, description = "click On Clea rConversation at Student End")
 	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnClearConversation method");
 
@@ -622,7 +643,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 46, description = "Tutor tries to Delete Student Conversation")
+	@Test(priority = 48, description = "Tutor tries to Delete Student Conversation")
 	public void clickOnDeleteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnDeleteConversation method");
 
@@ -635,7 +656,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 47, description = "Student tries to cofirm by clicking ok button")
+	@Test(priority = 49, description = "Student tries to cofirm by clicking ok button")
 	public void clickOnDeleteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnDeleteConversationStudentEnd method");
 
@@ -740,6 +761,8 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	}
 	
 	*/
+	
+	
 }
 
 

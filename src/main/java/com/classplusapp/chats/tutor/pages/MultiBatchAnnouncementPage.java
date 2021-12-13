@@ -76,7 +76,7 @@ public class MultiBatchAnnouncementPage {
 		logger.info("Ending of clickOnChatsIcon method");
 	}
 
-	public void clickOnmoreOptionsIcon() {
+	public void clickOnMoreOptionsIcon() {
 		logger.info("Starting of clickOnmoreOptionsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
