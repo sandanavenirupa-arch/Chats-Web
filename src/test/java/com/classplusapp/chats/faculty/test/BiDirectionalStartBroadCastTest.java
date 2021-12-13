@@ -173,7 +173,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 11, description = "Click on Chats at Tutor Page ")
+		@Test(priority = 10, description = "Click on Chats at Tutor Page ")
 		public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnChats method");
 
@@ -184,7 +184,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 12, description = "Click On MoreOptionsIcon at Tutor Page")
+		@Test(priority = 11, description = "Click On MoreOptionsIcon at Tutor Page")
 		public void clickOnMoreOptionsIcon(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnMoreOptionsIcon method");
 
@@ -195,7 +195,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 13, description = "startBroadCast")
+		@Test(priority = 12, description = "startBroadCast")
 		public void clickOnStartBroadCast(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnStartBroadCast method");
 
@@ -205,7 +205,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 15, description = "clickOnSelectRecipients")
+		@Test(priority = 13, description = "clickOnSelectRecipients")
 		public void clickOnSelectRecipients(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnSelectRecipients method");
 
@@ -215,7 +215,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 			
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 16, description = "ApplyButton")
+		@Test(priority = 14, description = "ApplyButton")
 		public void clickOnAddRecipients(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnAddRecipients method");
 
@@ -225,7 +225,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 17, description ="AttachFile")
+		@Test(priority = 15, description ="AttachFile")
 		public void clickOnAttachFile(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnAttachFile method");
 
@@ -235,7 +235,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 18, description ="setSendTextMessage")
+		@Test(priority = 16, description ="setSendTextMessage")
 		public void setTextMessage(String deviceName1, String udid1) {
 			logger.info("Starting of setSendTextMessage method");
 
@@ -245,7 +245,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 19, description = "Click on Chats at Faculty Page ")
+		@Test(priority = 17, description = "Click on Chats at Faculty Page ")
 		public void clickOnChatsIcon(String deviceNam2, String udid2) {
 			logger.info("Starting of clickOnChatsIcon method");
 
@@ -256,7 +256,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 20, description = "Click on clickOnSpecificFaculty Message Card")
+		@Test(priority = 18, description = "Click on clickOnSpecificFaculty Message Card")
 		public void clickOnSpecificFacultyMessageCard(String deviceName2, String udid2) {
 			logger.info("Starting of clickOnSpecificFacultyMessageCard method");
 

@@ -436,7 +436,6 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
-		//studentInNewGroupChatPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOff.Operation"));
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");

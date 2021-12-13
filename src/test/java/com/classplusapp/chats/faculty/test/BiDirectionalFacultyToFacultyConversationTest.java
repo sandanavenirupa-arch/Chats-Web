@@ -283,7 +283,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	public void clickOnSendTextMessageToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
-		faculty2ToFaculty1ConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
+		faculty2ToFaculty1ConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.faculty"));
 
 		logger.info("Ending of clickOnSendTextMessage method");
 

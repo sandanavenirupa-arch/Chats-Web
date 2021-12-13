@@ -14,7 +14,7 @@
 	  	<parameter name="tutorMobileNumber" value="8076767315" />
 		<parameter name="tutorOtp" value="1234" />
 		<parameter name="deviceName1" value="Redmi 9" />
-		<parameter name="udid1" value="9TNV5PU8JFUOVOE6" />
+		<parameter name="udid1" value="RZ8R825S11A" />
 		<parameter name="platformName1" value="Android" />
 		<parameter name="platformVersion1" value="10.0" />
 		<parameter name="studentMobileNumber" value="9885672408" />

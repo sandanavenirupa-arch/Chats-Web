@@ -213,7 +213,6 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 		logger.info("Starting of clickOnAddParticipant method");
 
 		studentNewGroupChatPage.clickOnAddParticipantCheckBox(testDataProp.getProperty("search.studentName.for.newGroupChat.student1"),testDataProp.getProperty("search.studentName.for.newGroupChat.student2"));
-		//studentNewGroupChatPage.clickOnAddParticipantCheckBox();
 		
 		logger.info("Ending of clickOnAddParticipant method");
 
@@ -578,7 +577,6 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
 		studentInNewGroupChatPage.clickOnNewGroupChatCreatedByStudent();
-		//studentInNewGroupChatPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOff.Operation"));
 		studentInNewGroupChatPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
@@ -637,7 +635,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	public void clickOnDeleteConversationStudentEnd(String deviceName2, String udid2){
 		logger.info("Starting of clickOnDeleteConversationStudentEnd method");
 
-		studentInNewGroupChatPage.clickOnNewGroupChatCreatedByStudent();
+		studentInNewGroupChatPage.clickOnDeleteConversation();
 
 		logger.info("Ending of clickOnDeleteConversation method");
 

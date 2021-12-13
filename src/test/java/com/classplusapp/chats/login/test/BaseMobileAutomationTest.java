@@ -2,6 +2,8 @@ package com.classplusapp.chats.login.test;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -63,7 +65,7 @@ public class BaseMobileAutomationTest {
 
 	}
 
-	protected synchronized void initMobileDriver(MobileConfigurationVO mobileConfigurationVO) {
+	protected synchronized void initMobileDriver(MobileConfigurationVO mobileConfigurationVO) throws MalformedURLException {
 
 		logger.info("Starting of method initMobileDriver");
 
@@ -83,7 +85,7 @@ public class BaseMobileAutomationTest {
 		cap.setCapability("appPackage", "co.classplus.app.test");
 		cap.setCapability("appActivity", "co.classplus.app.ui.common.splash.KSplashActivity");
 
-		driver = new AppiumDriver<MobileElement>(cap);
+		driver = new AppiumDriver<MobileElement>(new URL("http://127.0.0.1:4723/wd/hub"),cap);
 
 		driversMap.put(mobileConfigurationVO.getUdId(), driver);
 

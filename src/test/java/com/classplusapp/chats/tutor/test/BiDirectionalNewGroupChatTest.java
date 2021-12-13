@@ -597,7 +597,6 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
 		studentInNewGroupChatPage.clickOnNewGroupChatNameCreatedByTutor();
-		//studentInNewGroupChatPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOff.Operation"));
 		studentInNewGroupChatPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");

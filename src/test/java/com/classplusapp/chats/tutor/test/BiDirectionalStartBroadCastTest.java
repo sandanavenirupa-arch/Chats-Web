@@ -16,8 +16,6 @@ import com.classplusapp.chats.tutor.pages.TutorToStudentConversationPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 
 public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
-
-	//	private TutorToStudentConversationPage tutorToStudentConversationPage = null;
 		
 		private StudentToTutorConversationPage studentToTutorConversationPage = null;
 		

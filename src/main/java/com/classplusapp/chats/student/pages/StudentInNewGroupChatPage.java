@@ -17,7 +17,7 @@ import io.appium.java_client.touch.offset.ElementOption;
 
 public class StudentInNewGroupChatPage {
 
-private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
+	private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget.ImageView");
 	
 	private By moreOptionsIcon = By.id("co.classplus.app.test:id/fabChat");
 	
@@ -105,6 +105,8 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
 	private By backIconInGroup =By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
+	
+	private By okayButton = By.id("co.classplus.app.test:id/tv_done");
 	
 	private AppiumDriver<MobileElement> driver = null;
 
@@ -488,4 +490,15 @@ private By chatsIcon =  By.xpath("//android.widget.FrameLayout[2]/android.widget
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
+	
+	public void clickOnDeleteConversation(){
+		 logger.info("Starting of clickOnDeleteConversationStudentEnd method");
+			 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+			
+		 driver.findElement(okayButton).click();
+			
+		 logger.info("Ending of clickOnDeleteConversationStudentEnd method"); 
+	}
+	
 }
