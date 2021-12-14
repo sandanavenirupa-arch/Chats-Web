@@ -88,25 +88,15 @@ public class ParentLoginPage {
 		driver.findElement(staggingEnvironment).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(baseUrl).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 	
 		try {
 
 			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
 					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"CAMS URL\"));\""));
-
-		} catch (Exception e) {
-			logger.error(e.getMessage());
-		}
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
-		driver.findElement(baseUrl).click();
-		
-		
-		try {
-
-			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
-					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
 
 		} catch (Exception e) {
 			logger.error(e.getMessage());
@@ -121,6 +111,15 @@ public class ParentLoginPage {
 		driver.findElement(chatSocketUrl).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+
+			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
+					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
+
+		} catch (Exception e) {
+			logger.error(e.getMessage());
+		}
 		
 		driver.findElement(saveButton).click();
 	

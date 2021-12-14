@@ -3,54 +3,62 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest">
+      <class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest">
         <methods>
-          <include name="clickOnTurnOnRepliesParticipant"/>
-          <include name="clickOnEnterGroupName"/>
-          <include name="clickOnTurnOnReplies"/>
-          <include name="clickOnGroupInformation"/>
-          <include name="clickOnMuteConversation"/>
-          <include name="verifyOTPStudentEnd"/>
-          <include name="clickOnNewGroupChatCreatedByTutor"/>
-          <include name="loginWithMobileNumberTutorEnd"/>
-          <include name="clickOnChatsTutorEnd"/>
-          <include name="clickOnReportConversation"/>
-          <include name="initClass"/>
-          <include name="clickOnChangeEnvironmentTutorEnd"/>
-          <include name="clickOnMoreOptionsIcon"/>
-          <include name="clickOnSendTextMessageInGroup"/>
+          <include name="clickOnBackIconTutorPage"/>
           <include name="clickOnUnmuteConversation"/>
-          <include name="clickOnTurnOffRepliesParticipant"/>
-          <include name="initApplication"/>
-          <include name="clickOnInformationIconStudentEnd"/>
-          <include name="clickOnSearchParticipant"/>
-          <include name="clickOnChatsStudentEnd"/>
-          <include name="clickOnFiltersIcon"/>
-          <include name="clickOnSendTextMessageInGroupTutorEnd"/>
+          <include name="clickOnAttachImageFileToTutor"/>
           <include name="clickOnCloseTutorEnd"/>
-          <include name="clickOnDeleteConversationStudentEnd"/>
-          <include name="clickOnChangeEnvironmentStudentEnd"/>
-          <include name="clickOnClearConversation"/>
-          <include name="clickOnNewGroupChat"/>
-          <include name="clickOnSpecificTutorMessageCard3"/>
-          <include name="noneOfTheAboveopupTutorEnd"/>
-          <include name="clickOnSpecificTutorMessageCard2"/>
-          <include name="clickOnDeleteGroup"/>
-          <include name="clickOnSpecificTutorMessageCard5"/>
-          <include name="clickOnCreateGroup"/>
-          <include name="clickOnSpecificTutorMessageCard6"/>
-          <include name="clickOnEditGroupName"/>
-          <include name="clickOnTurnOffReplies"/>
-          <include name="clickOnAddParticipant"/>
+          <include name="clickOnAudioRecordButtonToStudent"/>
+          <include name="clickOnBackIconStudentPage"/>
+          <include name="selectMessageToDelete"/>
           <include name="quitDriver"/>
-          <include name="verifyOTPTutorEnd"/>
-          <include name="clickOnSpecificTutorMessageCard4"/>
-          <include name="clickOnInformationIconTutorEnd"/>
-          <include name="clickOnNextButton"/>
-          <include name="loginWithMobileNumberStudentEnd"/>
           <include name="clickOnSpecificTutorMessageCard1"/>
+          <include name="clickOnSpecificTutorMessageCard3"/>
+          <include name="clickOnSpecificTutorMessageCard4"/>
+          <include name="clickOnSpecificTutorMessageCard5"/>
+          <include name="clickOnAttachDocumentFileToStudent"/>
+          <include name="clickOnSendTextMessageToStudent"/>
+          <include name="initApplication"/>
+          <include name="clickOnSpecificTutorMessageCard2"/>
+          <include name="clickOnMuteConversation"/>
+          <include name="clickOnReportConversation"/>
+          <include name="clickOnTurnOnReplies"/>
+          <include name="clickOnReportConversationStudentEnd"/>
+          <include name="clickOnSpecificTutorMessageCard6"/>
+          <include name="clickOnAttachImageFileToStudent"/>
+          <include name="noneOfTheAboveopupTutorEnd"/>
+          <include name="selectMessageToCopy"/>
+          <include name="clickOnInformationIconStudentEnd"/>
+          <include name="clickOnFiltersIcon"/>
+          <include name="clickOnSearchForStudent"/>
+          <include name="clickOnChangeEnvironmentTutorEnd"/>
+          <include name="clickOnClearConversation"/>
+          <include name="clickOnAttachDocumentFileToTutor"/>
+          <include name="clickOnSpecificTutorMessageCard"/>
+          <include name="clickOnMuteConversationStudentEnd"/>
+          <include name="clickOnAudioRecordButtonToTutor"/>
+          <include name="clickOnCancelButtonToTutor"/>
+          <include name="clickOnDeleteConversationStudentEnd"/>
+          <include name="clickOnStartConversation"/>
+          <include name="clickOnTurnOffReplies"/>
+          <include name="clickOnUnmuteConversationStudentEnd"/>
+          <include name="clickOnInformationIconTutorEnd"/>
+          <include name="loginWithMobileNumberStudentEnd"/>
+          <include name="verifyOTPStudentEnd"/>
+          <include name="loginWithMobileNumberTutorEnd"/>
+          <include name="clickOnDeleteConversation"/>
+          <include name="clickOnChatsTutorEnd"/>
+          <include name="verifyOTPTutorEnd"/>
+          <include name="clickOnSendTextMessageToTutor"/>
+          <include name="clickOnChangeEnvironmentStudentEnd"/>
+          <include name="clickOnClearConversationStudentEnd"/>
+          <include name="clickOnChatsStudentEnd"/>
+          <include name="clickOnCancelButtonAtStudentPage"/>
+          <include name="clickOnMoreOptionsIcon"/>
+          <include name="initClass"/>
         </methods>
-      </class> <!-- com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest -->
+      </class> <!-- com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

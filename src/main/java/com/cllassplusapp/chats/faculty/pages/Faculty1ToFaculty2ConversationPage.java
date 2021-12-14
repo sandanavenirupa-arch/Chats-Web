@@ -94,6 +94,16 @@ public class Faculty1ToFaculty2ConversationPage {
 	private By reportSubmitButton = By.id("co.classplus.app.test:id/btn_submit");
 	  
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
+	
+	private By selectMessage = By.xpath("//android.widget.TextView[@text = 'hey']");
+	
+	private By deleteMessage = By.id("co.classplus.app.test:id/tv_option_1");
+	
+	private By copyMessage = By.id("co.classplus.app.test:id/tv_option_2");
+	
+	private By pasteOption = By.xpath("//androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout/android.widget.RelativeLayout");
+	
+	private By editTextChatWindow = By.xpath("//android.widget.EditText");
 	 
 	private AppiumDriver<MobileElement> driver = null;
 	
@@ -499,6 +509,76 @@ public class Faculty1ToFaculty2ConversationPage {
 		driver.findElement(specificUserProfile1).click();
 
 		logger.info("Ending of clickOnChatsIcon method");
+		
+	}
+	
+	public void selectMessageToDelete() {
+		logger.info("Starting of selectMessageToDelete method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		WebElement holdElement= driver.findElement(selectMessage);
+		AndroidTouchAction t = new AndroidTouchAction(driver);   
+		
+		 t.longPress(LongPressOptions.longPressOptions()
+				  .withElement(ElementOption.element(holdElement))
+				  .withDuration(Duration.ofMillis(3000)))
+				  .release()
+				  .perform();
+		 
+		 
+		 driver.findElement(threeDotsIcon).click();
+			
+		 driver.findElement(deleteMessage).click();
+			
+		logger.info("Ending of selectMessageToDelete method");
+	}
+
+	public void selectMessageToCopy() {
+		
+		logger.info("Starting of selectMessageToCopy method");
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		WebElement holdElement= driver.findElement(selectMessage);
+		AndroidTouchAction t = new AndroidTouchAction(driver);   
+		
+		 t.longPress(LongPressOptions.longPressOptions()
+				  .withElement(ElementOption.element(holdElement))
+				  .withDuration(Duration.ofMillis(3000)))
+				  .release()
+				  .perform();
+		 
+		 
+		 driver.findElement(threeDotsIcon).click();
+		 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(copyMessage).click();
+	
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(editTextChatWindow).click();
+			
+		 WebElement holdElement1= driver.findElement(editTextChatWindow);
+		 AndroidTouchAction t1 = new AndroidTouchAction(driver);   
+			
+			 t1.longPress(LongPressOptions.longPressOptions()
+					  .withElement(ElementOption.element(holdElement1))
+					  .withDuration(Duration.ofMillis(3000)))
+					  .release()
+					  .perform();
+			 
+			 logger.info("longpress completed");
+			 
+			 driver.findElement(pasteOption).click();
+			 
+			 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+			 
+			 driver.findElement(fabSendButton).click();
+		 
+			
+		logger.info("Ending of selectMessageToCopy method");
 		
 	}
 	

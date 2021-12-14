@@ -514,8 +514,33 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 
 	}
 	
+	@Parameters({ "deviceName1", "udid1" })
+	@Test(priority = 38, description = "selectMessageToCopy")
+	public void selectMessageToCopy(String deviceName1, String udid1) {
+		logger.info("Starting of selectMessageToCopy method");
+
+		faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
+		faculty1ToFaculty2ConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
+		faculty1ToFaculty2ConversationPage.selectMessageToCopy();
+
+		logger.info("Ending of selectMessageToCopy method");
+
+	}
+	
+	@Parameters({ "deviceName1", "udid1" })
+	@Test(priority = 39, description = "selectMessageToDelete")
+	public void selectMessageToDelete(String deviceName1, String udid1) {
+		logger.info("Starting of selectMessageToDelete method");
+
+		faculty1ToFaculty2ConversationPage.selectMessageToDelete();
+		faculty1ToFaculty2ConversationPage.clickOnBackIcon();
+
+		logger.info("Ending of selectMessageToDelete method");
+
+	}
+	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 38, description = "clickO n ReportConversation at Student End")
+	@Test(priority = 40, description = "clickO n ReportConversation at Student End")
 	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnReportConversation method");
 
@@ -527,7 +552,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 39, description = "click On Clea rConversation at Student End")
+	@Test(priority = 41, description = "click On Clea rConversation at Student End")
 	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnClearConversation method");
 
@@ -538,7 +563,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 40, description = "Tutor tries to Delete Student Conversation")
+	@Test(priority = 42, description = "Tutor tries to Delete Student Conversation")
 	public void clickOnDeleteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnDeleteConversation method");
 
@@ -551,7 +576,7 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 41, description = "Student tries to cofirm by clicking ok button")
+	@Test(priority = 43, description = "Student tries to cofirm by clicking ok button")
 	public void clickOnDeleteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnDeleteConversationStudentEnd method");
 

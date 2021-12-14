@@ -20,10 +20,10 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 	
 	private MultiBatchAnnouncementPage multiBatchAnnouncementPage = null;
 
-	public static final Logger logger = Logger.getLogger(StudentLoginTest.class.getName());
+	public static final Logger logger = Logger.getLogger(FacultyLoginPage.class.getName());
 
 	@BeforeClass 
-	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2", "platformVersion2"})
+	@Parameters({ "deviceName", "udid", "platformName", "platformVersion"})
 	public void initClass(String deviceName, String udid, String platformName,String platformVersion)
 			throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");

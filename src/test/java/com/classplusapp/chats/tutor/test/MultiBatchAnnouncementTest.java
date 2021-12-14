@@ -17,21 +17,15 @@ import com.classplusapp.vo.MobileConfigurationVO;
 
 public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 
-//	private TutorToStudentConversationPage tutorToStudentConversationPage = null;
-
-	//private TutorBatchesPage tutorbatchesPage = null;
-
 	private TutorLoginPage tutorLoginPage = null;
 	
 	private MultiBatchAnnouncementPage multiBatchAnnouncementPage = null;
-
-//	private VisualComparisionPage visualComparisionPage = null;
 
 	public static final Logger logger = Logger.getLogger(StudentLoginTest.class.getName());
 
 
 	@BeforeClass 
-	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2", "platformVersion2"})
+	@Parameters({ "deviceName", "udid", "platformName", "platformVersion"})
 	public void initClass(String deviceName, String udid, String platformName,String platformVersion)
 			throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
@@ -47,34 +41,33 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 	
-	
-	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 1, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopup(String deviceName, String udid) {
+	  @Parameters({ "deviceName", "udid" })
+	  @Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
+	  public void noneOfTheAboveopupTutorEnd(String deviceName, String udid) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
-		tutorLoginPage.clickOnNoneOfTheAbove();
+		 tutorLoginPage.clickOnNoneOfTheAbove();
 
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
+		 logger.info("Ending of noneOfTheAbovePopup method");
+		
+	  }
 
-	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon Number")
-	public void clickOnInformationIcon(String deviceName, String udid) {
-		logger.info("Starting of  method clickOnInformationIcon");
-
-		tutorLoginPage.clickOnInformationIcon();
-
-		logger.info("Ending of clickOnInformationIcon method");
-	}
-
-	@Parameters({ "deviceName", "udid" })
+	  @Parameters({ "deviceName", "udid" })
+	  @Test(priority = 2, description = "Click On clickOnInformationIcon Number")
+	  public void clickOnInformationIcon(String deviceName, String udid) {
+	  logger.info("Starting of  method clickOnInformationIcon");
+	  
+	  tutorLoginPage.clickOnInformationIcon();
+	  
+	  logger.info("Ending of clickOnInformationIcon method"); }
+	  
+	 	@Parameters({ "deviceName", "udid" })
 	@Test(priority = 3, description = "Click On clickOnChangeEvironment Number")
 	public void clickOnChangeEnvironment(String deviceName, String udid) {
 		logger.info("Starting of  method clickOnChangeEnvironment");
 
 		tutorLoginPage.clickOnChangeEnvironment();
-		this.noneOfTheAbovePopup(deviceName, udid);
+		//this.noneOfTheAbovePopup(deviceName, udid);
 
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}

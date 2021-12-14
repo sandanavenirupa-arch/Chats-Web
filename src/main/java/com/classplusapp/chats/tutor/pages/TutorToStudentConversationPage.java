@@ -7,6 +7,9 @@ import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.touch.TouchActions;
+
+import com.classplusapp.chats.login.pages.BaseAutomationPage;
+
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileDriver;
 import io.appium.java_client.MobileElement;
@@ -104,11 +107,15 @@ public class TutorToStudentConversationPage {
 	  
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
-	private By selectMessage = By.xpath("//android.widget.TextView[@text = 'hai']");
+	private By selectMessage = By.xpath("//android.widget.TextView[@text = 'hey']");
 	
 	private By deleteMessage = By.id("co.classplus.app.test:id/tv_option_1");
 	
-	//private By copyMessage = By.xpath("co.classplus.app.test:id/tv_option_2");
+	private By copyMessage = By.id("co.classplus.app.test:id/tv_option_2");
+	
+	private By pasteOption = By.xpath("//androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout/android.widget.RelativeLayout");
+	
+	private By editTextChatWindow = By.xpath("//android.widget.EditText");
 	
 	private By searchForBatch = By.id("co.classplus.app.test:id/search_src_text");
 	
@@ -393,7 +400,7 @@ public class TutorToStudentConversationPage {
 	}
 	
 	public void clickOnSpecificStudentMessageCard(){
-		logger.info("Starting of clickOnChatsIcon method");
+		logger.info("Starting of clickOnSpecificStudentMessageCard method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
@@ -406,7 +413,7 @@ public class TutorToStudentConversationPage {
 
 		driver.findElement(specificUserProfile).click();
 
-		logger.info("Ending of clickOnChatsIcon method");
+		logger.info("Ending of clickOnSpecificStudentMessageCard method");
 	}
 
 	public void clickOnMuteOrUnmuteConversation(){
@@ -579,7 +586,7 @@ public class TutorToStudentConversationPage {
 	}
 	
 	public void selectMessageToDelete() {
-		logger.info("Starting of clickOnBackIcon method");
+		logger.info("Starting of selectMessageToDelete method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
@@ -597,7 +604,7 @@ public class TutorToStudentConversationPage {
 			
 		 driver.findElement(deleteMessage).click();
 			
-		logger.info("Ending of clickAudioFile method");
+		logger.info("Ending of selectMessageToDelete method");
 	}
 	
 	public void clickOnBackIcon() {
@@ -607,13 +614,12 @@ public class TutorToStudentConversationPage {
 
 		driver.findElement(backIcon).click();
 
-		logger.info("Ending of clickAudioFile method");
+		logger.info("Ending of clickOnBackIcon method");
 	}
 
 	public void selectMessageToCopy() {
-		// TODO Auto-generated method stub
 		
-	logger.info("Starting of clickOnBackIcon method");
+		logger.info("Starting of selectMessageToCopy method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
@@ -628,10 +634,34 @@ public class TutorToStudentConversationPage {
 		 
 		 
 		 driver.findElement(threeDotsIcon).click();
+		 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(copyMessage).click();
+	
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		 driver.findElement(editTextChatWindow).click();
 			
-		 driver.findElement(deleteMessage).click();
+		 WebElement holdElement1= driver.findElement(editTextChatWindow);
+		 AndroidTouchAction t1 = new AndroidTouchAction(driver);   
 			
-		logger.info("Ending of clickAudioFile method");
+			 t1.longPress(LongPressOptions.longPressOptions()
+					  .withElement(ElementOption.element(holdElement1))
+					  .withDuration(Duration.ofMillis(3000)))
+					  .release()
+					  .perform();
+			 
+			 logger.info("longpress completed");
+			 
+			 driver.findElement(pasteOption).click();
+			 
+			 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+			 
+			 driver.findElement(fabSendButton).click();
+		 
+			
+		logger.info("Ending of selectMessageToCopy method");
 		
 	}
 }

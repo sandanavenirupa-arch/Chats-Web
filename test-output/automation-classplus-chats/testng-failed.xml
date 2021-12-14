@@ -1,46 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite parallel="classes" name="Failed suite [automation-classplus-chats]">
-  <parameter name="deviceName2" value="Redmi 9i"/>
-  <parameter name="deviceName1" value="Redmi 9"/>
-  <parameter name="studentOtp" value="1234"/>
-  <parameter name="expected" value="0.15"/>
-  <parameter name="tutorMobileNumber" value="8076767315"/>
-  <parameter name="platformName1" value="Android"/>
-  <parameter name="platformName2" value="Android"/>
-  <parameter name="platformVersion1" value="10.0"/>
+<suite name="Failed suite [automation-classplus-chats]">
   <parameter name="tutorOtp" value="1234"/>
-  <parameter name="studentMobileNumber" value="9885672408"/>
-  <parameter name="platformVersion2" value="10"/>
-  <parameter name="udid2" value="IVQS69OFZ9GY55XK"/>
-  <parameter name="udid1" value="RZ8R825S11A"/>
+  <parameter name="expected" value="0.15"/>
+  <parameter name="platformVersion" value="10.0"/>
+  <parameter name="tutorMobileNumber" value="8076767315"/>
+  <parameter name="udid" value="IVQS69OFZ9GY55XK"/>
+  <parameter name="platformName" value="Android"/>
+  <parameter name="deviceName" value="Redmi 9i"/>
   <parameter name="isBaseImage" value="false"/>
-  <test thread-count="5" parallel="classes" name="classplus chats automation(failed)">
+  <test thread-count="5" name="classplus chats automation(failed)">
     <classes>
-      <class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest">
+      <class name="com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest">
         <methods>
-          <include name="clickOnChatsIcon"/>
-          <include name="clickOnSelectRecipients"/>
-          <include name="verifyOTPTutorEnd"/>
-          <include name="clickOnSpecificFacultyMessageCard"/>
-          <include name="initClass"/>
-          <include name="clickOnChatsTutorEnd"/>
-          <include name="clickOnAddRecipients"/>
-          <include name="loginWithMobileNumberTutorEnd"/>
-          <include name="clickOnAttachFile"/>
-          <include name="clickOnChangeEnvironmentStudentEnd"/>
-          <include name="clickOnStartBroadCast"/>
-          <include name="clickOnChangeEnvironmentTutorEnd"/>
-          <include name="clickOnMoreOptionsIcon"/>
-          <include name="noneOfTheAboveopupTutorEnd"/>
-          <include name="verifyOTPStudentEnd"/>
-          <include name="loginWithMobileNumberStudentEnd"/>
-          <include name="clickOnInformationIconTutorEnd"/>
-          <include name="setTextMessage"/>
+          <include name="clickOnSelectAddBatches" invocation-numbers="0"/>
+          <include name="clickOnAttachDocumentFile" invocation-numbers="0"/>
+          <include name="clickOnSendTextMsg" invocation-numbers="0"/>
+          <include name="loginWithMobileNumber" invocation-numbers="0"/>
+          <include name="clickOnMultiBatchAnnocument" invocation-numbers="0"/>
+          <include name="verifyOTP" invocation-numbers="0"/>
+          <include name="clickOnAttachImageFile" invocation-numbers="0"/>
+          <include name="clickOnAudioRecordButton" invocation-numbers="0"/>
+          <include name="clickOnInformationIcon" invocation-numbers="0"/>
+          <include name="clickOnMoreOptionsIcon" invocation-numbers="0"/>
+          <include name="noneOfTheAbovePopup" invocation-numbers="0"/>
+          <include name="clickOnClose" invocation-numbers="0"/>
+          <include name="clickOnSelectBatches" invocation-numbers="0"/>
           <include name="initApplication"/>
-          <include name="clickOnInformationIconStudentEnd"/>
+          <include name="clickOnChats" invocation-numbers="0"/>
+          <include name="clickOnChangeEnvironment" invocation-numbers="0"/>
         </methods>
-      </class> <!-- com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest -->
+      </class> <!-- com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest -->
     </classes>
   </test> <!-- classplus chats automation(failed) -->
 </suite> <!-- Failed suite [automation-classplus-chats] -->
