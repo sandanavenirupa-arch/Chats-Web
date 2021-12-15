@@ -6,42 +6,34 @@ import org.testng.Assert;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
-import com.classplusapp.chats.login.pages.StudentLoginPage;
 import com.classplusapp.chats.login.pages.TutorLoginPage;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest;
-import com.classplusapp.chats.login.test.StudentLoginTest;
-import com.classplusapp.chats.student.pages.StudentToTutorConversationPage;
+import com.classplusapp.chats.login.test.TutorLoginTest;
 import com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage;
-import com.classplusapp.chats.tutor.pages.TutorToStudentConversationPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 
-public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
+public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationTest {
 
 	private TutorLoginPage tutorLoginPage = null;
-	
 	private MultiBatchAnnouncementPage multiBatchAnnouncementPage = null;
 
-	public static final Logger logger = Logger.getLogger(StudentLoginTest.class.getName());
-
+	public static final Logger logger = Logger.getLogger(TutorLoginTest.class.getName());
 
 	@BeforeClass 
 	@Parameters({ "deviceName", "udid", "platformName", "platformVersion"})
-	public void initClass(String deviceName, String udid, String platformName,String platformVersion)
-			throws Exception {
-		logger.info("Starting of initClass method in ChatsLoginTest");
+	public void initClass(String deviceName, String udid, String platformName,String platformVersion)throws Exception {
+		logger.info("Starting of initClass method in initClass");
 
 		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,platformVersion);
-
 		this.initMobileDriver(mobileConfigurationVO);
 		
 		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid));
-		
 		this.multiBatchAnnouncementPage = new MultiBatchAnnouncementPage(this.getMobileDriver(udid));
 	
-		logger.info("Ending of initClass method in ChatsLoginTest");
+		logger.info("Ending of initClass method in initClass");
 	}
 	
-	  @Parameters({ "deviceName", "udid" })
+	 @Parameters({ "deviceName", "udid" })
 	  @Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
 	  public void noneOfTheAboveopupTutorEnd(String deviceName, String udid) {
 		logger.info("Starting of noneOfTheAbovePopup method");
@@ -49,7 +41,6 @@ public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
 		 tutorLoginPage.clickOnNoneOfTheAbove();
 
 		 logger.info("Ending of noneOfTheAbovePopup method");
-		
 	  }
 
 	  @Parameters({ "deviceName", "udid" })

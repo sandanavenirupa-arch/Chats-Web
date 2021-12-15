@@ -10,18 +10,21 @@
 	</listeners> 
 	
 	-->
-	  	<parameter name="tutorMobileNumber" value="8076767315" />
+	  
+		
+	<test name="classplus chats automation">
+		
+		<parameter name="tutorMobileNumber" value="8076767315" />
 		<parameter name="tutorOtp" value="1234" />
 		<parameter name="deviceName" value="Redmi 9i" />
 		<parameter name="udid" value="IVQS69OFZ9GY55XK" />
 		<parameter name="platformName" value="Android" />
 		<parameter name="platformVersion" value="10.0" />
 		
-	<test name="classplus chats automation">
-		
 		<classes>	
- <class name="com.classplusapp.chats.tutor.test.MultiBatchAnnouncementTest" /> 
-		
+ 
+ 			<class name="com.classplusapp.chats.login.test.TutorLoginTest" /> 
+		c
 		</classes>	
 		
 	</test>

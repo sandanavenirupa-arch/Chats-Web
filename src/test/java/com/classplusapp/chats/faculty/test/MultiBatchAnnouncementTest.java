@@ -7,10 +7,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.classplusapp.chats.login.pages.FacultyLoginPage;
-import com.classplusapp.chats.login.pages.TutorLoginPage;
 import com.classplusapp.chats.login.test.BaseMobileAutomationTest;
-import com.classplusapp.chats.login.test.StudentLoginTest;
-import com.classplusapp.chats.login.test.BaseMobileAutomationTest.SCREEN_ID;
 import com.classplusapp.chats.tutor.pages.MultiBatchAnnouncementPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 
@@ -26,7 +23,7 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 	@Parameters({ "deviceName", "udid", "platformName", "platformVersion"})
 	public void initClass(String deviceName, String udid, String platformName,String platformVersion)
 			throws Exception {
-		logger.info("Starting of initClass method in ChatsLoginTest");
+		logger.info("Starting of initClass method in initClass");
 
 		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,platformVersion);
 
@@ -36,7 +33,7 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 		
 		this.multiBatchAnnouncementPage = new MultiBatchAnnouncementPage(this.getMobileDriver(udid));
 	
-		logger.info("Ending of initClass method in ChatsLoginTest");
+		logger.info("Ending of initClass method in initClass");
 	}
 	
 	@Parameters({ "deviceName", "udid" })
