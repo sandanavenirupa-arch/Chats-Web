@@ -1,44 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- <!DOCTYPE suite SYSTEM "testng-1.0.dtd"> -->
-<suite name="automation-classplus-chats" parallel = "classes" thread = "2">
+ <suite name="automation-classplus-chats" parallel = "classes" thread = "2"> 
+<!-- <suite name="automation-classplus-chats" parallel = "groups" thread = "4"> -->
 
 	<parameter name="isBaseImage" value="false" />
 	<parameter name="expected" value="0.15" />
 
-<!--  <listeners>
+	<!--  <listeners>
 		<listener class-name="com.classplus.util.TestListener"></listener>
 	</listeners> 
 	
 	-->
 	  	
-	  	<parameter name="tutorMobileNumber" value="8076767315" />
+	  	<parameter name="tutorMobileNumberstudentMobileNumber" value="8076767315" />
 		<parameter name="tutorOtp" value="1234" />
-		<parameter name="deviceName1" value="Redmi 9" />
-		<parameter name="udid1" value="9TNV5PU8JFUOVOE6" />
+		<parameter name="deviceName1" value="onplus Nord 5G " />
+		<parameter name="udid1" value="0c2aa304" />
 		<parameter name="platformName1" value="Android" />
-		<parameter name="platformVersion1" value="10.0" />
+		<parameter name="platformVersion1" value="11" />
 		<parameter name="studentMobileNumber" value="9885672408" />
 		<parameter name="studentOtp" value="1234" />
-		<parameter name="deviceName2" value="Redmi 9i" />
-		<parameter name="udid2" value="IVQS69OFZ9GY55XK" />
+		<parameter name="deviceName2" value="vivo y73" />
+		<parameter name="udid2" value="1361707706000MO" />
 		<parameter name="platformName2" value="Android" />
-		<parameter name="platformVersion2" value="10" />
+		<parameter name="platformVersion2" value="11" />
 	
 		
 	<test name="classplus chats automation">
 		
 		<classes>	
+		
+		    <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest" /> 
 				
-				<class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest" /> 
-				
-					<!-- e
+					<!-- 
 						
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToParentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
-						<class name="com.classplusapp.chats.tutor.test.BiDirectionalStartBroadCastTest" /> 
+						<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.StudentGroupsTest" /> 
 						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.faculty.test.BiDirectionalNewGroupChatTest" /> 

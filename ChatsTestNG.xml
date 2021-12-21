@@ -16,15 +16,17 @@
 		
 		<parameter name="tutorMobileNumber" value="8076767315" />
 		<parameter name="tutorOtp" value="1234" />
-		<parameter name="deviceName" value="Redmi 9i" />
-		<parameter name="udid" value="IVQS69OFZ9GY55XK" />
+		<parameter name="deviceName" value="onplus" />
+		<parameter name="udid" value="0c2aa304" />
 		<parameter name="platformName" value="Android" />
-		<parameter name="platformVersion" value="10.0" />
+		<parameter name="platformVersion" value="11" />
 		
 		<classes>	
+		
+		<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest" /> --> 
  
- 			<class name="com.classplusapp.chats.login.test.TutorLoginTest" /> 
-		c
+ 			<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest" /> 
+		 -->
 		</classes>	
 		
 	</test>
