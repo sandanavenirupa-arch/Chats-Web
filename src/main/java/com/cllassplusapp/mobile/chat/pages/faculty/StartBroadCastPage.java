@@ -16,7 +16,7 @@ public class StartBroadCastPage {
 
 	private By searchByName = By.id("co.classplus.app.test:id/et_search");
 
-	 private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Kiran']");
+	 private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'kiran']");
 	 
 	 private By specificUserProfile2 = By.xpath("//android.widget.TextView[@text = 'Raghuna']");
 

@@ -10,23 +10,21 @@
 	</listeners> 
 	
 	-->
-	  
 		
 	<test name="classplus chats automation">
 		
 		<parameter name="tutorMobileNumber" value="8076767315" />
 		<parameter name="tutorOtp" value="1234" />
-		<parameter name="deviceName" value="onplus" />
-		<parameter name="udid" value="0c2aa304" />
+		<parameter name="deviceName" value="vivo y73" />
+		<parameter name="udid" value="1361707706000MO" />
 		<parameter name="platformName" value="Android" />
 		<parameter name="platformVersion" value="11" />
 		
 		<classes>	
 		
-		<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest" /> --> 
+		<class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest" /> 
  
- 			<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest" /> 
-		 -->
+ 			
 		</classes>	
 		
 	</test>

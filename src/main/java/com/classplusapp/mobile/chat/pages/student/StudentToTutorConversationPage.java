@@ -26,25 +26,27 @@ public class StudentToTutorConversationPage{
 	
 	private By downloadDocFile = By.id("co.classplus.app.test:id/imageView_download_left");
 	
-	private By downloadImgFile = By.xpath("	//android.widget.RelativeLayout[2]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
+	private By downloadImgFile = By.id("co.classplus.app.test:id/imageView_download_left");
 	
-	private By downloadAudioFile = By.xpath("//android.widget.RelativeLayout[3]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
-
-	private By viewDocFile = By.id("co.classplus.app.test:id/message_left");
+	private By downloadAudioFile = By.id("co.classplus.app.test:id/imageView_download_left");
+	
+	private By viewDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
 
 	private By viewImgFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
 	
-	private By viewAudioFile = By.xpath("//android.widget.RelativeLayout[3]//android.widget.ImageView");
+	private By viewAudioFile = By.id("co.classplus.app.test:id/imageView_message_left");
 
-	private By openDocFile = By.xpath("//android.widget.TextView[@text = 'Drive PDF Viewer']");
+	private By openDocFile = By.id("android:id/button_once");
 	
-	private By openImgFile = By.xpath("//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
+	private By openImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
 	private By openAudioFile = By.xpath("//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
 
-	private By navigateFromDoc = By.xpath("//android.widget.ImageButton");
+	private By navigateFromDoc = By.id("com.yozo.vivo.office:id/yozopdf_title_bar_return");
+
+	private By navigateFromDocToChatPage =By.id("com.yozo.vivo.office:id/icon_back_im");
 	
-	private By navigateFromImgGallery = By.xpath("com.miui.gallery:id/iv_back");
+	private By navigateBack = By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
 
@@ -452,13 +454,6 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
-		try {
-			Thread.sleep(10000);
-		} catch (InterruptedException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
 
 		driver.findElement(downloadDocFile).click();
 		
@@ -470,24 +465,21 @@ public class StudentToTutorConversationPage{
 
 		driver.findElement(staggingClassplusAllowButton1).click();
 		
-		//driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(viewDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		//driver.findElement(openDocFile).click();
+		driver.findElement(openDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(navigateFromDoc).click();
 		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		driver.findElement(navigateFromDocToChatPage).click();
 
 		logger.info("Ending of clickOnDocumentFile method");
 	}
@@ -501,22 +493,19 @@ public class StudentToTutorConversationPage{
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(viewImgFile).click();
-		
+		driver.findElement(enablePermissionsAcceptButton).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(staggingClassplusAllowButton1).click();
+	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(openImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
-		driver.findElement(navigateFromImgGallery).click();
-
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		driver.findElement(navigateBack).click();
 
 		logger.info("Ending of clickOnImageFile method");
 	}
@@ -530,22 +519,15 @@ public class StudentToTutorConversationPage{
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
+		driver.findElement(enablePermissionsAcceptButton).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
+		driver.findElement(staggingClassplusAllowButton1).click();
+	
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
 		driver.findElement(viewAudioFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(openAudioFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.navigate().back();
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 
 		logger.info("Ending of clickAudioFile method");
 	}
@@ -553,9 +535,8 @@ public class StudentToTutorConversationPage{
 	public void clickOnBackIcon(){
 		logger.info("Starting of clickOnBackIcon method");
 		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(1000);
+			Thread.sleep(3000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

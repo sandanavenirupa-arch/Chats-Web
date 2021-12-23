@@ -5,8 +5,8 @@ import org.junit.BeforeClass;
 import org.testng.Assert;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
 import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
+import com.classplusapp.mobile.chat.pages.login.VisualComparisionPage;
 import com.classplusapp.mobile.chat.pages.tutor.MultiBatchAnnouncementPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.mobile.chat.tests.login.TutorLoginTest;
@@ -19,22 +19,27 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 
 	public static final Logger logger = Logger.getLogger(TutorLoginTest.class.getName());
 
-	@BeforeClass 
-	@Parameters({ "deviceName", "udid", "platformName", "platformVersion"})
-	public void initClass(String deviceName, String udid, String platformName,String platformVersion)throws Exception {
-		logger.info("Starting of initClass method in initClass");
+	@BeforeClass
+	@Parameters({ "deviceName", "udid", "platformName", "platformVersion" })
+	public void initClass(String deviceName, String udid, String platformName, String platformVersion)
+			throws Exception {
 
-		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,platformVersion);
+		logger.info("Starting of initClass method in ChatsLoginTest");
+
+		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,
+				platformVersion);
+
 		this.initMobileDriver(mobileConfigurationVO);
-		
-		tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid));
-		multiBatchAnnouncementPage = new MultiBatchAnnouncementPage(this.getMobileDriver(udid));
-	
-		logger.info("Ending of initClass method in initClass");
+
+		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid));
+
+		this.multiBatchAnnouncementPage = new MultiBatchAnnouncementPage(this.getMobileDriver(udid));
+
+		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
-	
+
 	 @Parameters({ "deviceName", "udid" })
-	  @Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
+	 // @Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
 	  public void noneOfTheAboveopupTutorEnd(String deviceName, String udid) {
 		logger.info("Starting of noneOfTheAbovePopup method");
 
@@ -44,7 +49,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	  }
 
 	  @Parameters({ "deviceName", "udid" })
-	  @Test(priority = 2, description = "Click On clickOnInformationIcon Number")
+	  @Test(priority = 1, description = "Click On clickOnInformationIcon Number")
 	  public void clickOnInformationIcon(String deviceName, String udid) {
 	  logger.info("Starting of  method clickOnInformationIcon");
 	  
@@ -55,7 +60,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	  }
 	  
 	 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 3, description = "Click On clickOnChangeEvironment Number")
+	@Test(priority = 2, description = "Click On clickOnChangeEvironment Number")
 	public void clickOnChangeEnvironment(String deviceName, String udid) {
 		logger.info("Starting of  method clickOnChangeEnvironment");
 
@@ -66,7 +71,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 4, description = "Set Mobile number")
+	@Test(priority = 3, description = "Set Mobile number")
 	public void loginWithMobileNumber(String deviceName, String udid) {
 		logger.info("Starting of login method");
 
@@ -79,7 +84,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 5, description = "Verify your Mobile Number Page")
+	@Test(priority = 4, description = "Verify your Mobile Number Page")
 	public void verifyOTP(String deviceName, String udid) {
 		logger.info("Starting of verifyOTP method");
 
@@ -92,7 +97,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 6, description = "close popup")
+	@Test(priority = 5, description = "close popup")
 	public void clickOnClose(String deviceName, String udid) {
 		logger.info("Starting of clickOnClose method");
 
@@ -102,7 +107,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 7, description = "clickonChats")
+	@Test(priority = 6, description = "clickonChats")
 	public void clickOnChats(String deviceName, String udid) {
 		logger.info("Starting of clickOnChats method");
 
@@ -112,7 +117,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 8, description = "clickOnMoreOptionsIcon")
+	@Test(priority = 7, description = "clickOnMoreOptionsIcon")
 	public void clickOnMoreOptionsIcon(String deviceName, String udid) {
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
@@ -122,7 +127,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 9, description = "multiBatchAnnocument")
+	@Test(priority = 8, description = "multiBatchAnnocument")
 	public void clickOnMultiBatchAnnocument(String deviceName, String udid) {
 		logger.info("Starting of clickOnMultiBatchAnnocument method");
 
@@ -131,7 +136,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 		logger.info("Ending of clickOnMultiBatchAnnocument method");
 	}
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 10, description = "clickOnSelectBatches")
+	@Test(priority = 9, description = "clickOnSelectBatches")
 	public void clickOnSelectBatches(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnSelectBatches method");
 
@@ -140,7 +145,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 		logger.info("Ending of clickOnSelectBatches method");
 	}
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 11, description = "clickOnSelectAddBatches")
+	@Test(priority = 10, description = "clickOnSelectAddBatches")
 	public void clickOnSelectAddBatches(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnSelectAddBatches method");
 
@@ -150,7 +155,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 12, description = "addAttachment")
+	@Test(priority = 11, description = "addAttachment")
 	public void clickOnAttachDocumentFile(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnAddAttachment method");
 
@@ -159,7 +164,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 		logger.info("Ending of clickOnAddAttachment method");
 	}
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 13, description = "SelectImage")
+	@Test(priority = 12, description = "SelectImage")
 	public void clickOnAttachImageFile(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnSelectImage method");
 
@@ -169,7 +174,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 14, description = "audioRecordButton")
+	@Test(priority = 13, description = "audioRecordButton")
 	public void clickOnAudioRecordButton(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnAudioRecordButton method");
 
@@ -178,7 +183,7 @@ public class MultiBatchAnnouncementInTutorEndTest  extends BaseMobileAutomationT
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 15, description = "textMsg")
+	@Test(priority = 14, description = "textMsg")
 	public void clickOnSendTextMsg(String deviceName, String udid) throws InterruptedException {
 		logger.info("Starting of clickOnTextMsg method");
 

@@ -29,13 +29,14 @@
 	<test name="classplus chats automation">
 		
 		<classes>	
+	<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest" /> 
 		
-		    <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest" /> 
-				
-					<!-- 
-						
+		  				<!-- 
+		  				  <class name="com.classplusapp.mobile.chat.tests.faculty.BiDirectionalStartBroadCastTest" /> 
+						<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
-						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToFacultyConversationTest" /> 
+						<class name="com.classplusapp.chats.tutor.te12ru
+						st.BiDirectionalTutorToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToParentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 
@@ -43,7 +44,6 @@
 						<class name="com.classplusapp.chats.tutor.test.StudentGroupsTest" /> 
 						<class name="com.classplusapp.chats.faculty.test.BiDirectionalFacultyToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.faculty.test.BiDirectionalNewGroupChatTest" /> 
-						<class name="com.classplusapp.chats.faculty.test.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.chats.student.test.BiDirectionalNewGroupChatTest" /> 
 					 -->	
 						

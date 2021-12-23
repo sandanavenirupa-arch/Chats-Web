@@ -3,63 +3,30 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest">
+      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest">
         <methods>
-          <include name="clickOnAttachImageFileToStudent"/>
-          <include name="clickOnDeleteConversation"/>
-          <include name="selectMessageToCopy"/>
-          <include name="initApplication"/>
-          <include name="clickOnChatsTutorEnd"/>
-          <include name="clickOnClearConversationStudentEnd"/>
-          <include name="clickOnFiltersIcon"/>
-          <include name="clickOnUnmuteConversation"/>
-          <include name="clickOnSearchForStudent"/>
-          <include name="clickOnChangeEnvironmentTutorEnd"/>
-          <include name="clickOnAttachDocumentFileToTutor"/>
-          <include name="clickOnAttachImageFileToTutor"/>
-          <include name="selectMessageToDelete"/>
-          <include name="clickOnAudioRecordButtonToStudent"/>
-          <include name="clickOnClearConversation"/>
-          <include name="clickOnDeleteConversationStudentEnd"/>
+          <include name="clickOnSelectRecipients"/>
           <include name="clickOnCloseTutorEnd"/>
-          <include name="clickOnMuteConversationStudentEnd"/>
-          <include name="clickOnSpecificTutorMessageCard1"/>
           <include name="clickOnInformationIconTutorEnd"/>
-          <include name="clickOnSpecificTutorMessageCard3"/>
-          <include name="clickOnBackIconStudentPage"/>
-          <include name="clickOnStartConversation"/>
-          <include name="quitDriver"/>
-          <include name="clickOnSendTextMessageToStudent"/>
-          <include name="clickOnSpecificTutorMessageCard6"/>
-          <include name="verifyOTPStudentEnd"/>
-          <include name="clickOnSpecificTutorMessageCard5"/>
-          <include name="clickOnSpecificTutorMessageCard2"/>
-          <include name="loginWithMobileNumberStudentEnd"/>
-          <include name="clickOnSpecificTutorMessageCard4"/>
-          <include name="clickOnTurnOnReplies"/>
-          <include name="loginWithMobileNumberTutorEnd"/>
-          <include name="clickOnReportConversationStudentEnd"/>
-          <include name="selectBatchNavigationProfileChat"/>
-          <include name="clickOnMuteConversation"/>
-          <include name="clickOnReportConversation"/>
-          <include name="clickOnUnmuteConversationStudentEnd"/>
+          <include name="setTextMessage"/>
           <include name="verifyOTPTutorEnd"/>
-          <include name="clickOnChatsStudentEnd"/>
-          <include name="clickOnCancelButtonAtStudentPage"/>
-          <include name="clickOnInformationIconStudentEnd"/>
-          <include name="clickOnSendTextMessageToTutor"/>
-          <include name="clickOnMoreOptionsIcon"/>
-          <include name="selectBatchNavigationTalkToTutorChat"/>
-          <include name="initClass"/>
+          <include name="clickOnAddRecipients"/>
+          <include name="loginWithMobileNumberTutorEnd"/>
           <include name="clickOnSpecificTutorMessageCard"/>
-          <include name="clickOnAudioRecordButtonToTutor"/>
+          <include name="initApplication"/>
           <include name="clickOnChangeEnvironmentStudentEnd"/>
-          <include name="clickOnBackIconTutorPage"/>
-          <include name="clickOnCancelButtonToTutor"/>
-          <include name="clickOnTurnOffReplies"/>
-          <include name="clickOnAttachDocumentFileToStudent"/>
+          <include name="clickOnChatsTutorEnd"/>
+          <include name="clickOnStartBroadCast"/>
+          <include name="clickOnChangeEnvironmentTutorEnd"/>
+          <include name="verifyOTPStudentEnd"/>
+          <include name="initClass"/>
+          <include name="loginWithMobileNumberStudentEnd"/>
+          <include name="clickOnChatsStudentEnd"/>
+          <include name="clickOnFiltersIcon"/>
+          <include name="clickOnMoreOptionsIcon"/>
+          <include name="clickOnInformationIconStudentEnd"/>
         </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest -->
+      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

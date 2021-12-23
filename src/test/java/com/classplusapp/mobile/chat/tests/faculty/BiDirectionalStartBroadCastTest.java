@@ -60,7 +60,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
+		//@Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
 		public void noneOfTheAboveopupTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of noneOfTheAbovePopup method");
 
@@ -80,7 +80,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 2, description = "Click On clickOnInformationIcon  at Tutor Page")
+		@Test(priority = 1, description = "Click On clickOnInformationIcon  at Tutor Page")
 		public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of  method clickOnInformationIcon");
 
@@ -90,7 +90,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 3, description = "Click On clickOnInformationIcon at StudentPage")
+		@Test(priority = 2, description = "Click On clickOnInformationIcon at StudentPage")
 		public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
 			logger.info("Starting of  method clickOnInformationIcon");
 
@@ -100,18 +100,18 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 4, description = "Click On clickOnChangeEvironment at Tutor Page")
+		@Test(priority = 3, description = "Click On clickOnChangeEvironment at Tutor Page")
 		public void clickOnChangeEnvironmentTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
 			faculty1LoginPage.clickOnChangeEnvironment();
-			this.noneOfTheAboveopupTutorEnd(deviceName1, udid1);
+			//this.noneOfTheAboveopupTutorEnd(deviceName1, udid1);
 			
 			logger.info("Ending of clickOnChangeEnvironment method");
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 5, description = "Click On clickOnChangeEvironment at Student Page")
+		@Test(priority = 4, description = "Click On clickOnChangeEvironment at Student Page")
 		public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
 			logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
@@ -122,7 +122,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 6, description = "Set Mobile number atTutor Page")
+		@Test(priority = 5, description = "Set Mobile number atTutor Page")
 		public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of login method");
 
@@ -135,7 +135,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 7, description = "Set Mobile number at Student Page")
+		@Test(priority = 6, description = "Set Mobile number at Student Page")
 		public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
 			logger.info("Starting of login method");
 
@@ -148,7 +148,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 8, description = "Verify your Mobile Number at Tutor Page")
+		@Test(priority = 7, description = "Verify your Mobile Number at Tutor Page")
 		public void verifyOTPTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of verifyOTP method");
 
@@ -161,7 +161,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 9, description = "Verify your Mobile Number at Student Page")
+		@Test(priority = 8, description = "Verify your Mobile Number at Student Page")
 		public void verifyOTPStudentEnd(String deviceName2, String udid2) {
 			logger.info("Starting of verifyOTP method");
 
@@ -174,7 +174,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 10, description = "Click on Chats at Tutor Page ")
+		@Test(priority = 9, description = "Click on Chats at Tutor Page ")
 		public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnChats method");
 
@@ -185,7 +185,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 11, description = "Click On MoreOptionsIcon at Tutor Page")
+		@Test(priority = 10, description = "Click On MoreOptionsIcon at Tutor Page")
 		public void clickOnMoreOptionsIcon(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnMoreOptionsIcon method");
 
@@ -196,7 +196,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 12, description = "startBroadCast")
+		@Test(priority = 11, description = "startBroadCast")
 		public void clickOnStartBroadCast(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnStartBroadCast method");
 
@@ -206,7 +206,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 13, description = "clickOnSelectRecipients")
+		@Test(priority = 12, description = "clickOnSelectRecipients")
 		public void clickOnSelectRecipients(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnSelectRecipients method");
 
@@ -216,7 +216,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 			
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 14, description = "ApplyButton")
+		@Test(priority = 13, description = "ApplyButton")
 		public void clickOnAddRecipients(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnAddRecipients method");
 
@@ -226,7 +226,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 15, description ="AttachFile")
+		//@Test(priority = 14, description ="AttachFile")
 		public void clickOnAttachFile(String deviceName1, String udid1) {
 			logger.info("Starting of clickOnAttachFile method");
 
@@ -236,34 +236,61 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 		}
 		
 		@Parameters({ "deviceName1", "udid1" })
-		@Test(priority = 16, description ="setSendTextMessage")
+		@Test(priority = 14, description ="setSendTextMessage")
 		public void setTextMessage(String deviceName1, String udid1) {
 			logger.info("Starting of setSendTextMessage method");
 
-		startBroadCastPage.setTextMessage(testDataProp.getProperty("sending.broadcast.message"));
+			startBroadCastPage.setTextMessage(testDataProp.getProperty("sending.broadcast.message"));
 
 			logger.info("Ending of setSendTextMessage method");
 		}
 		
+		/*
+		 * @Parameters({ "deviceName2", "udid2" })
+		 * 
+		 * @Test(priority = 15, description = "Click on Chats at Faculty Page ") public
+		 * void clickOnChatsIcon(String deviceName2, String udid2) {
+		 * logger.info("Starting of clickOnChatsIcon method");
+		 * 
+		 * faculty1ToFaculty2ConversationPage.clickOnChatsIcon();
+		 * 
+		 * logger.info("Ending of clickOnChatsIcon method");
+		 * 
+		 * }
+		 * 
+		 * @Parameters({ "deviceName2", "udid2" })
+		 * 
+		 * @Test(priority = 16, description =
+		 * "Click on clickOnSpecificFaculty Message Card") public void
+		 * clickOnSpecificFacultyMessageCard(String deviceName2, String udid2) {
+		 * logger.info("Starting of clickOnSpecificFacultyMessageCard method");
+		 * 
+		 * faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
+		 * 
+		 * logger.info("Ending of clickOnSpecificFacultyMessageCard method");
+		 * 
+		 * }
+		 */
+		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 17, description = "Click on Chats at Faculty Page ")
-		public void clickOnChatsIcon(String deviceNam2, String udid2) {
-			logger.info("Starting of clickOnChatsIcon method");
+		@Test(priority = 15, description = "Click on Chats at Student page Page ")
+		public void clickOnChatsFacultyEnd(String deviceNam2, String udid2) {
+			logger.info("Starting of clickOnChats method");
 
 			faculty1ToFaculty2ConversationPage.clickOnChatsIcon();
 
-			logger.info("Ending of clickOnChatsIcon method");
+			logger.info("Ending of clickOnChats method");
 
 		}
 		
 		@Parameters({ "deviceName2", "udid2" })
-		@Test(priority = 18, description = "Click on clickOnSpecificFaculty Message Card")
+		@Test(priority = 16, description = "Click on Tutor Message Card")
 		public void clickOnSpecificFacultyMessageCard(String deviceName2, String udid2) {
-			logger.info("Starting of clickOnSpecificFacultyMessageCard method");
+			logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
 			faculty1ToFaculty2ConversationPage.clickOnSpecificFacultyMessageCard();
 
-			logger.info("Ending of clickOnSpecificFacultyMessageCard method");
+			logger.info("Ending of clickOnSpecificTutorMessageCard method");
 
 		}
 

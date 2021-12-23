@@ -81,11 +81,13 @@ public class TutorToStudentConversationPage {
 	
 	private By downloadAudioFile = By.id("co.classplus.app.test:id/imageView_download_left");
 
-	private By viewDocFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
+	private By viewDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
-	private By viewImgFile = By.xpath("//android.widget.RelativeLayout[3]//android.widget.ImageView");
+	private By viewImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
-	private By viewAudioFile = By.xpath("//android.widget.RelativeLayout[4]//android.widget.ImageView");
+	private By viewAudioFile = By.id("co.classplus.app.test:id/imageView_message_left");
+
+	private By closeIcon = By.id("com.search.music.mp3.musicplayer:id/play_close");
 	
 	private By openDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
@@ -95,7 +97,7 @@ public class TutorToStudentConversationPage {
 	
 	private By navigateFromDoc = By.xpath("//android.widget.ImageButton");
 	
-	private By navigateFromImgGallery = By.xpath("com.miui.gallery:id/iv_back");
+	private By navigateBack = By.xpath("//android.view.ViewGroup/android.widget.ImageButton");
 	
 	private By threeDotsIcon = By.id("co.classplus.app.test:id/imageViewInfo");
 	 
@@ -520,7 +522,7 @@ public class TutorToStudentConversationPage {
 		driver.findElement(viewDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(openDocFile).click();
+	//	driver.findElement(openDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(navigateFromDoc).click();
@@ -545,18 +547,8 @@ public class TutorToStudentConversationPage {
 		driver.findElement(viewImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(openImgFile).click();
+		driver.findElement(navigateBack).click();
 		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(navigateFromImgGallery).click();
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
 		logger.info("Ending of clickOnImageFile method");
 	}
 
@@ -570,17 +562,7 @@ public class TutorToStudentConversationPage {
 		driver.findElement(viewAudioFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(openAudioFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.navigate().back();
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		driver.findElement(closeIcon).click();
 
 		logger.info("Ending of clickAudioFile method");
 	}
@@ -653,9 +635,8 @@ public class TutorToStudentConversationPage {
 	public void clickOnBackIcon() {
 		logger.info("Starting of clickOnBackIcon method");
 		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(1000);
+			Thread.sleep(3000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
