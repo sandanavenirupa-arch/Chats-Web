@@ -3,6 +3,9 @@
 <suite name="Failed suite [automation-classplus-chats]">
   <parameter name="expected" value="0.15"/>
   <parameter name="isBaseImage" value="false"/>
+  <listeners>
+    <listener class-name="com.classplusapp.util.TestListener"/>
+  </listeners>
   <test thread-count="5" name="classplus chats automation(failed)">
     <parameter name="tutorOtp" value="1234"/>
     <parameter name="platformVersion" value="11"/>
@@ -13,21 +16,18 @@
     <classes>
       <class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest">
         <methods>
+          <include name="clickOnAttachImageFile" invocation-numbers="0"/>
+          <include name="initClass"/>
+          <include name="clickOnMultiBatchAnnocument" invocation-numbers="0"/>
           <include name="clickOnAttachDocumentFile" invocation-numbers="0"/>
+          <include name="clickOnMoreOptionsIcon" invocation-numbers="0"/>
+          <include name="verifyOTP" invocation-numbers="0"/>
+          <include name="clickOnAudioRecordButton" invocation-numbers="0"/>
           <include name="clickOnSelectAddBatches" invocation-numbers="0"/>
           <include name="initApplication"/>
           <include name="clickOnSendTextMsg" invocation-numbers="0"/>
-          <include name="loginWithMobileNumber" invocation-numbers="0"/>
-          <include name="clickOnAttachImageFile" invocation-numbers="0"/>
-          <include name="clickOnMultiBatchAnnocument" invocation-numbers="0"/>
-          <include name="clickOnMoreOptionsIcon" invocation-numbers="0"/>
-          <include name="verifyOTP" invocation-numbers="0"/>
-          <include name="clickOnSelectBatches" invocation-numbers="0"/>
-          <include name="clickOnAudioRecordButton" invocation-numbers="0"/>
-          <include name="clickOnInformationIcon" invocation-numbers="0"/>
           <include name="clickOnChats" invocation-numbers="0"/>
-          <include name="noneOfTheAbovePopup" invocation-numbers="0"/>
-          <include name="clickOnChangeEnvironment" invocation-numbers="0"/>
+          <include name="loginWithMobileNumber" invocation-numbers="0"/>
         </methods>
       </class> <!-- com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest -->
     </classes>

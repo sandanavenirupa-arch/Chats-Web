@@ -1,10 +1,8 @@
 package com.classplusapp.mobile.chat.pages.tutor;
 
 import java.util.concurrent.TimeUnit;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.touch.TouchActions;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 
@@ -56,66 +54,53 @@ public class StudentGroupsPage {
 		
 	}
 	
-	public void clickOnChatsIcon()
-	{
+	public void clickOnChatsIcon(){
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		driver.findElement(chatsIcon).click();
 		
 		logger.info("Ending of clickOnChatsIcon method");
 	}
 	
-	public void clickOnStudentGroups()
-	{
+	public void clickOnStudentGroups(){
 		logger.info("Starting of clickOnStudentGroups method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(studentGroups).click();
 		
 		logger.info("Ending of clickOnStudentGroups method");
 	}
 	
-	public void clickOnSearchForStudentGroup()
-	{
+	public void clickOnSearchForStudentGroup(){
 		logger.info("Starting of tutorStudentChat method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(searchStudent).sendKeys("OrangeGrp");
 		
 		logger.info("Ending of tutorStudentChat method");
 	}
 	
-	public void clickOnStudentGroup()
-	{
+	public void clickOnStudentGroup(){
 		logger.info("Starting of clickOnStudentGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(studentGrp).click();
 		
 		logger.info("Ending of clickOnStudentGroup method");
 	}
 	
-	public void clickOnMuteOrUnmuteConversation()
-	{
+	public void clickOnMuteOrUnmuteConversation(){
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		driver.findElement(threeDotsIcon).click();
-	
 		driver.findElement(muteOrUnmuteConversation).click();
 	
-		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 	}
 	
-	public void clickOnClearConversation()
-	{
+	public void clickOnClearConversation(){
 		logger.info("Starting of clickOnClearConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -125,8 +110,7 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnClearConversation method");
 	}
 	
-	public void clickOnLeaveGroup()
-	{
+	public void clickOnLeaveGroup(){
 		logger.info("Starting of clickOnClearConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -138,8 +122,7 @@ public class StudentGroupsPage {
 	}
 
 	
-	public void clickOnGroupInformation()
-	{
+	public void clickOnGroupInformation(){
 		logger.info("Starting of clickOnGroupInformation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -150,8 +133,7 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnGroupInformation method");
 	}
 
-	public void clickOnDeleteGroup()
-	{
+	public void clickOnDeleteGroup(){
 		logger.info("Starting of clickOnDeleteGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -162,8 +144,7 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnDeleteGroup method");
 	}
 	
-	public void clickOnReportConversation()
-	{
+	public void clickOnReportConversation(){
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -175,8 +156,7 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
 	
-	public void clickOnCancelButton()
-	{
+	public void clickOnCancelButton(){
 		logger.info("Starting of clickOnCancelButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -190,7 +170,6 @@ public class StudentGroupsPage {
 		logger.info("Starting of clickOnBackIcon method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(backIcon).click();
 
 		logger.info("Ending of clickAudioFile method");

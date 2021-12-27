@@ -3,30 +3,26 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest">
+      <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest">
         <methods>
-          <include name="clickOnSelectRecipients"/>
-          <include name="clickOnCloseTutorEnd"/>
-          <include name="clickOnInformationIconTutorEnd"/>
-          <include name="setTextMessage"/>
-          <include name="verifyOTPTutorEnd"/>
-          <include name="clickOnAddRecipients"/>
-          <include name="loginWithMobileNumberTutorEnd"/>
-          <include name="clickOnSpecificTutorMessageCard"/>
+          <include name="clickOnInformationIcon"/>
+          <include name="clickOnSendTextMsg"/>
+          <include name="clickOnChats"/>
+          <include name="clickOnClose"/>
+          <include name="clickOnChangeEnvironment"/>
+          <include name="clickOnMultiBatchAnnocument"/>
+          <include name="clickOnAttachImageFile"/>
           <include name="initApplication"/>
-          <include name="clickOnChangeEnvironmentStudentEnd"/>
-          <include name="clickOnChatsTutorEnd"/>
-          <include name="clickOnStartBroadCast"/>
-          <include name="clickOnChangeEnvironmentTutorEnd"/>
-          <include name="verifyOTPStudentEnd"/>
           <include name="initClass"/>
-          <include name="loginWithMobileNumberStudentEnd"/>
-          <include name="clickOnChatsStudentEnd"/>
-          <include name="clickOnFiltersIcon"/>
+          <include name="verifyOTP"/>
           <include name="clickOnMoreOptionsIcon"/>
-          <include name="clickOnInformationIconStudentEnd"/>
+          <include name="clickOnAudioRecordButton"/>
+          <include name="loginWithMobileNumber"/>
+          <include name="clickOnAttachDocumentFile"/>
+          <include name="clickOnSelectAddBatches"/>
+          <include name="clickOnSelectBatches"/>
         </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest -->
+      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

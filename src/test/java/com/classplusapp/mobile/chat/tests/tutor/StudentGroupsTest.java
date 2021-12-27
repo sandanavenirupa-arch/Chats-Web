@@ -17,71 +17,36 @@ import com.classplusapp.mobile.chat.tests.login.StudentLoginTest;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest.SCREEN_ID;
 import com.classplusapp.vo.MobileConfigurationVO;
 
-public class StudentGroupsTest extends BaseMobileAutomationTest
-{
-
-	private TutorLoginPage tutorLoginPage = null;
-
-	private StudentLoginPage studentLoginPage = null;
-
-	private StudentGroupsPage studentsGroupPage = null;
+public class StudentGroupsTest extends BaseMobileAutomationTest{
 	
+	public static final Logger logger = Logger.getLogger(StudentGroupsTest.class.getName());
+	
+	private TutorLoginPage tutorLoginPage = null;
+	private StudentLoginPage studentLoginPage = null;
+	private StudentGroupsPage studentsGroupPage = null;
 	private StudentToTutorConversationPage studentToTutorConversationPage = null;
  
-	private VisualComparisionPage visualComparisionPage = null;
-
-	public static final Logger logger = Logger.getLogger(StudentGroupsTest.class.getName());
-
 	@BeforeClass 
 	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2", "platformVersion2"})
-	public void initClass(String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2)
-			throws Exception {
+	public void initClass(String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2)	throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
-		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1,
-				platformVersion1);
-		
-
-		MobileConfigurationVO mobileConfigurationVO2 = new MobileConfigurationVO(deviceName2, udid2, platformName2,
-				platformVersion2);
+		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1,platformVersion1);
+		MobileConfigurationVO mobileConfigurationVO2 = new MobileConfigurationVO(deviceName2, udid2, platformName2,platformVersion2);
 
 		this.initMobileDriver(mobileConfigurationVO1);
-		
 		this.initMobileDriver(mobileConfigurationVO2);
 
 		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid1));
-		
 		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
-		
 		this.studentToTutorConversationPage = new StudentToTutorConversationPage(this.getMobileDriver(udid2));
-		
 		this.studentsGroupPage = new StudentGroupsPage(this.getMobileDriver(udid1));
 	
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
-	public void noneOfTheAboveopupTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		tutorLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-//	@Test(priority = 2, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopupStudentrEnd(String deviceName2, String udid2) {
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		studentLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon  at Tutor Page")
+	@Test(priority = 1, description = "Click On clickOnInformationIcon  at Tutor Page")
 	public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
@@ -91,7 +56,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 3, description = "Click On clickOnInformationIcon at StudentPage")
+	@Test(priority = 2, description = "Click On clickOnInformationIcon at StudentPage")
 	public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
@@ -101,29 +66,27 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 4, description = "Click On clickOnChangeEvironment at Tutor Page")
+	@Test(priority = 3, description = "Click On clickOnChangeEvironment at Tutor Page")
 	public void clickOnChangeEnvironmentTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
 		tutorLoginPage.clickOnChangeEnvironment();
-		this.noneOfTheAboveopupTutorEnd(deviceName1, udid1);
 		
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 5, description = "Click On clickOnChangeEvironment at Student Page")
+	@Test(priority = 4, description = "Click On clickOnChangeEvironment at Student Page")
 	public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
 		studentLoginPage.clickOnChangeEnvironment();
-		//this.noneOfTheAbovePopupStudentrEnd(deviceName2, udid2);
 		
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 6, description = "Set Mobile number atTutor Page")
+	@Test(priority = 5, description = "Set Mobile number atTutor Page")
 	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
@@ -136,7 +99,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 7, description = "Set Mobile number at Student Page")
+	@Test(priority = 6, description = "Set Mobile number at Student Page")
 	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
@@ -149,7 +112,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 8, description = "Verify your Mobile Number at Tutor Page")
+	@Test(priority = 7, description = "Verify your Mobile Number at Tutor Page")
 	public void verifyOTPTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of verifyOTP method");
 
@@ -162,7 +125,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 9, description = "Verify your Mobile Number at Student Page")
+	@Test(priority = 8, description = "Verify your Mobile Number at Student Page")
 	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
@@ -175,7 +138,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 10, description = "close popup at Tutor Page")
+	@Test(priority = 9, description = "close popup at Tutor Page")
 	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClose method");
 
@@ -185,51 +148,47 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 11, description = "Click on Chats at Tutor Page ")
+	@Test(priority = 10, description = "Click on Chats at Tutor Page ")
 	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnChats method");
 
 		studentsGroupPage.clickOnChatsIcon();
 
 		logger.info("Ending of clickOnChats method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 12, description = "Click on Chats at Tutor Page ")
+	@Test(priority = 11, description = "Click on Chats at Tutor Page ")
 	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnChats method");
 
 		studentToTutorConversationPage.clickOnChatsIcon();
 
 		logger.info("Ending of clickOnChats method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 13, description = "Click on StudentGroups")
+	@Test(priority = 12, description = "Click on StudentGroups")
 	public void clickOnStudentGroups(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnStudentGroups method");
 
 		studentsGroupPage.clickOnStudentGroups();
 
 		logger.info("Ending of clickOnStudentGroups method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1"})
-	@Test(priority = 14, description = "Search For a StudentGroup")
+	@Test(priority = 15, description = "Search For a StudentGroup")
 	public void clickOnSearchForStudentGroup(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSearchForStudent method");
 
 		studentsGroupPage.clickOnSearchForStudentGroup();
 
 		logger.info("Ending of clickOnSearchForStudent method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 15, description = "Tutor tries to MuteConversation for Specific Student")
+	@Test(priority = 16, description = "Tutor tries to MuteConversation for Specific Student")
 	public void clickOnMuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -238,11 +197,10 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		studentsGroupPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 16, description = "Click on Student Message Card to send message while mute conversation")
+	@Test(priority = 17, description = "Click on Student Message Card to send message while mute conversation")
 	public void clickOnSpecificTutorMessageCard1(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -251,11 +209,10 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		studentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 17, description = "Tutor tries to UnmuteConversation for Specific Student")
+	@Test(priority = 18, description = "Tutor tries to UnmuteConversation for Specific Student")
 	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -264,11 +221,10 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		studentsGroupPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 18, description = "Click on Student Message Card to send message while Unmute conversation")
+	@Test(priority = 19, description = "Click on Student Message Card to send message while Unmute conversation")
 	public void clickOnSpecificTutorMessageCard2(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -277,46 +233,41 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		studentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 19, description = "clickOnClearConversation")
+	@Test(priority = 20, description = "clickOnClearConversation")
 	public void clickOnClearConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClearConversation method");
 
 		studentsGroupPage.clickOnStudentGroup();
 		studentsGroupPage.clickOnClearConversation();
-	
 		
 		logger.info("Ending of clickOnClearConversation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 20, description = "clickOnGroupInformation")
+	@Test(priority = 21, description = "clickOnGroupInformation")
 	public void clickOnGroupInformation(String deviceName, String udid) {
 		logger.info("Starting of clickOnGroupInformation method");
 
 		studentsGroupPage.clickOnGroupInformation();
 
 		logger.info("Ending of clickOnGroupInformation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 21, description = "clickOnReportConversation")
+	@Test(priority = 22, description = "clickOnReportConversation")
 	public void clickOnReportConversation(String deviceName, String udid) {
 		logger.info("Starting of clickOnReportConversation method");
 
 		studentsGroupPage.clickOnReportConversation();
 
 		logger.info("Ending of clickOnReportConversation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 22, description = "clickOnReportConversation")
+	@Test(priority = 23, description = "clickOnReportConversation")
 	public void clickOnCancelButton(String deviceName, String udid) {
 		logger.info("Starting of clickOnCancelButton method");
 
@@ -333,18 +284,16 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 		studentsGroupPage.clickOnLeaveGroup();
 		
 		logger.info("Ending of clickOnLeaveGroup method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 23, description = "clickOnDeleteGroup")
+	@Test(priority = 24, description = "clickOnDeleteGroup")
 	public void clickOnDeleteGroup(String deviceName, String udid) {
 		logger.info("Starting of clickOnDeleteGroup method");
 
 		studentsGroupPage.clickOnDeleteGroup();
 
 		logger.info("Ending of clickOnDeleteGroup method");
-
 	}
 	
 	@AfterClass
@@ -356,6 +305,4 @@ public class StudentGroupsTest extends BaseMobileAutomationTest
 			e.printStackTrace();
 		}
 	}
-	
-
 }

@@ -1,10 +1,8 @@
 package com.classplusapp.mobile.chat.pages.login;
 
 import java.util.concurrent.TimeUnit;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileBy;
 import io.appium.java_client.MobileElement;
@@ -69,7 +67,6 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnInformationIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(informationIcon).click();
 		
 		logger.info("Ending of changeEnvironment method");
@@ -80,49 +77,39 @@ public class StudentLoginPage {
 		logger.info("Starting of changeEnvironment method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(changeEnvironment).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(staggingEnvironment).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(baseUrl).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		try {
 
-			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
-					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"CAMS URL\"));\""));
+			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"CAMS URL\"));\""));
 
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(chatUrl).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(chatSocketUrl).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		try {
 
-			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
-					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
+			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
 
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
-		
 		driver.findElement(saveButton).click();
-	
+		
 		logger.info("Ending of changeEnvironment method");	
 	}
 	
@@ -130,7 +117,6 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnWithDifferentUser method");
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(loginWithDifferentUser).click();
 		
 		logger.info("Ending of clickOnWithDifferentUser method");
@@ -140,7 +126,6 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnNoneOfTheAbove method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(noneOfTheAbove).click();
 
 		logger.info("Ending of clickOnNoneOfTheAbove method");
@@ -151,19 +136,15 @@ public class StudentLoginPage {
 		logger.info("Starting of setMobileNumber method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(mobileNumber).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(enterMobileNumberField).sendKeys(mobilenumber);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.hideKeyboard();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(proceedSecurelyButton).click();
 
 		logger.info("Ending of setMobileNumber method");
@@ -173,15 +154,12 @@ public class StudentLoginPage {
 		logger.info("Starting of verifyYourMobileNumberPage method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		driver.findElement(otpField).sendKeys(otp);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.hideKeyboard();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(verifyOTPButton).click();
 		
 		logger.info("Ending of verifyYourMobileNumberPage method");
@@ -191,7 +169,6 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnClose method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(close).click();
 
 		logger.info("Ending of clickOnClose method");
@@ -201,11 +178,9 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnMenuBar method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(menuBar).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
 
 		logger.info("Ending of clickOnMenuBar method");
@@ -215,11 +190,9 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnSettingsButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(settingsButton).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
 
 		logger.info("Ending of clickOnSettingsButton method");
@@ -229,11 +202,9 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnSignOutButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(signOutButton).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		visualComparision.takeScreenShot(SCREEN_ID, pDeviceName);
 
 		logger.info("Ending of clickOnSignOutButton method");
@@ -243,11 +214,8 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnCancelButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		driver.findElement(cancelButton).click();
 		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		logger.info("Ending of clickOnCancelButton method");
 	}
 
@@ -255,11 +223,9 @@ public class StudentLoginPage {
 		logger.info("Starting of clickOnSignOutButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(signOutButton).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(signOut).click();
 
 		logger.info("Ending of signOut method");

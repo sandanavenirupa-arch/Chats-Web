@@ -5,58 +5,31 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
 import com.classplusapp.mobile.chat.pages.login.ParentLoginPage;
-import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
-import com.classplusapp.mobile.chat.pages.login.VisualComparisionPage;
-import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest.SCREEN_ID;
 import com.classplusapp.vo.MobileConfigurationVO;
 
 public class ParentLoginTest extends BaseMobileAutomationTest {
 
+	public static final Logger logger = Logger.getLogger(TutorLoginTest.class.getName());
 	
 	private ParentLoginPage parentLoginPage = null;
 
-	private VisualComparisionPage visualComparisionPage = null;
-
-	public static final Logger logger = Logger.getLogger(TutorLoginTest.class.getName());
-
 	@BeforeClass
 	@Parameters({ "deviceName", "udid", "platformName", "platformVersion" })
-	public void initClass(String deviceName, String udid, String platformName, String platformVersion)
-			throws Exception {
-
+	public void initClass(String deviceName, String udid, String platformName, String platformVersion)throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
-		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,
-				platformVersion);
-
+		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,platformVersion);
 		this.initMobileDriver(mobileConfigurationVO);
 
 		this.parentLoginPage = new ParentLoginPage(this.getMobileDriver(udid));
 
-		this.visualComparisionPage = new VisualComparisionPage(this.getMobileDriver(udid));
-
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
-
-
-	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 1, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopup(String deviceName, String udid) {
-
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		parentLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-
 	
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon Number")
+	@Test(priority = 1, description = "Click On clickOnInformationIcon Number")
 	public void clickOnInformationIcon(String deviceName, String udid) {
-
 		logger.info("Starting of  method clickOnInformationIcon");
 
 		parentLoginPage.clickOnInformationIcon();
@@ -65,23 +38,18 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 	}
 	
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 3, description = "Click On clickOnChangeEvironment Number")
+	@Test(priority = 2, description = "Click On clickOnChangeEvironment Number")
 	public void clickOnChangeEvironment(String deviceName, String udid) {
-
 		logger.info("Starting of  method clickOnChangeEvironment");
 
 		parentLoginPage.clickOnChangeEnvironment();
 		
-		this.noneOfTheAbovePopup(deviceName, udid);
-		
 		logger.info("Ending of clickOnChangeEvironment method");
 	}
 	
-
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 4, description = "Set Mobile number")
+	@Test(priority = 3, description = "Set Mobile number")
 	public void loginWithMobileNumber(String deviceName, String udid) {
-
 		logger.info("Starting of login method");
 
 		parentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
@@ -93,9 +61,8 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 5, description = "Verify your Mobile Number Page")
+	@Test(priority = 4, description = "Verify your Mobile Number Page")
 	public void verifyOTP(String deviceName, String udid) {
-
 		logger.info("Starting of verifyOTP method");
 
 		parentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
@@ -104,37 +71,21 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
 
 		logger.info("Ending of verifyOTP method");
-
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 6, description = "close popup")
-	public void clickOnClose(String deviceName, String udid) {
-
-		logger.info("Starting of clickOnClose method");
-
-		parentLoginPage.clickOnClose();
-
-		logger.info("Ending of clickOnClose method");
-
-	}
-
-	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 7, description = "Menu Bar")
+	@Test(priority = 5, description = "Menu Bar")
 	public void clickOnMenuBar(String deviceName, String udid) {
-
 		logger.info("Starting of clickOnMenuBar method");
 
 		parentLoginPage.clickOnMenuBar(SCREEN_ID.MENU_BAR, deviceName);
 
 		logger.info("Ending of clickOnMenuBar method");
-
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 8, description = "Settings Page")
+	@Test(priority = 6, description = "Settings Page")
 	public void settingsPage(String deviceName, String udid) {
-
 		logger.info("Starting of settingsPage method");
 
 		parentLoginPage.clickOnSettingsButton(SCREEN_ID.SETTINGS_PAGE, deviceName);
@@ -143,9 +94,8 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName", "udid" })
-	@Test(priority = 9, description = "Click On SignOut Button")
+	@Test(priority = 7, description = "Click On SignOut Button")
 	public void clickOnSignOutButton(String deviceName, String udid) {
-
 		logger.info("Starting of clickOnSignOutButton method");
 
 		parentLoginPage.clickOnSignOutButton(SCREEN_ID.SIGNOUT_POPUP, deviceName);
@@ -156,13 +106,11 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of clickOnSignOutButton method");
 	}
 
-	@Test(priority = 10, description = "Sign Out")
+	@Test(priority = 8, description = "Sign Out")
 	public void signOut() {
-
 		logger.info("Starting of signOut method");
 
 		parentLoginPage.clickOnCancelButton();
-
 		parentLoginPage.clickOnSignOutButton();
 
 		String actualTitle = "Signing out...";
@@ -170,5 +118,4 @@ public class ParentLoginTest extends BaseMobileAutomationTest {
 
 		logger.info("Ending of signOut method");
 	}
-
 }

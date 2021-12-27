@@ -40,17 +40,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
-
-/*	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 1, description = "Click on None Of The Above Popup at Tutor Page")
-	public void noneOfTheAboveopupTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		tutorLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-*/
 	
 	@Parameters({ "deviceName1", "udid1" })
 	@Test(priority = 1, description = "Click On clickOnInformationIcon  at Tutor Page")
@@ -272,8 +261,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
-		
-
+	
 		logger.info("Ending of clickOnSendTextMessage method");
 	}
 	
@@ -432,7 +420,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	//	tutorToStudentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnDocumentFile method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
@@ -459,7 +446,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		//studentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnDocumentFile method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
@@ -486,7 +472,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	//	tutorToStudentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnDocumentFile method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
@@ -513,7 +498,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		//studentToTutorConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnDocumentFile method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
@@ -540,7 +524,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	//	tutorToStudentConversationPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnDocumentFile method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
@@ -674,7 +657,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		tutorToStudentConversationPage.clickOnChatIconInProfile();
 		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.from.BaychProfileChat"));
 		
-
 		logger.info("Ending of selectMessageToDelete method");
 	}
 	
@@ -727,90 +709,6 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		
 		logger.info("Starting of initClass method in ChatsLoginTest");
 	}
-	
-/*	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 24, description = "Click on Document to view its content sent by pro tutor")
-	public void clickOnDocumentFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		studentToTutorConversationPage.clickOnDocumentFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 25, description = "Click on Image to view its pic sent by pro tutor")
-	public void clickOnImageFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		studentToTutorConversationPage.clickOnImageFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 26, description = "Click on Audio to listen its content sent by pro tutor")
-	public void clickOnAudioFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		studentToTutorConversationPage.clickOnAudioFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-
-	}
-	
-	 
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 33, description = "Click on Document to view its content sent by Student")
-	public void clickOnDocumentFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		tutorToStudentConversationPage.clickOnDocumentFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-
-	}
-	
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 34, description = "Click on Image to view its pic sent by Studentt")
-	public void clickOnImageFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		tutorToStudentConversationPage.clickOnImageFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 35, description = "Click on Audio to listen its content sent by Student")
-	public void clickOnAudioFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		tutorToStudentConversationPage.clickOnAudioFile();
-
-		logger.info("Ending of clickOnDocumentFile method");
-
-	}
-	
-		@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 16, description = "selectMessageToDelete")
-	public void selectMessageToDelete(String deviceName1, String udid1) {
-		logger.info("Starting of selectMessageToDelete method");
-
-		tutorToStudentConversationPage.selectMessageToDelete();
-
-		logger.info("Ending of selectMessageToDelete method");
-
-	}
-	
-	*/
-	
-
 }
 
 

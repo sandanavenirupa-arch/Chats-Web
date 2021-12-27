@@ -1,0 +1,192 @@
+package com.classplusapp.mobile.chat.tests.tutor;
+
+import org.apache.log4j.Logger;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.Assert;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
+import com.classplusapp.mobile.chat.pages.tutor.MultiBatchAnnouncementPage;
+import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
+import com.classplusapp.vo.MobileConfigurationVO;
+
+public class MultiBatchAnnouncementTest  extends BaseMobileAutomationTest {
+	
+	public static final Logger logger = Logger.getLogger(MultiBatchAnnouncementTest.class.getName());
+	
+	private TutorLoginPage tutorLoginPage = null;
+	private MultiBatchAnnouncementPage multiBatchAnnouncementPage = null;
+
+	@BeforeClass
+	@Parameters({ "deviceName", "udid", "platformName", "platformVersion" })
+	public void initClass(String deviceName, String udid, String platformName, String platformVersion)	throws Exception {
+		logger.info("Starting of initClass method in ChatsLoginTest");
+
+		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,	platformVersion);
+		this.initMobileDriver(mobileConfigurationVO);
+
+		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid));
+		this.multiBatchAnnouncementPage = new MultiBatchAnnouncementPage(this.getMobileDriver(udid));
+
+		logger.info("Ending of initClass method in ChatsLoginTest");
+	}
+
+	 @Parameters({ "deviceName", "udid" })
+	 @Test(priority = 1, description = "Click On clickOnInformationIcon Number")
+	  public void clickOnInformationIcon(String deviceName, String udid) {
+	  logger.info("Starting of  method clickOnInformationIcon");
+	  
+	  tutorLoginPage.clickOnInformationIcon();
+	  
+	  logger.info("Ending of clickOnInformationIcon method");
+	 }
+	  
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 2, description = "Click On clickOnChangeEvironment Number")
+	public void clickOnChangeEnvironment(String deviceName, String udid) {
+		logger.info("Starting of  method clickOnChangeEnvironment");
+
+		tutorLoginPage.clickOnChangeEnvironment();
+	
+		logger.info("Ending of clickOnChangeEnvironment method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 3, description = "Set Mobile number")
+	public void loginWithMobileNumber(String deviceName, String udid) {
+		logger.info("Starting of login method");
+
+		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
+
+		String actualTitle = "Verify your mobile number";
+		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
+
+		logger.info("Ending of login method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 4, description = "Verify your Mobile Number Page")
+	public void verifyOTP(String deviceName, String udid) {
+		logger.info("Starting of verifyOTP method");
+
+		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+
+		String actualTitle = "CLASSPLUS";
+		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
+
+		logger.info("Ending of verifyOTP method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 5, description = "close popup")
+	public void clickOnClose(String deviceName, String udid) {
+		logger.info("Starting of clickOnClose method");
+
+		tutorLoginPage.clickOnClose();
+
+		logger.info("Ending of clickOnClose method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 6, description = "clickonChats")
+	public void clickOnChats(String deviceName, String udid) {
+		logger.info("Starting of clickOnChats method");
+
+		multiBatchAnnouncementPage.clickOnChatsIcon();
+
+		logger.info("Ending of clickOnChats method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 7, description = "clickOnMoreOptionsIcon")
+	public void clickOnMoreOptionsIcon(String deviceName, String udid) {
+		logger.info("Starting of clickOnMoreOptionsIcon method");
+
+		multiBatchAnnouncementPage.clickOnMoreOptionsIcon();
+
+		logger.info("Ending of clickOnMoreOptionsIcon method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 8, description = "multiBatchAnnocument")
+	public void clickOnMultiBatchAnnocument(String deviceName, String udid) {
+		logger.info("Starting of clickOnMultiBatchAnnocument method");
+
+		multiBatchAnnouncementPage.clickOnmultiBatchAnnocument();
+
+		logger.info("Ending of clickOnMultiBatchAnnocument method");
+	}
+	
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 9, description = "clickOnSelectBatches")
+	public void clickOnSelectBatches(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnSelectBatches method");
+
+		multiBatchAnnouncementPage.clickOnSelectBatches(testDataProp.getProperty("make.announcement.for.SelectBatches"));
+
+		logger.info("Ending of clickOnSelectBatches method");
+	}
+	
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 10, description = "clickOnSelectAddBatches")
+	public void clickOnSelectAddBatches(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnSelectAddBatches method");
+
+		multiBatchAnnouncementPage.clickOnSelectAddBatches(testDataProp.getProperty("make.announcement.for.add.SelectBatches"));
+
+		logger.info("Ending of clickOnSelectAddBatches method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 11, description = "addAttachment")
+	public void clickOnAttachDocumentFile(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnAddAttachment method");
+
+		multiBatchAnnouncementPage.clickOnAttachDocumentFile();
+
+		logger.info("Ending of clickOnAddAttachment method");
+	}
+	
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 12, description = "SelectImage")
+	public void clickOnAttachImageFile(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnSelectImage method");
+
+		multiBatchAnnouncementPage.clickOnAttachImageFile();
+
+		logger.info("Ending of clickOnSelectImage method");
+	}
+
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 13, description = "audioRecordButton")
+	public void clickOnAudioRecordButton(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnAudioRecordButton method");
+
+		multiBatchAnnouncementPage.clickOnAudioRecordButton();
+
+		logger.info("Ending of clickOnAudioRecordButton method");
+	}
+	
+	@Parameters({ "deviceName", "udid" })
+	@Test(priority = 14, description = "textMsg")
+	public void clickOnSendTextMsg(String deviceName, String udid) throws InterruptedException {
+		logger.info("Starting of clickOnTextMsg method");
+
+		multiBatchAnnouncementPage.clickOnSendTextMsg(testDataProp.getProperty("text.message"));
+
+		logger.info("Ending of clickOnTextMsg method");
+	}
+	
+	@AfterClass
+	@Parameters({ "deviceName", "udid" })
+	public void quitDriver(String deviceName, String udid) {
+		try {
+			quitMobileDriver(udid);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+}
+
+

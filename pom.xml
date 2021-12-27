@@ -23,7 +23,7 @@
 				<configuration>
 					<!-- Suite testng xml file to consider for test execution -->
 					<suiteXmlFiles>
-						<suiteXmlFile>TestNG.xml</suiteXmlFile>
+						<!-- <suiteXmlFile>TestNG.xml</suiteXmlFile> -->
 					</suiteXmlFiles>
 				</configuration>
 			</plugin>
@@ -123,8 +123,7 @@
 			<version>4.4.0</version>
 			<scope>test</scope>
 		</dependency>
-
-
+		
 	</dependencies>
   
 </project>

@@ -2,14 +2,9 @@ package com.classplusapp.mobile.chat.pages.student;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.touch.TouchActions;
-
-import com.classplusapp.mobile.chat.pages.login.VisualComparisionPage;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.android.AndroidTouchAction;
@@ -31,8 +26,6 @@ public class StudentToTutorConversationPage{
 	private By downloadAudioFile = By.id("co.classplus.app.test:id/imageView_download_left");
 	
 	private By viewDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
-
-	private By viewImgFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
 	
 	private By viewAudioFile = By.id("co.classplus.app.test:id/imageView_message_left");
 
@@ -40,8 +33,6 @@ public class StudentToTutorConversationPage{
 	
 	private By openImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
-	private By openAudioFile = By.xpath("//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
-
 	private By navigateFromDoc = By.id("com.yozo.vivo.office:id/yozopdf_title_bar_return");
 
 	private By navigateFromDocToChatPage =By.id("com.yozo.vivo.office:id/icon_back_im");
@@ -128,7 +119,6 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(chatsIcon).click();
 		
 		try {
@@ -137,7 +127,6 @@ public class StudentToTutorConversationPage{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		logger.info("Ending of clickOnChatsIcon method");
 	}
 
@@ -145,14 +134,12 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
 		driver.findElement(specificUserProfile).click();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
@@ -162,7 +149,6 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnBatchesIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(batchesIcon).click();
 
 		logger.info("Ending of clickOnBatchesIcon method");
@@ -205,7 +191,6 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnAssignmentTab method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(assignmentTab).click();
 
 		logger.info("Ending of clickOnAssignmentTab method");
@@ -221,7 +206,6 @@ public class StudentToTutorConversationPage{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		driver.findElement(assignmentCard).click();
 
 		logger.info("Ending of clickOnAssignment method");
@@ -231,23 +215,18 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnTalkToTutor method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(talkToTutor).click();
 
 		logger.info("Ending of clickOnTalkToTutor method");
 	}
-
-
 	
 	public void clickOnSendTextMessage(String message){
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(textMsg).sendKeys(message);
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(sendButton).click();
 
 		logger.info("Ending of clickOnSendTextMessage method");
@@ -257,27 +236,21 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(selectDocument).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(showRootsIcon).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -290,20 +263,17 @@ public class StudentToTutorConversationPage{
 		driver.findElement(Downloads).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectTextFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 
 		driver.findElement(doneButton).click();
-
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
@@ -311,15 +281,12 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -332,11 +299,9 @@ public class StudentToTutorConversationPage{
 		driver.findElement(selectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-
 		driver.findElement(doneButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(fabSendButton).click();	
 		try {
 			Thread.sleep(5000);
@@ -344,24 +309,19 @@ public class StudentToTutorConversationPage{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
-		logger.info("Ending of clickOnAttachImageFile method");
-		
+		logger.info("Ending of clickOnAttachImageFile method");		
 	}
 
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(audioRecordButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		WebElement holdElement= driver.findElement(recordButton);
@@ -380,11 +340,9 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnCancelButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(cancelButton).click();
 
 		logger.info("Ending of clickOnCancelButton method");
@@ -393,12 +351,10 @@ public class StudentToTutorConversationPage{
 	public void clickOnMuteOrUnmuteConversation(){
 		  logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 		  
-		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		 
+		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);	 
 		  driver.findElement(threeDotsIcon).click();
 		 
-		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		  
+		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);	  
 		  driver.findElement(muteOrUnmuteConversation).click();
 		  
 		  logger.info("Ending of clickOnMuteOrUnmuteConversation method");
@@ -407,12 +363,10 @@ public class StudentToTutorConversationPage{
 	public void clickOnClearConversation(){
 		 logger.info("Starting of clickOnClearConversation method");
 		 
-		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
+		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);	
 		  driver.findElement(threeDotsIcon).click();
 		  
-		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		  
+		  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);	  
 		  driver.findElement(clearConversation).click();
 		  
 		  logger.info("Ending of clickOnClearConversation method"); 
@@ -421,20 +375,16 @@ public class StudentToTutorConversationPage{
 	public void clickOnReportConversation(){
 		 logger.info("Starting of clickOnMoreOptionsIcon method");
 		 
-		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);		
 		 driver.findElement(threeDotsIcon).click();
 		 
 		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		 
 		 driver.findElement(reportConversation).click();
 		 
-		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);		 
 		 driver.findElement(reportCheckBox).click();
 		 
-		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		 
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);		 
 		 driver.findElement(reportSubmitButton).click();
 		  
 		 logger.info("Ending of clickOnMoreOptionsIcon method"); 
@@ -443,8 +393,7 @@ public class StudentToTutorConversationPage{
 	public void clickOnDeleteConversationStudentEnd(){
 		 logger.info("Starting of clickOnDeleteConversationStudentEnd method");
 			 
-		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-			
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);		
 		 driver.findElement(okayButton).click();
 			
 		 logger.info("Ending of clickOnDeleteConversationStudentEnd method"); 
@@ -454,31 +403,24 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(downloadDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(viewDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(openDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(navigateFromDoc).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(navigateFromDocToChatPage).click();
 
 		logger.info("Ending of clickOnDocumentFile method");
@@ -488,23 +430,18 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickOnImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(downloadImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-	
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(openImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		driver.findElement(staggingClassplusAllowButton1).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(openImgFile).click();
+	
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(navigateBack).click();
 
 		logger.info("Ending of clickOnImageFile method");
@@ -514,19 +451,15 @@ public class StudentToTutorConversationPage{
 		logger.info("Starting of clickAudioFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(downloadAudioFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(viewAudioFile).click();
 
 		logger.info("Ending of clickAudioFile method");
@@ -547,12 +480,10 @@ public class StudentToTutorConversationPage{
 	}
 	
 	//student group card
-	public void clickOnStudentGroup()
-	{
+	public void clickOnStudentGroup(){
 		logger.info("Starting of clickOnStudentGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(studentGrp).click();
 		
 		logger.info("Ending of clickOnStudentGroup method");

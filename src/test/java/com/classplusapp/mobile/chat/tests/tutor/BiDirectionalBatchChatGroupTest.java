@@ -19,66 +19,34 @@ import com.classplusapp.vo.MobileConfigurationVO;
 
 public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 
-	private BatchChatGroupPage batchChatGroup = null;
-
-	private StudentInBatchChatGroupPage studentInBatchChatGroupPage = null;
-
-	private TutorLoginPage tutorLoginPage = null;
-
-	private StudentLoginPage studentLoginPage = null;
-
 	public static final Logger logger = Logger.getLogger(StudentLoginTest.class.getName());
 
+	private TutorLoginPage tutorLoginPage = null;
+	private StudentLoginPage studentLoginPage = null;
+	private BatchChatGroupPage batchChatGroup = null;
+	private StudentInBatchChatGroupPage studentInBatchChatGroupPage = null;
+
 	@BeforeClass
-	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2",
-			"platformVersion2" })
-	public void initClass(String deviceName1, String udid1, String platformName1, String platformVersion1,
-			String deviceName2, String udid2, String platformName2, String platformVersion2) throws Exception {
+	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2","platformVersion2" })
+	public void initClass(String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2, String udid2, String platformName2, String platformVersion2) throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
-		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1,
-				platformVersion1);
-
-		MobileConfigurationVO mobileConfigurationVO2 = new MobileConfigurationVO(deviceName2, udid2, platformName2,
-				platformVersion2);
+		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1,platformVersion1);
+		MobileConfigurationVO mobileConfigurationVO2 = new MobileConfigurationVO(deviceName2, udid2, platformName2,platformVersion2);
 
 		this.initMobileDriver(mobileConfigurationVO1);
-
 		this.initMobileDriver(mobileConfigurationVO2);
 
 		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid1));
-
 		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
-
 		this.batchChatGroup = new BatchChatGroupPage(this.getMobileDriver(udid1));
-
 		this.studentInBatchChatGroupPage = new StudentInBatchChatGroupPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 1, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopupTutor(String deviceName1, String udid1) {
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		tutorLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	//@Test(priority = 2, description = "Click on None Of The Above Popup")
-	public void noneOfTheAbovePopupStudent(String deviceName2, String udid2) {
-		logger.info("Starting of noneOfTheAbovePopup method");
-
-		studentLoginPage.clickOnNoneOfTheAbove();
-
-		logger.info("Ending of noneOfTheAbovePopup method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon Number")
+	@Test(priority = 1, description = "Click On InformationIcon Number")
 	public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
@@ -88,7 +56,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 3, description = "Click On clickOnInformationIcon Number")
+	@Test(priority = 2, description = "Click On InformationIcon Number")
 	public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnInformationIcon");
 
@@ -98,29 +66,27 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 4, description = "Click On clickOnChangeEvironment Number")
+	@Test(priority = 3, description = "Click On clickOnChangeEvironment Number")
 	public void clickOnChangeEnvironmentTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of  method clickOnChangeEnvironment");
 
 		tutorLoginPage.clickOnChangeEnvironment();
-		 this.noneOfTheAbovePopupTutor(deviceName1, udid1);
-
+		
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 5, description = "Click On clickOnChangeEvironment Number")
+	@Test(priority = 4, description = "Click On clickOnChangeEvironment Number")
 	public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of  method clickOnChangeEnvironment");
 
 		studentLoginPage.clickOnChangeEnvironment();
-		// this.noneOfTheAbovePopup(deviceName1, udid1);
-
+	
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 6, description = "Set Mobile number")
+	@Test(priority = 5, description = "Set Mobile number")
 	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of login method");
 
@@ -133,7 +99,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 7, description = "Set Mobile number")
+	@Test(priority = 6, description = "Set Mobile number")
 	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of login method");
 
@@ -146,7 +112,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 8, description = "Verify your Mobile Number Page")
+	@Test(priority = 7, description = "Verify your Mobile Number Page")
 	public void verifyOTPTutorEnd(String deviceName, String udid) {
 		logger.info("Starting of verifyOTP method");
 
@@ -159,7 +125,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 9, description = "Verify your Mobile Number Page")
+	@Test(priority = 8, description = "Verify your Mobile Number Page")
 	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of verifyOTP method");
 
@@ -172,7 +138,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 10, description = "close popup")
+	@Test(priority = 9, description = "close popup")
 	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClose method");
 
@@ -182,7 +148,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 11, description = "clickonChats")
+	@Test(priority = 10, description = "clickonChats")
 	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnChats method");
 
@@ -192,7 +158,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 12, description = "clickonChats")
+	@Test(priority = 11, description = "clickonChats")
 	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnChats method");
 
@@ -203,7 +169,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 13, description = "Tutor tries to Search a batchGroupName ")
+	@Test(priority = 12, description = "Tutor tries to Search a batchGroupName ")
 	public void clickOnSearchByNameTutorend(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSearchByName method");
 
@@ -214,86 +180,78 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 14, description = "ClearConversation in a Batch by Tutor")
+	@Test(priority = 13, description = "ClearConversation in a Batch by Tutor")
 	public void clickOnClearConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClearConversation method");
 
 		batchChatGroup.clickOnClearConversation();
 
 		logger.info("Ending of clickOnClearConversation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 15, description = "ReportConversation in a Batch by Tutor")
+	@Test(priority = 14, description = "ReportConversation in a Batch by Tutor")
 	public void clickOnReportConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnReportConversation method");
 
 		batchChatGroup.clickOnReportConversation();
 
 		logger.info("Ending of clickOnReportConversation method");
-
 	}
 	
-	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 16, description = "Send Text Message in a Batch by Pro Tutor")
+	@Test(priority = 15, description = "Send Text Message in a Batch by Pro Tutor")
 	public void clickOnSendTextMessageToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		batchChatGroup.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
 
 		logger.info("Ending of clickOnSendTextMessage method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 17, description = "Back Navigation to Chat Page ")
+	@Test(priority = 16, description = "Back Navigation to Chat Page ")
 	public void clickOnBackIconTutorPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnBackIcon method");
 
 		batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnBackIcon method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 18, description = "Click on BatchChat Message Card")
+	@Test(priority = 17, description = "Click on BatchChat Message Card")
 	public void clickOnSpecificBatchChatGroup1(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificBatchChatGroup method");
 
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 
 		logger.info("Ending of clickOnSpecificBatchChatGroup method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 19, description = "Send Text Message in BatchChat by Specific Student")
+	@Test(priority = 18, description = "Send Text Message in BatchChat by Specific Student")
 	public void clickOnSendTextMessageToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
 
 		logger.info("Ending of clickOnSendTextMessage method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 20, description = "Back Navigation to Chat Page ")
+	@Test(priority = 19, description = "Back Navigation to Chat Page ")
 	public void clickOnBackIconStudentPage(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnBackIcon method");
 
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnBackIcon method");
-
 	}
 	
 
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 21, description = "Tutor tries to MuteConversation in BatchChatGroup")
+	@Test(priority = 20, description = "Tutor tries to MuteConversation in BatchChatGroup")
 	public void clickOnMuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -302,11 +260,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 22, description = "Click on Student Message Card to send message while mute conversation")
+	@Test(priority = 21, description = "Click on Student Message Card to send message while mute conversation")
 	public void clickOnSpecificBatchChatGroup2(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -315,11 +272,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 23, description = "Tutor tries to UnmuteConversation for Specific Student")
+	@Test(priority = 22, description = "Tutor tries to UnmuteConversation for Specific Student")
 	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -328,11 +284,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 24, description = "Click on Student Message Card to send message while Unmute conversation")
+	@Test(priority = 23, description = "Click on Student Message Card to send message while Unmute conversation")
 	public void clickOnSpecificBatchChatGroup3(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -341,11 +296,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 25, description = "Tutor tries to TurnOffReplies for Specific Student")
+	@Test(priority = 24, description = "Tutor tries to TurnOffReplies for Specific Student")
 	public void clickOnTurnOffReplies(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOffReplies method");
 		
@@ -354,11 +308,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnTurnOffReplies method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 26, description = "Click on Student Message Card to chech whether replies are turned off ")
+	@Test(priority = 25, description = "Click on Student Message Card to chech whether replies are turned off ")
 	public void clickOnSpecificBatchChatGroup4(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -366,11 +319,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 27, description = "Tutor tries to TurnOnReplies for Specific Student")
+	@Test(priority = 26, description = "Tutor tries to TurnOnReplies for Specific Student")
 	public void clickOnTurnOnReplies(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOnReplies method");
 
@@ -379,12 +331,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnTurnOnReplies method");
-
 	}
 	
-
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 28, description = "Click on Student Message Card to chech whether replies are turned on")
+	@Test(priority = 27, description = "Click on Student Message Card to chech whether replies are turned on")
 	public void clickOnSpecificBatchChatGroup5(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -393,24 +343,21 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}	
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 29, description = "BatchInformation")
+	@Test(priority = 28, description = "BatchInformation")
 	public void clickOnBatchInformation(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnBatchInformation method");
 
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnBatchInformation();
-		//batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnBatchInformation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 30, description = "Search Participant For TurnOffReplies")
+	@Test(priority = 29, description = "Search Participant For TurnOffReplies")
 	public void clickOnSearchParticipant(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSearchParticipant method");
 
@@ -421,18 +368,17 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 31, description = "Tutor tries to TurnOffReplies In Batch information")
+	@Test(priority = 30, description = "Tutor tries to TurnOffReplies In Batch information")
 	public void clickOnTurnOffRepliesParticipant(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOffReplies method");
 	
 		batchChatGroup.clickOnIndividualTurnOffOnReplies();
 		
 		logger.info("Ending of clickOnTurnOffReplies method");
-
 	}
 	
 	@Parameters({"deviceName2", "udid2" })
-	@Test(priority = 32, description = "Click on NewGroupChat Group Message  Card to chech whether replies are turned on")
+	@Test(priority = 31, description = "Click on NewGroupChat Group Message  Card to chech whether replies are turned on")
 	public void clickOnSpecificBatchChatGroup6(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -440,11 +386,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}	
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 33, description = "Tutor tries to TurnOnReplies In Group information")
+	@Test(priority = 32, description = "Tutor tries to TurnOnReplies In Group information")
 	public void clickOnTurnOnRepliesParticipant(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnTurnOffReplies method");
 	
@@ -452,11 +397,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIconInBatch();
 		
 		logger.info("Ending of clickOnTurnOffReplies method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 34, description = "Click on NewGroupChat Group Message Card to chech whether replies are turned on")
+	@Test(priority = 33, description = "Click on NewGroupChat Group Message Card to chech whether replies are turned on")
 	public void clickOnSpecificBatchChatGroup7(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -464,11 +408,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 35, description = "Tutor tries to Attach Document File to Specific Student")
+	@Test(priority = 34, description = "Tutor tries to Attach Document File to Specific Student")
 	public void clickOnAttachDocumentFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
@@ -477,26 +420,23 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachDocumentFile method");
-
 	}
 		
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 36, description = "Student tries to Attach Document File to Specific Tutor")
+	@Test(priority = 35, description = "Student tries to Attach Document File to Specific Tutor")
 	public void clickOnAttachDocumentFileToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnAttachDocumentFile();
 		studentInBatchChatGroupPage.clickOnBackIcon();
-
-
+		
 		logger.info("Ending of clickOnAttachDocumentFile method");
-
 	}
 	
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 37, description = "Tutor tries to Attach Image File to Specific Student")
+	@Test(priority = 36, description = "Tutor tries to Attach Image File to Specific Student")
 	public void clickOnAttachImageFileToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachImageFile method");
 
@@ -505,12 +445,11 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachImageFile method");
-
 	}
  
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 38, description = "Student tries to Attach Image File to Specific Tutor")
+	@Test(priority = 37, description = "Student tries to Attach Image File to Specific Tutor")
 	public void clickOnAttachImageFileToTutor(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAttachImageFile method");
 
@@ -519,11 +458,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAttachImageFile method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 39, description = "Tutor tries to Attach Audio File to Specific Student")
+	@Test(priority = 38, description = "Tutor tries to Attach Audio File to Specific Student")
 	public void clickOnAudioRecordButtonToStudent(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnAudioRecordButton method");
 
@@ -532,12 +470,11 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnAudioRecordButton method");
-
 	}
 	
 
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 40, description = "Student tries to Attach Audio File to Specific Tutor")
+	@Test(priority = 39, description = "Student tries to Attach Audio File to Specific Tutor")
 	public void clickOnAudioRecordButtonToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnAudioRecordButton method");
 	
@@ -546,11 +483,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnAudioRecordButton method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 41, description = "Tutor tries to Cancel Button in Attach Icon")
+	@Test(priority = 40, description = "Tutor tries to Cancel Button in Attach Icon")
 	public void clickOnCancelButtonAtStudentPage(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnCancelButton method");
 		
@@ -558,13 +494,11 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnCancelButton();
 		batchChatGroup.clickOnBackIcon();
 		
-
 		logger.info("Ending of clickOnCancelButton method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 42, description = "Student tries to Cancel Button in Attach Icon")
+	@Test(priority = 41, description = "Student tries to Cancel Button in Attach Icon")
 	public void clickOnCancelButtonToTutor(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnCancelButton method");
 
@@ -573,11 +507,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
 		logger.info("Ending of clickOnCancelButton method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 43, description = "Student tries to MuteConversation for Specific Tutor")
+	@Test(priority = 42, description = "Student tries to MuteConversation for Specific Tutor")
 	public void clickOnMuteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -586,11 +519,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 44, description = "Click on Student Message Card to send message while mute conversation by Tutor")
+	@Test(priority = 43, description = "Click on Student Message Card to send message while mute conversation by Tutor")
 	public void clickOnSpecificBatchChatGroup8(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -599,11 +531,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 45, description = "Student tries to UnmuteConversation for Specific Tutor")
+	@Test(priority = 44, description = "Student tries to UnmuteConversation for Specific Tutor")
 	public void clickOnUnmuteConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
@@ -612,11 +543,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-
 	}
 	
 	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 46, description = "Click on Student Message Card to send message while Unmute conversation by Tutor")
+	@Test(priority = 45, description = "Click on Student Message Card to send message while Unmute conversation by Tutor")
 	public void clickOnSpecificBatchChatGroup(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
@@ -625,11 +555,10 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		batchChatGroup.clickOnBackIcon();
 
 		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 47, description = "clickO n ReportConversation at Student End")
+	@Test(priority = 46, description = "clickO n ReportConversation at Student End")
 	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnReportConversation method");
 
@@ -637,18 +566,16 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		studentInBatchChatGroupPage.clickOnReportConversation();
 
 		logger.info("Ending of clickOnReportConversation method");
-
 	}
 	
 	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 48, description = "click On Clea rConversation at Student End")
+	@Test(priority = 47, description = "click On Clea rConversation at Student End")
 	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnClearConversation method");
 
 		studentInBatchChatGroupPage.clickOnClearConversation();
 
 		logger.info("Ending of clickOnClearConversation method");
-
 	}
 	
 	@AfterClass
@@ -659,8 +586,7 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-	}
-	
+	}	
 }
 	
 

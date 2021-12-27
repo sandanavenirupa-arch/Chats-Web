@@ -10,9 +10,7 @@ import java.util.Properties;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.testng.annotations.BeforeSuite;
-
 import com.classplusapp.vo.MobileConfigurationVO;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 
@@ -33,7 +31,6 @@ public class BaseMobileAutomationTest {
 
 	@BeforeSuite
 	public void initApplication() {
-
 		logger.debug("Inside init Application");
 
 		if (testDataProp == null) {
@@ -93,7 +90,6 @@ public class BaseMobileAutomationTest {
 	}
 
 	protected synchronized AppiumDriver<MobileElement> getMobileDriver(String driverKey) throws Exception {
-
 		logger.info("Starting of method getMobileDriver");
 
 		AppiumDriver<MobileElement> driver = null;
@@ -111,7 +107,6 @@ public class BaseMobileAutomationTest {
 	}
 
 	protected synchronized void quitMobileDriver(String driverKey) {
-
 		logger.info("Starting of method quitDriver in GrowthBaseMobileAutomationTest ");
 
 		AppiumDriver<MobileElement> driver = null;

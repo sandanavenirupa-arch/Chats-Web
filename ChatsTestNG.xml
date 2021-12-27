@@ -5,11 +5,11 @@
 	<parameter name="isBaseImage" value="false" />
 	<parameter name="expected" value="0.15" />
 
-<!--  <listeners>
-		<listener class-name="com.classplus.util.TestListener"></listener>
+ <listeners>
+		<listener class-name="com.classplusapp.util.TestListener"></listener>
 	</listeners> 
 	
-	-->
+	
 		
 	<test name="classplus chats automation">
 		
@@ -22,8 +22,9 @@
 		
 		<classes>	
 		
-		<class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest" /> 
- 
+	
+		<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest" />   
+			<class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest" /> -->
  			
 		</classes>	
 		
