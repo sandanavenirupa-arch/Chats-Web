@@ -115,6 +115,19 @@ public class StudentToTutorConversationPage{
 		 
 	}
 	
+	public void waitForAnElement() {
+		logger.info("Starting of clickOnChatsIcon method");
+
+		try {
+			Thread.sleep(50000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		logger.info("Ending of clickOnChatsIcon method");
+	}
+	
 	public void clickOnChatsIcon(){
 		logger.info("Starting of clickOnChatsIcon method");
 

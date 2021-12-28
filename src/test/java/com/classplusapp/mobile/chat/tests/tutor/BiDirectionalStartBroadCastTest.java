@@ -238,7 +238,7 @@ public class BiDirectionalStartBroadCastTest extends BaseMobileAutomationTest {
 			startBroadCastPage.clickOnSelectRecipients();
 			startBroadCastPage.clickOnAddRecipients();
 			startBroadCastPage.clickOnAttachImageFile();
-
+			
 			logger.info("Ending of clicksendBroadcastImage method");
 		}
 		

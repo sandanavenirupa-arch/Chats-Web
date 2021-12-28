@@ -32,11 +32,10 @@
 		<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest" /> 
 		
 		  				<!-- 
-		  				  <class name="com.classplusapp.mobile.chat.tests.faculty.BiDirectionalStartBroadCastTest" /> 
+		  				<class name="com.classplusapp.mobile.chat.tests.faculty.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToStudentConversationTest" /> 
-						<class name="com.classplusapp.chats.tutor.te12ru
-						st.BiDirectionalTutorToFacultyConversationTest" /> 
+						<class name="com.classplusapp.chats.tutor.te12rust.BiDirectionalTutorToFacultyConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalTutorToParentConversationTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalNewGroupChatTest" /> 
 						<class name="com.classplusapp.chats.tutor.test.BiDirectionalBatchChatGroupTest" /> 

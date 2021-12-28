@@ -1,11 +1,562 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="0" passed="0" failed="0" skipped="0">
+<testng-results ignored="0" total="21" passed="18" failed="3" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2021-12-27T10:04:33 IST" name="automation-classplus-chats" finished-at="2021-12-27T10:04:33 IST" duration-ms="13">
+  <suite started-at="2021-12-28T15:57:22 IST" name="automation-classplus-chats" finished-at="2021-12-28T16:01:50 IST" duration-ms="267518">
     <groups>
     </groups>
-    <test started-at="2021-12-27T10:04:33 IST" name="classplus chats automation" finished-at="2021-12-27T10:04:33 IST" duration-ms="13">
+    <test started-at="2021-12-28T15:57:22 IST" name="classplus chats automation" finished-at="2021-12-28T16:01:50 IST" duration-ms="267518">
+      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest">
+        <test-method is-config="true" signature="initApplication()[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:22 IST" name="initApplication" finished-at="2021-12-28T15:57:22 IST" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initApplication -->
+        <test-method is-config="true" signature="initClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:22 IST" name="initClass" finished-at="2021-12-28T15:57:38 IST" duration-ms="15618" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Android]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[11]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[Android]]>
+              </value>
+            </param>
+            <param index="7">
+              <value>
+                <![CDATA[11]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initClass -->
+        <test-method signature="clickOnInformationIconTutorEnd(java.lang.String,java.lang.String)[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:38 IST" name="clickOnInformationIconTutorEnd" description="Click On InformationIcon  at Tutor Page" finished-at="2021-12-28T15:57:39 IST" duration-ms="854" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnInformationIconTutorEnd -->
+        <test-method signature="clickOnInformationIconStudentEnd(java.lang.String,java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:39 IST" name="clickOnInformationIconStudentEnd" description="Click On InformationIcon at Student Page" finished-at="2021-12-28T15:57:41 IST" duration-ms="1978" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnInformationIconStudentEnd -->
+        <test-method signature="clickOnChangeEnvironmentTutorEnd(java.lang.String,java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:41 IST" name="clickOnChangeEnvironmentTutorEnd" description="Click On ChangeEvironment at Tutor Page" finished-at="2021-12-28T15:57:55 IST" duration-ms="14330" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnChangeEnvironmentTutorEnd -->
+        <test-method signature="clickOnChangeEnvironmentStudentEnd(java.lang.String,java.lang.String)[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:57:55 IST" name="clickOnChangeEnvironmentStudentEnd" description="Click On ChangeEvironment at Student Page" finished-at="2021-12-28T15:58:11 IST" duration-ms="15868" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnChangeEnvironmentStudentEnd -->
+        <test-method signature="loginWithMobileNumberTutorEnd(java.lang.String,java.lang.String)[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:58:11 IST" name="loginWithMobileNumberTutorEnd" description="Set Mobile number atTutor Page" finished-at="2021-12-28T15:58:18 IST" duration-ms="7456" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginWithMobileNumberTutorEnd -->
+        <test-method signature="loginWithMobileNumberStudentEnd(java.lang.String,java.lang.String)[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:58:18 IST" name="loginWithMobileNumberStudentEnd" description="Set Mobile number at Student Page" finished-at="2021-12-28T15:58:25 IST" duration-ms="6649" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginWithMobileNumberStudentEnd -->
+        <test-method signature="verifyOTPTutorEnd(java.lang.String,java.lang.String)[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:58:25 IST" name="verifyOTPTutorEnd" description="Verify your Mobile Number at Tutor Page" finished-at="2021-12-28T15:58:27 IST" duration-ms="2161" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyOTPTutorEnd -->
+        <test-method signature="verifyOTPStudentEnd(java.lang.String,java.lang.String)[pri:8, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:58:27 IST" name="verifyOTPStudentEnd" description="Verify your Mobile Number at Student Page" finished-at="2021-12-28T15:59:20 IST" duration-ms="52634" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyOTPStudentEnd -->
+        <test-method signature="clickOnCloseTutorEnd(java.lang.String,java.lang.String)[pri:9, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:20 IST" name="clickOnCloseTutorEnd" description="close popup at Tutor Page" finished-at="2021-12-28T15:59:50 IST" duration-ms="30193" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.openqa.selenium.NoSuchElementException">
+            <message>
+              <![CDATA[An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: onplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 7cd90acd-3d23-4ff6-9150-3298bdcca8b3
+*** Element info: {Using=xpath, value=//android.widget.ScrollView/android.view.ViewGroup/android.widget.ImageView}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: onplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 7cd90acd-3d23-4ff6-9150-3298bdcca8b3
+*** Element info: {Using=xpath, value=//android.widget.ScrollView/android.view.ViewGroup/android.widget.ImageView}
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
+at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
+at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
+at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+at com.classplusapp.mobile.chat.pages.login.TutorLoginPage.clickOnClose(TutorLoginPage.java:172)
+at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest.clickOnCloseTutorEnd(BiDirectionalStartBroadCastTest.java:141)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+at java.base/java.lang.Thread.run(Thread.java:832)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnCloseTutorEnd -->
+        <test-method signature="clickOnChatsTutorEnd(java.lang.String,java.lang.String)[pri:10, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:50 IST" name="clickOnChatsTutorEnd" description="Click on Chats at Tutor Page " finished-at="2021-12-28T15:59:50 IST" duration-ms="270" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnChatsTutorEnd -->
+        <test-method signature="clickOnMoreOptionsIcon(java.lang.String,java.lang.String)[pri:11, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:50 IST" name="clickOnMoreOptionsIcon" description="Click On MoreOptionsIcon at Tutor Page" finished-at="2021-12-28T15:59:51 IST" duration-ms="615" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnMoreOptionsIcon -->
+        <test-method signature="clickOnStartBroadCast(java.lang.String,java.lang.String)[pri:12, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:51 IST" name="clickOnStartBroadCast" description="Click on StartBroadCast option at Tutor page" finished-at="2021-12-28T15:59:53 IST" duration-ms="2108" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnStartBroadCast -->
+        <test-method signature="clickOnFiltersIcon(java.lang.String,java.lang.String)[pri:13, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:53 IST" name="clickOnFiltersIcon" description="Click on FiltersIcon at Tutor page" finished-at="2021-12-28T15:59:54 IST" duration-ms="1417" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnFiltersIcon -->
+        <test-method signature="clickOnSelectRecipients(java.lang.String,java.lang.String)[pri:14, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T15:59:54 IST" name="clickOnSelectRecipients" description="Click On SelectRecipients at Tutor page" finished-at="2021-12-28T16:00:00 IST" duration-ms="5414" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnSelectRecipients -->
+        <test-method signature="clickOnAddRecipients(java.lang.String,java.lang.String)[pri:15, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:00:00 IST" name="clickOnAddRecipients" description="Click on ApplyButton in Select Recepient page" finished-at="2021-12-28T16:00:07 IST" duration-ms="7361" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnAddRecipients -->
+        <test-method signature="setTextMessage(java.lang.String,java.lang.String)[pri:16, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:00:07 IST" name="setTextMessage" description="Sending BroadCastmessage" finished-at="2021-12-28T16:00:10 IST" duration-ms="2359" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setTextMessage -->
+        <test-method signature="clicksendBroadcastDocument(java.lang.String,java.lang.String)[pri:17, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:00:10 IST" name="clicksendBroadcastDocument" description="Sending  Broadcast Document with text" finished-at="2021-12-28T16:00:44 IST" duration-ms="33941" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clicksendBroadcastDocument -->
+        <test-method signature="clicksendBroadcastImage(java.lang.String,java.lang.String)[pri:18, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:00:44 IST" name="clicksendBroadcastImage" description="Sending  Broadcast Image with text" finished-at="2021-12-28T16:01:21 IST" duration-ms="37831" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clicksendBroadcastImage -->
+        <test-method signature="clicksendBroadcastAudioFile(java.lang.String,java.lang.String)[pri:19, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:01:21 IST" name="clicksendBroadcastAudioFile" description="Sending  Broadcast Audio with text" finished-at="2021-12-28T16:01:50 IST" duration-ms="28256" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[onplus Nord 5G ]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0c2aa304]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clicksendBroadcastAudioFile -->
+        <test-method signature="clickOnChatsStudentEnd(java.lang.String,java.lang.String)[pri:20, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:01:50 IST" name="clickOnChatsStudentEnd" description="Click on Chats at Student Page " finished-at="2021-12-28T16:01:50 IST" duration-ms="9" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.openqa.selenium.NoSuchSessionException">
+            <message>
+              <![CDATA[A session is either terminated or not started
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 30c92754-1980-413b-80e0-f6b06d5e2476]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 30c92754-1980-413b-80e0-f6b06d5e2476
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:780)
+at com.classplusapp.mobile.chat.pages.student.StudentToTutorConversationPage.clickOnChatsIcon(StudentToTutorConversationPage.java:134)
+at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest.clickOnChatsStudentEnd(BiDirectionalStartBroadCastTest.java:266)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+at java.base/java.lang.Thread.run(Thread.java:832)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.NoSuchSessionException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnChatsStudentEnd -->
+        <test-method signature="clickOnSpecificTutorMessageCard(java.lang.String,java.lang.String)[pri:21, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest@51bd8b5c]" started-at="2021-12-28T16:01:50 IST" name="clickOnSpecificTutorMessageCard" description="Click on Tutor Message Card to view the sent messages by Student" finished-at="2021-12-28T16:01:50 IST" duration-ms="7" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[vivo y73]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[1361707706000MO]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.openqa.selenium.NoSuchSessionException">
+            <message>
+              <![CDATA[A session is either terminated or not started
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 30c92754-1980-413b-80e0-f6b06d5e2476]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.NoSuchSessionException: A session is either terminated or not started
+Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
+System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.0.167', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 30c92754-1980-413b-80e0-f6b06d5e2476
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:780)
+at com.classplusapp.mobile.chat.pages.student.StudentToTutorConversationPage.clickOnSpecificTutorMessageCard(StudentToTutorConversationPage.java:149)
+at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest.clickOnSpecificTutorMessageCard(BiDirectionalStartBroadCastTest.java:276)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+at java.base/java.lang.Thread.run(Thread.java:832)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.NoSuchSessionException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnSpecificTutorMessageCard -->
+      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalStartBroadCastTest -->
     </test> <!-- classplus chats automation -->
   </suite> <!-- automation-classplus-chats -->
 </testng-results>
