@@ -3,6 +3,8 @@ package com.classplusapp.mobile.chat.pages.tutor;
 import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 
@@ -12,9 +14,13 @@ public class StudentGroupsPage {
 	
 	private By studentGroups = By.id("co.classplus.app.test:id/tvStudentGroups");
 
-	private By searchStudent = By.id("co.classplus.app.test:id/search_src_text");
+	private By searchElement = By.id("co.classplus.app.test:id/tv_search");
 	
+	private By searchSendKeys = By.id("co.classplus.app.test:id/search_src_text");
+
 	private By studentGrp = By.xpath("//android.widget.TextView[@text = 'OrangeGrp']");
+	
+	private By leaveStudentGrp = By.xpath("//android.widget.TextView[@text = 'leaveGrp']");
 	
 	private By cancelButton = By.id("co.classplus.app.test:id/tv_cancel");
 	
@@ -42,11 +48,15 @@ public class StudentGroupsPage {
 	
 	private By backIcon =  By.id("co.classplus.app.test:id/iv_back");
 	
-	private By backIconInGroup =By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
+	private By backIconInGroup = By.xpath("//android.widget.ImageButton[@content-desc = 'Navigate up']");
+	
+	private By closeBtn = By.id("co.classplus.app.test:id/search_close_btn");
 	
 	private AppiumDriver<MobileElement> driver = null;
 
 	private static final Logger logger = Logger.getLogger(StudentGroupsPage.class.getName());
+	
+	public String lblAssertChat,lblAssertStudentGroups,lblAssertInfo;
 	
 	public StudentGroupsPage(AppiumDriver<MobileElement> driver) {
 		
@@ -72,11 +82,26 @@ public class StudentGroupsPage {
 		logger.info("Ending of clickOnStudentGroups method");
 	}
 	
-	public void clickOnSearchForStudentGroup(){
+	public void clickOnSearchForStudentGroup(String GroupName){
 		logger.info("Starting of tutorStudentChat method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(searchStudent).sendKeys("OrangeGrp");
+		driver.findElement(searchElement).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(searchSendKeys).sendKeys(GroupName);
+		
+		logger.info("Ending of tutorStudentChat method");
+	}
+	
+	public void clickOnCloseBtn(){
+		logger.info("Starting of tutorStudentChat method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(searchSendKeys).clear();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(closeBtn).click();
 		
 		logger.info("Ending of tutorStudentChat method");
 	}
@@ -85,7 +110,28 @@ public class StudentGroupsPage {
 		logger.info("Starting of clickOnStudentGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		driver.findElement(studentGrp).click();
+		
+		logger.info("Ending of clickOnStudentGroup method");
+	}
+	
+	public void clickOnStudentGroupForLeaveGroup(){
+		logger.info("Starting of clickOnStudentGroup method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(leaveStudentGrp).click();
 		
 		logger.info("Ending of clickOnStudentGroup method");
 	}
@@ -174,4 +220,67 @@ public class StudentGroupsPage {
 
 		logger.info("Ending of clickAudioFile method");
 	}
+	
+	public String assertChatsButton() {
+		logger.info("Starting of assertChatsButton method");
+		
+		WebElement lblChats = null;
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(3000);
+			 lblChats =  driver.findElement(By.xpath("//android.widget.TextView[@text = 'Chats']"));
+
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+						e.printStackTrace();
+		}
+		lblAssertChat = lblChats.getText();
+	
+		System.out.println(lblAssertChat);
+		
+		logger.info("ending of assertChatsButton method");
+		return lblAssertChat;
+	}
+
+	public String 	assertStudentGroups() {
+		logger.info("Starting of assertChatsButton method");
+		
+		WebElement studentGroupsTitle = null;
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(3000);
+			 studentGroupsTitle =  driver.findElement(By.xpath("//android.widget.TextView[@text = 'Student Groups']"));
+
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+						e.printStackTrace();
+		}
+		lblAssertStudentGroups = studentGroupsTitle.getText();
+	
+		System.out.println(lblAssertStudentGroups);
+		
+		logger.info("ending of assertChatsButton method");
+		return lblAssertStudentGroups;
+	}
+
+	public String 	assertInfoLabel() {
+		logger.info("Starting of assertChatsButton method");
+		
+		WebElement InfoLabel = null;
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(3000);
+			 InfoLabel =  driver.findElement(By.xpath("//android.widget.TextView[@text = 'You won’t be able to interact with students in this group.']"));
+
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+						e.printStackTrace();
+		}
+		lblAssertInfo = InfoLabel.getText();
+	
+		System.out.println(lblAssertInfo);
+		
+		logger.info("ending of assertChatsButton method");
+		return lblAssertInfo;
+	}	
 }

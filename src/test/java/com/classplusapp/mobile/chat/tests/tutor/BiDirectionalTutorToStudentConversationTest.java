@@ -7,18 +7,26 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import com.classplusapp.mobile.chat.pages.login.StudentLoginPage;
-import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
-import com.classplusapp.mobile.chat.pages.student.StudentToTutorConversationPage;
-import com.classplusapp.mobile.chat.pages.tutor.TutorToStudentConversationPage;
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
+import com.classplusapp.mobile.chat.pages.student.StudentConversationPage;
+import com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.vo.MobileConfigurationVO;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 
+@Epic("Chats - One to One Conversation")
+@Feature("Start a Conversation")
 public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutomationTest {
 
-	private TutorToStudentConversationPage tutorToStudentConversationPage = null;
-	private StudentToTutorConversationPage studentToTutorConversationPage = null;
-	private TutorLoginPage tutorLoginPage = null;
-	private StudentLoginPage studentLoginPage = null;
+	private TutorConversationPage tutorConversationPage = null;
+	private StudentConversationPage studentConversationPage = null;
+	private LoginPage tutorLoginPage = null;
+	private LoginPage studentLoginPage = null;
 
 	public static final Logger logger = Logger.getLogger(BiDirectionalTutorToStudentConversationTest.class.getName());
 
@@ -33,676 +41,680 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		this.initMobileDriver(mobileConfigurationVO1);
 		this.initMobileDriver(mobileConfigurationVO2);
 
-		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid1));
-	    this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
-		this.tutorToStudentConversationPage = new TutorToStudentConversationPage(this.getMobileDriver(udid1));
-	    this.studentToTutorConversationPage = new StudentToTutorConversationPage(this.getMobileDriver(udid2));
+		this.tutorLoginPage = new LoginPage(this.getMobileDriver(udid1));
+	    this.studentLoginPage = new LoginPage(this.getMobileDriver(udid2));
+		this.tutorConversationPage = new TutorConversationPage(this.getMobileDriver(udid1));
+	    this.studentConversationPage = new StudentConversationPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 1, description = "Click On clickOnInformationIcon  at Tutor Page")
-	public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of  method clickOnInformationIcon");
+
+	@Test(priority = 1, description = "Change Environment in CLP-Staging")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Change Environment in CLP-Staging.")
+	@Story(" Change Environment in CLP-Staging.")
+	public void testChangeEnvironment() {
+		logger.info("Starting of testChangeEnvironment method ");
 
 		tutorLoginPage.clickOnInformationIcon();
-		
-		logger.info("Ending of clickOnInformationIcon method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 2, description = "Click On clickOnInformationIcon at StudentPage")
-	public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of  method clickOnInformationIcon");
+
+		// Assertion for 1-clp.staging Page Title
+		String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
+		Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 
 		studentLoginPage.clickOnInformationIcon();
-		
-		logger.info("Ending of clickOnInformationIcon method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 3, description = "Click On clickOnChangeEvironment at Tutor Page")
-	public void clickOnChangeEnvironmentTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
+
+		// Assertion for 1-clp.staging Page Title
+		String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
+		Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
 
 		tutorLoginPage.clickOnChangeEnvironment();
-		//this.noneOfTheAboveopupTutorEnd(deviceName1, udid1);
-		
-		logger.info("Ending of clickOnChangeEnvironment method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 4, description = "Click On clickOnChangeEvironment at Student Page")
-	public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
+
+		// Assertion for LoginOrSignUp Page Title
+		String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
+		Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
 
 		studentLoginPage.clickOnChangeEnvironment();
-		//this.noneOfTheAbovePopupStudentrEnd(deviceName2, udid2);
+
+		// Assertion for LoginOrSignUp Page Title
+		String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
+		Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
+
+		logger.info("Ending of testChangeEnvironment method");
+	}
+	
+	@Parameters({ "tutorNumber","studentNumber"})
+	@Test(priority = 2, description = "Set Mobile Number in Login or SignUp.")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Set Mobile Number in Login or SignUp.") 
+	@Story(" Set Mobile Number in Login or SignUp.")
+	public void testLoginWithValidNumber(String tutorNumber,String studentNumber) {
+		logger.info("Starting of testLoginWithValidNumber method");
+
+		tutorLoginPage.setMobileNumber(tutorNumber);
 		
-		logger.info("Ending of clickOnChangeEnvironment method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 5, description = "Set Mobile number at Tutor Page")
-	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of login method");
-
-		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
-
-		String actualTitle = "Verify your mobile number";
-		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
-
-		logger.info("Ending of login method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 6, description = "Set Mobile number at Student Page")
-	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of login method");
-
-		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student.mobile.number"));
-
-		String actualTitle = "Verify your mobile number";
-		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("verify.otp.page.title"));
-
-		logger.info("Ending of login method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 7, description = "Verify your Mobile Number at Tutor Page")
-	public void verifyOTPTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of verifyOTP method");
-
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
-
-		String actualTitle = "CLASSPLUS";
-		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
-
-		logger.info("Ending of verifyOTP method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 8, description = "Verify your Mobile Number at Student Page")
-	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of verifyOTP method");
-
-		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
-
-		String actualTitle = "CLASSPLUS";
-		Assert.assertEquals(actualTitle, expectedAssertionsProp.getProperty("dashboard.page.title"));
-
-		logger.info("Ending of verifyOTP method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 9, description = "close popup at Tutor Page")
-	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnClose method");
-
-		tutorLoginPage.clickOnClose();
-
-		logger.info("Ending of clickOnClose method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 10, description = "Click on Chats at Tutor Page ")
-	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnChats method");
-
-		tutorToStudentConversationPage.clickOnChatsIcon();
-
-		logger.info("Ending of clickOnChats method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 11, description = "Click On MoreOptionsIcon at Tutor Page")
-	public void clickOnMoreOptionsIcon(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnMoreOptionsIcon method");
-
-		tutorToStudentConversationPage.clickOnMoreOptionsIcon();
-
-		logger.info("Ending of clickOnMoreOptionsIcon method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 12, description = "Start Conversation at Tutor Page")
-	public void clickOnStartConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnStartConversation method");
-
-		tutorToStudentConversationPage.clickOnStartConversation();
-
-		logger.info("Ending of clickOnStartConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 13, description = "clickOnFiltersIcon at Tutor Page")
-	public void clickOnFiltersIcon(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnFiltersIcon method");
-
-		tutorToStudentConversationPage.clickOnFiltersIcon();
-
-		logger.info("Ending of clickOnFiltersIcon method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 14, description = "Search For a Student at Tutor Page")
-	public void clickOnSearchForStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSearchForStudent method");
-
-		tutorToStudentConversationPage.setSearchForStudent(testDataProp.getProperty("search.studentName"));
-
-		logger.info("Ending of clickOnSearchForStudent method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 15, description = "clickOnClearConversation")
-	public void clickOnClearConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnClearConversation method");
-
-		tutorToStudentConversationPage.clickOnClearConversation();
-
-		logger.info("Ending of clickOnClearConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 16, description = "clickOnReportConversation")
-	public void clickOnReportConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnReportConversation method");
-
-		tutorToStudentConversationPage.clickOnReportConversation();
-
-		logger.info("Ending of clickOnReportConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 17, description = "Send Text Message to Specific Student by Pro Tutor")
-	public void clickOnSendTextMessageToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSendTextMessage method");
-
-		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
-
-		logger.info("Ending of clickOnSendTextMessage method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 18, description = "Back Navigation to Chat Page ")
-	public void clickOnBackIconTutorPage(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnBackIcon method");
-
-		tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnBackIcon method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 19, description = "Click on Chats at Student Page")
-	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {	
-		logger.info("Starting of clickOnChats method");
-
-		studentToTutorConversationPage.clickOnChatsIcon();
-
-		logger.info("Ending of clickOnChats method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 20, description = "Click on Tutor Message Card")
-	public void clickOnSpecificTutorMessageCard(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 21, description = "Send Text Message to Tutor by Specific Student")
-	public void clickOnSendTextMessageToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSendTextMessage method");
-
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
-	
-		logger.info("Ending of clickOnSendTextMessage method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 22, description = "Back Navigation to Chat Page ")
-	public void clickOnBackIconStudentPage(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnBackIcon method");
-
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnBackIcon method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 23, description = "Tutor tries to MuteConversation for Specific Student")
-	public void clickOnMuteConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnMuteOrUnmuteConversation();
-		tutorToStudentConversationPage.clickOnBackIcon();
+		//Assertion for Verify Your Mobile Number Page Title
+		String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
+		Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 24, description = "Click on Student Message Card to send message while mute conversation")
-	public void clickOnSpecificTutorMessageCard1(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 25, description = "Tutor tries to UnmuteConversation for Specific Student")
-	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnMuteOrUnmuteConversation();
-		tutorToStudentConversationPage.clickOnBackIcon();
+		studentLoginPage.setMobileNumber(studentNumber);
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 26, description = "Click on Student Message Card to send message while Unmute conversation")
-	public void clickOnSpecificTutorMessageCard2(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
+		//Assertion for Verify Your Mobile Number Page Title
+		String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
+		Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
 
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+		logger.info("Ending of testLoginWithValidNumber method");
 	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 27, description = "Tutor tries to TurnOffReplies for Specific Student")
-	public void clickOnTurnOffReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOffReplies method");
+
+	@Parameters({"otp"})
+	@Test(priority = 3, description = "Verify OTP.")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Verify OTP.") 
+	@Story(" Verify OTP.")
+	public void testVerifyOTP(String otp){
+		logger.info("Starting of testOTPVerify method");
+
+		tutorLoginPage.verifyYourMobileNumberPage(otp);
+
+		//Assertion for CongratesInfo PopUp  Page Info
+		String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
+		Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
 		
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnTurnOffOnReplies();
-		tutorToStudentConversationPage.clickOnBackIcon();
+		tutorLoginPage.clickOnCloseButton();
 		
-		logger.info("Ending of clickOnTurnOffReplies method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 28, description = "Click on Student Message Card to chech whether replies are turned off ")
-	public void clickOnSpecificTutorMessageCard3(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 29, description = "Tutor tries to TurnOnReplies for Specific Student")
-	public void clickOnTurnOnReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOnReplies method");
-
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnTurnOffOnReplies();
-		//tutorToStudentConversationPage.clickOnBackIcon();
+		//Assertion for btnClose in PopUp Page Info
+		String btnClose1=tutorLoginPage.assertCloseButton();
+		Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
 		
-		logger.info("Ending of clickOnTurnOnReplies method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 30, description = "Click on Student Message Card to chech whether replies are turned on")
-	public void clickOnSpecificTutorMessageCard4(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}	
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 31, description = "Tutor tries to Attach Document File to Specific Student")
-	public void clickOnAttachDocumentFileToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachDocumentFile method");
-
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnClearConversation();
-		tutorToStudentConversationPage.clickOnAttachDocumentFile();
-	//	tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnAttachDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 32, description = "Click on Document to view its content sent by pro tutor")
-	public void clickOnDocumentFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
+		studentLoginPage.verifyYourMobileNumberPage(otp);
 		
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnDocumentFile();
-		studentToTutorConversationPage.clickOnClearConversation();
-	//	studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 33, description = "Student tries to Attach Document File to Specific Tutor")
-	public void clickOnAttachDocumentFileToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnAttachDocumentFile method");
-
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnClearConversation();
-		studentToTutorConversationPage.clickOnAttachDocumentFile();
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnAttachDocumentFile method");
+		//Assertion for btnClose in PopUp Page Info
+		String btnClose=tutorLoginPage.assertCloseButton();
+		Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+				
+		logger.info("Ending of testOTPVerify method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 34, description = "Click on Document to view its content sent by Student")
-	public void clickOnDocumentFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
+	@Test(priority = 4, description = "Verify Chats in Home Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Chats in Home Page.") 
+	@Story(" Verify Chats in Home Page.")
+	public void testBottomNavigationChats(){
+		logger.info("Starting of testChatsBottomNavigationIcon method");
 		
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnDocumentFile();
-		tutorToStudentConversationPage.clickOnClearConversation();
-	//	tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 35, description = "Tutor tries to Attach Image File to Specific Student")
-	public void clickOnAttachImageFileToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachImageFile method");
-
-	//	tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnClearConversation();
-		tutorToStudentConversationPage.clickOnAttachImageFile();
-	//	tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnAttachImageFile method");
-	}
- 
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 36, description = "Click on Image to view its pic sent by pro tutor")
-	public void clickOnImageFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnImageFile();
-		studentToTutorConversationPage.clickOnClearConversation();
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 37, description = "Student tries to Attach Image File to Specific Tutor")
-	public void clickOnAttachImageFileToTutor(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachImageFile method");
-
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnClearConversation();
-		studentToTutorConversationPage.clickOnAttachImageFile();
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnAttachImageFile method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 38, description = "Click on Image to view its pic sent by Studentt")
-	public void clickOnImageFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
+		tutorConversationPage.clickOnChatsIcon();
 		
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnImageFile();
-		tutorToStudentConversationPage.clickOnClearConversation();
-	//	tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 39, description = "Tutor tries to Attach Audio File to Specific Student")
-	public void clickOnAudioRecordButtonToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAudioRecordButton method");
-
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnClearConversation();
-		tutorToStudentConversationPage.clickOnAudioRecordButton();
-		//tutorToStudentConversationPage.clickOnBackIcon();
+		//Assertion for label Chats in Home Page
+		String lblChats=tutorConversationPage.assertChatsButton();
+		Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
 		
-		logger.info("Ending of clickOnAudioRecordButton method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 40, description = "Click on Audio to listen its content sent by pro tutor")
-	public void clickOnAudioFileStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDocumentFile method");
+		studentConversationPage.clickOnChatsIcon();
 		
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnAudioFile();
-		studentToTutorConversationPage.clickOnClearConversation();
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 41, description = "Student tries to Attach Audio File to Specific Tutor")
-	public void clickOnAudioRecordButtonToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnAudioRecordButton method");
-	
-		//studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnClearConversation();
-		studentToTutorConversationPage.clickOnAudioRecordButton();
-		//studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnAudioRecordButton method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 42, description = "Click on Audio to listen its content sent by Student")
-	public void clickOnAudioFileTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnAudioFile();
-		tutorToStudentConversationPage.clickOnClearConversation();
-	//	tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 43, description = "Tutor tries to Cancel Button in Attach Icon")
-	public void clickOnCancelButtonAtStudentPage(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnCancelButton method");
+		//Assertion for label Chats in Home Page
+		String lblChats1=studentConversationPage.assertChatsButton();
+		Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
 		
-		//tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnCancelButton();
-		tutorToStudentConversationPage.clickOnBackIcon();
+		logger.info("Ending of testChatsBottomNavigationIcon method");
+	}
+	
+	@Test(priority = 5, description = "Verify Start a Conversation in More Options")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Start a Conversation in More Options.") 
+	@Story(" Verify Start a Conversation.")
+	public void testStartConversationt() {
+		logger.info("Starting of testNewGroupChat method");
 		
-		logger.info("Ending of clickOnCancelButton method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 44, description = "Student tries to Cancel Button in Attach Icon")
-	public void clickOnCancelButtonToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnCancelButton method");
-
-	//	studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnCancelButton();
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnCancelButton method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 45, description = "Student tries to MuteConversation for Specific Tutor")
-	public void clickOnMuteConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnMuteOrUnmuteConversation();
-		studentToTutorConversationPage.clickOnBackIcon();
+		tutorConversationPage.clickOnMoreOptionsIcon();	
+		tutorConversationPage.clickOnStartConversation();
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 46, description = "Click on Student Message Card to send message while mute conversation by Tutor")
-	public void clickOnSpecificTutorMessageCard5(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
-		tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 47, description = "Student tries to UnmuteConversation for Specific Tutor")
-	public void clickOnUnmuteConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnMuteOrUnmuteConversation();
-		studentToTutorConversationPage.clickOnBackIcon();
+		//Assertion for label Chats in Home Page
+		//String lblStartConversation=tutorConversationPage.assertStartConversation();
+	//	Assert.assertEquals(lblStartConversation,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.startConversation"));	
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
+		logger.info("Ending of testNewGroupChat method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 48, description = "Click on Student Message Card to send message while Unmute conversation by Tutor")
-	public void clickOnSpecificTutorMessageCard6(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
-		tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 49, description = "Tutor tries to select Message To Copy")
-	public void selectMessageToCopy(String deviceName1, String udid1) {
-		logger.info("Starting of selectMessageToCopy method");
-
-		tutorToStudentConversationPage.clickOnSearchUserInChatPage(testDataProp.getProperty("search.studentName"));
-		tutorToStudentConversationPage.clickOnSpecificStudentMessageCard();
-		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
-		tutorToStudentConversationPage.selectMessageToCopy(testDataProp.getProperty("send.copiedText"));
-
-		logger.info("Ending of selectMessageToCopy method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 50, description = " Tutor tries to select Message To Delete")
-	public void selectMessageToDelete(String deviceName1, String udid1) {
-		logger.info("Starting of selectMessageToDelete method");
-
-		tutorToStudentConversationPage.selectMessageToDelete();
-		tutorToStudentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of selectMessageToDelete method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 51, description = "click On ReportConversation at Student End")
-	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnReportConversation method");
-
-		studentToTutorConversationPage.clickOnSpecificTutorMessageCard();
-		studentToTutorConversationPage.clickOnReportConversation();
-
-		logger.info("Ending of clickOnReportConversation method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 52, description = "click On Clea rConversation at Student End")
-	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnClearConversation method");
-
-		studentToTutorConversationPage.clickOnClearConversation();
-		studentToTutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnClearConversation method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 53, description = " Tutor tries to select Batch for student profile chat")
-	public void selectBatchNavigationProfileChat(String deviceName1, String udid1) {
-		logger.info("Starting of selectMessageToDelete method");
-
-		tutorToStudentConversationPage.clickOnBatchesIcon();
-		tutorToStudentConversationPage.clickOnSearchForBatch();
-		tutorToStudentConversationPage.clickOnSpecificBatch();
-		tutorToStudentConversationPage.clickOnStudentsTab();
-		tutorToStudentConversationPage.clickOnStudentProfile();
-		tutorToStudentConversationPage.clickOnChatIconInProfile();
-		tutorToStudentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.from.BaychProfileChat"));
+	@Test(priority = 6, description = "Verify Tutor can able to send message in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send message in Chat Page.") 
+	@Story(" Verify Send Message By Tutor.")
+	public void testSendMessageByTutor() {
+		logger.info("Starting of testNewGroupChat method");
 		
-		logger.info("Ending of selectMessageToDelete method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 54, description = " Student tries to select Batch from Assignment Tab  to access talk to tutor chat")
-	public void selectBatchNavigationTalkToTutorChat(String deviceName2, String udid2) {
-		logger.info("Starting of selectMessageToDelete method");
-
-		studentToTutorConversationPage.clickOnBatchesIcon();
-		studentToTutorConversationPage.clickOnSearchForBatch();
-		studentToTutorConversationPage.clickOnSpecificBatch();
-		studentToTutorConversationPage.clickOnAssignmentTab();
-		studentToTutorConversationPage.clickOnAssignment();
-		studentToTutorConversationPage.clickOnTalkToTutor();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.from.AssignmentTab"));
+		tutorConversationPage.clickOnFiltersIcon();
+		tutorConversationPage.setSearchForStudent(testDataProp.getProperty("search.studentName"));
+		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
 		
-		logger.info("Ending of selectMessageToDelete method");
+		logger.info("Ending of testNewGroupChat method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 55, description = "Tutor tries to Delete Student Conversation")
-	public void clickOnDeleteConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnDeleteConversation method");
-
-		tutorToStudentConversationPage.clickOnDeleteConversation();
-
-		logger.info("Ending of clickOnDeleteConversation method");
+	@Test(priority = 7, description = "Verify Tutor can able to Clear Conversation in  Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Clear Conversation in Chat Page.") 
+	@Story(" Verify Clear Conversation At Tutor End.")
+	public void testClearConversationTutorEnd() {
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 56, description = "Student tries to cofirm by clicking ok button to delete converszation")
-	public void clickOnDeleteConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnDeleteConversationStudentEnd method");
+	@Test(priority = 8, description = "Verify Tutor can able to Report Conversation in  Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Tutor can able to Report Conversation in  Chat Page.") 
+	@Story(" Verify Report Conversation At Tutor End.")
+	public void testReportConversationTutorEnd() {
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnReportConversation();
+		tutorConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
 
-		studentToTutorConversationPage.clickOnDeleteConversationStudentEnd();
+	@Test(priority = 9, description = "Verify Tutor can able to send message in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send message in Chat Page.") 
+	@Story(" Verify Send Message By Student.")
+	public void testSendMessageByStudent() {
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
+		studentConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 10, description = "Verify Tutor can able to Mute Conversation for a Student Conversation")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute Conversation for a Student Conversation.") 
+	@Story(" Verify Mute Conversation At Tutor End.")
+	public void testMuteConversationAtTutorEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnMuteOrUnmuteConversation();
+		tutorConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 11, description = "Validating the Mute Conversation by sending message from Student end")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the Mute Conversation by sending message from Student end.") 
+	@Story("Validate Mute Conversation At Tutor End.")
+	public void testValidateMuteConversationTutorEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
+		studentConversationPage.clickOnBackIcon();
+				
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 12, description = "Verify Tutor can able to UnMute Conversation for a Student Conversation")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to UnMute Conversation for a Student Conversation.") 
+	@Story(" Verify UnMute Conversation At Tutor End.")
+	public void testUnMuteConversationAtTutorEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnMuteOrUnmuteConversation();
+		tutorConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 13, description = "Validating the UnMute Conversation by sending message from Student end")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the UnMute Conversation by sending message in Student end.") 
+	@Story(" Validate UnMute Conversation At Tutor End.")
+	public void testValidateUnMuteConversationAtTutorEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
+		studentConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 14, description = "Verify Tutor can able to TurnOffReplies for a Student Conversation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to TurnOffReplies for a Student Conversation.") 
+	@Story(" Verify TurnOffReplies.")
+	public void testTurnOffReplies(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnTurnOffOnReplies();
+		
+		//Assertion for label Chats in Home Page
+		String lblTurnOffReplies=tutorConversationPage.assertTurnOffReplies();
+		Assert.assertEquals(lblTurnOffReplies,expectedAssertionsProp.getProperty("mnuVerticalIcon.turnOffReplies.info"));	
+				
+		tutorConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 15, description = "Validating the TurnOffReplies by sending message from Student end")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Validating the TurnOffReplies by sending message from Student end.") 
+	@Story(" Validate TurnOffReplies.")
+	public void testValidateTurnOffReplies(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 16, description = "Verify Tutor can able to TurnOnReplies for a Student Conversation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to TurnOnReplies for a Student Conversation.") 
+	@Story(" Verify TurnOnReplies.")
+	public void testTurnOnReplies(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnTurnOffOnReplies();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 17, description = "Validating the TurnOffReplies by sending message from Student end.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:  Validating the TurnOffReplies by sending message from Student end..") 
+	@Story("Validate TurnOnReplies.")
+	public void testValidateTurnOnReplies(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
+		studentConversationPage.clickOnClearConversation();
 
-		logger.info("Ending of clickOnDeleteConversation method");
+		logger.info("Ending of testNewGroupChat method");
+	}
+
+	@Test(priority = 18, description = "Verify Tutor can able to send Document in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to send Document in Chat Page.") 
+	@Story(" Verify Attach DocumentFile By Tutor.")
+	public void testAttachDocumentFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnAttachDocumentFile();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 19, description = "Verify Student can able to view Document in  Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify student can able to view Document in Chat Page.") 
+	@Story(" Verify Viewing the DocumentFile By Student.")
+	public void testViewDocumentFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnDocumentFile();
+		studentConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 20, description = "Verify Student can able to send Document in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Document in Chat Page.") 
+	@Story(" Verify Attach DocumentFile By Student.")
+	public void testAttachDocumentFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnAttachDocumentFile();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 21, description = "Verify Tutor can able to view Document in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to view Document in Chat Page.") 
+	@Story(" Verify Viewing the  DocumentFile By Tutor.")
+	public void testViewDocumentFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnDocumentFile();
+		tutorConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 22, description = "Verify Tutor can able to send Image in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to send Image in Chat Page.") 
+	@Story(" Verify Attach ImageFile By Tutor.")
+	public void testAttachImageFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+	
+		tutorConversationPage.clickOnAttachImageFile();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 23, description = "Verify student can able to view Image in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify student can able to view Image in Chat Page.") 
+	@Story(" Verify Viewing the ImageFile By Student.")
+	public void testViewImageFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnImageFile();
+		studentConversationPage.clickOnClearConversation();
+		
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 24, description = "Verify Student can able to send Image File in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Image File in Chat Page.") 
+	@Story(" Verify Attach ImageFile By Student.")
+	public void testAttachImageFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnAttachImageFile();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 25, description = "Verify Tutor can able to view Image in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to view Image in Chat Page.") 
+	@Story(" Verify Viewing the ImageFile By Tutor.")
+	public void testViewImageFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnImageFile();
+		tutorConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 26, description = "Verify Tutor can able to send Audio File in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to send Audio File in Chat Page") 
+	@Story(" Verify Attach AudioFile By Tutor.")
+	public void testAttachAudioFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+	
+		tutorConversationPage.clickOnAudioRecordButton();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 27, description = "Verify Student can able to view Audio File in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to view Audio File in Chat Page.") 
+	@Story(" Verify Viewing the AudioFile By Student.")
+	public void testViewAudioFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnAudioFile();
+		studentConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 28, description = "Verify Student can able to send Audio File in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Audio File in Chat Pagee.") 
+	@Story(" Verify Attach AudioFile By Student.")
+	public void testAttachAudioFileByStudent(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnAudioRecordButton();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+
+	@Test(priority = 29, description = "Verify Tutor can able to view Audio File in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to view Audio File in Chat Page.") 
+	@Story(" Verify Viewing the DocumentFile By Tutor.")
+	public void testViewAudioFileByTutor(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnAudioFile();
+		tutorConversationPage.clickOnClearConversation();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 30, description = "Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image.") 
+	@Story(" Verify Doodling An Image.")
+	public void testDoodlingAnImage(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnAttachImageFile();
+		tutorConversationPage.clickOnDoddulingButton();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 31, description = "Verify Tutor can able to Resend Doddled Image")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Resend Doddled Image.") 
+	@Story(" Verify ReSending DoodledImage.")
+	public void testDoodleForDoodledImage(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnDoddulingButton();
+		tutorConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 32, description = "Verify Tutor can able to Mute Conversation .")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute Conversation .") 
+	@Story(" Verify Mute Conversation At Student End.")
+	public void testMuteConversationAtStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnMuteOrUnmuteConversation();
+		studentConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 33, description = "Validating the Mute Conversation by sending message from Tutor end")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the Mute Conversation by sending message from Tutor end.") 
+	@Story("Validate Mute Conversation.")
+	public void testValidateMuteConversationAtStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
+		tutorConversationPage.clickOnBackIcon();
+				
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 34, description = "Verify Tutor can able to UnMute Conversation ")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to UnMute Conversation .") 
+	@Story(" Verify UnMute Conversation At Student End.")
+	public void testUnMuteConversationAtStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnMuteOrUnmuteConversation();
+		studentConversationPage.clickOnBackIcon();
+		
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 35, description = "Validating the UnMute Conversation by sending message from Tutor end ")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the UnMute Conversation by sending message from Tutor end.") 
+	@Story(" Validate UnMute Conversation At Student End.")
+	public void testValidateUnMuteConversationAtStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
+		tutorConversationPage.clickOnBackIcon();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 36, description = "Verify Tutor can able to Chat with the existing user")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to Chat with the existing user.") 
+	@Story(" Verify Search For Existing User.")
+	public void testSearchForExistingUser(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSearchUserInChatPage(testDataProp.getProperty("search.studentName"));
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 37, description = "Verify Tutor can able to copy a message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to copy a message in a chat body .") 
+	@Story(" Verify Copy Message.")
+	public void testCopyMessage(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
+		tutorConversationPage.selectMessageToCopy(testDataProp.getProperty("send.copiedText"));
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 38, description = "Verify Tutor can able to delete single message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to delete single message in a chat body.") 
+	@Story(" Verify Delete Single Message.")
+	public void testDeleteSingleMessage(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.selectMessageToDelete();
+		tutorConversationPage.clickOnBackIcon();
+		tutorConversationPage.clickonClearQuery();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 39, description = "Verify Student can able to Report Conversation")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to Report Conversation.") 
+	@Story(" Verify Report Conversation Student End .")
+	public void testReportConversationStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnReportConversation();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+
+	@Test(priority = 40, description = "Verify Student can able to Clear Conversation")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to Clear Conversation\"") 
+	@Story(" Verify Clear Conversation Student End.")
+	public void testClearConversationStudentEnd(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnClearConversation();
+		studentConversationPage.clickOnBackIcon();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 41, description = "Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation.") 
+	@Story(" Verify Tutor Batch Navigation StudentProfileChat.")
+	public void testTutorBatchNavigationStudentProfileChat(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnBatchesIcon();
+		tutorConversationPage.clickOnSearchForBatch();
+		tutorConversationPage.clickOnSpecificBatch();
+		tutorConversationPage.clickOnStudentsTab();
+		tutorConversationPage.clickOnStudentProfile();
+		tutorConversationPage.clickOnChatIconInProfile();
+		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.from.BaychProfileChat"));
+		tutorConversationPage.backToHome();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 42, description = "Verify Student can able to Navigate from Assignment to TalkToTutor ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Student can able to Navigate from Assignment to TalkToTutor.") 
+	@Story(" Verify Student Batch Navigation TalkToTutorChat.")
+	public void testStudentBatchNavigationTalkToTutorChat(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnBatchesIcon();
+		studentConversationPage.clickOnSearchForBatch();
+		studentConversationPage.clickOnSpecificBatch();
+		studentConversationPage.clickOnAssignmentTab();
+		studentConversationPage.clickOnAssignment();
+		studentConversationPage.clickOnTalkToTutor();
+		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.from.AssignmentTab"));
+		studentConversationPage.backToHome();
+	
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 43, description = "Verify Tutor can able to Delete Conversation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to Delete Conversation.") 
+	@Story(" Verify Delete Conversation.")
+	public void testDeleteConversation(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		tutorConversationPage.clickOnChatsIcon();
+		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		tutorConversationPage.clickOnDeleteConversation();
+
+		logger.info("Ending of testNewGroupChat method");
+	}
+	
+	@Test(priority = 44, description = "Verify Student can able to Delete conversation with Confirmation by clicking okay button ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Student can able to Delete conversation with Confirmation by clicking okay button ") 
+	@Story(" Verify Delete Confirmation.")
+	public void testDeleteConfirmation(){
+		logger.info("Starting of testNewGroupChat method");
+		
+		studentConversationPage.clickOnChatsIcon();
+		studentConversationPage.clickOnSpecificTutorMessageCard();
+		studentConversationPage.clickOnDeleteConversationStudentEnd();
+
+		logger.info("Ending of testNewGroupChat method");
 	}
 	
 	@AfterClass
-	@Parameters({ "deviceName", "udid" })
-	public void quitDriver(String deviceName, String udid) {
+	@Parameters({ "udid1","udid2"})
+	public void quitDriver(String udid1,String udid2) {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 		
 		try {
-			quitMobileDriver(udid);
+			quitMobileDriver(udid1);
+			quitMobileDriver(udid2);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

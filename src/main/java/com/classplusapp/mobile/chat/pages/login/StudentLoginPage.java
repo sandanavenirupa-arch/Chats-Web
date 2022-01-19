@@ -55,7 +55,7 @@ public class StudentLoginPage {
 
 	private VisualComparisionPage visualComparision = null;
 
-	private static final Logger logger = Logger.getLogger(TutorLoginPage.class.getName());
+	private static final Logger logger = Logger.getLogger(LoginPage.class.getName());
 
 	public StudentLoginPage(AppiumDriver<MobileElement> driver) {
 	

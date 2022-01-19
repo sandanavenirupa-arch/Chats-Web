@@ -1,0 +1,1295 @@
+<html>
+<head>
+<title>TestNG:  classplus chats automation</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>classplus chats automation</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>115/7/0</td>
+</tr><tr>
+<td>Started on:</td><td>Wed Jan 19 19:37:49 IST 2022</td>
+</tr>
+<tr><td>Total time:</td><td>1403 seconds (1403956 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED CONFIGURATIONS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.quitDriver()'><b>quitDriver</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest</td>
+<td><div><pre>org.testng.TestNGException: 
+Parameter &apos;deviceName&apos; is required by AfterClass on method quitDriver but has not been marked @Optional or defined
+in C:\Classplus\automation-classplus-chat-mobile\TestNG1.xml
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 22 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1233095243", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1233095243'><pre>org.testng.TestNGException: 
+Parameter &apos;deviceName&apos; is required by AfterClass on method quitDriver but has not been marked @Optional or defined
+in C:\Classplus\automation-classplus-chat-mobile\TestNG1.xml
+	at org.testng.internal.Parameters.createParams(Parameters.java:270)
+	at org.testng.internal.Parameters.createParametersForMethod(Parameters.java:358)
+	at org.testng.internal.Parameters.createParameters(Parameters.java:700)
+	at org.testng.internal.Parameters.createConfigurationParameters(Parameters.java:168)
+	at org.testng.internal.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:302)
+	at org.testng.internal.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:217)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:130)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>-1642602425</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testStudentBatchNavigationTalkToTutorChat()'><b>testStudentBatchNavigationTalkToTutorChat</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to Navigate from Assignment to TalkToTutor </td>
+<td><div><pre>org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: &apos;POST /element&apos; cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 297a6277-2728-40df-9019-677d62aa7195
+*** Element info: {Using=xpath, value=//android.widget.TextView[@text = &apos;Batches&apos;]}
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
+	at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnBatchesIcon(StudentConversationPage.java:169)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testStudentBatchNavigationTalkToTutorChat(BiDirectionalTutorToStudentConversationTest.java:670)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1686332995", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1686332995'><pre>org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: &apos;POST /element&apos; cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 297a6277-2728-40df-9019-677d62aa7195
+*** Element info: {Using=xpath, value=//android.widget.TextView[@text = &apos;Batches&apos;]}
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
+	at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnBatchesIcon(StudentConversationPage.java:169)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testStudentBatchNavigationTalkToTutorChat(BiDirectionalTutorToStudentConversationTest.java:670)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testMuteConversationAtTutorEnd()'><b>testMuteConversationAtTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to Mute Conversation for a NewGroupChat</td>
+<td><div><pre>org.openqa.selenium.StaleElementReferenceException: androidx.test.uiautomator.StaleObjectException
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: b6aef5b8-337d-40d2-bb0d-0570f135f121
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
+	at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
+	at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
+	at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
+	at com.classplusapp.mobile.chat.pages.tutor.NewGroupChatPage.clickOnNewGroupChatCreatedByTutor(NewGroupChatPage.java:355)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testMuteConversationAtTutorEnd(BiDirectionalNewGroupChatTest.java:332)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1210372215", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1210372215'><pre>org.openqa.selenium.StaleElementReferenceException: androidx.test.uiautomator.StaleObjectException
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: b6aef5b8-337d-40d2-bb0d-0570f135f121
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
+	at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
+	at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
+	at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
+	at com.classplusapp.mobile.chat.pages.tutor.NewGroupChatPage.clickOnNewGroupChatCreatedByTutor(NewGroupChatPage.java:355)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testMuteConversationAtTutorEnd(BiDirectionalNewGroupChatTest.java:332)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>0</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 8076767315, 9885672408</td>
+<td><div><pre>org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 0e31a6c6-bf37-4f1b-9086-99756f803faf
+*** Element info: {Using=id, value=co.classplus.app.test:id/text_view}
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
+	at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ById.findElement(By.java:188)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.login.LoginPage.setMobileNumber(LoginPage.java:111)
+	at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testLoginWithValidNumber(StudentGroupsTest.java:98)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1026957391", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1026957391'><pre>org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 0e31a6c6-bf37-4f1b-9086-99756f803faf
+*** Element info: {Using=id, value=co.classplus.app.test:id/text_view}
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
+	at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ById.findElement(By.java:188)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.login.LoginPage.setMobileNumber(LoginPage.java:111)
+	at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testLoginWithValidNumber(StudentGroupsTest.java:98)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>36</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteConfirmation()'><b>testDeleteConfirmation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to Delete conversation with Confirmation by clicking okay button </td>
+<td><div><pre>org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: &apos;POST /element&apos; cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 297a6277-2728-40df-9019-677d62aa7195
+*** Element info: {Using=xpath, value=//android.widget.FrameLayout[2]/android.widget.ImageView}
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
+	at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnChatsIcon(StudentConversationPage.java:137)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteConfirmation(BiDirectionalTutorToStudentConversationTest.java:703)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace715093362", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace715093362'><pre>org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: &apos;POST /element&apos; cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 297a6277-2728-40df-9019-677d62aa7195
+*** Element info: {Using=xpath, value=//android.widget.FrameLayout[2]/android.widget.ImageView}
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
+	at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnChatsIcon(StudentConversationPage.java:137)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteConfirmation(BiDirectionalTutorToStudentConversationTest.java:703)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>0</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTurnOffReplies()'><b>testTurnOffReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to TurnOffReplies for a Student Conversation</td>
+<td><div><pre>java.lang.NullPointerException: Cannot invoke &quot;org.openqa.selenium.WebElement.getText()&quot; because &quot;lblTurnOffReplies&quot; is null
+	at com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage.assertTurnOffReplies(TutorConversationPage.java:792)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTurnOffReplies(BiDirectionalTutorToStudentConversationTest.java:297)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 27 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace345584390", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace345584390'><pre>java.lang.NullPointerException: Cannot invoke &quot;org.openqa.selenium.WebElement.getText()&quot; because &quot;lblTurnOffReplies&quot; is null
+	at com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage.assertTurnOffReplies(TutorConversationPage.java:792)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTurnOffReplies(BiDirectionalTutorToStudentConversationTest.java:297)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>40</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSendMessageByStudent()'><b>testSendMessageByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Student can able to send messages in New Group Chat Page</td>
+<td><div><pre>org.openqa.selenium.StaleElementReferenceException: The element &apos;By.xpath: //android.widget.TextView[@text = &apos;sciencegrp&apos;]&apos; is not linked to the same object in DOM anymore
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 4c8c8588-cd16-46c6-8416-72c2f96c8793
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
+	at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
+	at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
+	at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
+	at com.classplusapp.mobile.chat.pages.student.StudentInTutorCreatedNewGroupChatPage.clickOnNewGroupChatCreatedByTutor(StudentInTutorCreatedNewGroupChatPage.java:134)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSendMessageByStudent(BiDirectionalNewGroupChatTest.java:233)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace215600758", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace215600758'><pre>org.openqa.selenium.StaleElementReferenceException: The element &apos;By.xpath: //android.widget.TextView[@text = &apos;sciencegrp&apos;]&apos; is not linked to the same object in DOM anymore
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: 4c8c8588-cd16-46c6-8416-72c2f96c8793
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
+	at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
+	at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
+	at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
+	at com.classplusapp.mobile.chat.pages.student.StudentInTutorCreatedNewGroupChatPage.clickOnNewGroupChatCreatedByTutor(StudentInTutorCreatedNewGroupChatPage.java:134)
+	at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSendMessageByStudent(BiDirectionalNewGroupChatTest.java:233)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td><div><pre>org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: f7718865-b722-4b34-8df8-b2a3cdd8fa5e
+*** Element info: {Using=id, value=co.classplus.app.test:id/et_enter_otp}
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
+	at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ById.findElement(By.java:188)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.login.LoginPage.verifyYourMobileNumberPage(LoginPage.java:120)
+	at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testVerifyOTP(StudentGroupsTest.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 32 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace716167056", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace716167056'><pre>org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
+For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
+Build info: version: &apos;3.141.59&apos;, revision: &apos;e82be7d358&apos;, time: &apos;2018-11-14T08:17:03&apos;
+System info: host: &apos;LAPTOP-5ERA1L6F&apos;, ip: &apos;192.168.43.171&apos;, os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;15.0.2&apos;
+Driver info: io.appium.java_client.AppiumDriver
+Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
+Session ID: f7718865-b722-4b34-8df8-b2a3cdd8fa5e
+*** Element info: {Using=id, value=co.classplus.app.test:id/et_enter_otp}
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
+	at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
+	at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
+	at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
+	at org.openqa.selenium.By$ById.findElement(By.java:188)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
+	at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
+	at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
+	at com.classplusapp.mobile.chat.pages.login.LoginPage.verifyYourMobileNumberPage(LoginPage.java:120)
+	at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testVerifyOTP(StudentGroupsTest.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.testng.TestRunner.privateRun(TestRunner.java:794)
+	at org.testng.TestRunner.run(TestRunner.java:596)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+	at org.testng.TestNG.runSuites(TestNG.java:1063)
+	at org.testng.TestNG.run(TestNG.java:1031)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+</pre></div></td>
+<td>30</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>12</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testValidatingMuteConversation()'><b>testValidatingMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Sending Messages in a Student created Group</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteConversation()'><b>testDeleteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Delete Conversation</td>
+<td></td>
+<td>8</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testStartBroadCast()'><b>testStartBroadCast</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Start a BroadCast in MoreOptions </td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testClearConversation()'><b>testClearConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to Clear Conversation in Student Created Group</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testNavigateUp()'><b>testNavigateUp</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to NavigateUp from Student Created Group</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testSelectRecepients()'><b>testSelectRecepients</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Select Rcepients in Start a BroadCast </td>
+<td></td>
+<td>20</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testUnMuteConversationAtTutorEnd()'><b>testUnMuteConversationAtTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to UnMute Conversation for a NewGroupChat</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testMakeAnnouncement()'><b>testMakeAnnouncement</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Make Announcement with attachments like Document,Image,VoiceMemo and Text</td>
+<td></td>
+<td>44</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testStudentGroups()'><b>testStudentGroups</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify StudentGroups as a link in Chats Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testCopyMessage()'><b>testCopyMessage</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to copy a message in a chat body</td>
+<td></td>
+<td>14</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>38</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateUnMuteConversationAtStudentEnd()'><b>testValidateUnMuteConversationAtStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the UnMute Conversation by sending message from Tutor end </td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testUnMuteConversation()'><b>testUnMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to UnMute a Student Created Group Conversation in StudentGroups Page</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testTurnOffReplies()'><b>testTurnOffReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to TurnOffReplies to NewGroupChat</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewAudioFileByStudent()'><b>testViewAudioFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to view Audio File in Chat Page</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testReportConversationStudentEnd()'><b>testReportConversationStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to Report Conversation</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachImageFileByTutor()'><b>testAttachImageFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to send Image in New Group Chat Page</td>
+<td></td>
+<td>17</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testIndividualTurnOffRepliesParticipant()'><b>testIndividualTurnOffRepliesParticipant</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to TurnOffReplies for a participant in group Information</td>
+<td></td>
+<td>2</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testGroupInformation()'><b>testGroupInformation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to View Group Information in Student Created Group</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteSingleMessage()'><b>testDeleteSingleMessage</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to delete single message in a chat body</td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateMuteConversationTutorEnd()'><b>testValidateMuteConversationTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the Mute Conversation by sending message from Student end</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachDocumentFileByStudent()'><b>testAttachDocumentFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to send Document in Chat Page</td>
+<td></td>
+<td>14</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testReportConversation()'><b>testReportConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Report Conversation in New Group Chat Page</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testMultiBatchAnnocument()'><b>testMultiBatchAnnocument</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Verify MultiBatchAnnocument in MoreOptions </td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testDeleteGroup()'><b>testDeleteGroup</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to Delete conversation in New Group Chat"</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testSearchStudentGroup()'><b>testSearchStudentGroup</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Search for Student Created Group in StudentGroups Page</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachAudioFileByStudent()'><b>testAttachAudioFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Student can able to send Audio File in New Group Chat Page</td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testMuteConversation()'><b>testMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to Mute a Student Created Group Conversation in StudentGroups Page</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewImageFileByTutor()'><b>testViewImageFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to view Image in Chat Page</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testMuteConversationAtTutorEnd()'><b>testMuteConversationAtTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Mute Conversation for a Student Conversation</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 9885672409</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testMuteConversationAtStudentEnd()'><b>testMuteConversationAtStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Mute Conversation .</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateMuteConversationAtStudentEnd()'><b>testValidateMuteConversationAtStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the Mute Conversation by sending message from Tutor end</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachAudioFileByTutor()'><b>testAttachAudioFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to send Document File in New Group Chat Page</td>
+<td></td>
+<td>13</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testClearConversation()'><b>testClearConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to Cleat conversation in NewGroupChat</td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testGroupInformation()'><b>testGroupInformation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to view Group Information</td>
+<td></td>
+<td>2</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>38</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateIndividualTurnOnRepliesParticipant()'><b>testValidateIndividualTurnOnRepliesParticipant</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating  Individual TurnOnReplies by sending messages in Group Chat</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateIndividualTurnOffRepliesParticipant()'><b>testValidateIndividualTurnOffRepliesParticipant</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating  Individual TurnOffReplies by sending messages in Group Chat</td>
+<td></td>
+<td>2</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>17</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testStartBroadCast()'><b>testStartBroadCast</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Start a BroadCast in MoreOptions </td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testReportConversationTutorEnd()'><b>testReportConversationTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Report Conversation in  Chat Page</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testMakeAnnouncement()'><b>testMakeAnnouncement</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Make Announcement with attachments like Document,Image,VoiceMemo and Text</td>
+<td></td>
+<td>43</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachImageFileByStudent()'><b>testAttachImageFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to send Image File in Chat Page</td>
+<td></td>
+<td>14</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testDeleteGroup()'><b>testDeleteGroup</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to Delete Student Created Group </td>
+<td></td>
+<td>17</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTurnOnReplies()'><b>testTurnOnReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to TurnOnReplies for a Student Conversation</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateMuteConversation()'><b>testValidateMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating the Mute Conversation by sending message in a group</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateTurnOnReplies()'><b>testValidateTurnOnReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the TurnOffReplies by sending message from Student end.</td>
+<td></td>
+<td>8</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 8076767315, 9885672408</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testSelectBatches()'><b>testSelectBatches</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Verify Select Batches in  Make Announcement </td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachDocumentFileByStudent()'><b>testAttachDocumentFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Student can able to send Document in New Group Chat Page</td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachAudioFileByTutor()'><b>testAttachAudioFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to send Audio File in Chat Page</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTutorBatchNavigationStudentProfileChat()'><b>testTutorBatchNavigationStudentProfileChat</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation</td>
+<td></td>
+<td>19</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateTurnOffReplies()'><b>testValidateTurnOffReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating the TurnOffReplies by sending message in a group</td>
+<td></td>
+<td>2</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachDocumentFileByTutor()'><b>testAttachDocumentFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to send Document in Chat Page</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachImageFileByStudent()'><b>testAttachImageFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Student can able to send Image File in New Group Chat Page</td>
+<td></td>
+<td>16</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest.testVerifyOTP()'><b>testVerifyOTP</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest<br>Test method: Verify OTP.<br>Parameters: 1234</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 9885672409</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateUnMuteConversationAtTutorEnd()'><b>testValidateUnMuteConversationAtTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the UnMute Conversation by sending message from Student end</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewAudioFileByTutor()'><b>testViewAudioFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to view Audio File in Chat Page</td>
+<td></td>
+<td>12</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testLeaveGroup()'><b>testLeaveGroup</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to LeaveGroup from Student Created Group</td>
+<td></td>
+<td>13</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testTurnOnReplies()'><b>testTurnOnReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to TurnOnReplies to NewGroupChat</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testSendStartBroadCast()'><b>testSendStartBroadCast</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Send a BroadCast with message/document/image/audio</td>
+<td></td>
+<td>22</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 8076767315, 9885672408</td>
+<td></td>
+<td>7</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewImageFileByStudent()'><b>testViewImageFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify student can able to view Image in Chat Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAttachDocumentFileByTutor()'><b>testAttachDocumentFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to send Document in New Group Chat Page</td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testStartConversationt()'><b>testStartConversationt</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Start a Conversation in More Options</td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testReportConversation()'><b>testReportConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Tutor can able to Report Conversation in Student Created Group</td>
+<td></td>
+<td>5</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testNewGroupChat()'><b>testNewGroupChat</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify New Group Chat in More Options</td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewDocumentFileByStudent()'><b>testViewDocumentFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to view Document in  Chat Page</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testValidatingUnMuteConversation()'><b>testValidatingUnMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest<br>Test method: Verify Sending Messages in a Student created Group</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testSendMessageByTutor()'><b>testSendMessageByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to send message in Chat Page</td>
+<td></td>
+<td>13</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDoodlingAnImage()'><b>testDoodlingAnImage</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image</td>
+<td></td>
+<td>27</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testDeleteConversationAtStudentEnd()'><b>testDeleteConversationAtStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Student can able to accept for deleting the conversation in New Group Chat</td>
+<td></td>
+<td>0</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachAudioFileByStudent()'><b>testAttachAudioFileByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to send Audio File in Chat Page</td>
+<td></td>
+<td>10</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSendMessageByTutor()'><b>testSendMessageByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to send messages in New Group Chat Page</td>
+<td></td>
+<td>4</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>39</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testAddParticipants()'><b>testAddParticipants</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify AddParticipants to a New Group Chat</td>
+<td></td>
+<td>8</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testSendMessageByStudent()'><b>testSendMessageByStudent</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to send message in Chat Page</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testAttachImageFileByTutor()'><b>testAttachImageFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to send Image in Chat Page</td>
+<td></td>
+<td>13</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testCreateNewGroupChat()'><b>testCreateNewGroupChat</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Creation of New Group Chat by Tutor</td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testEditGroupName()'><b>testEditGroupName</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to edit the group name</td>
+<td></td>
+<td>2</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testSelectRecepients()'><b>testSelectRecepients</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Select Rcepients in Start a BroadCast </td>
+<td></td>
+<td>20</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testUnMuteConversationAtStudentEnd()'><b>testUnMuteConversationAtStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to UnMute Conversation </td>
+<td></td>
+<td>8</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testIndividualTurnOnRepliesParticipant()'><b>testIndividualTurnOnRepliesParticipant</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to TurnOnReplies for a participant in group Information</td>
+<td></td>
+<td>1</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testUnMuteConversationAtTutorEnd()'><b>testUnMuteConversationAtTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to UnMute Conversation for a Student Conversation</td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testSendStartBroadCast()'><b>testSendStartBroadCast</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Send a BroadCast with message/document/image/audio</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testBottomNavigationChats()'><b>testBottomNavigationChats</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Verify Chats in Home Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateTurnOnReplies()'><b>testValidateTurnOnReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating the TurnOffReplies by sending message in a group.</td>
+<td></td>
+<td>4</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 8076767315</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testClearConversationStudentEnd()'><b>testClearConversationStudentEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Student can able to Clear Conversation</td>
+<td></td>
+<td>4</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testMultiBatchAnnocument()'><b>testMultiBatchAnnocument</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Verify MultiBatchAnnocument in MoreOptions </td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testSearchForExistingUser()'><b>testSearchForExistingUser</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Chat with the existing user</td>
+<td></td>
+<td>9</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testLoginWithValidNumber()'><b>testLoginWithValidNumber</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Set Mobile Number in Login or SignUp.<br>Parameters: 8076767315</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testValidateUnMuteConversation()'><b>testValidateUnMuteConversation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Validating the UnMute Conversation by sending message in a group</td>
+<td></td>
+<td>4</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDoodleForDoodledImage()'><b>testDoodleForDoodledImage</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Resend Doddled Image</td>
+<td></td>
+<td>16</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest.testSelectBatches()'><b>testSelectBatches</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest<br>Test method: Verify Select Batches in  Make Announcement </td>
+<td></td>
+<td>11</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest.testChangeEnvironment()'><b>testChangeEnvironment</b><br>Test class: com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest<br>Test method: Change Environment in CLP-Staging</td>
+<td></td>
+<td>23</td>
+<td>com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSearchParticipantInGroupInformation()'><b>testSearchParticipantInGroupInformation</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest<br>Test method: Verify Tutor can able to search a participant in group Information</td>
+<td></td>
+<td>0</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testViewDocumentFileByTutor()'><b>testViewDocumentFileByTutor</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to view Document in Chat Page</td>
+<td></td>
+<td>14</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testValidateTurnOffReplies()'><b>testValidateTurnOffReplies</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Validating the TurnOffReplies by sending message from Student end</td>
+<td></td>
+<td>6</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+<tr>
+<td title='com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testClearConversationTutorEnd()'><b>testClearConversationTutorEnd</b><br>Test class: com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest<br>Test method: Verify Tutor can able to Clear Conversation in  Chat Page</td>
+<td></td>
+<td>3</td>
+<td>com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079</td></tr>
+</table><p>
+</body>
+</html>

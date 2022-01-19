@@ -7,7 +7,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import com.classplusapp.mobile.chat.pages.login.ParentLoginPage;
-import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.parent.ParentToTutorConversationPage;
 import com.classplusapp.mobile.chat.pages.tutor.TutorToParentConversationPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
@@ -17,7 +17,7 @@ public class BiDirectionalTutorToParentConversationTest extends BaseMobileAutoma
 
 	private TutorToParentConversationPage tutorToParentConversationPage = null;
 	private ParentToTutorConversationPage parentToTutorConversationPage = null;
-	private TutorLoginPage tutorLoginPage = null;
+	private LoginPage tutorLoginPage = null;
 	private ParentLoginPage parentLoginPage  = null;
 
 	public static final Logger logger = Logger.getLogger(BiDirectionalTutorToParentConversationTest.class.getName());
@@ -33,7 +33,7 @@ public class BiDirectionalTutorToParentConversationTest extends BaseMobileAutoma
 		this.initMobileDriver(mobileConfigurationVO1);
 		this.initMobileDriver(mobileConfigurationVO2);
 
-		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid1));
+		this.tutorLoginPage = new LoginPage(this.getMobileDriver(udid1));
 		this.parentLoginPage = new ParentLoginPage(this.getMobileDriver(udid2));
 		this.tutorToParentConversationPage = new TutorToParentConversationPage(this.getMobileDriver(udid1));
 		this.parentToTutorConversationPage = new ParentToTutorConversationPage(this.getMobileDriver(udid2));
@@ -138,7 +138,7 @@ public class BiDirectionalTutorToParentConversationTest extends BaseMobileAutoma
 	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClose method");
 
-		tutorLoginPage.clickOnClose();
+		tutorLoginPage.clickOnCloseButton();
 
 		logger.info("Ending of clickOnClose method");
 	}

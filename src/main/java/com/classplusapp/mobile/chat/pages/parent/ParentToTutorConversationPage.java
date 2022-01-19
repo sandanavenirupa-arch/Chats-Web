@@ -7,7 +7,7 @@ import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import com.classplusapp.mobile.chat.pages.student.StudentToTutorConversationPage;
+import com.classplusapp.mobile.chat.pages.student.StudentConversationPage;
 
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
@@ -19,8 +19,6 @@ public class ParentToTutorConversationPage {
 
 	private By chatsIcon = By.xpath("//android.widget.FrameLayout[4]/android.widget.ImageView");
 
-	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
-
 	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'Gunjan Gupta']");
 	
 	private By downloadDocFile = By.xpath("	//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.widget.ImageView");
@@ -28,8 +26,6 @@ public class ParentToTutorConversationPage {
 	private By downloadImgFile = By.xpath("	//android.widget.RelativeLayout[2]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
 	
 	private By downloadAudioFile = By.xpath("	//android.widget.RelativeLayout[3]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.LinearLayout[1]/android.widget.RelativeLayout/android.widget.ImageView");
-
-	private By viewDocFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
 
 	private By viewImgFile = By.xpath("//android.widget.RelativeLayout[2]//android.widget.ImageView");
 	
@@ -49,6 +45,10 @@ public class ParentToTutorConversationPage {
 
 	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
 
+	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+		
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
 
 	private By sendButton = By.id("co.classplus.app.test:id/layoutSendChatMessage");
@@ -59,7 +59,7 @@ public class ParentToTutorConversationPage {
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'sample.pdf']");
 
 	private By doneButton = By.id("co.classplus.app.test:id/action_done");
 	
@@ -155,40 +155,44 @@ public class ParentToTutorConversationPage {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(selectDocument).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
-
+		  
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-	
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectTextFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(doneButton).click();
-
+		
 		try {
-			Thread.sleep(5000);
+			Thread.sleep(3000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(showRootsIcon).click();
+		
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
+		driver.findElement(Downloads).click();
+		
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(selectTextFile).click();
+		
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
@@ -196,52 +200,47 @@ public class ParentToTutorConversationPage {
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 		driver.findElement(selectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-
 		driver.findElement(doneButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(fabSendButton).click();	
-
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
-		logger.info("Ending of clickOnAttachImageFile method");
+		logger.info("Ending of clickOnAttachImageFile method");		
 	}
 
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(audioRecordButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		WebElement holdElement= driver.findElement(recordButton);

@@ -24,9 +24,13 @@ public class TutorToParentConversationPage {
 	
 	private By searchParent = By.xpath("//android.widget.EditText[@text = 'Search by name or number']");
 
+	private By searchElement = By.xpath("//android.widget.EditText");
+	
 	private By specificUserProfile = By.xpath("//android.widget.TextView[@text = 'ShivamParent']");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
+	
+	private By whileUsingThisApp = By.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button");
 	
 	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
 
@@ -46,9 +50,13 @@ public class TutorToParentConversationPage {
 	
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 	
+	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+	
 	private By textFile = By.xpath("//android.widget.TextView[@text = 'TXT']");
 	
-	private By selectTextFile = By.xpath("//androidx.viewpager.widget.ViewPager/android.widget.RelativeLayout");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'soc2_csa_ccm_report (1).pdf']");
 	
 	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 	
@@ -167,12 +175,6 @@ public class TutorToParentConversationPage {
 	public void clickOnSearchForStudent(String parentName){
 		logger.info("Starting of clickOnSearchForStudent method");
 
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(searchParent).sendKeys(parentName);
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		try {
 			Thread.sleep(3000);
 		} catch (InterruptedException e) {
@@ -180,22 +182,22 @@ public class TutorToParentConversationPage {
 			e.printStackTrace();
 		}
 
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(searchElement).sendKeys(parentName);
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(specificUserProfile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(whileUsingThisApp).click();
 
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(specificUserProfile).click();
 
 		logger.info("Ending of clickOnSearchForStudent method");
@@ -220,27 +222,28 @@ public class TutorToParentConversationPage {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectDocument).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-	//	driver.findElement(textFile).click();
+		driver.findElement(showRootsIcon).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		driver.findElement(Downloads).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectTextFile).click();
 
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(doneButton).click();
-
 		try {
-			Thread.sleep(10000);
+			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -253,27 +256,27 @@ public class TutorToParentConversationPage {
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 		driver.findElement(selectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-
 		driver.findElement(doneButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(fabSendButton).click();
 		
 		try {
@@ -299,21 +302,17 @@ public class TutorToParentConversationPage {
 
 		logger.info("Ending of clickOnCancelButton method");
 	}
-
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(audioRecordButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
+		driver.findElement(whileUsingThisApp).click();
 
 		WebElement holdElement= driver.findElement(recordButton);
 		AndroidTouchAction t = new AndroidTouchAction(driver);   

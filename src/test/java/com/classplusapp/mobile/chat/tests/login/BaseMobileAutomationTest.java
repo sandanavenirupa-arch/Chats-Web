@@ -10,6 +10,8 @@ import java.util.Properties;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.testng.annotations.BeforeSuite;
+
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
@@ -21,7 +23,8 @@ public class BaseMobileAutomationTest {
 
 	protected static Properties testDataProp = null;
 	protected static Properties expectedAssertionsProp = null;
-
+	private LoginPage tutorLoginPage = null;
+	
 	AppiumDriver<MobileElement> driver = null;
 
 	public enum SCREEN_ID {
@@ -104,6 +107,21 @@ public class BaseMobileAutomationTest {
 		// Otherwise create new driver
 		logger.info("Ending of method getMobileDriver");
 		return driver;
+	}
+	
+	public void appLogin(String strMobileNumber, String strOTPy,String driverKey) {
+		logger.info("Starting of appLogin method");
+		
+		try {
+			this.getMobileDriver(driverKey);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		tutorLoginPage.loginToClassplusUsingMobileNumber(strMobileNumber, strOTPy);
+
+		logger.info("Ending of appLogin method");
 	}
 
 	protected synchronized void quitMobileDriver(String driverKey) {

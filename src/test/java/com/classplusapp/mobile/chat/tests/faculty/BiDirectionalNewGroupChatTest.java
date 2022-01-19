@@ -7,16 +7,16 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
+import com.classplusapp.mobile.chat.pages.faculty.FacultyNewGroupChatPage;
 import com.classplusapp.mobile.chat.pages.login.FacultyLoginPage;
 import com.classplusapp.mobile.chat.pages.login.StudentLoginPage;
-import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.student.StudentInNewGroupChatPage;
 import com.classplusapp.mobile.chat.pages.student.StudentInTutorCreatedNewGroupChatPage;
 import com.classplusapp.mobile.chat.pages.student.StudentNewGroupChatPage;
 import com.classplusapp.mobile.chat.pages.tutor.NewGroupChatPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.vo.MobileConfigurationVO;
-import com.cllassplusapp.mobile.chat.pages.faculty.FacultyNewGroupChatPage;
 
 public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 
@@ -254,7 +254,7 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 	public void clickOnSendTextMessageInGroup(String deviceName2, String udid2) {
 		logger.info("Starting of clickOnSendTextMessage method");
 
-		facultyInNewGroupChatPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.In.Group.by.facultyt"));
+		facultyInNewGroupChatPage.clickOnSendTextMessage(testDataProp.getProperty("ssend.Text.Message.In.Group.by.faculty1"));
 		facultyInNewGroupChatPage.clickOnBackIcon();
 		
 		logger.info("Ending of clickOnSendTextMessage method");

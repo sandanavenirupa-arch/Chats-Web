@@ -1,1 +1,0 @@
-{"uuid":"ff6f737d-2596-4975-9da1-e8e35619c961","name":"automation-classplus-chats","children":["ccb8c590-0f86-421c-a187-f2f990ded458"],"befores":[{"name":"initApplication","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1640321356181,"stop":1640321356192}],"afters":[],"links":[],"start":1640321356154,"stop":1640321360141}

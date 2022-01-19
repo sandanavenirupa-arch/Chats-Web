@@ -16,31 +16,29 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 	private StudentLoginPage studentLoginPage = null;
 	
 	@BeforeClass
-	@Parameters({ "deviceName", "udid", "platformName", "platformVersion" })
-	public void initClass(String deviceName, String udid, String platformName, String platformVersion)throws Exception {
+	@Parameters({ "deviceName2", "udid2", "platformName2", "platformVersion2" })
+	public void initClass(String deviceName2, String udid2, String platformName2, String platformVersion2)throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
-		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName, udid, platformName,	platformVersion);
+		MobileConfigurationVO mobileConfigurationVO = new MobileConfigurationVO(deviceName2, udid2, platformName2,	platformVersion2);
 		this.initMobileDriver(mobileConfigurationVO);
 		
-		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid));
+		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 	
-	@Parameters({ "deviceName", "udid" })
 	@Test(priority = 1, description = "Click On clickOnInformationIcon Number")
-	public void clickOnInformationIcon(String deviceName, String udid) {
+	public void clickOnInformationIcon() {
 		logger.info("Starting of  method clickOnInformationIcon");
 
 		studentLoginPage.clickOnInformationIcon();
 
 		logger.info("Ending of clickOnInformationIcon method");
 	}
-	
-	@Parameters({ "deviceName", "udid" })
+
 	@Test(priority = 2, description = "Click On clickOnChangeEvironment Number")
-	public void clickOnChangeEvironment(String deviceName, String udid) {
+	public void clickOnChangeEvironment() {
 		logger.info("Starting of  method clickOnChangeEvironment");
 
 		studentLoginPage.clickOnChangeEnvironment();
@@ -48,9 +46,8 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of clickOnChangeEvironment method");
 	}
 	
-	@Parameters({ "deviceName", "udid" })
 	@Test(priority = 3, description = "Set Mobile number")
-	public void loginWithMobileNumber(String deviceName, String udid) {
+	public void loginWithMobileNumber() {
 		logger.info("Starting of login method");
 
 		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student.mobile.number"));
@@ -61,9 +58,9 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of login method");
 	}
 
-	@Parameters({ "deviceName", "udid" })
+
 	@Test(priority = 4, description = "Verify your Mobile Number Page")
-	public void verifyOTP(String deviceName, String udid) {
+	public void verifyOTP() {
 		logger.info("Starting of verifyOTP method");
 
 		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
@@ -74,7 +71,7 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 		logger.info("Ending of verifyOTP method");
 	}
 
-	@Parameters({ "deviceName", "udid" })
+/*	@Parameters({ "deviceName", "udid" })
 	@Test(priority = 5, description = "Menu Bar")
 	public void clickOnMenuBar(String deviceName, String udid) {
 		logger.info("Starting of clickOnMenuBar method");
@@ -119,12 +116,11 @@ public class StudentLoginTest extends BaseMobileAutomationTest {
 
 		logger.info("Ending of signOut method");
 	}
-	
+	*/
 	@AfterClass
-	@Parameters({ "deviceName", "udid" })
-	public void quitDriver(String deviceName, String udid) {
+	public void quitDriver(String udid1) {
 		try {
-			quitMobileDriver(udid);
+			quitMobileDriver(udid1);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

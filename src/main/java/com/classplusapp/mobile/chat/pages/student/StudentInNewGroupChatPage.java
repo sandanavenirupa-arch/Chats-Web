@@ -23,12 +23,6 @@ public class StudentInNewGroupChatPage {
 	
 	private By newGroupChat =  By.xpath("//android.widget.TextView[@text = 'New group chat']");
 	
-	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
-
-	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
-
-	private By applyButton = By.xpath("//android.widget.Button[@text = 'APPLY']");
-	
 	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
 	
 	private By addParticipantCheckBox =  By.xpath("//android.widget.TextView[@text = 'Rajitha']");
@@ -53,11 +47,15 @@ public class StudentInNewGroupChatPage {
 	
 	private By fabSendButton = By.id("co.classplus.app.test:id/fabDoneDoodle");
 
+	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+
 	private By attachFile = By.id("co.classplus.app.test:id/layoutAttachment");
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'a7ed97cc-e8cf-4ea5-af5d-743c3919be39']");
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'sample.pdf']");
 
 	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 
@@ -73,10 +71,7 @@ public class StudentInNewGroupChatPage {
 
 	private By recordButton = By.xpath("//android.widget.Button[@text = 'TAP AND HOLD TO RECORD']");
 	
-
 	private By threeDotsIcon = By.id("co.classplus.app.test:id/imageViewInfo");
-	
-	private By threeDotsIconInGroup = By.id("co.classplus.app.test:id/ivOptions");
 
 	private By turnOffOrOnReplies =  By.id("co.classplus.app.test:id/tv_option_1");
 	
@@ -238,32 +233,22 @@ public class StudentInNewGroupChatPage {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(selectDocument).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectTextFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(doneButton).click();
 
 		try {
 			Thread.sleep(5000);

@@ -6,25 +6,18 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
+import com.classplusapp.mobile.chat.pages.faculty.FacultyToTutorConversationPage;
 import com.classplusapp.mobile.chat.pages.login.FacultyLoginPage;
-import com.classplusapp.mobile.chat.pages.login.StudentLoginPage;
-import com.classplusapp.mobile.chat.pages.login.TutorLoginPage;
-import com.classplusapp.mobile.chat.pages.login.VisualComparisionPage;
-import com.classplusapp.mobile.chat.pages.student.StudentToTutorConversationPage;
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.tutor.TutorToFacultyConversationPage;
-import com.classplusapp.mobile.chat.pages.tutor.TutorToStudentConversationPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
-import com.classplusapp.mobile.chat.tests.login.StudentLoginTest;
-import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest.SCREEN_ID;
 import com.classplusapp.vo.MobileConfigurationVO;
-import com.cllassplusapp.mobile.chat.pages.faculty.FacultyToTutorConversationPage;
 
 public class BiDirectionalTutorToFacultyConversationTest extends BaseMobileAutomationTest {
 
 	public static final Logger logger = Logger.getLogger(BiDirectionalTutorToStudentConversationTest.class.getName());
 
-	private TutorLoginPage tutorLoginPage = null;
+	private LoginPage tutorLoginPage = null;
 	private FacultyLoginPage facultyLoginPage = null;
 	private TutorToFacultyConversationPage tutorToFacultyConversationPage = null;
 	private FacultyToTutorConversationPage facultyToTutorConversationPage = null;
@@ -40,7 +33,7 @@ public class BiDirectionalTutorToFacultyConversationTest extends BaseMobileAutom
 		this.initMobileDriver(mobileConfigurationVO1);
 		this.initMobileDriver(mobileConfigurationVO2);
 
-		this.tutorLoginPage = new TutorLoginPage(this.getMobileDriver(udid1));
+		this.tutorLoginPage = new LoginPage(this.getMobileDriver(udid1));
 		this.facultyLoginPage = new FacultyLoginPage(this.getMobileDriver(udid2));
 		this.tutorToFacultyConversationPage = new TutorToFacultyConversationPage(this.getMobileDriver(udid1));
 		this.facultyToTutorConversationPage = new FacultyToTutorConversationPage(this.getMobileDriver(udid2));
@@ -145,7 +138,7 @@ public class BiDirectionalTutorToFacultyConversationTest extends BaseMobileAutom
 	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnClose method");
 
-		tutorLoginPage.clickOnClose();
+		tutorLoginPage.clickOnCloseButton();
 
 		logger.info("Ending of clickOnClose method");
 	}

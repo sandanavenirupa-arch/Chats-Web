@@ -6,7 +6,7 @@ import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import com.classplusapp.mobile.chat.pages.tutor.TutorToStudentConversationPage;
+import com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage;
 
 import io.appium.java_client.AppiumDriver;
 import java.time.Duration;
@@ -30,7 +30,11 @@ public class StudentInBatchChatGroupPage{
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
 
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'javanotes5']");
+	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+		
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'sample (1).pdf']");
 
 	private By doneButton = By.id("co.classplus.app.test:id/action_done");
 	
@@ -96,7 +100,12 @@ public class StudentInBatchChatGroupPage{
 		logger.info("Starting of clickOnSpecificBatchChatGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		driver.findElement(specificBatchChatGroup).click();
 
 		logger.info("Ending of clickOnSpecificBatchChatGroup method");
@@ -120,40 +129,40 @@ public class StudentInBatchChatGroupPage{
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(selectDocument).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectTextFile).click();
-
+		driver.findElement(showRootsIcon).click();
+		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(doneButton).click();
-
 		try {
-			Thread.sleep(5000);
+			Thread.sleep(2000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		driver.findElement(Downloads).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(selectTextFile).click();
+		try {
+			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
@@ -161,52 +170,47 @@ public class StudentInBatchChatGroupPage{
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 		driver.findElement(selectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-
 		driver.findElement(doneButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(fabSendButton).click();	
-
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
-		logger.info("Ending of clickOnAttachImageFile method");
+		logger.info("Ending of clickOnAttachImageFile method");		
 	}
 
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(audioRecordButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(staggingClassplusAllowButton1).click();
 
 		WebElement holdElement= driver.findElement(recordButton);

@@ -3,26 +3,22 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest">
+      <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest">
         <methods>
-          <include name="clickOnInformationIcon"/>
-          <include name="clickOnSendTextMsg"/>
-          <include name="clickOnChats"/>
-          <include name="clickOnClose"/>
-          <include name="clickOnChangeEnvironment"/>
-          <include name="clickOnMultiBatchAnnocument"/>
-          <include name="clickOnAttachImageFile"/>
+          <include name="testMultiBatchAnnocument"/>
+          <include name="quitDriver"/>
+          <include name="testOnAddBatches"/>
+          <include name="testOTPVerify"/>
           <include name="initApplication"/>
           <include name="initClass"/>
-          <include name="verifyOTP"/>
-          <include name="clickOnMoreOptionsIcon"/>
-          <include name="clickOnAudioRecordButton"/>
-          <include name="loginWithMobileNumber"/>
-          <include name="clickOnAttachDocumentFile"/>
-          <include name="clickOnSelectAddBatches"/>
-          <include name="clickOnSelectBatches"/>
+          <include name="testChangeEnvironment"/>
+          <include name="testBottomNavigationChats"/>
+          <include name="testLoginWithValidNumber"/>
+          <include name="testOnSelectBatche"/>
+          <include name="testSendAnnouncement"/>
+          <include name="testMakeAnnouncement"/>
         </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementInTutorEndTest -->
+      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

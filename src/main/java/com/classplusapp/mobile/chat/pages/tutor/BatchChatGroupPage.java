@@ -23,6 +23,8 @@ public class BatchChatGroupPage {
 	private By searchParticipants = By.id("co.classplus.app.test:id/et_search");
 
 	private By specificGroup = By.id("co.classplus.app.test:id/search_src_text");
+	
+	private By closeBtn = By.id("co.classplus.app.test:id/search_close_btn");
 
 	private By specificBatchChatGroup = By.xpath("//android.widget.TextView[@text = 'Rupa Batch']");
 
@@ -33,8 +35,12 @@ public class BatchChatGroupPage {
 	private By attachFile = By.id("co.classplus.app.test:id/layoutAttachment");
 
 	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
-
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'a7ed97cc-e8cf-4ea5-af5d-743c3919be39']");
+	
+	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+	
+	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'soc2_csa_ccm_report (1).pdf']");
 
 	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
 
@@ -51,6 +57,8 @@ public class BatchChatGroupPage {
 	private By fabSendButton = By.id("co.classplus.app.test:id/fabDoneDoodle");
 	
 	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
+	
+	private By whileUsingThisApp = By.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button");
 	
 	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
 
@@ -80,7 +88,7 @@ public class BatchChatGroupPage {
 
 	private AppiumDriver<MobileElement> driver = null;
 
-	private static final Logger logger = Logger.getLogger(TutorToStudentConversationPage.class.getName());
+	private static final Logger logger = Logger.getLogger(TutorConversationPage.class.getName());
 
 	public BatchChatGroupPage(AppiumDriver<MobileElement> driver) {
 
@@ -108,8 +116,20 @@ public class BatchChatGroupPage {
 		driver.findElement(specificGroup).sendKeys("Rupa Batch");
 		
 		driver.findElement(specificBatchChatGroup).click();
-
+		
 		logger.info("Ending of clickOnSearchByName method");
+	}
+	
+	public void clickOnCloseBtn(){
+		logger.info("Starting of tutorStudentChat method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(specificGroup).clear();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(closeBtn).click();
+		
+		logger.info("Ending of tutorStudentChat method");
 	}
 	
 	public void clickOnSpecificBatchChatGroup() {
@@ -140,40 +160,47 @@ public class BatchChatGroupPage {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(attachFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		
-		driver.findElement(selectDocument).click();
-
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		driver.findElement(selectDocument).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(whileUsingThisApp).click();
 
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(staggingClassplusAllowButton1).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
-	
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(selectTextFile).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(doneButton).click();
 
 		try {
-			Thread.sleep(5000);
+			Thread.sleep(2000);
+		} catch (InterruptedException e2) {
+			// TODO Auto-generated catch block
+			e2.printStackTrace();
+		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(showRootsIcon).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		driver.findElement(Downloads).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(selectTextFile).click();
+		try {
+			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
+	
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
@@ -181,29 +208,29 @@ public class BatchChatGroupPage {
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(attachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(selectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 		driver.findElement(selectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-
 		driver.findElement(doneButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(fabSendButton).click();	
-
+		driver.findElement(fabSendButton).click();
+		
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
@@ -218,16 +245,13 @@ public class BatchChatGroupPage {
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(audioRecordButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(enablePermissionsAcceptButton).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
-		driver.findElement(staggingClassplusAllowButton1).click();
+		driver.findElement(whileUsingThisApp).click();
 
 		WebElement holdElement= driver.findElement(recordButton);
 		AndroidTouchAction t = new AndroidTouchAction(driver);   
@@ -240,6 +264,7 @@ public class BatchChatGroupPage {
 		  
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
+	
 	
 	public void clickOnClearConversation(){
 		 logger.info("Starting of clickOnClearConversation method");
@@ -284,8 +309,6 @@ public class BatchChatGroupPage {
 
 		driver.findElement(backIcon).click();
 		
-		driver.hideKeyboard();
-
 		logger.info("Ending of clickAudioFile method");
 	}
 	
