@@ -39,42 +39,57 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			logger.info("Ending of initStartBroadCastClass method in ChatsLoginTest");
 		}
 		
-		@Test(priority = 1, description = "Change Environment in CLP-Staging")
+		@Test(priority = 1, description = "Verify Change Environment in CLP-Staging")
 		@Severity(SeverityLevel.BLOCKER)
-		@Description("Test Description: Change Environment in CLP-Staging.") 
-		@Story(" Change Environment in CLP-Staging.")
+		@Description("Test Description:Verify Change Environment in CLP-Staging.") 
+		@Story("Verify Change Environment in CLP-Staging.")
 		public void testChangeEnvironment() {
 			logger.info("Starting of testChangeEnvironment method ");
-
-			tutorLoginPage.clickOnInformationIcon();
 			
-			//Assertion for 1-clp.staging Page Title
-			String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
-			Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
-			
-			tutorLoginPage.clickOnChangeEnvironment();
+			try {
+				tutorLoginPage.clickOnInformationIcon();
+				
+				//Assertion for 1-clp.staging Page Title
+				String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
+				Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
+				
+				tutorLoginPage.clickOnChangeEnvironment();
 
-			//Assertion for LoginOrSignUp Page Title
-			String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
-			Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
+				//Assertion for LoginOrSignUp Page Title
+				String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
+				Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
+				
+			} catch (Exception e) {
+				
+					Assert.fail("Exception occured while testing  Change Environment : " + e.getMessage());
+					logger.error("Error occured while testing Change Environment ",e);
+				
+				}
+			
 
 			logger.info("Ending of testChangeEnvironment method");
 		}
 
 		@Parameters({ "tutorNumber"})
-		@Test(priority = 2, description = "Set Mobile Number in Login or SignUp.")
+		@Test(priority = 2, description = " Verify Login With Valid Number in Login or SignUp.")
 		@Severity(SeverityLevel.BLOCKER)
-		@Description("Test Description: Set Mobile Number in Login or SignUp.") 
-		@Story(" Set Mobile Number in Login or SignUp.")
+		@Description("Test Description: Verify Login With Valid Number in Login or SignUp.") 
+		@Story(" Verify Login With Valid Number in Login or SignUp.")
 		public void testLoginWithValidNumber(String tutorNumber) {
 			logger.info("Starting of testLoginWithValidNumber method");
 
-			tutorLoginPage.setMobileNumber(tutorNumber);
+			try {
+				tutorLoginPage.setMobileNumber(tutorNumber);
+				
+				//Assertion for Verify Your Mobile Number Page Title
+				String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
+				Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+	
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing  Login With ValidNumber : " + e.getMessage());
+				logger.error("Error occured while testing Login With Valid Number",e);
+			}
 			
-			//Assertion for Verify Your Mobile Number Page Title
-			String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
-			Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
-
 			logger.info("Ending of testLoginWithValidNumber method");
 		}
 
@@ -85,18 +100,23 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		@Story(" Verify OTP.")
 		public void testVerifyOTP(String otp) {
 			logger.info("Starting of testOTPVerify method");
-
-			tutorLoginPage.verifyYourMobileNumberPage(otp);
-
-			//Assertion for CongratesInfo PopUp  Page Info
-			String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
-			Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
 			
-			tutorLoginPage.clickOnCloseButton();
-			
-			//Assertion for btnClose in PopUp Page Info
-			String btnClose=tutorLoginPage.assertCloseButton();
-			Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+			try {
+				tutorLoginPage.verifyYourMobileNumberPage(otp);
+
+				//Assertion for CongratesInfo PopUp  Page Info
+				String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
+				Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
+				
+				tutorLoginPage.clickOnCloseButton();
+				
+				//Assertion for btnClose in PopUp Page Info
+				String btnClose=tutorLoginPage.assertCloseButton();
+				Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Verify OTP : " + e.getMessage());
+				logger.error("Error occured while testing  Verify OTP ",e);
+			}
 
 			logger.info("Ending of testOTPVerify method");
 		}
@@ -108,12 +128,16 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		public void testBottomNavigationChats() {
 			logger.info("Starting of testChatsBottomNavigationIcon method");
 			
-			startBroadCastPage.clickOnChatsIcon();
-			
-			//Assertion for label Chats in Home Page
-			String lblChats=startBroadCastPage.assertChatsButton();
-			Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
-			
+			try {
+				startBroadCastPage.clickOnChatsIcon();
+				
+				//Assertion for label Chats in Home Page
+				String lblChats=startBroadCastPage.assertChatsButton();
+				Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing  Bottom Navigation Chats : " + e.getMessage());
+				logger.error("Error occured while testing  Bottom Navigation Chats",e);
+			}
 			logger.info("Ending of testChatsBottomNavigationIcon method");
 		}
 		
@@ -123,19 +147,22 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		@Story("Verify Start a BroadCast .")
 		public void testStartBroadCast() {
 			logger.info("Starting of testStartBroadCast method");
-			
-			startBroadCastPage.clickOnMoreOptionsIcon();
-			
-			//Assertion for label StartBroadCast in MoreOptionsFAB PopUp
-			String lblStartBroadCast=startBroadCastPage.assertStartBroadCast();
-			Assert.assertEquals(lblStartBroadCast,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadCast"));
-			
-			startBroadCastPage.clickOnStartBroadCast();
-			
-			//Assertion for Title Select Recepients
-			String lblSelectRecepientt=startBroadCastPage.assertSelectRecepient();
-			Assert.assertEquals(lblSelectRecepientt,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient"));
-
+			try {
+				startBroadCastPage.clickOnMoreOptionsIcon();
+				
+				//Assertion for label StartBroadCast in MoreOptionsFAB PopUp
+				String lblStartBroadCast=startBroadCastPage.assertStartBroadCast();
+				Assert.assertEquals(lblStartBroadCast,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadCast"));
+				
+				startBroadCastPage.clickOnStartBroadCast();
+				
+				//Assertion for Title Select Recepients
+				String lblSelectRecepientt=startBroadCastPage.assertSelectRecepient();
+				Assert.assertEquals(lblSelectRecepientt,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient"));
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Select Recepients : " + e.getMessage());
+				logger.error("Error occured while testing  Select Recepients",e);
+			}
 			logger.info("Ending of testStartBroadCast method");
 		}
 		
@@ -144,23 +171,28 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		@Description("Select Rcepients in Start a BroadCast.") 
 		@Story("Verify Select Rcepients ")
 		public void testSelectRecepients() {
-			logger.info("Starting of testOnSelectBatches method");
+			logger.info("Starting of testSelectRecepients method");
+			try {
+				startBroadCastPage.clickOnSelectRecipients();
+				startBroadCastPage.clickOnNextButton();
 
-			startBroadCastPage.clickOnSelectRecipients();
-			startBroadCastPage.clickOnNextButton();
-
-			//Assertion for label  in Start a BroadCast Page Title
-			String lblStartBroadCast=startBroadCastPage.assertStartBroadCastTitle();
-			Assert.assertEquals(lblStartBroadCast,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
+				//Assertion for label  in Start a BroadCast Page Title
+				String lblStartBroadCast=startBroadCastPage.assertStartBroadCastTitle();
+				Assert.assertEquals(lblStartBroadCast,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
 		
-			startBroadCastPage.clickOnAddRecipients();
-			startBroadCastPage.clickOnNextButton();
+				startBroadCastPage.clickOnAddRecipients();
+				startBroadCastPage.clickOnNextButton();
 			
-			//Assertion for label  in Start a BroadCast Page Title
-			String lblStartBroadCast1=startBroadCastPage.assertStartBroadCastTitle();
-			Assert.assertEquals(lblStartBroadCast1,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
+				//Assertion for label  in Start a BroadCast Page Title
+				String lblStartBroadCast1=startBroadCastPage.assertStartBroadCastTitle();
+				Assert.assertEquals(lblStartBroadCast1,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing  Select Recepients : " + e.getMessage());
+				logger.error("Error occured while testing  SelectRecepients",e);
+			}
 			
-			logger.info("Ending of testOnSelectBatches method");
+			logger.info("Ending of testSelectRecepients method");
 		}
 		
 		@Test(priority = 7, description = "Send a BroadCast with message/document/image/audio")
@@ -168,19 +200,24 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		@Description("Test Description:Send a BroadCast with message/document/image/audio .") 
 		@Story("Verify SendingOn StartBroadCast Mrssages .")
 		public void testSendStartBroadCast() {
-			logger.info("Starting of testSendStartBroadCast method");
-			
-			startBroadCastPage.clickOnAttachDocumentFile();
-		
-			//Assertion for label  in Start a BroadCast Page Title
-			String lblStartBroadCast1=startBroadCastPage.assertStartBroadCastTitle();
-			Assert.assertEquals(lblStartBroadCast1,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
-			
-			startBroadCastPage.setTextMessage(testDataProp.getProperty("sending.broadcast.message"));
-			
-			//Assertion for label  in Start a BroadCast Page
-			String lblHomeTitle=startBroadCastPage.assertHomeTitle();
-			Assert.assertEquals(lblHomeTitle,expectedAssertionsProp.getProperty("chats.homeTitle"));
+			logger.info("Starting of testSendStartBroadCast method");	
+			try {
+				startBroadCastPage.clickOnAttachDocumentFile();
+				
+				//Assertion for label  in Start a BroadCast Page Title
+				String lblStartBroadCast1=startBroadCastPage.assertStartBroadCastTitle();
+				Assert.assertEquals(lblStartBroadCast1,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
+				
+				startBroadCastPage.setTextMessage(testDataProp.getProperty("sending.broadcast.message"));
+				
+				//Assertion for label  in Start a BroadCast Page
+				String lblHomeTitle=startBroadCastPage.assertHomeTitle();
+				Assert.assertEquals(lblHomeTitle,expectedAssertionsProp.getProperty("chats.homeTitle"));	
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing  Send Start Broad Cast : " + e.getMessage());
+				logger.error("Error occured while testing  Send Start BroadCast",e);
+			}
 			
 			logger.info("Ending of testSendStartBroadCast method");
 		}
@@ -192,7 +229,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			try {
 				quitMobileDriver(udid1);
 			} catch (Exception e) {
-				e.printStackTrace();
+				logger.error("Error occured while testing quitDriver",e);
 			}
 			logger.info("Ending of quitDriver method");
 		}

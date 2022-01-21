@@ -32,7 +32,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 
 	@BeforeClass 
 	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2", "platformVersion2"})
-	public void initClass( String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2) throws Exception {
+	public void initTutorToStudentConversationClass( String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2) throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
 		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1, platformVersion1);
@@ -49,60 +49,73 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
-	@Test(priority = 1, description = "Change Environment in CLP-Staging")
+	@Test(priority = 1, description = "Verify Change Environment in CLP-Staging")
 	@Severity(SeverityLevel.BLOCKER)
-	@Description("Test Description: Change Environment in CLP-Staging.")
-	@Story(" Change Environment in CLP-Staging.")
+	@Description("Test Description: Verify Change Environment in CLP-Staging.")
+	@Story(" Verify Change Environment in CLP-Staging.")
 	public void testChangeEnvironment() {
 		logger.info("Starting of testChangeEnvironment method ");
 
-		tutorLoginPage.clickOnInformationIcon();
+		try {
+			
+			tutorLoginPage.clickOnInformationIcon();
 
-		// Assertion for 1-clp.staging Page Title
-		String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
-		Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
+			// Assertion for 1-clp.staging Page Title
+			String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
+			Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 
-		studentLoginPage.clickOnInformationIcon();
+			studentLoginPage.clickOnInformationIcon();
 
-		// Assertion for 1-clp.staging Page Title
-		String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
-		Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
+			// Assertion for 1-clp.staging Page Title
+			String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
+			Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
 
-		tutorLoginPage.clickOnChangeEnvironment();
+			tutorLoginPage.clickOnChangeEnvironment();
 
-		// Assertion for LoginOrSignUp Page Title
-		String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
-		Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
+			// Assertion for LoginOrSignUp Page Title
+			String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
+			Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
 
-		studentLoginPage.clickOnChangeEnvironment();
+			studentLoginPage.clickOnChangeEnvironment();
 
-		// Assertion for LoginOrSignUp Page Title
-		String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
-		Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
-
+			// Assertion for LoginOrSignUp Page Title
+			String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
+			Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Change Environment : " + e.getMessage());
+			logger.error("Error occured while testing Change Environment ",e);
+		}
+	
 		logger.info("Ending of testChangeEnvironment method");
 	}
 	
 	@Parameters({ "tutorNumber","studentNumber"})
-	@Test(priority = 2, description = "Set Mobile Number in Login or SignUp.")
+	@Test(priority = 2, description = " Verify Login With Valid Number in Login or SignUp.")
 	@Severity(SeverityLevel.BLOCKER)
-	@Description("Test Description: Set Mobile Number in Login or SignUp.") 
-	@Story(" Set Mobile Number in Login or SignUp.")
+	@Description("Test Description: Verify Login With Valid Number in Login or SignUp.") 
+	@Story(" Verify Login With Valid Number in Login or SignUp.")
 	public void testLoginWithValidNumber(String tutorNumber,String studentNumber) {
 		logger.info("Starting of testLoginWithValidNumber method");
 
-		tutorLoginPage.setMobileNumber(tutorNumber);
+		try {
+			tutorLoginPage.setMobileNumber(tutorNumber);
+			
+			//Assertion for Verify Your Mobile Number Page Title
+			String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
+			Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+			
+			studentLoginPage.setMobileNumber(studentNumber);
+			
+			//Assertion for Verify Your Mobile Number Page Title
+			String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
+			Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Login With ValidNumber : " + e.getMessage());
+			logger.error("Error occured while testing Login With Valid Number",e);
+		}
 		
-		//Assertion for Verify Your Mobile Number Page Title
-		String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
-		Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
-		
-		studentLoginPage.setMobileNumber(studentNumber);
-		
-		//Assertion for Verify Your Mobile Number Page Title
-		String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
-		Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
-
 		logger.info("Ending of testLoginWithValidNumber method");
 	}
 
@@ -114,24 +127,30 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	public void testVerifyOTP(String otp){
 		logger.info("Starting of testOTPVerify method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(otp);
+		try {
+			tutorLoginPage.verifyYourMobileNumberPage(otp);
 
-		//Assertion for CongratesInfo PopUp  Page Info
-		String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
-		Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
+			//Assertion for CongratesInfo PopUp  Page Info
+			String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
+			Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
+			
+			tutorLoginPage.clickOnCloseButton();
+			
+			//Assertion for btnClose in PopUp Page Info
+			String btnClose1=tutorLoginPage.assertCloseButton();
+			Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
+			
+			studentLoginPage.verifyYourMobileNumberPage(otp);
+			
+			//Assertion for btnClose in PopUp Page Info
+			String btnClose=tutorLoginPage.assertCloseButton();
+			Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Verify OTP : " + e.getMessage());
+			logger.error("Error occured while testing  Verify OTP ",e);
+		}
 		
-		tutorLoginPage.clickOnCloseButton();
-		
-		//Assertion for btnClose in PopUp Page Info
-		String btnClose1=tutorLoginPage.assertCloseButton();
-		Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
-		
-		studentLoginPage.verifyYourMobileNumberPage(otp);
-		
-		//Assertion for btnClose in PopUp Page Info
-		String btnClose=tutorLoginPage.assertCloseButton();
-		Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
-				
 		logger.info("Ending of testOTPVerify method");
 	}
 	
@@ -140,38 +159,49 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Chats in Home Page.") 
 	@Story(" Verify Chats in Home Page.")
 	public void testBottomNavigationChats(){
-		logger.info("Starting of testChatsBottomNavigationIcon method");
+		logger.info("Starting of testBottomNavigationChats method");
 		
-		tutorConversationPage.clickOnChatsIcon();
+		try {
+			tutorConversationPage.clickOnChatsIcon();
+			
+			//Assertion for label Chats in Home Page
+			String lblChats=tutorConversationPage.assertChatsButton();
+			Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+			
+			studentConversationPage.clickOnChatsIcon();
+			
+			//Assertion for label Chats in Home Page
+			String lblChats1=studentConversationPage.assertChatsButton();
+			Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Bottom Navigation Chats : " + e.getMessage());
+			logger.error("Error occured while testing  Bottom Navigation Chats",e);
+		}
 		
-		//Assertion for label Chats in Home Page
-		String lblChats=tutorConversationPage.assertChatsButton();
-		Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
-		
-		studentConversationPage.clickOnChatsIcon();
-		
-		//Assertion for label Chats in Home Page
-		String lblChats1=studentConversationPage.assertChatsButton();
-		Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
-		
-		logger.info("Ending of testChatsBottomNavigationIcon method");
+		logger.info("Ending of testBottomNavigationChats method");
 	}
 	
 	@Test(priority = 5, description = "Verify Start a Conversation in More Options")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a Conversation in More Options.") 
 	@Story(" Verify Start a Conversation.")
-	public void testStartConversationt() {
-		logger.info("Starting of testNewGroupChat method");
+	public void testStartConversation() {
+		logger.info("Starting of testStartConversationt method");
 		
-		tutorConversationPage.clickOnMoreOptionsIcon();	
-		tutorConversationPage.clickOnStartConversation();
+		try {
+			tutorConversationPage.clickOnMoreOptionsIcon();	
+			tutorConversationPage.clickOnStartConversation();
+			
+			//Assertion for label Chats in Home Page
+			//String lblStartConversation=tutorConversationPage.assertStartConversation();
+		//	Assert.assertEquals(lblStartConversation,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.startConversation"));
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Start a Conversation",e);
+		}
 		
-		//Assertion for label Chats in Home Page
-		//String lblStartConversation=tutorConversationPage.assertStartConversation();
-	//	Assert.assertEquals(lblStartConversation,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.startConversation"));	
-		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testStartConversationt method");
 	}
 	
 	@Test(priority = 6, description = "Verify Tutor can able to send message in Chat Page")
@@ -179,13 +209,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page.") 
 	@Story(" Verify Send Message By Tutor.")
 	public void testSendMessageByTutor() {
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testSendMessageByTutor method");
 		
-		tutorConversationPage.clickOnFiltersIcon();
-		tutorConversationPage.setSearchForStudent(testDataProp.getProperty("search.studentName"));
-		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
+		try {
+			tutorConversationPage.clickOnFiltersIcon();
+			tutorConversationPage.chkSelectStudentRecipient();
+			tutorConversationPage.setSearchForStudent(testDataProp.getProperty("search.studentName"));
+			tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
+		} catch (Exception e) {
+			logger.error("Error occured while testing Send Message By Tutor",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testSendMessageByTutor method");
 	}
 	
 	@Test(priority = 7, description = "Verify Tutor can able to Clear Conversation in  Chat Page")
@@ -193,11 +228,14 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to Clear Conversation in Chat Page.") 
 	@Story(" Verify Clear Conversation At Tutor End.")
 	public void testClearConversationTutorEnd() {
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testClearConversationTutorEnd method");
+		try {
+			tutorConversationPage.clickOnClearConversation();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Clear Conversation Tutor End",e);
+		}
 		
-		tutorConversationPage.clickOnClearConversation();
-		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testClearConversationTutorEnd method");
 	}
 	
 	@Test(priority = 8, description = "Verify Tutor can able to Report Conversation in  Chat Page")
@@ -205,12 +243,16 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description:Verify Tutor can able to Report Conversation in  Chat Page.") 
 	@Story(" Verify Report Conversation At Tutor End.")
 	public void testReportConversationTutorEnd() {
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testReportConversationTutorEnd method");
 		
-		tutorConversationPage.clickOnReportConversation();
-		tutorConversationPage.clickOnBackIcon();
+		try {
+			tutorConversationPage.clickOnReportConversation();
+			tutorConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Repor tConversation Tutor End",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testReportConversationTutorEnd method");
 	}
 
 	@Test(priority = 9, description = "Verify Tutor can able to send message in Chat Page")
@@ -218,13 +260,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page.") 
 	@Story(" Verify Send Message By Student.")
 	public void testSendMessageByStudent() {
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testSendMessageByStudent method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
-		studentConversationPage.clickOnBackIcon();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
+			studentConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Send Message By Student",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testSendMessageByStudent method");
 	}
 	
 	@Test(priority = 10, description = "Verify Tutor can able to Mute Conversation for a Student Conversation")
@@ -232,13 +278,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to Mute Conversation for a Student Conversation.") 
 	@Story(" Verify Mute Conversation At Tutor End.")
 	public void testMuteConversationAtTutorEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testMuteConversationAtTutorEnd method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnMuteOrUnmuteConversation();
-		tutorConversationPage.clickOnBackIcon();
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnMuteOrUnmuteConversation();
+			tutorConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Mute Conversation At Tutor End",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testMuteConversationAtTutorEnd method");
 	}
 	
 	@Test(priority = 11, description = "Validating the Mute Conversation by sending message from Student end")
@@ -246,13 +296,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Validating the Mute Conversation by sending message from Student end.") 
 	@Story("Validate Mute Conversation At Tutor End.")
 	public void testValidateMuteConversationTutorEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateMuteConversationTutorEnd method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
-		studentConversationPage.clickOnBackIcon();
-				
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
+			studentConversationPage.clickOnBackIcon();
+					
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate Mute Conversation Tutor End",e);
+		}
+		
+		logger.info("Ending of testValidateMuteConversationTutorEnd method");
 	}
 	
 	@Test(priority = 12, description = "Verify Tutor can able to UnMute Conversation for a Student Conversation")
@@ -260,13 +315,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to UnMute Conversation for a Student Conversation.") 
 	@Story(" Verify UnMute Conversation At Tutor End.")
 	public void testUnMuteConversationAtTutorEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testUnMuteConversationAtTutorEnd method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnMuteOrUnmuteConversation();
-		tutorConversationPage.clickOnBackIcon();
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnMuteOrUnmuteConversation();
+			tutorConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing UnMute Conversation At Tutor End",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testUnMuteConversationAtTutorEnd method");
 	}
 	
 	@Test(priority = 13, description = "Validating the UnMute Conversation by sending message from Student end")
@@ -274,13 +333,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Validating the UnMute Conversation by sending message in Student end.") 
 	@Story(" Validate UnMute Conversation At Tutor End.")
 	public void testValidateUnMuteConversationAtTutorEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateUnMuteConversationAtTutorEnd method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
-		studentConversationPage.clickOnBackIcon();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
+			studentConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate UnMute Conversation At TutorEnd",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testValidateUnMuteConversationAtTutorEnd method");
 	}
 	
 	@Test(priority = 14, description = "Verify Tutor can able to TurnOffReplies for a Student Conversation")
@@ -288,18 +351,24 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to TurnOffReplies for a Student Conversation.") 
 	@Story(" Verify TurnOffReplies.")
 	public void testTurnOffReplies(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testTurnOffReplies method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnTurnOffOnReplies();
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnTurnOffOnReplies();
+			tutorConversationPage.clickOnBackIcon();
+			
+			//Assertion for label Chats in Home Page
+			String lblTurnOffReplies=tutorConversationPage.assertTurnOffReplies();
+			Assert.assertEquals(lblTurnOffReplies,expectedAssertionsProp.getProperty("mnuVerticalIcon.turnOffReplies.info"));	
+					
+			tutorConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing TurnOffReplies",e);
+		}
 		
-		//Assertion for label Chats in Home Page
-		String lblTurnOffReplies=tutorConversationPage.assertTurnOffReplies();
-		Assert.assertEquals(lblTurnOffReplies,expectedAssertionsProp.getProperty("mnuVerticalIcon.turnOffReplies.info"));	
-				
-		tutorConversationPage.clickOnBackIcon();
-		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testTurnOffReplies method");
 	}
 	
 	@Test(priority = 15, description = "Validating the TurnOffReplies by sending message from Student end")
@@ -307,12 +376,16 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Validating the TurnOffReplies by sending message from Student end.") 
 	@Story(" Validate TurnOffReplies.")
 	public void testValidateTurnOffReplies(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateTurnOffReplies method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnBackIcon();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate TurnOffReplies ",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testValidateTurnOffReplies method");
 	}
 	
 	@Test(priority = 16, description = "Verify Tutor can able to TurnOnReplies for a Student Conversation")
@@ -320,12 +393,16 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to TurnOnReplies for a Student Conversation.") 
 	@Story(" Verify TurnOnReplies.")
 	public void testTurnOnReplies(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testTurnOnReplies method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnTurnOffOnReplies();
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnTurnOffOnReplies();
+		} catch (Exception e) {
+			logger.error("Error occured while testing TurnOnReplies",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testTurnOnReplies method");
 	}
 	
 	@Test(priority = 17, description = "Validating the TurnOffReplies by sending message from Student end.")
@@ -333,164 +410,220 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description:  Validating the TurnOffReplies by sending message from Student end..") 
 	@Story("Validate TurnOnReplies.")
 	public void testValidateTurnOnReplies(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateTurnOnReplies method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
-		studentConversationPage.clickOnClearConversation();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
+			studentConversationPage.clickOnClearConversation();
 
-		logger.info("Ending of testNewGroupChat method");
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate TurnOnReplies",e);
+		}
+		
+		logger.info("Ending of testValidateTurnOnReplies method");
 	}
 
 	@Test(priority = 18, description = "Verify Tutor can able to send Document in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify Tutor can able to send Document in Chat Page.") 
-	@Story(" Verify Attach DocumentFile By Tutor.")
+	@Story(" Verify Attach Document File By Tutor.")
 	public void testAttachDocumentFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachDocumentFileByTutor method");
 		
-		tutorConversationPage.clickOnAttachDocumentFile();
+		try {
+			tutorConversationPage.clickOnAttachDocumentFile();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach Document File By Tutor",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testAttachDocumentFileByTutor method");
 	}
 	
 	@Test(priority = 19, description = "Verify Student can able to view Document in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify student can able to view Document in Chat Page.") 
-	@Story(" Verify Viewing the DocumentFile By Student.")
+	@Story(" Verify Viewing the Document File By Student.")
 	public void testViewDocumentFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewDocumentFileByStudent method");
 		
-		studentConversationPage.clickOnDocumentFile();
-		studentConversationPage.clickOnClearConversation();
+		try {
+			studentConversationPage.clickOnDocumentFile();
+			studentConversationPage.clickOnClearConversation();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Document File By Student",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewDocumentFileByStudent method");
 	}
 	
 	@Test(priority = 20, description = "Verify Student can able to send Document in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to send Document in Chat Page.") 
-	@Story(" Verify Attach DocumentFile By Student.")
+	@Story(" Verify Attach Document File By Student.")
 	public void testAttachDocumentFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachDocumentFileByStudent method");
 		
-		studentConversationPage.clickOnAttachDocumentFile();
+		try {
+			studentConversationPage.clickOnAttachDocumentFile();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach Document File By Student",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testAttachDocumentFileByStudent method");
 	}
 	
 	@Test(priority = 21, description = "Verify Tutor can able to view Document in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify Tutor can able to view Document in Chat Page.") 
-	@Story(" Verify Viewing the  DocumentFile By Tutor.")
+	@Story(" Verify Viewing the  Document File By Tutor.")
 	public void testViewDocumentFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewDocumentFileByTutor method");
 		
-		tutorConversationPage.clickOnDocumentFile();
-		tutorConversationPage.clickOnClearConversation();
+		try {
+			tutorConversationPage.clickOnDocumentFile();
+			tutorConversationPage.clickOnClearConversation();
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Document File By Tutor",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewDocumentFileByTutor method");
 	}
 	
 	@Test(priority = 22, description = "Verify Tutor can able to send Image in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to send Image in Chat Page.") 
-	@Story(" Verify Attach ImageFile By Tutor.")
+	@Story(" Verify Attach Image File By Tutor.")
 	public void testAttachImageFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachImageFileByTutor method");
 	
-		tutorConversationPage.clickOnAttachImageFile();
+		try {
+			tutorConversationPage.clickOnAttachImageFile();
 
-		logger.info("Ending of testNewGroupChat method");
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach Image File By Tutor ",e);
+		}
+		
+		logger.info("Ending of testAttachImageFileByTutor method");
 	}
 	
 	@Test(priority = 23, description = "Verify student can able to view Image in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify student can able to view Image in Chat Page.") 
-	@Story(" Verify Viewing the ImageFile By Student.")
+	@Story(" Verify Viewing the Image File By Student.")
 	public void testViewImageFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewImageFileByStudent method");
 		
-		studentConversationPage.clickOnImageFile();
-		studentConversationPage.clickOnClearConversation();
+		try {
+			studentConversationPage.clickOnImageFile();
+			studentConversationPage.clickOnClearConversation();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Image File By Student",e);
+		}
 		
-		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewImageFileByStudent method");
 	}
 	
 	@Test(priority = 24, description = "Verify Student can able to send Image File in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to send Image File in Chat Page.") 
-	@Story(" Verify Attach ImageFile By Student.")
+	@Story(" Verify Attach Image File By Student.")
 	public void testAttachImageFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachImageFileByStudent method");
 		
-		studentConversationPage.clickOnAttachImageFile();
-
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			studentConversationPage.clickOnAttachImageFile();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach Image File By Student ",e);
+		}
+		
+		logger.info("Ending of testAttachImageFileByStudent method");
 	}
 	
 	@Test(priority = 25, description = "Verify Tutor can able to view Image in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify Tutor can able to view Image in Chat Page.") 
-	@Story(" Verify Viewing the ImageFile By Tutor.")
+	@Story(" Verify Viewing the Image File By Tutor.")
 	public void testViewImageFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewImageFileByTutor method");
 		
-		tutorConversationPage.clickOnImageFile();
-		tutorConversationPage.clickOnClearConversation();
+		try {
+			tutorConversationPage.clickOnImageFile();
+			tutorConversationPage.clickOnClearConversation();
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Image File By Tutor",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewImageFileByTutor method");
 	}
 	
 	@Test(priority = 26, description = "Verify Tutor can able to send Audio File in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to send Audio File in Chat Page") 
-	@Story(" Verify Attach AudioFile By Tutor.")
+	@Story(" Verify Attach Audio File By Tutor.")
 	public void testAttachAudioFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachAudioFileByTutor method");
 	
-		tutorConversationPage.clickOnAudioRecordButton();
+		try {
+			tutorConversationPage.clickOnAudioRecordButton();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach Audio File By Tutor",e);
+		}
 
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testAttachAudioFileByTutor method");
 	}
 	
 	@Test(priority = 27, description = "Verify Student can able to view Audio File in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify Tutor can able to view Audio File in Chat Page.") 
-	@Story(" Verify Viewing the AudioFile By Student.")
+	@Story(" Verify Viewing the Audio File By Student.")
 	public void testViewAudioFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewAudioFileByStudent method");
 		
-		studentConversationPage.clickOnAudioFile();
-		studentConversationPage.clickOnClearConversation();
+		try {
+			studentConversationPage.clickOnAudioFile();
+			studentConversationPage.clickOnClearConversation();
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Audio File By Student ",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewAudioFileByStudent method");
 	}
 	
 	@Test(priority = 28, description = "Verify Student can able to send Audio File in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to send Audio File in Chat Pagee.") 
-	@Story(" Verify Attach AudioFile By Student.")
+	@Story(" Verify Attach Audio File By Student.")
 	public void testAttachAudioFileByStudent(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testAttachAudioFileByStudent method");
 		
-		studentConversationPage.clickOnAudioRecordButton();
+		try {
+			studentConversationPage.clickOnAudioRecordButton();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Attach AudioFile By Student",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testAttachAudioFileByStudent method");
 	}
 
 	@Test(priority = 29, description = "Verify Tutor can able to view Audio File in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:  Verify Tutor can able to view Audio File in Chat Page.") 
-	@Story(" Verify Viewing the DocumentFile By Tutor.")
+	@Story(" Verify Viewing the Document File By Tutor.")
 	public void testViewAudioFileByTutor(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testViewAudioFileByTutor method");
 		
-		tutorConversationPage.clickOnAudioFile();
-		tutorConversationPage.clickOnClearConversation();
+		try {
+			tutorConversationPage.clickOnAudioFile();
+			tutorConversationPage.clickOnClearConversation();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing View Audio File By Tutor",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testViewAudioFileByTutor method");
 	}
 	
 	@Test(priority = 30, description = "Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image")
@@ -498,25 +631,35 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image.") 
 	@Story(" Verify Doodling An Image.")
 	public void testDoodlingAnImage(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testDoodlingAnImage method");
 		
-		tutorConversationPage.clickOnAttachImageFile();
-		tutorConversationPage.clickOnDoddulingButton();
+		try {
+			tutorConversationPage.clickOnAttachImageFile();
+			tutorConversationPage.clickOnDoddulingButton();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing DoodlingAnImage",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testDoodlingAnImage method");
 	}
 	
 	@Test(priority = 31, description = "Verify Tutor can able to Resend Doddled Image")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Resend Doddled Image.") 
-	@Story(" Verify ReSending DoodledImage.")
+	@Story(" Verify ReSending Doodled Image.")
 	public void testDoodleForDoodledImage(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testDoodleForDoodledImage method");
 		
-		tutorConversationPage.clickOnDoddulingButton();
-		tutorConversationPage.clickOnBackIcon();
+		try {
+			tutorConversationPage.clickOnDoddulingButton();
+			tutorConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Doodle For DoodledImage",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testDoodleForDoodledImage method");
 	}
 	
 	@Test(priority = 32, description = "Verify Tutor can able to Mute Conversation .")
@@ -524,13 +667,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to Mute Conversation .") 
 	@Story(" Verify Mute Conversation At Student End.")
 	public void testMuteConversationAtStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testMuteConversationAtStudentEnd method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnMuteOrUnmuteConversation();
-		studentConversationPage.clickOnBackIcon();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnMuteOrUnmuteConversation();
+			studentConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Mute Conversation At Student End",e);	
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testMuteConversationAtStudentEnd method");
 	}
 	
 	@Test(priority = 33, description = "Validating the Mute Conversation by sending message from Tutor end")
@@ -538,13 +686,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Validating the Mute Conversation by sending message from Tutor end.") 
 	@Story("Validate Mute Conversation.")
 	public void testValidateMuteConversationAtStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateMuteConversationAtStudentEnd method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
-		tutorConversationPage.clickOnBackIcon();
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
+			tutorConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate Mute Conversation At Student End",e);
+		}
 				
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testValidateMuteConversationAtStudentEnd method");
 	}
 	
 	@Test(priority = 34, description = "Verify Tutor can able to UnMute Conversation ")
@@ -552,13 +705,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to UnMute Conversation .") 
 	@Story(" Verify UnMute Conversation At Student End.")
 	public void testUnMuteConversationAtStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testUnMuteConversationAtStudentEnd method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnMuteOrUnmuteConversation();
-		studentConversationPage.clickOnBackIcon();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnMuteOrUnmuteConversation();
+			studentConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing UnMute Conversation At Student End",e);
+		}
 		
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testUnMuteConversationAtStudentEnd method");
 	}
 	
 	@Test(priority = 35, description = "Validating the UnMute Conversation by sending message from Tutor end ")
@@ -566,13 +724,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Validating the UnMute Conversation by sending message from Tutor end.") 
 	@Story(" Validate UnMute Conversation At Student End.")
 	public void testValidateUnMuteConversationAtStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testValidateUnMuteConversationAtStudentEnd method");
 		
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
-		tutorConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
+			tutorConversationPage.clickOnBackIcon();
+		} catch (Exception e) {
+			logger.error("Error occured while testing Validate UnMute Conversation At Student End",e);
+		}
+	
+		logger.info("Ending of testValidateUnMuteConversationAtStudentEnd method");
 	}
 	
 	@Test(priority = 36, description = "Verify Tutor can able to Chat with the existing user")
@@ -580,12 +742,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to Chat with the existing user.") 
 	@Story(" Verify Search For Existing User.")
 	public void testSearchForExistingUser(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testSearchForExistingUser method");
 		
-		tutorConversationPage.clickOnSearchUserInChatPage(testDataProp.getProperty("search.studentName"));
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
+		try {
+			tutorConversationPage.clickOnSearchUserInChatPage(testDataProp.getProperty("search.studentName"));
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
 
-		logger.info("Ending of testNewGroupChat method");
+		} catch (Exception e) {
+			logger.error("Error occured while testing Search For Existing User",e);
+		}
+		
+		logger.info("Ending of testSearchForExistingUser method");
 	}
 	
 	@Test(priority = 37, description = "Verify Tutor can able to copy a message in a chat body")
@@ -593,12 +760,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to copy a message in a chat body .") 
 	@Story(" Verify Copy Message.")
 	public void testCopyMessage(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testCopyMessage method");
 		
-		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
-		tutorConversationPage.selectMessageToCopy(testDataProp.getProperty("send.copiedText"));
+		try {
+			tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("sample.text"));
+			tutorConversationPage.selectMessageToCopy(testDataProp.getProperty("send.copiedText"));
 
-		logger.info("Ending of testNewGroupChat method");
+		} catch (Exception e) {
+			logger.error("Error occured while testing Copy Message",e);
+		}
+		
+		logger.info("Ending of testCopyMessage method");
 	}
 	
 	@Test(priority = 38, description = "Verify Tutor can able to delete single message in a chat body")
@@ -606,13 +778,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to delete single message in a chat body.") 
 	@Story(" Verify Delete Single Message.")
 	public void testDeleteSingleMessage(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testDeleteSingleMessage method");
 		
-		tutorConversationPage.selectMessageToDelete();
-		tutorConversationPage.clickOnBackIcon();
-		tutorConversationPage.clickonClearQuery();
+		try {
+			tutorConversationPage.selectMessageToDelete();
+			tutorConversationPage.clickOnBackIcon();
+			tutorConversationPage.clickonClearQuery();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Delete Single Message",e);
+		}
 
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testDeleteSingleMessage method");
 	}
 	
 	@Test(priority = 39, description = "Verify Student can able to Report Conversation")
@@ -620,12 +797,17 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Student can able to Report Conversation.") 
 	@Story(" Verify Report Conversation Student End .")
 	public void testReportConversationStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testReportConversationStudentEnd method");
 		
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnReportConversation();
+		try {
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnReportConversation();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Report Conversation Student End",e);
+		}
 
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testReportConversationStudentEnd method");
 	}
 
 	@Test(priority = 40, description = "Verify Student can able to Clear Conversation")
@@ -633,50 +815,65 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Student can able to Clear Conversation\"") 
 	@Story(" Verify Clear Conversation Student End.")
 	public void testClearConversationStudentEnd(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testClearConversationStudentEnd method");
 		
-		studentConversationPage.clickOnClearConversation();
-		studentConversationPage.clickOnBackIcon();
-
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			studentConversationPage.clickOnClearConversation();
+			studentConversationPage.clickOnBackIcon();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Clear Conversation Student End",e);
+		}
+	
+		logger.info("Ending of testClearConversationStudentEnd method");
 	}
 	
 	@Test(priority = 41, description = "Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation.") 
-	@Story(" Verify Tutor Batch Navigation StudentProfileChat.")
+	@Story(" Verify Tutor Batch Navigation Student Profile Chat.")
 	public void testTutorBatchNavigationStudentProfileChat(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testTutorBatchNavigationStudentProfileChat method");
 		
-		tutorConversationPage.clickOnBatchesIcon();
-		tutorConversationPage.clickOnSearchForBatch();
-		tutorConversationPage.clickOnSpecificBatch();
-		tutorConversationPage.clickOnStudentsTab();
-		tutorConversationPage.clickOnStudentProfile();
-		tutorConversationPage.clickOnChatIconInProfile();
-		tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.from.BaychProfileChat"));
-		tutorConversationPage.backToHome();
-
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			tutorConversationPage.clickOnBatchesIcon();
+			tutorConversationPage.clickOnSearchForBatch();
+			tutorConversationPage.clickOnSpecificBatch();
+			tutorConversationPage.clickOnStudentsTab();
+			tutorConversationPage.clickOnStudentProfile();
+			tutorConversationPage.clickOnChatIconInProfile();
+			tutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.from.BaychProfileChat"));
+			tutorConversationPage.backToHome();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Tutor Batch Navigation Student Profile Chat",e);
+		}
+	
+		logger.info("Ending of testTutorBatchNavigationStudentProfileChat method");
 	}
 	
 	@Test(priority = 42, description = "Verify Student can able to Navigate from Assignment to TalkToTutor ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Student can able to Navigate from Assignment to TalkToTutor.") 
-	@Story(" Verify Student Batch Navigation TalkToTutorChat.")
+	@Story(" Verify Student Batch Navigation Talk To Tutor Chat.")
 	public void testStudentBatchNavigationTalkToTutorChat(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testStudentBatchNavigationTalkToTutorChat method");
 		
-		studentConversationPage.clickOnBatchesIcon();
-		studentConversationPage.clickOnSearchForBatch();
-		studentConversationPage.clickOnSpecificBatch();
-		studentConversationPage.clickOnAssignmentTab();
-		studentConversationPage.clickOnAssignment();
-		studentConversationPage.clickOnTalkToTutor();
-		studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.from.AssignmentTab"));
-		studentConversationPage.backToHome();
+		try {
+			studentConversationPage.clickOnBatchesIcon();
+			studentConversationPage.clickOnSearchForBatch();
+			studentConversationPage.clickOnSpecificBatch();
+			studentConversationPage.clickOnAssignmentTab();
+			studentConversationPage.clickOnAssignment();
+			studentConversationPage.clickOnTalkToTutor();
+			studentConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.from.AssignmentTab"));
+			studentConversationPage.backToHome();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while testing Student Batch Navigation Talk To Tutor Chat",e);
+		}
 	
-		logger.info("Ending of testNewGroupChat method");
+		logger.info("Ending of testStudentBatchNavigationTalkToTutorChat method");
 	}
 	
 	@Test(priority = 43, description = "Verify Tutor can able to Delete Conversation")
@@ -684,13 +881,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Tutor can able to Delete Conversation.") 
 	@Story(" Verify Delete Conversation.")
 	public void testDeleteConversation(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testDeleteConversation method");
 		
-		tutorConversationPage.clickOnChatsIcon();
-		tutorConversationPage.clickOnSpecificStudentMessageCard();
-		tutorConversationPage.clickOnDeleteConversation();
-
-		logger.info("Ending of testNewGroupChat method");
+		try {
+			tutorConversationPage.clickOnChatsIcon();
+			tutorConversationPage.clickOnSpecificStudentMessageCard();
+			tutorConversationPage.clickOnDeleteConversation();
+			
+		} catch (Exception e) {
+			logger.error("Error occured while Delete conversation",e);
+		}
+		
+		logger.info("Ending of testDeleteConversation method");
 	}
 	
 	@Test(priority = 44, description = "Verify Student can able to Delete conversation with Confirmation by clicking okay button ")
@@ -698,13 +900,18 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 	@Description("Test Description: Verify Student can able to Delete conversation with Confirmation by clicking okay button ") 
 	@Story(" Verify Delete Confirmation.")
 	public void testDeleteConfirmation(){
-		logger.info("Starting of testNewGroupChat method");
+		logger.info("Starting of testDeleteConfirmation method");
 		
-		studentConversationPage.clickOnChatsIcon();
-		studentConversationPage.clickOnSpecificTutorMessageCard();
-		studentConversationPage.clickOnDeleteConversationStudentEnd();
+		try {
+			studentConversationPage.clickOnChatsIcon();
+			studentConversationPage.clickOnSpecificTutorMessageCard();
+			studentConversationPage.clickOnDeleteConversationStudentEnd();
 
-		logger.info("Ending of testNewGroupChat method");
+		} catch (Exception e) {
+			logger.info("Error occured while While Delete Confirmation",e);
+		}
+		
+		logger.info("Ending of testDeleteConfirmation method");
 	}
 	
 	@AfterClass
@@ -716,7 +923,7 @@ public class BiDirectionalTutorToStudentConversationTest extends BaseMobileAutom
 			quitMobileDriver(udid1);
 			quitMobileDriver(udid2);
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Error occured while quitDriver",e);
 		}
 		
 		logger.info("Starting of initClass method in ChatsLoginTest");

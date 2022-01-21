@@ -15,32 +15,51 @@
   <parameter name="platformName2" value="Android"/>
   <test thread-count="5" name="classplus chats automation(failed)">
     <classes>
-      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest">
-        <methods>
-          <include name="testDeleteConfirmation"/>
-          <include name="quitDriver"/>
-          <include name="testStudentBatchNavigationTalkToTutorChat"/>
-          <include name="initApplication"/>
-          <include name="testTurnOffReplies"/>
-          <include name="initClass"/>
-        </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest -->
-      <class name="com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest">
-        <methods>
-          <include name="testVerifyOTP" invocation-numbers="0"/>
-          <include name="initApplication"/>
-          <include name="initStudentGroupsClass"/>
-          <include name="testLoginWithValidNumber" invocation-numbers="0"/>
-          <include name="quitDriver"/>
-        </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest -->
       <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest">
         <methods>
+          <include name="testValidateMuteConversation"/>
+          <include name="testViewImageFileByStudent"/>
           <include name="quitDriver"/>
+          <include name="testSearchParticipantInGroupInformation"/>
+          <include name="testValidateIndividualTurnOffRepliesParticipant"/>
+          <include name="testValidateTurnOffReplies"/>
           <include name="initApplication"/>
+          <include name="testValidateUnMuteConversation"/>
+          <include name="testDeleteGroup"/>
+          <include name="testViewAudioFileByStudent"/>
+          <include name="testEditGroupName"/>
+          <include name="testUnMuteConversationAtTutorEnd"/>
+          <include name="testGroupInformation"/>
+          <include name="testViewAudioFileByTutor"/>
+          <include name="testIndividualTurnOnRepliesParticipant"/>
+          <include name="testAttachAudioFileByTutor"/>
+          <include name="testSendMessageByTutor"/>
+          <include name="testValidateIndividualTurnOnRepliesParticipant"/>
+          <include name="testReportConversation"/>
+          <include name="testAttachImageFileByTutor"/>
+          <include name="testIndividualTurnOffRepliesParticipant"/>
+          <include name="testClearConversation"/>
+          <include name="testCreateNewGroupChat"/>
+          <include name="testAddParticipants"/>
+          <include name="testVerifyOTP"/>
+          <include name="testAttachAudioFileByStudent"/>
           <include name="testSendMessageByStudent"/>
+          <include name="testBottomNavigationChats"/>
+          <include name="testAttachImageFileByStudent"/>
+          <include name="testChangeEnvironment"/>
+          <include name="testTurnOffReplies"/>
+          <include name="initNewGroupChatClass"/>
+          <include name="testAttachDocumentFileByStudent"/>
+          <include name="testAttachDocumentFileByTutor"/>
+          <include name="testValidateTurnOnReplies"/>
+          <include name="testNewGroupChat"/>
+          <include name="testTurnOnReplies"/>
+          <include name="testViewDocumentFileByTutor"/>
+          <include name="testViewImageFileByTutor"/>
+          <include name="testViewDocumentFileByStudent"/>
+          <include name="testLoginWithValidNumber"/>
           <include name="testMuteConversationAtTutorEnd"/>
-          <include name="initClass"/>
+          <include name="testDeleteConversationAtStudentEnd"/>
         </methods>
       </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest -->
     </classes>

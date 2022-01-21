@@ -3,7 +3,6 @@ package com.classplusapp.mobile.chat.pages.tutor;
 import java.util.concurrent.TimeUnit;
 import io.appium.java_client.touch.offset.ElementOption;
 import io.appium.java_client.touch.offset.PointOption;
-
 import java.time.*;  
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
@@ -25,8 +24,10 @@ public class TutorConversationPage {
 
 	private By lblfilters = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
 
-	private By chkSelectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
+	private By chkSelectStudentRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
 
+	private By chkSelectFacultyRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[3]/android.widget.CheckBox");
+	
 	private By btnApply = By.xpath("//android.widget.Button[@text = 'APPLY']");
 
 	private By lblSearchContainer = By.id("co.classplus.app.test:id/layout_search_container");
@@ -35,7 +36,11 @@ public class TutorConversationPage {
 
 	private By edtSearchElement = By.xpath("//android.widget.EditText");
 
-	private By lblSpecificUserProfile = By	.xpath("//android.widget.TextView[@text = 'Roopa']");
+	private By lblStudentUserProfile = By	.xpath("//android.widget.TextView[@text = 'Roopa']");
+	
+	private By lblParentUserProfile = By.xpath("//android.widget.TextView[@text = 'ShivamParent']");
+	
+	private By lblFacultyUserProfile = By.xpath("//android.widget.TextView[@text = 'Swapna']");
 
 	private By btnEnablePermissionsAccept = By.id("co.classplus.app.test:id/btn_accept");
 
@@ -103,7 +108,7 @@ public class TutorConversationPage {
 	
 	private By btnNavigateFromDoc = By.xpath("//android.widget.ImageButton");
 	
-	private By btNavigateBack = By.xpath("//android.view.ViewGroup/android.widget.ImageButton");
+	private By btnNavigateBack = By.xpath("//android.view.ViewGroup/android.widget.ImageButton");
 	
 	private By mnuVerticalIcon = By.id("co.classplus.app.test:id/imageViewInfo");
 	 
@@ -210,6 +215,24 @@ public class TutorConversationPage {
 		logger.info("Ending of clickOnSpecificBatch method");
 	}
 	
+	public void clickOnSpecificFacultyMessageCard(){
+		logger.info("Starting of clickOnChatsIcon method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		driver.findElement(lblFacultyUserProfile).click();
+
+		logger.info("Ending of clickOnChatsIcon method");
+	}
+
+	
 	public void clickOnStudentsTab(){
 		logger.info("Starting of clickOnStudentsTab method");
 
@@ -223,7 +246,7 @@ public class TutorConversationPage {
 		logger.info("Starting of clickOnStudentProfile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(lblSpecificUserProfile).click();
+		driver.findElement(lblStudentUserProfile).click();
 
 		logger.info("Ending of clickOnStudentProfile method");
 	}
@@ -261,8 +284,38 @@ public class TutorConversationPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblfilters).click();
 
+		logger.info("Ending of clickOnFiltersIcon method");
+	}
+	
+	public void chkSelectStudentRecipient(){
+		logger.info("Starting of clickOnFiltersIcon method");
+
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(chkSelectRecipient).click();
+		driver.findElement(chkSelectStudentRecipient).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnApply).click();
+
+		logger.info("Ending of clickOnFiltersIcon method");
+	}
+	
+	public void chkSelectFacultyRecipient(){
+		logger.info("Starting of clickOnFiltersIcon method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(chkSelectFacultyRecipient).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnApply).click();
+
+		logger.info("Ending of clickOnFiltersIcon method");
+	}
+	
+	public void chkSelectParentRecipient(){
+		logger.info("Starting of clickOnFiltersIcon method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(chkSelectFacultyRecipient).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnApply).click();
@@ -270,6 +323,23 @@ public class TutorConversationPage {
 		logger.info("Ending of clickOnFiltersIcon method");
 	}
 
+	public void clickOnSpecificParentMessageCard(){
+		logger.info("Starting of clickOnChatsIcon method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		driver.findElement(lblParentUserProfile).click();
+
+		logger.info("Ending of clickOnChatsIcon method");
+	}
+	
 	public void setSearchForStudent(String studentName){
 		logger.info("Starting of clickOnSearchForStudent method");
 
@@ -277,7 +347,7 @@ public class TutorConversationPage {
 		driver.findElement(edtSearchElement).sendKeys(studentName);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(lblSpecificUserProfile).click();
+		driver.findElement(lblStudentUserProfile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnEnablePermissionsAccept).click();
@@ -289,7 +359,62 @@ public class TutorConversationPage {
 		driver.findElement(btnstaggingClassplusAllow).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(lblSpecificUserProfile).click();
+		driver.findElement(lblStudentUserProfile).click();
+
+		logger.info("Ending of clickOnSearchForStudent method");
+	}
+	
+	public void setSearchForParent(String parentName){
+		logger.info("Starting of clickOnSearchForStudent method");
+
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(edtSearchElement).sendKeys(parentName);
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(lblParentUserProfile).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnEnablePermissionsAccept).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnWhileUsingThisApp).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnstaggingClassplusAllow).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(lblParentUserProfile).click();
+
+		logger.info("Ending of clickOnSearchForStudent method");
+	}
+	
+	public void setSearchForFaculty(String studentName){
+		logger.info("Starting of clickOnSearchForStudent method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(edtSearchElement).sendKeys(studentName);
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(lblFacultyUserProfile).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnEnablePermissionsAccept).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnWhileUsingThisApp).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnstaggingClassplusAllow).click();
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(lblFacultyUserProfile).click();
 
 		logger.info("Ending of clickOnSearchForStudent method");
 	}
@@ -477,7 +602,7 @@ public class TutorConversationPage {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		driver.findElement(lblSpecificUserProfile).click();
+		driver.findElement(lblStudentUserProfile).click();
 
 		logger.info("Ending of clickOnSpecificStudentMessageCard method");
 	}
@@ -589,7 +714,7 @@ public class TutorConversationPage {
 		driver.findElement(imgViewImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btNavigateBack).click();
+		driver.findElement(btnNavigateBack).click();
 		
 		logger.info("Ending of clickOnImageFile method");
 	}

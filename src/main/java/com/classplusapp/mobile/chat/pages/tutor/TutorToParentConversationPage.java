@@ -326,7 +326,7 @@ public class TutorToParentConversationPage {
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
 	
-	public void clickOnSpecificStudentMessageCard(){
+	public void clickOnSpecificParentMessageCard(){
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);

@@ -46,61 +46,72 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 		logger.info("Ending of initStudentGroupsClass method in ChatsLoginTest");
 	}
 
-	@Test(priority = 1, description = "Change Environment in CLP-Staging")
+	@Test(priority = 1, description = "Verify Change Environment in CLP-Staging")
 	@Severity(SeverityLevel.BLOCKER)
-	@Description("Test Description: Change Environment in CLP-Staging.")
-	@Story(" Change Environment in CLP-Staging.")
+	@Description("Test Description: Verify Change Environment in CLP-Staging.")
+	@Story("Verify Change Environment in CLP-Staging.")
 	public void testChangeEnvironment() {
 		logger.info("Starting of testChangeEnvironment method ");
 
-		tutorLoginPage.clickOnInformationIcon();
+		try {
+			tutorLoginPage.clickOnInformationIcon();
 
-		// Assertion for 1-clp.staging Page Title
-		String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
-		Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
+			// Assertion for 1-clp.staging Page Title
+			String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
+			Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 
-		studentLoginPage.clickOnInformationIcon();
+			studentLoginPage.clickOnInformationIcon();
 
-		// Assertion for 1-clp.staging Page Title
-		String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
-		Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
+			// Assertion for 1-clp.staging Page Title
+			String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
+			Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
 
-		tutorLoginPage.clickOnChangeEnvironment();
+			tutorLoginPage.clickOnChangeEnvironment();
 
-		// Assertion for LoginOrSignUp Page Title
-		String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
-		Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
+			// Assertion for LoginOrSignUp Page Title
+			String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
+			Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
 
-		studentLoginPage.clickOnChangeEnvironment();
+			studentLoginPage.clickOnChangeEnvironment();
 
-		// Assertion for LoginOrSignUp Page Title
-		String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
-		Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
-
+			// Assertion for LoginOrSignUp Page Title
+			String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
+			Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Change Environment : " + e.getMessage());
+			logger.error("Error occured while testing Change Environment ",e);
+		}
 		logger.info("Ending of testChangeEnvironment method");
 	}
 	
 	
 	@Parameters({ "tutorNumber","studentNumber"})
-	@Test(priority = 2, description = "Set Mobile Number in Login or SignUp.")
+	@Test(priority = 2, description = "Verify Login With Valid Number in Login or SignUp.")
 	@Severity(SeverityLevel.BLOCKER)
-	@Description("Test Description: Set Mobile Number in Login or SignUp.") 
-	@Story(" Set Mobile Number in Login or SignUp.")
+	@Description("Test Description: Verify Login With Valid Number in Login or SignUp.") 
+	@Story("  Verify Login With Valid Number in Login or SignUp.")
 	public void testLoginWithValidNumber(String tutorNumber,String studentNumber) {
 		logger.info("Starting of testLoginWithValidNumber method");
 
-		tutorLoginPage.setMobileNumber(tutorNumber);
-		
-		//Assertion for Verify Your Mobile Number Page Title
-		String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
-		Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
-		
-		studentLoginPage.setMobileNumber(studentNumber);
-		
-		//Assertion for Verify Your Mobile Number Page Title
-		String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
-		Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
 
+		try {
+			tutorLoginPage.setMobileNumber(tutorNumber);
+			
+			//Assertion for Verify Your Mobile Number Page Title
+			String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
+			Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+			
+			studentLoginPage.setMobileNumber(studentNumber);
+			
+			//Assertion for Verify Your Mobile Number Page Title
+			String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
+			Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Login With ValidNumber : " + e.getMessage());
+			logger.error("Error occured while testing Login With Valid Number",e);
+		}
 
 		logger.info("Ending of testLoginWithValidNumber method");
 	}
@@ -113,23 +124,29 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	public void testVerifyOTP(String otp) {
 		logger.info("Starting of testOTPVerify method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(otp);
+		try {
+			tutorLoginPage.verifyYourMobileNumberPage(otp);
 
-		//Assertion for CongratesInfo PopUp  Page Info
-		String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
-		Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
-		
-		tutorLoginPage.clickOnCloseButton();
-		
-		//Assertion for btnClose in PopUp Page Info
-		String btnClose1=tutorLoginPage.assertCloseButton();
-		Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
-		
-		studentLoginPage.verifyYourMobileNumberPage(otp);
-		
-		//Assertion for btnClose in PopUp Page Info
-		String btnClose=tutorLoginPage.assertCloseButton();
-		Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+			//Assertion for CongratesInfo PopUp  Page Info
+			String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
+			Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
+			
+			tutorLoginPage.clickOnCloseButton();
+			
+			//Assertion for btnClose in PopUp Page Info
+			String btnClose1=tutorLoginPage.assertCloseButton();
+			Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
+			
+			studentLoginPage.verifyYourMobileNumberPage(otp);
+			
+			//Assertion for btnClose in PopUp Page Info
+			String btnClose=tutorLoginPage.assertCloseButton();
+			Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Verify OTP : " + e.getMessage());
+			logger.error("Error occured while testing  Verify OTP ",e);
+		}
 				
 		logger.info("Ending of testOTPVerify method");
 	}
@@ -140,76 +157,99 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@Story(" Verify Chats in Home Page.")
 	public void testBottomNavigationChats() {
 		logger.info("Starting of testChatsBottomNavigationIcon method");
-		
-		studentsGroupPage.clickOnChatsIcon();
-		
-		//Assertion for label Chats in Home Page
-		String lblChats=studentsGroupPage.assertChatsButton();
-		Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
-		
-		studentToTutorConversationPage.clickOnChatsIcon();
-		
-		//Assertion for label Chats in Home Page
-		String lblChats1=studentsGroupPage.assertChatsButton();
-		Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+
+		try {
+			studentsGroupPage.clickOnChatsIcon();
+			
+			//Assertion for label Chats in Home Page
+			String lblChats=studentsGroupPage.assertChatsButton();
+			Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+			
+			studentToTutorConversationPage.clickOnChatsIcon();
+			
+			//Assertion for label Chats in Home Page
+			String lblChats1=studentsGroupPage.assertChatsButton();
+			Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Bottom Navigation Chats : " + e.getMessage());
+			logger.error("Error occured while testing  Bottom Navigation Chats",e);
+		}
 		
 		logger.info("Ending of testChatsBottomNavigationIcon method");
 	}
 	
-	@Test(priority = 5, description = "Verify StudentGroups as a link in Chats Page")
+	@Test(priority = 5, description = "Verify Student Groups as a link in Chats Page")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify StudentGroups as a link in Chats Page.") 
-	@Story("Verify StudentGroups .")
+	@Description("Test Description: Verify Student Groups as a link in Chats Page.") 
+	@Story("Verify Student Groups .")
 	public void testStudentGroups() {
 		logger.info("Starting of testStudentGroups method");
-		
-		studentsGroupPage.clickOnStudentGroups();
-		
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));		
-		
+
+		try {
+			studentsGroupPage.clickOnStudentGroups();
+			
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Student Groups: " + e.getMessage());
+			logger.error("Error occured while testing Student Groups",e);
+		}
+	
 		logger.info("Ending of testStudentGroups method");
 	}
 
-	@Test(priority = 6, description = "Verify Search for Student Created Group in StudentGroups Page")
+	@Test(priority = 6, description = "Verify Search for Student Created Group in Student Groups Page")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Search for Student Created Group in StudentGroups Page.") 
+	@Description("Test Description: Verify Search for Student Created Group in Student Groups Page.") 
 	@Story("Verify Search for Student Created Group.")
 	public void testSearchStudentGroup() {
 		logger.info("Starting of testSearchStudentGroup method");
-		
-		studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.groupName"));
-		
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
-		
-		studentsGroupPage.clickOnStudentGroup();
-		
-		//Assertion for label Chats in Home Page
-		String lblInfo=studentsGroupPage.assertInfoLabel();
-		Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));		
-		
+
+		try {
+			studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.groupName"));
+			
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+			studentsGroupPage.clickOnStudentGroup();
+			
+			//Assertion for label Chats in Home Page
+			String lblInfo=studentsGroupPage.assertInfoLabel();
+			Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search Student Group: " + e.getMessage());
+			logger.error("Error occured while testing Search Student Group",e);
+		}
+	
 		logger.info("Ending of testSearchStudentGroup method");
 	}
 
-	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in StudentGroups Page")
+	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in StudentGroups Page.") 
+	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page.") 
 	@Story(" Verify Mute Conversation.")
 	public void testMuteConversation() {
 		logger.info("Starting of testMuteConversation method");
-		
-		studentsGroupPage.clickOnMuteOrUnmuteConversation();
-		studentsGroupPage.clickOnBackIcon();
 
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+		try {
+			studentsGroupPage.clickOnMuteOrUnmuteConversation();
+			studentsGroupPage.clickOnBackIcon();
+
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute Conversation : " + e.getMessage());
+			logger.error("Error occured while testing Mute Conversation",e);
+		}
 		
-		
-		logger.info("Ending of testChatsBottomNavigationIcon method");
+		logger.info("Ending of testMuteConversation method");
 	}
 
 	@Test(priority = 8, description = "Verify Sending Messages in a Student created Group")
@@ -218,48 +258,68 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@Story(" Validating Mute Conversation.")
 	public void testValidatingMuteConversation() {
 		logger.info("Starting of testValidatingMuteConversation method");
+
+		try {
+			studentToTutorConversationPage.clickOnStudentGroup();
+			studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
+			studentToTutorConversationPage.clickOnBackIcon();
+			
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));			
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Bottom Navigation Chats : " + e.getMessage());
+			logger.error("Error occured while testing  Bottom Navigation Chats",e);
+		}
 		
-		studentToTutorConversationPage.clickOnStudentGroup();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
-		studentToTutorConversationPage.clickOnBackIcon();
-		
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));			
+		logger.info("ending of testValidatingMuteConversation method");
 	}
 	
-	@Test(priority = 9, description = "Verify Tutor can able to UnMute a Student Created Group Conversation in StudentGroups Page")
+	@Test(priority = 9, description = "Verify Tutor can able to UnMute a Student Created Group Conversation in Student Groups Page")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Tutor can able to UnMute a Student Created Group Conversation in StudentGroups Page.") 
+	@Description("Test Description:Verify Tutor can able to UnMute a Student Created Group Conversation in Student Groups Page.") 
 	@Story("Verify UnMute Conversation.")
 	public void testUnMuteConversation() {
 		logger.info("Starting of testUnMuteConversation method");
+
+		try {
+			studentsGroupPage.clickOnStudentGroup();
+			studentsGroupPage.clickOnMuteOrUnmuteConversation();
+			studentsGroupPage.clickOnBackIcon();
+			
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing UnMute Conversation  : " + e.getMessage());
+			logger.error("Error occured while testing UnMute Conversation ",e);
+		}
 		
-		studentsGroupPage.clickOnStudentGroup();
-		studentsGroupPage.clickOnMuteOrUnmuteConversation();
-		studentsGroupPage.clickOnBackIcon();
-		
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
-				
 		logger.info("Ending of testUnMuteConversation method");
 	}
 	
-	@Test(priority = 10, description = "Verify Sending Messages in a Student created Group")
+	@Test(priority = 10, description = "Verify Sending Messages in a Student Created Group")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Sending Messages in a Student created Group.") 
+	@Description("Test Description: Verify Sending Messages in a Student Created Group.") 
 	@Story("Validating UnMute Conversation.")
 	public void testValidatingUnMuteConversation() {
 		logger.info("Starting of testValidatingUnMuteConversation method");
-		
-		studentToTutorConversationPage.clickOnStudentGroup();
-		studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
-		studentToTutorConversationPage.clickOnBackIcon();
 
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+		try {
+			studentToTutorConversationPage.clickOnStudentGroup();
+			studentToTutorConversationPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
+			studentToTutorConversationPage.clickOnBackIcon();
+
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Validating UnMute Conversation : " + e.getMessage());
+			logger.error("Error occured while testing Validating UnMute Conversation",e);
+		}
 		
 		logger.info("Ending of testValidatingUnMuteConversation method");
 	}
@@ -270,13 +330,20 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@Story(" Verify Clear Conversation.")
 	public void testClearConversation() {
 		logger.info("Starting of testClearConversation method");
-		
-		studentsGroupPage.clickOnStudentGroup();
-		studentsGroupPage.clickOnClearConversation();
-		
-		//Assertion for label Chats in Home Page
-		String lblInfo=studentsGroupPage.assertInfoLabel();
-		Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));		
+
+		try {
+			studentsGroupPage.clickOnStudentGroup();
+			studentsGroupPage.clickOnClearConversation();
+			
+			//Assertion for label Chats in Home Page
+			String lblInfo=studentsGroupPage.assertInfoLabel();
+			Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing test Group Information : " + e.getMessage());
+			logger.error("Error occured while testing  test Group Information",e);
+		}
+			
 				
 		logger.info("Ending of testClearConversation method");
 	}
@@ -284,67 +351,90 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@Test(priority = 12, description = "Verify Tutor can able to View Group Information in Student Created Group")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to View Group Information in Student Created Group.") 
-	@Story(" Verify GroupInformation.")
+	@Story(" Verify Group Information.")
 	public void testGroupInformation() {
 		logger.info("Starting of testGroupInformation method");
-		
-		studentsGroupPage.clickOnGroupInformation();
-		
-		//Assertion for label Chats in Home Page
-		String lblInfo=studentsGroupPage.assertInfoLabel();
-		Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));		
-							
+
+		try {
+			studentsGroupPage.clickOnGroupInformation();
+			
+			//Assertion for label Chats in Home Page
+			String lblInfo=studentsGroupPage.assertInfoLabel();
+			Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));		
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Group Information : " + e.getMessage());
+			logger.error("Error occured while testing roup Information",e);
+		}
+						
 		logger.info("Ending of testGroupInformation method");
 	}
 
 	@Test(priority = 13, description = "Verify Tutor can able to Report Conversation in Student Created Group")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Report Conversation in Student Created Group.") 
-	@Story(" Verify ReportConversation.")
+	@Story(" Verify Repor tConversation.")
 	public void testReportConversation() {
 		logger.info("Starting of testReportConversation method");
-		
-		studentsGroupPage.clickOnReportConversation();
-		
-		//Assertion for label Chats in Home Page
-		String lblInfo=studentsGroupPage.assertInfoLabel();
-		Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));							
-		
+
+		try {
+			studentsGroupPage.clickOnReportConversation();
+			
+			//Assertion for label Chats in Home Page
+			String lblInfo=studentsGroupPage.assertInfoLabel();
+			Assert.assertEquals(lblInfo,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups.InfoLabel"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Report Conversation : " + e.getMessage());
+			logger.error("Error occured while testing Report Conversation",e);
+		}
 		logger.info("Ending of testReportConversation method");
 	}
 	
-	@Test(priority = 14, description = "Verify Tutor can able to NavigateUp from Student Created Group")
+	@Test(priority = 14, description = "Verify Tutor can able to Navigate Up from Student Created Group")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to NavigateUp from Student Created Group.") 
-	@Story(" Verify NavigateUp.")
+	@Description("Test Description: Verify Tutor can able to Navigate Up from Student Created Group.") 
+	@Story(" Verify Navigate Up.")
 	public void testNavigateUp() {
 		logger.info("Starting of testNavigateUp method");
-		
-		studentsGroupPage.clickOnCancelButton();
-		studentsGroupPage.clickOnBackIcon();		
-		
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
-		
+
+		try {
+			studentsGroupPage.clickOnCancelButton();
+			studentsGroupPage.clickOnBackIcon();		
+			
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));		
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Navigate Up : " + e.getMessage());
+			logger.error("Error occured while testing  Navigate Up",e);
+		}
+	
 		logger.info("Ending of testNavigateUp method");
 	}
 	
-	@Test(priority = 15, description = "Verify Tutor can able to LeaveGroup from Student Created Group")
+	@Test(priority = 15, description = "Verify Tutor can able to Leave Group from Student Created Group")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to LeaveGroup from Student Created Group.") 
-	@Story(" Verify LeaveGroup.")
+	@Description("Test Description: Verify Tutor can able to Leave Group from Student Created Group.") 
+	@Story(" Verify Leave Group.")
 	public void testLeaveGroup() {
 		logger.info("Starting of testLeaveGroup method");
-		
-		studentsGroupPage.clickOnCloseBtn();
-		studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.leaveGroupName.groupName"));
-		studentsGroupPage.clickOnStudentGroupForLeaveGroup();
-		studentsGroupPage.clickOnLeaveGroup();				
 
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+		try {
+			studentsGroupPage.clickOnCloseBtn();
+			studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.leaveGroupName.groupName"));
+			studentsGroupPage.clickOnStudentGroupForLeaveGroup();
+			studentsGroupPage.clickOnLeaveGroup();				
+
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Leave Group : " + e.getMessage());
+			logger.error("Error occured while testing Leave Group",e);
+		}
 		
 		logger.info("Ending of testLeaveGroup method");
 	}
@@ -352,20 +442,25 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@Test(priority = 16, description = "Verify Tutor can able to Delete Student Created Group ")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Delete Student Created Group.") 
-	@Story(" Verify DeleteGroup.")
+	@Story(" Verify Delete Group.")
 	public void testDeleteGroup() {
 		logger.info("Starting of testDeleteGroup method");
-	
-		studentsGroupPage.clickOnCloseBtn();
-		studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.groupName"));
-		studentsGroupPage.clickOnStudentGroup();
-		studentsGroupPage.clickOnDeleteGroup();
-		studentsGroupPage.clickOnCloseBtn();
+		try {
+			studentsGroupPage.clickOnCloseBtn();
+			studentsGroupPage.clickOnSearchForStudentGroup(testDataProp.getProperty("search.for.groupName"));
+			studentsGroupPage.clickOnStudentGroup();
+			studentsGroupPage.clickOnDeleteGroup();
+			studentsGroupPage.clickOnCloseBtn();
 
-		//Assertion for label Chats in Home Page
-		String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
-		Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
-		
+			//Assertion for label Chats in Home Page
+			String studentGroupsTitle=studentsGroupPage.assertStudentGroups();
+			Assert.assertEquals(studentGroupsTitle,expectedAssertionsProp.getProperty("bottomNavigation.lblChats.studentGroups"));	
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
+			logger.error("Error occured while testing Delete Group",e);
+		}
+	
 		logger.info("Ending of testDeleteGroup method");
 	}
 
@@ -373,12 +468,13 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	@AfterClass
 	public void quitDriver(String udid1, String udid2) {
 		logger.info("Starting of quitDriver method");
+		
 		try {
 			quitMobileDriver(udid1);
 			quitMobileDriver(udid2);
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Error occured while testing quitDriver",e);
 		}
 		logger.info("Starting of quitDriver method");
 	}

@@ -1,459 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="6" total="128" passed="115" failed="7" skipped="0">
+<testng-results ignored="0" total="40" passed="40" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2022-01-19T19:37:49 IST" name="automation-classplus-chat-mobile" finished-at="2022-01-19T20:01:13 IST" duration-ms="1403956">
+  <suite started-at="2022-01-21T15:05:09 IST" name="automation-classplus-chat-mobile" finished-at="2022-01-21T15:12:00 IST" duration-ms="411024">
     <groups>
     </groups>
-    <test started-at="2022-01-19T19:37:49 IST" name="classplus chats automation" finished-at="2022-01-19T20:01:13 IST" duration-ms="1403956">
-      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest">
-        <test-method is-config="true" signature="initClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:44:14 IST" name="initClass" finished-at="2022-01-19T19:44:28 IST" duration-ms="13630" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[vivo y73]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[1361707706000MO]]>
-              </value>
-            </param>
-            <param index="6">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="7">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:44:28 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:45:06 IST" duration-ms="38189" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String,java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:06 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:45:14 IST" duration-ms="7234" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9885672408]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:14 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:45:27 IST" duration-ms="12965" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:27 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:45:44 IST" duration-ms="17503" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testStartConversationt()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:44 IST" name="testStartConversationt" description="Verify Start a Conversation in More Options" finished-at="2022-01-19T19:45:45 IST" duration-ms="1079" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testStartConversationt -->
-        <test-method signature="testSendMessageByTutor()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:45 IST" name="testSendMessageByTutor" description="Verify Tutor can able to send message in Chat Page" finished-at="2022-01-19T19:45:59 IST" duration-ms="13741" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSendMessageByTutor -->
-        <test-method signature="testClearConversationTutorEnd()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:45:59 IST" name="testClearConversationTutorEnd" description="Verify Tutor can able to Clear Conversation in  Chat Page" finished-at="2022-01-19T19:46:03 IST" duration-ms="3773" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testClearConversationTutorEnd -->
-        <test-method signature="testReportConversationTutorEnd()[pri:8, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:03 IST" name="testReportConversationTutorEnd" description="Verify Tutor can able to Report Conversation in  Chat Page" finished-at="2022-01-19T19:46:10 IST" duration-ms="7115" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testReportConversationTutorEnd -->
-        <test-method signature="testSendMessageByStudent()[pri:9, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:10 IST" name="testSendMessageByStudent" description="Verify Tutor can able to send message in Chat Page" finished-at="2022-01-19T19:46:19 IST" duration-ms="9462" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSendMessageByStudent -->
-        <test-method signature="testMuteConversationAtTutorEnd()[pri:10, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:19 IST" name="testMuteConversationAtTutorEnd" description="Verify Tutor can able to Mute Conversation for a Student Conversation" finished-at="2022-01-19T19:46:30 IST" duration-ms="10589" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMuteConversationAtTutorEnd -->
-        <test-method signature="testValidateMuteConversationTutorEnd()[pri:11, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:30 IST" name="testValidateMuteConversationTutorEnd" description="Validating the Mute Conversation by sending message from Student end" finished-at="2022-01-19T19:46:39 IST" duration-ms="9454" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateMuteConversationTutorEnd -->
-        <test-method signature="testUnMuteConversationAtTutorEnd()[pri:12, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:39 IST" name="testUnMuteConversationAtTutorEnd" description="Verify Tutor can able to UnMute Conversation for a Student Conversation" finished-at="2022-01-19T19:46:51 IST" duration-ms="11327" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testUnMuteConversationAtTutorEnd -->
-        <test-method signature="testValidateUnMuteConversationAtTutorEnd()[pri:13, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:46:51 IST" name="testValidateUnMuteConversationAtTutorEnd" description="Validating the UnMute Conversation by sending message from Student end" finished-at="2022-01-19T19:47:00 IST" duration-ms="9702" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateUnMuteConversationAtTutorEnd -->
-        <test-method signature="testTurnOffReplies()[pri:14, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:47:00 IST" name="testTurnOffReplies" description="Verify Tutor can able to TurnOffReplies for a Student Conversation" finished-at="2022-01-19T19:47:41 IST" duration-ms="40909" status="FAIL">
-          <exception class="java.lang.NullPointerException">
-            <message>
-              <![CDATA[Cannot invoke "org.openqa.selenium.WebElement.getText()" because "lblTurnOffReplies" is null]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebElement.getText()" because "lblTurnOffReplies" is null
-at com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage.assertTurnOffReplies(TutorConversationPage.java:792)
-at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testTurnOffReplies(BiDirectionalTutorToStudentConversationTest.java:297)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.NullPointerException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testTurnOffReplies -->
-        <test-method signature="testValidateTurnOffReplies()[pri:15, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:47:41 IST" name="testValidateTurnOffReplies" description="Validating the TurnOffReplies by sending message from Student end" finished-at="2022-01-19T19:47:48 IST" duration-ms="6933" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateTurnOffReplies -->
-        <test-method signature="testTurnOnReplies()[pri:16, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:47:48 IST" name="testTurnOnReplies" description="Verify Tutor can able to TurnOnReplies for a Student Conversation" finished-at="2022-01-19T19:47:56 IST" duration-ms="7636" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testTurnOnReplies -->
-        <test-method signature="testValidateTurnOnReplies()[pri:17, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:47:56 IST" name="testValidateTurnOnReplies" description="Validating the TurnOffReplies by sending message from Student end." finished-at="2022-01-19T19:48:04 IST" duration-ms="8116" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateTurnOnReplies -->
-        <test-method signature="testAttachDocumentFileByTutor()[pri:18, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:48:04 IST" name="testAttachDocumentFileByTutor" description="Verify Tutor can able to send Document in Chat Page" finished-at="2022-01-19T19:48:13 IST" duration-ms="9430" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachDocumentFileByTutor -->
-        <test-method signature="testViewDocumentFileByStudent()[pri:19, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:48:13 IST" name="testViewDocumentFileByStudent" description="Verify Student can able to view Document in  Chat Page" finished-at="2022-01-19T19:48:24 IST" duration-ms="10364" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewDocumentFileByStudent -->
-        <test-method signature="testAttachDocumentFileByStudent()[pri:20, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:48:24 IST" name="testAttachDocumentFileByStudent" description="Verify Student can able to send Document in Chat Page" finished-at="2022-01-19T19:48:38 IST" duration-ms="14558" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachDocumentFileByStudent -->
-        <test-method signature="testViewDocumentFileByTutor()[pri:21, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:48:38 IST" name="testViewDocumentFileByTutor" description="Verify Tutor can able to view Document in Chat Page" finished-at="2022-01-19T19:48:53 IST" duration-ms="14269" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewDocumentFileByTutor -->
-        <test-method signature="testAttachImageFileByTutor()[pri:22, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:48:53 IST" name="testAttachImageFileByTutor" description="Verify Tutor can able to send Image in Chat Page" finished-at="2022-01-19T19:49:06 IST" duration-ms="13730" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachImageFileByTutor -->
-        <test-method signature="testViewImageFileByStudent()[pri:23, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:06 IST" name="testViewImageFileByStudent" description="Verify student can able to view Image in Chat Page" finished-at="2022-01-19T19:49:10 IST" duration-ms="3917" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewImageFileByStudent -->
-        <test-method signature="testAttachImageFileByStudent()[pri:24, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:10 IST" name="testAttachImageFileByStudent" description="Verify Student can able to send Image File in Chat Page" finished-at="2022-01-19T19:49:25 IST" duration-ms="14966" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachImageFileByStudent -->
-        <test-method signature="testViewImageFileByTutor()[pri:25, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:25 IST" name="testViewImageFileByTutor" description="Verify Tutor can able to view Image in Chat Page" finished-at="2022-01-19T19:49:31 IST" duration-ms="6153" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewImageFileByTutor -->
-        <test-method signature="testAttachAudioFileByTutor()[pri:26, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:31 IST" name="testAttachAudioFileByTutor" description="Verify Tutor can able to send Audio File in Chat Page" finished-at="2022-01-19T19:49:42 IST" duration-ms="10224" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachAudioFileByTutor -->
-        <test-method signature="testViewAudioFileByStudent()[pri:27, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:42 IST" name="testViewAudioFileByStudent" description="Verify Student can able to view Audio File in Chat Page" finished-at="2022-01-19T19:49:52 IST" duration-ms="9977" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewAudioFileByStudent -->
-        <test-method signature="testAttachAudioFileByStudent()[pri:28, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:49:52 IST" name="testAttachAudioFileByStudent" description="Verify Student can able to send Audio File in Chat Page" finished-at="2022-01-19T19:50:02 IST" duration-ms="10291" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAttachAudioFileByStudent -->
-        <test-method signature="testViewAudioFileByTutor()[pri:29, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:50:02 IST" name="testViewAudioFileByTutor" description="Verify Tutor can able to view Audio File in Chat Page" finished-at="2022-01-19T19:50:15 IST" duration-ms="12826" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testViewAudioFileByTutor -->
-        <test-method signature="testDoodlingAnImage()[pri:30, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:50:15 IST" name="testDoodlingAnImage" description="Verify Tutor can able to edit an image with some changes like Croping an Image Text on the image and using Drawmarker to an image" finished-at="2022-01-19T19:50:42 IST" duration-ms="27443" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDoodlingAnImage -->
-        <test-method signature="testDoodleForDoodledImage()[pri:31, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:50:42 IST" name="testDoodleForDoodledImage" description="Verify Tutor can able to Resend Doddled Image" finished-at="2022-01-19T19:50:59 IST" duration-ms="16905" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDoodleForDoodledImage -->
-        <test-method signature="testMuteConversationAtStudentEnd()[pri:32, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:50:59 IST" name="testMuteConversationAtStudentEnd" description="Verify Tutor can able to Mute Conversation ." finished-at="2022-01-19T19:51:06 IST" duration-ms="7170" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMuteConversationAtStudentEnd -->
-        <test-method signature="testValidateMuteConversationAtStudentEnd()[pri:33, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:51:06 IST" name="testValidateMuteConversationAtStudentEnd" description="Validating the Mute Conversation by sending message from Tutor end" finished-at="2022-01-19T19:51:17 IST" duration-ms="10414" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateMuteConversationAtStudentEnd -->
-        <test-method signature="testUnMuteConversationAtStudentEnd()[pri:34, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:51:17 IST" name="testUnMuteConversationAtStudentEnd" description="Verify Tutor can able to UnMute Conversation " finished-at="2022-01-19T19:51:25 IST" duration-ms="8756" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testUnMuteConversationAtStudentEnd -->
-        <test-method signature="testValidateUnMuteConversationAtStudentEnd()[pri:35, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:51:25 IST" name="testValidateUnMuteConversationAtStudentEnd" description="Validating the UnMute Conversation by sending message from Tutor end " finished-at="2022-01-19T19:51:37 IST" duration-ms="11402" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateUnMuteConversationAtStudentEnd -->
-        <test-method signature="testSearchForExistingUser()[pri:36, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:51:37 IST" name="testSearchForExistingUser" description="Verify Tutor can able to Chat with the existing user" finished-at="2022-01-19T19:51:46 IST" duration-ms="9023" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchForExistingUser -->
-        <test-method signature="testCopyMessage()[pri:37, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:51:46 IST" name="testCopyMessage" description="Verify Tutor can able to copy a message in a chat body" finished-at="2022-01-19T19:52:01 IST" duration-ms="14867" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testCopyMessage -->
-        <test-method signature="testDeleteSingleMessage()[pri:38, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:01 IST" name="testDeleteSingleMessage" description="Verify Tutor can able to delete single message in a chat body" finished-at="2022-01-19T19:52:12 IST" duration-ms="11436" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDeleteSingleMessage -->
-        <test-method signature="testReportConversationStudentEnd()[pri:39, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:12 IST" name="testReportConversationStudentEnd" description="Verify Student can able to Report Conversation" finished-at="2022-01-19T19:52:20 IST" duration-ms="7760" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testReportConversationStudentEnd -->
-        <test-method signature="testClearConversationStudentEnd()[pri:40, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:20 IST" name="testClearConversationStudentEnd" description="Verify Student can able to Clear Conversation" finished-at="2022-01-19T19:52:25 IST" duration-ms="4952" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testClearConversationStudentEnd -->
-        <test-method signature="testTutorBatchNavigationStudentProfileChat()[pri:41, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:25 IST" name="testTutorBatchNavigationStudentProfileChat" description="Verify Tutor can able to Navigate from BatchProfileChat for Student Conversation" finished-at="2022-01-19T19:52:44 IST" duration-ms="19064" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testTutorBatchNavigationStudentProfileChat -->
-        <test-method signature="testStudentBatchNavigationTalkToTutorChat()[pri:42, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:44 IST" name="testStudentBatchNavigationTalkToTutorChat" description="Verify Student can able to Navigate from Assignment to TalkToTutor " finished-at="2022-01-19T19:52:47 IST" duration-ms="3020" status="FAIL">
-          <exception class="org.openqa.selenium.WebDriverException">
-            <message>
-              <![CDATA[An unknown server-side error occurred while processing the command. Original error: 'POST /element' cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 297a6277-2728-40df-9019-677d62aa7195
-*** Element info: {Using=xpath, value=//android.widget.TextView[@text = 'Batches']}]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: 'POST /element' cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 297a6277-2728-40df-9019-677d62aa7195
-*** Element info: {Using=xpath, value=//android.widget.TextView[@text = 'Batches']}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
-at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
-at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnBatchesIcon(StudentConversationPage.java:169)
-at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testStudentBatchNavigationTalkToTutorChat(BiDirectionalTutorToStudentConversationTest.java:670)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.WebDriverException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testStudentBatchNavigationTalkToTutorChat -->
-        <test-method signature="testDeleteConversation()[pri:43, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:47 IST" name="testDeleteConversation" description="Verify Tutor can able to Delete Conversation" finished-at="2022-01-19T19:52:56 IST" duration-ms="8799" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDeleteConversation -->
-        <test-method signature="testDeleteConfirmation()[pri:44, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:56 IST" name="testDeleteConfirmation" description="Verify Student can able to Delete conversation with Confirmation by clicking okay button " finished-at="2022-01-19T19:52:56 IST" duration-ms="19" status="FAIL">
-          <exception class="org.openqa.selenium.WebDriverException">
-            <message>
-              <![CDATA[An unknown server-side error occurred while processing the command. Original error: 'POST /element' cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 297a6277-2728-40df-9019-677d62aa7195
-*** Element info: {Using=xpath, value=//android.widget.FrameLayout[2]/android.widget.ImageView}]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.WebDriverException: An unknown server-side error occurred while processing the command. Original error: 'POST /element' cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 297a6277-2728-40df-9019-677d62aa7195
-*** Element info: {Using=xpath, value=//android.widget.FrameLayout[2]/android.widget.ImageView}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementByXPath(RemoteWebDriver.java:428)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementByXPath(DefaultGenericMobileDriver.java:151)
-at io.appium.java_client.AppiumDriver.findElementByXPath(AppiumDriver.java:1)
-at org.openqa.selenium.By$ByXPath.findElement(By.java:353)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.mobile.chat.pages.student.StudentConversationPage.clickOnChatsIcon(StudentConversationPage.java:137)
-at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest.testDeleteConfirmation(BiDirectionalTutorToStudentConversationTest.java:703)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.WebDriverException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDeleteConfirmation -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest@42b3b079]" started-at="2022-01-19T19:52:56 IST" name="quitDriver" finished-at="2022-01-19T19:52:57 IST" duration-ms="836" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1361707706000MO]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest -->
+    <test started-at="2022-01-21T15:05:09 IST" name="classplus chats automation" finished-at="2022-01-21T15:12:00 IST" duration-ms="411024">
       <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest">
-        <test-method is-config="true" signature="initClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:52:57 IST" name="initClass" finished-at="2022-01-19T19:53:11 IST" duration-ms="13837" status="PASS">
+        <test-method is-config="true" signature="initApplication()[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:05:09 IST" name="initApplication" finished-at="2022-01-21T15:05:09 IST" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initApplication -->
+        <test-method is-config="true" signature="initNewGroupChatClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:05:09 IST" name="initNewGroupChatClass" finished-at="2022-01-21T15:05:26 IST" duration-ms="17198" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -498,12 +56,12 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- initClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:53:11 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:53:50 IST" duration-ms="39356" status="PASS">
+        </test-method> <!-- initNewGroupChatClass -->
+        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:05:26 IST" name="testChangeEnvironment" description="Verify Change Environment in CLP-Staging" finished-at="2022-01-21T15:06:07 IST" duration-ms="40455" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String,java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:53:50 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:53:57 IST" duration-ms="7289" status="PASS">
+        <test-method signature="testLoginWithValidNumber(java.lang.String,java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:07 IST" name="testLoginWithValidNumber" description=" Verify Login With Valid Number in Login or SignUp." finished-at="2022-01-21T15:06:14 IST" duration-ms="7217" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -519,7 +77,7 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:53:57 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:54:04 IST" duration-ms="6403" status="PASS">
+        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:14 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-21T15:06:24 IST" duration-ms="9932" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -530,269 +88,155 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:04 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:54:27 IST" duration-ms="23475" status="PASS">
+        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:24 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-21T15:06:46 IST" duration-ms="22166" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testNewGroupChat()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:27 IST" name="testNewGroupChat" description="Verify New Group Chat in More Options" finished-at="2022-01-19T19:54:28 IST" duration-ms="1210" status="PASS">
+        <test-method signature="testNewGroupChat()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:46 IST" name="testNewGroupChat" description="Verify New group chat in More Options" finished-at="2022-01-21T15:06:48 IST" duration-ms="1467" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testNewGroupChat -->
-        <test-method signature="testAddParticipants()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:28 IST" name="testAddParticipants" description="Verify AddParticipants to a New Group Chat" finished-at="2022-01-19T19:54:37 IST" duration-ms="8521" status="PASS">
+        <test-method signature="testAddParticipants()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:48 IST" name="testAddParticipants" description="Verify Add Participants to a New group chat" finished-at="2022-01-21T15:06:58 IST" duration-ms="10538" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAddParticipants -->
-        <test-method signature="testCreateNewGroupChat()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:37 IST" name="testCreateNewGroupChat" description="Verify Creation of New Group Chat by Tutor" finished-at="2022-01-19T19:54:39 IST" duration-ms="1851" status="PASS">
+        <test-method signature="testCreateNewGroupChat()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:06:58 IST" name="testCreateNewGroupChat" description="Verify Creation of New group chat by Tutor" finished-at="2022-01-21T15:07:00 IST" duration-ms="2067" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testCreateNewGroupChat -->
-        <test-method signature="testReportConversation()[pri:8, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:39 IST" name="testReportConversation" description="Verify Report Conversation in New Group Chat Page" finished-at="2022-01-19T19:54:44 IST" duration-ms="5048" status="PASS">
+        <test-method signature="testReportConversation()[pri:8, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:07:00 IST" name="testReportConversation" description="Verify Report Conversation in New group chat Page" finished-at="2022-01-21T15:07:06 IST" duration-ms="5143" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testReportConversation -->
-        <test-method signature="testSendMessageByTutor()[pri:9, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:44 IST" name="testSendMessageByTutor" description="Verify Tutor can able to send messages in New Group Chat Page" finished-at="2022-01-19T19:54:48 IST" duration-ms="4502" status="PASS">
+        <test-method signature="testSendMessageByTutor()[pri:9, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:07:06 IST" name="testSendMessageByTutor" description="Verify Tutor can able to send messages in New group chat Page" finished-at="2022-01-21T15:07:09 IST" duration-ms="3406" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testSendMessageByTutor -->
-        <test-method signature="testSendMessageByStudent()[pri:10, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:48 IST" name="testSendMessageByStudent" description="Verify Student can able to send messages in New Group Chat Page" finished-at="2022-01-19T19:54:49 IST" duration-ms="1191" status="FAIL">
-          <exception class="org.openqa.selenium.StaleElementReferenceException">
-            <message>
-              <![CDATA[The element 'By.xpath: //android.widget.TextView[@text = 'sciencegrp']' is not linked to the same object in DOM anymore
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 4c8c8588-cd16-46c6-8416-72c2f96c8793]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.StaleElementReferenceException: The element 'By.xpath: //android.widget.TextView[@text = 'sciencegrp']' is not linked to the same object in DOM anymore
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 4c8c8588-cd16-46c6-8416-72c2f96c8793
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
-at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
-at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
-at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
-at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
-at com.classplusapp.mobile.chat.pages.student.StudentInTutorCreatedNewGroupChatPage.clickOnNewGroupChatCreatedByTutor(StudentInTutorCreatedNewGroupChatPage.java:134)
-at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testSendMessageByStudent(BiDirectionalNewGroupChatTest.java:233)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.StaleElementReferenceException -->
+        <test-method signature="testSendMessageByStudent()[pri:10, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:07:09 IST" name="testSendMessageByStudent" description="Verify Student can able to send messages in New group chat Page" finished-at="2022-01-21T15:07:13 IST" duration-ms="4113" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testSendMessageByStudent -->
-        <test-method signature="testAttachDocumentFileByTutor()[pri:11, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:54:49 IST" name="testAttachDocumentFileByTutor" description="Verify Tutor can able to send Document in New Group Chat Page" finished-at="2022-01-19T19:55:01 IST" duration-ms="11551" status="PASS">
+        <test-method signature="testAttachDocumentFileByTutor()[pri:11, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:07:13 IST" name="testAttachDocumentFileByTutor" description="Verify Tutor can able to send Document in Chat Page" finished-at="2022-01-21T15:07:34 IST" duration-ms="21256" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachDocumentFileByTutor -->
-        <test-method signature="testAttachDocumentFileByStudent()[pri:12, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:55:01 IST" name="testAttachDocumentFileByStudent" description="Verify Student can able to send Document in New Group Chat Page" finished-at="2022-01-19T19:55:13 IST" duration-ms="11540" status="PASS">
+        <test-method signature="testViewDocumentFileByStudent()[pri:12, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:07:34 IST" name="testViewDocumentFileByStudent" description="Verify Student can able to view Document in  Chat Page" finished-at="2022-01-21T15:08:11 IST" duration-ms="36826" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewDocumentFileByStudent -->
+        <test-method signature="testAttachDocumentFileByStudent()[pri:13, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:08:11 IST" name="testAttachDocumentFileByStudent" description="Verify Student can able to send Document in Chat Page" finished-at="2022-01-21T15:08:25 IST" duration-ms="13330" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachDocumentFileByStudent -->
-        <test-method signature="testAttachImageFileByTutor()[pri:13, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:55:13 IST" name="testAttachImageFileByTutor" description="Verify Tutor can able to send Image in New Group Chat Page" finished-at="2022-01-19T19:55:30 IST" duration-ms="17586" status="PASS">
+        <test-method signature="testViewDocumentFileByTutor()[pri:14, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:08:25 IST" name="testViewDocumentFileByTutor" description="Verify Tutor can able to view Document in Chat Page" finished-at="2022-01-21T15:08:35 IST" duration-ms="10347" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewDocumentFileByTutor -->
+        <test-method signature="testAttachImageFileByTutor()[pri:15, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:08:35 IST" name="testAttachImageFileByTutor" description="Verify Tutor can able to send Image in Chat Page" finished-at="2022-01-21T15:08:50 IST" duration-ms="15379" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachImageFileByTutor -->
-        <test-method signature="testAttachImageFileByStudent()[pri:14, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:55:30 IST" name="testAttachImageFileByStudent" description="Verify Student can able to send Image File in New Group Chat Page" finished-at="2022-01-19T19:55:46 IST" duration-ms="16042" status="PASS">
+        <test-method signature="testViewImageFileByStudent()[pri:16, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:08:50 IST" name="testViewImageFileByStudent" description="Verify student can able to view Image in Chat Page" finished-at="2022-01-21T15:09:22 IST" duration-ms="31504" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewImageFileByStudent -->
+        <test-method signature="testAttachImageFileByStudent()[pri:17, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:22 IST" name="testAttachImageFileByStudent" description="Verify Student can able to send Image File in Chat Page" finished-at="2022-01-21T15:09:36 IST" duration-ms="13858" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachImageFileByStudent -->
-        <test-method signature="testAttachAudioFileByTutor()[pri:15, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:55:46 IST" name="testAttachAudioFileByTutor" description="Verify Tutor can able to send Document File in New Group Chat Page" finished-at="2022-01-19T19:55:59 IST" duration-ms="13061" status="PASS">
+        <test-method signature="testViewImageFileByTutor()[pri:18, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:36 IST" name="testViewImageFileByTutor" description="Verify Tutor can able to view Image in Chat Page" finished-at="2022-01-21T15:09:41 IST" duration-ms="4976" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewImageFileByTutor -->
+        <test-method signature="testAttachAudioFileByTutor()[pri:19, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:41 IST" name="testAttachAudioFileByTutor" description="Verify Tutor can able to send Audio File in Chat Page" finished-at="2022-01-21T15:09:52 IST" duration-ms="11134" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachAudioFileByTutor -->
-        <test-method signature="testAttachAudioFileByStudent()[pri:16, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:55:59 IST" name="testAttachAudioFileByStudent" description="Verify Student can able to send Audio File in New Group Chat Page" finished-at="2022-01-19T19:56:11 IST" duration-ms="11741" status="PASS">
+        <test-method signature="testViewAudioFileByStudent()[pri:20, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:52 IST" name="testViewAudioFileByStudent" description="Verify Student can able to view Audio File in Chat Page" finished-at="2022-01-21T15:09:58 IST" duration-ms="5937" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewAudioFileByStudent -->
+        <test-method signature="testAttachAudioFileByStudent()[pri:21, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:58 IST" name="testAttachAudioFileByStudent" description="Verify Student can able to send Audio File in Chat Page" finished-at="2022-01-21T15:09:58 IST" duration-ms="38" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testAttachAudioFileByStudent -->
-        <test-method signature="testMuteConversationAtTutorEnd()[pri:17, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:11 IST" name="testMuteConversationAtTutorEnd" description="Verify Tutor can able to Mute Conversation for a NewGroupChat" finished-at="2022-01-19T19:56:12 IST" duration-ms="726" status="FAIL">
-          <exception class="org.openqa.selenium.StaleElementReferenceException">
-            <message>
-              <![CDATA[androidx.test.uiautomator.StaleObjectException
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: b6aef5b8-337d-40d2-bb0d-0570f135f121]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.StaleElementReferenceException: androidx.test.uiautomator.StaleObjectException
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/stale_element_reference.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: b6aef5b8-337d-40d2-bb0d-0570f135f121
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:285)
-at io.appium.java_client.DefaultGenericMobileElement.execute(DefaultGenericMobileElement.java:45)
-at io.appium.java_client.MobileElement.execute(MobileElement.java:1)
-at io.appium.java_client.android.AndroidElement.execute(AndroidElement.java:1)
-at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:84)
-at com.classplusapp.mobile.chat.pages.tutor.NewGroupChatPage.clickOnNewGroupChatCreatedByTutor(NewGroupChatPage.java:355)
-at com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest.testMuteConversationAtTutorEnd(BiDirectionalNewGroupChatTest.java:332)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.StaleElementReferenceException -->
+        <test-method signature="testViewAudioFileByTutor()[pri:22, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:09:58 IST" name="testViewAudioFileByTutor" description="Verify Tutor can able to view Audio File in Chat Page" finished-at="2022-01-21T15:10:28 IST" duration-ms="30104" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testViewAudioFileByTutor -->
+        <test-method signature="testMuteConversationAtTutorEnd()[pri:23, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:28 IST" name="testMuteConversationAtTutorEnd" description="Verify Tutor can able to Mute Conversation for a New group chat Page" finished-at="2022-01-21T15:10:30 IST" duration-ms="2559" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testMuteConversationAtTutorEnd -->
-        <test-method signature="testValidateMuteConversation()[pri:18, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:12 IST" name="testValidateMuteConversation" description="Validating the Mute Conversation by sending message in a group" finished-at="2022-01-19T19:56:17 IST" duration-ms="5052" status="PASS">
+        <test-method signature="testValidateMuteConversation()[pri:24, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:30 IST" name="testValidateMuteConversation" description="Validating the Mute Conversation by sending message in a group" finished-at="2022-01-21T15:10:30 IST" duration-ms="19" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateMuteConversation -->
-        <test-method signature="testUnMuteConversationAtTutorEnd()[pri:19, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:17 IST" name="testUnMuteConversationAtTutorEnd" description="Verify Tutor can able to UnMute Conversation for a NewGroupChat" finished-at="2022-01-19T19:56:21 IST" duration-ms="3920" status="PASS">
+        <test-method signature="testUnMuteConversationAtTutorEnd()[pri:25, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:30 IST" name="testUnMuteConversationAtTutorEnd" description="Verify Tutor can able to UnMute Conversation for a New group chat" finished-at="2022-01-21T15:10:36 IST" duration-ms="5803" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testUnMuteConversationAtTutorEnd -->
-        <test-method signature="testValidateUnMuteConversation()[pri:20, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:21 IST" name="testValidateUnMuteConversation" description="Validating the UnMute Conversation by sending message in a group" finished-at="2022-01-19T19:56:25 IST" duration-ms="4360" status="PASS">
+        <test-method signature="testValidateUnMuteConversation()[pri:26, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:36 IST" name="testValidateUnMuteConversation" description="Validating the UnMute Conversation by sending message in a group" finished-at="2022-01-21T15:10:36 IST" duration-ms="26" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateUnMuteConversation -->
-        <test-method signature="testTurnOffReplies()[pri:21, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:25 IST" name="testTurnOffReplies" description="Verify Tutor can able to TurnOffReplies to NewGroupChat" finished-at="2022-01-19T19:56:29 IST" duration-ms="3792" status="PASS">
+        <test-method signature="testTurnOffReplies()[pri:27, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:36 IST" name="testTurnOffReplies" description="Verify Tutor can able to TurnOffReplies to NewGroupChat" finished-at="2022-01-21T15:10:42 IST" duration-ms="5764" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testTurnOffReplies -->
-        <test-method signature="testValidateTurnOffReplies()[pri:22, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:29 IST" name="testValidateTurnOffReplies" description="Validating the TurnOffReplies by sending message in a group" finished-at="2022-01-19T19:56:31 IST" duration-ms="2009" status="PASS">
+        <test-method signature="testValidateTurnOffReplies()[pri:28, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:42 IST" name="testValidateTurnOffReplies" description="Validating the TurnOffReplies by sending message in a group" finished-at="2022-01-21T15:10:42 IST" duration-ms="28" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateTurnOffReplies -->
-        <test-method signature="testTurnOnReplies()[pri:23, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:31 IST" name="testTurnOnReplies" description="Verify Tutor can able to TurnOnReplies to NewGroupChat" finished-at="2022-01-19T19:56:36 IST" duration-ms="5506" status="PASS">
+        <test-method signature="testTurnOnReplies()[pri:29, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:42 IST" name="testTurnOnReplies" description="Verify Tutor can able to TurnOnReplies to New group chat" finished-at="2022-01-21T15:10:48 IST" duration-ms="5950" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testTurnOnReplies -->
-        <test-method signature="testValidateTurnOnReplies()[pri:24, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:36 IST" name="testValidateTurnOnReplies" description="Validating the TurnOffReplies by sending message in a group." finished-at="2022-01-19T19:56:41 IST" duration-ms="4521" status="PASS">
+        <test-method signature="testValidateTurnOnReplies()[pri:30, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:48 IST" name="testValidateTurnOnReplies" description="Validating the TurnOffReplies by sending message in a group." finished-at="2022-01-21T15:10:48 IST" duration-ms="25" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateTurnOnReplies -->
-        <test-method signature="testGroupInformation()[pri:25, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:41 IST" name="testGroupInformation" description="Verify Tutor can able to view Group Information" finished-at="2022-01-19T19:56:43 IST" duration-ms="2537" status="PASS">
+        <test-method signature="testGroupInformation()[pri:31, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:48 IST" name="testGroupInformation" description="Verify Tutor can able to view Group Information" finished-at="2022-01-21T15:10:52 IST" duration-ms="4407" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testGroupInformation -->
-        <test-method signature="testEditGroupName()[pri:26, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:43 IST" name="testEditGroupName" description="Verify Tutor can able to edit the group name" finished-at="2022-01-19T19:56:46 IST" duration-ms="2760" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testEditGroupName -->
-        <test-method signature="testSearchParticipantInGroupInformation()[pri:27, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:46 IST" name="testSearchParticipantInGroupInformation" description="Verify Tutor can able to search a participant in group Information" finished-at="2022-01-19T19:56:47 IST" duration-ms="763" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchParticipantInGroupInformation -->
-        <test-method signature="testIndividualTurnOffRepliesParticipant()[pri:28, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:47 IST" name="testIndividualTurnOffRepliesParticipant" description="Verify Tutor can able to TurnOffReplies for a participant in group Information" finished-at="2022-01-19T19:56:50 IST" duration-ms="2984" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testIndividualTurnOffRepliesParticipant -->
-        <test-method signature="testValidateIndividualTurnOffRepliesParticipant()[pri:29, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:50 IST" name="testValidateIndividualTurnOffRepliesParticipant" description="Validating  Individual TurnOffReplies by sending messages in Group Chat" finished-at="2022-01-19T19:56:52 IST" duration-ms="2219" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidateIndividualTurnOffRepliesParticipant -->
-        <test-method signature="testIndividualTurnOnRepliesParticipant()[pri:30, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:52 IST" name="testIndividualTurnOnRepliesParticipant" description="Verify Tutor can able to TurnOnReplies for a participant in group Information" finished-at="2022-01-19T19:56:54 IST" duration-ms="1879" status="PASS">
+        <test-method signature="testIndividualTurnOnRepliesParticipant()[pri:31, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:53 IST" name="testIndividualTurnOnRepliesParticipant" description="Verify Tutor can able to TurnOnReplies for a participant in group Information" finished-at="2022-01-21T15:10:54 IST" duration-ms="1981" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testIndividualTurnOnRepliesParticipant -->
-        <test-method signature="testValidateIndividualTurnOnRepliesParticipant()[pri:31, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:54 IST" name="testValidateIndividualTurnOnRepliesParticipant" description="Validating  Individual TurnOnReplies by sending messages in Group Chat" finished-at="2022-01-19T19:56:58 IST" duration-ms="3874" status="PASS">
+        <test-method signature="testEditGroupName()[pri:32, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:54 IST" name="testEditGroupName" description="Verify Tutor can able to edit the group name" finished-at="2022-01-21T15:10:58 IST" duration-ms="3794" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testEditGroupName -->
+        <test-method signature="testValidateIndividualTurnOnRepliesParticipant()[pri:32, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:58 IST" name="testValidateIndividualTurnOnRepliesParticipant" description="Validating  Individual TurnOnReplies by sending messages in Group Chat" finished-at="2022-01-21T15:10:58 IST" duration-ms="21" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateIndividualTurnOnRepliesParticipant -->
-        <test-method signature="testClearConversation()[pri:32, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:56:58 IST" name="testClearConversation" description="Verify Tutor can able to Cleat conversation in NewGroupChat" finished-at="2022-01-19T19:57:00 IST" duration-ms="1776" status="PASS">
+        <test-method signature="testClearConversation()[pri:33, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:10:58 IST" name="testClearConversation" description="Verify Tutor can able to Cleat conversation in New group chat" finished-at="2022-01-21T15:11:28 IST" duration-ms="30104" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testClearConversation -->
-        <test-method signature="testDeleteGroup()[pri:33, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:57:00 IST" name="testDeleteGroup" description="Verify Tutor can able to Delete conversation in New Group Chat&quot;" finished-at="2022-01-19T19:57:05 IST" duration-ms="5466" status="PASS">
+        <test-method signature="testSearchParticipantInGroupInformation()[pri:33, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:11:28 IST" name="testSearchParticipantInGroupInformation" description="Verify Tutor can able to search a participant in group Information" finished-at="2022-01-21T15:11:29 IST" duration-ms="683" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSearchParticipantInGroupInformation -->
+        <test-method signature="testDeleteGroup()[pri:34, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:11:29 IST" name="testDeleteGroup" description="Verify Tutor can able to Delete conversation in New group chat" finished-at="2022-01-21T15:11:59 IST" duration-ms="30074" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testDeleteGroup -->
-        <test-method signature="testDeleteConversationAtStudentEnd()[pri:34, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:57:05 IST" name="testDeleteConversationAtStudentEnd" description="Verify Student can able to accept for deleting the conversation in New Group Chat" finished-at="2022-01-19T19:57:05 IST" duration-ms="115" status="PASS">
+        <test-method signature="testIndividualTurnOffRepliesParticipant()[pri:34, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:11:59 IST" name="testIndividualTurnOffRepliesParticipant" description="Verify Tutor can able to TurnOffReplies for a participant in group Information" finished-at="2022-01-21T15:12:00 IST" duration-ms="906" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIndividualTurnOffRepliesParticipant -->
+        <test-method signature="testDeleteConversationAtStudentEnd()[pri:35, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:12:00 IST" name="testDeleteConversationAtStudentEnd" description="Verify Student can able to accept for deleting the conversation in New group chat" finished-at="2022-01-21T15:12:00 IST" duration-ms="17" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testDeleteConversationAtStudentEnd -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@651aed93]" started-at="2022-01-19T19:57:05 IST" name="quitDriver" finished-at="1970-01-01T05:30:00 IST" duration-ms="-1642602425873" status="FAIL">
+        <test-method signature="testValidateIndividualTurnOffRepliesParticipant()[pri:35, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:12:00 IST" name="testValidateIndividualTurnOffRepliesParticipant" description="Validating  Individual TurnOffReplies by sending messages in Group Chat" finished-at="2022-01-21T15:12:00 IST" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidateIndividualTurnOffRepliesParticipant -->
+        <test-method is-config="true" signature="quitDriver(java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest@205d38da]" started-at="2022-01-21T15:12:00 IST" name="quitDriver" finished-at="1970-01-01T05:30:00 IST" duration-ms="-1642758120643" status="FAIL">
           <exception class="org.testng.TestNGException">
             <message>
               <![CDATA[
@@ -833,673 +277,6 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
           </reporter-output>
         </test-method> <!-- quitDriver -->
       </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest -->
-      <class name="com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest">
-        <test-method is-config="true" signature="initStartBroadCastClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:39:22 IST" name="initStartBroadCastClass" finished-at="2022-01-19T19:39:28 IST" duration-ms="6515" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[9885672409]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initStartBroadCastClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:39:28 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:39:52 IST" duration-ms="23876" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:39:52 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:39:56 IST" duration-ms="3625" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[9885672409]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:39:56 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:40:02 IST" duration-ms="6051" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:40:02 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:40:05 IST" duration-ms="3234" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testStartBroadCast()[pri:5, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:40:05 IST" name="testStartBroadCast" description="Start a BroadCast in MoreOptions " finished-at="2022-01-19T19:40:08 IST" duration-ms="3260" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testStartBroadCast -->
-        <test-method signature="testSelectRecepients()[pri:6, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:40:08 IST" name="testSelectRecepients" description="Select Rcepients in Start a BroadCast " finished-at="2022-01-19T19:40:28 IST" duration-ms="20050" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSelectRecepients -->
-        <test-method signature="testSendStartBroadCast()[pri:7, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:40:28 IST" name="testSendStartBroadCast" description="Send a BroadCast with message/document/image/audio" finished-at="2022-01-19T19:40:51 IST" duration-ms="22965" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSendStartBroadCast -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest@895e367]" started-at="2022-01-19T19:40:51 IST" name="quitDriver" finished-at="2022-01-19T19:40:52 IST" duration-ms="433" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest -->
-      <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest">
-        <test-method is-config="true" signature="initMultiBatchAnnouncementClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:40:52 IST" name="initMultiBatchAnnouncementClass" finished-at="2022-01-19T19:40:58 IST" duration-ms="6534" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initMultiBatchAnnouncementClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:40:58 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:41:22 IST" duration-ms="23457" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:22 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:41:26 IST" duration-ms="3901" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:26 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:41:33 IST" duration-ms="6759" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:33 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:41:36 IST" duration-ms="3227" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testMultiBatchAnnocument()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:36 IST" name="testMultiBatchAnnocument" description="Verify MultiBatchAnnocument in MoreOptions " finished-at="2022-01-19T19:41:39 IST" duration-ms="3190" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMultiBatchAnnocument -->
-        <test-method signature="testSelectBatches()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:39 IST" name="testSelectBatches" description="Verify Select Batches in  Make Announcement " finished-at="2022-01-19T19:41:51 IST" duration-ms="11550" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSelectBatches -->
-        <test-method signature="testMakeAnnouncement()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:41:51 IST" name="testMakeAnnouncement" description="Make Announcement with attachments like Document,Image,VoiceMemo and Text" finished-at="2022-01-19T19:42:35 IST" duration-ms="44394" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMakeAnnouncement -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest@1b266842]" started-at="2022-01-19T19:42:35 IST" name="quitDriver" finished-at="2022-01-19T19:42:35 IST" duration-ms="425" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest -->
-      <class name="com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest">
-        <test-method is-config="true" signature="initStudentGroupsClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:57:05 IST" name="initStudentGroupsClass" finished-at="2022-01-19T19:57:21 IST" duration-ms="15974" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[vivo y73]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[1361707706000MO]]>
-              </value>
-            </param>
-            <param index="6">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="7">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initStudentGroupsClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:57:21 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:57:59 IST" duration-ms="38006" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String,java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:57:59 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:58:36 IST" duration-ms="36665" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[9885672408]]>
-              </value>
-            </param>
-          </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 0e31a6c6-bf37-4f1b-9086-99756f803faf
-*** Element info: {Using=id, value=co.classplus.app.test:id/text_view}]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: vivo y73, platformName: android, platformVersion: 11, udid: 1361707706000MO}, deviceApiLevel: 30, deviceManufacturer: vivo, deviceModel: V2059, deviceName: 1361707706000MO, deviceScreenDensity: 440, deviceScreenSize: 1080x2400, deviceUDID: 1361707706000MO, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.75, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 88, takesScreenshot: true, udid: 1361707706000MO, viewportRect: {height: 2192, left: 0, top: 88, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: 0e31a6c6-bf37-4f1b-9086-99756f803faf
-*** Element info: {Using=id, value=co.classplus.app.test:id/text_view}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
-at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
-at org.openqa.selenium.By$ById.findElement(By.java:188)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.mobile.chat.pages.login.LoginPage.setMobileNumber(LoginPage.java:111)
-at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testLoginWithValidNumber(StudentGroupsTest.java:98)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:58:36 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:59:06 IST" duration-ms="30041" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: f7718865-b722-4b34-8df8-b2a3cdd8fa5e
-*** Element info: {Using=id, value=co.classplus.app.test:id/et_enter_otp}]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.141.59', revision: 'e82be7d358', time: '2018-11-14T08:17:03'
-System info: host: 'LAPTOP-5ERA1L6F', ip: '192.168.43.171', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '15.0.2'
-Driver info: io.appium.java_client.AppiumDriver
-Capabilities {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, databaseEnabled: false, desired: {appActivity: co.classplus.app.ui.common...., appPackage: co.classplus.app.test, deviceName: oneplus Nord 5G , platformName: android, platformVersion: 11, udid: 0c2aa304}, deviceApiLevel: 30, deviceManufacturer: OnePlus, deviceModel: AC2001, deviceName: 0c2aa304, deviceScreenDensity: 450, deviceScreenSize: 1080x2400, deviceUDID: 0c2aa304, javascriptEnabled: true, locationContextEnabled: false, networkConnectionEnabled: true, pixelRatio: 2.8125, platform: LINUX, platformName: Android, platformVersion: 11, statBarHeight: 117, takesScreenshot: true, udid: 0c2aa304, viewportRect: {height: 2035, left: 0, top: 117, width: 1080}, warnings: {}, webStorageEnabled: false}
-Session ID: f7718865-b722-4b34-8df8-b2a3cdd8fa5e
-*** Element info: {Using=id, value=co.classplus.app.test:id/et_enter_otp}
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:247)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:552)
-at io.appium.java_client.DefaultGenericMobileDriver.execute(DefaultGenericMobileDriver.java:41)
-at io.appium.java_client.AppiumDriver.execute(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:323)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:61)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:372)
-at io.appium.java_client.DefaultGenericMobileDriver.findElementById(DefaultGenericMobileDriver.java:69)
-at io.appium.java_client.AppiumDriver.findElementById(AppiumDriver.java:1)
-at org.openqa.selenium.By$ById.findElement(By.java:188)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:315)
-at io.appium.java_client.DefaultGenericMobileDriver.findElement(DefaultGenericMobileDriver.java:57)
-at io.appium.java_client.AppiumDriver.findElement(AppiumDriver.java:1)
-at com.classplusapp.mobile.chat.pages.login.LoginPage.verifyYourMobileNumberPage(LoginPage.java:120)
-at com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest.testVerifyOTP(StudentGroupsTest.java:116)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:564)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:794)
-at org.testng.TestRunner.run(TestRunner.java:596)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
-at org.testng.SuiteRunner.run(SuiteRunner.java:276)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
-at org.testng.TestNG.runSuites(TestNG.java:1063)
-at org.testng.TestNG.run(TestNG.java:1031)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:06 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:59:29 IST" duration-ms="23357" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testStudentGroups()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:29 IST" name="testStudentGroups" description="Verify StudentGroups as a link in Chats Page" finished-at="2022-01-19T19:59:33 IST" duration-ms="3186" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testStudentGroups -->
-        <test-method signature="testSearchStudentGroup()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:33 IST" name="testSearchStudentGroup" description="Verify Search for Student Created Group in StudentGroups Page" finished-at="2022-01-19T19:59:42 IST" duration-ms="9072" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchStudentGroup -->
-        <test-method signature="testMuteConversation()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:42 IST" name="testMuteConversation" description="Verify Tutor can able to Mute a Student Created Group Conversation in StudentGroups Page" finished-at="2022-01-19T19:59:47 IST" duration-ms="5349" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMuteConversation -->
-        <test-method signature="testValidatingMuteConversation()[pri:8, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:47 IST" name="testValidatingMuteConversation" description="Verify Sending Messages in a Student created Group" finished-at="2022-01-19T19:59:58 IST" duration-ms="10813" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidatingMuteConversation -->
-        <test-method signature="testUnMuteConversation()[pri:9, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T19:59:58 IST" name="testUnMuteConversation" description="Verify Tutor can able to UnMute a Student Created Group Conversation in StudentGroups Page" finished-at="2022-01-19T20:00:07 IST" duration-ms="9338" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testUnMuteConversation -->
-        <test-method signature="testValidatingUnMuteConversation()[pri:10, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:07 IST" name="testValidatingUnMuteConversation" description="Verify Sending Messages in a Student created Group" finished-at="2022-01-19T20:00:17 IST" duration-ms="9428" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testValidatingUnMuteConversation -->
-        <test-method signature="testClearConversation()[pri:11, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:17 IST" name="testClearConversation" description="Verify Tutor can able to Clear Conversation in Student Created Group" finished-at="2022-01-19T20:00:24 IST" duration-ms="7465" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testClearConversation -->
-        <test-method signature="testGroupInformation()[pri:12, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:24 IST" name="testGroupInformation" description="Verify Tutor can able to View Group Information in Student Created Group" finished-at="2022-01-19T20:00:29 IST" duration-ms="5046" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testGroupInformation -->
-        <test-method signature="testReportConversation()[pri:13, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:29 IST" name="testReportConversation" description="Verify Tutor can able to Report Conversation in Student Created Group" finished-at="2022-01-19T20:00:35 IST" duration-ms="5969" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testReportConversation -->
-        <test-method signature="testNavigateUp()[pri:14, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:35 IST" name="testNavigateUp" description="Verify Tutor can able to NavigateUp from Student Created Group" finished-at="2022-01-19T20:00:41 IST" duration-ms="6045" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testNavigateUp -->
-        <test-method signature="testLeaveGroup()[pri:15, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:41 IST" name="testLeaveGroup" description="Verify Tutor can able to LeaveGroup from Student Created Group" finished-at="2022-01-19T20:00:55 IST" duration-ms="13924" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLeaveGroup -->
-        <test-method signature="testDeleteGroup()[pri:16, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:00:55 IST" name="testDeleteGroup" description="Verify Tutor can able to Delete Student Created Group " finished-at="2022-01-19T20:01:12 IST" duration-ms="17144" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testDeleteGroup -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest@4dd6fd0a]" started-at="2022-01-19T20:01:12 IST" name="quitDriver" finished-at="2022-01-19T20:01:13 IST" duration-ms="832" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1361707706000MO]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest -->
-      <class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest">
-        <test-method is-config="true" signature="initMultiBatchAnnouncementClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:42:35 IST" name="initMultiBatchAnnouncementClass" finished-at="2022-01-19T19:42:42 IST" duration-ms="6476" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[9885672409]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initMultiBatchAnnouncementClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:42:42 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:43:06 IST" duration-ms="23908" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:06 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:43:09 IST" duration-ms="3017" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[9885672409]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:09 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:43:14 IST" duration-ms="5219" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:14 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:43:17 IST" duration-ms="3268" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testMultiBatchAnnocument()[pri:5, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:17 IST" name="testMultiBatchAnnocument" description="Verify MultiBatchAnnocument in MoreOptions " finished-at="2022-01-19T19:43:19 IST" duration-ms="1986" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMultiBatchAnnocument -->
-        <test-method signature="testSelectBatches()[pri:6, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:19 IST" name="testSelectBatches" description="Verify Select Batches in  Make Announcement " finished-at="2022-01-19T19:43:30 IST" duration-ms="10871" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSelectBatches -->
-        <test-method signature="testMakeAnnouncement()[pri:7, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:43:30 IST" name="testMakeAnnouncement" description="Make Announcement with attachments like Document,Image,VoiceMemo and Text" finished-at="2022-01-19T19:44:14 IST" duration-ms="43976" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testMakeAnnouncement -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest@7a3793c7]" started-at="2022-01-19T19:44:14 IST" name="quitDriver" finished-at="2022-01-19T19:44:14 IST" duration-ms="399" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest -->
-      <class name="com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest">
-        <test-method is-config="true" signature="initApplication()[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:37:49 IST" name="initApplication" finished-at="2022-01-19T19:37:49 IST" duration-ms="19" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initApplication -->
-        <test-method is-config="true" signature="initStartBroadCastClass(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:37:49 IST" name="initStartBroadCastClass" finished-at="2022-01-19T19:37:57 IST" duration-ms="8254" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-            <param index="2">
-              <value>
-                <![CDATA[oneplus Nord 5G ]]>
-              </value>
-            </param>
-            <param index="3">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-            <param index="4">
-              <value>
-                <![CDATA[Android]]>
-              </value>
-            </param>
-            <param index="5">
-              <value>
-                <![CDATA[11]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initStartBroadCastClass -->
-        <test-method signature="testChangeEnvironment()[pri:1, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:37:57 IST" name="testChangeEnvironment" description="Change Environment in CLP-Staging" finished-at="2022-01-19T19:38:21 IST" duration-ms="23592" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testChangeEnvironment -->
-        <test-method signature="testLoginWithValidNumber(java.lang.String)[pri:2, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:21 IST" name="testLoginWithValidNumber" description="Set Mobile Number in Login or SignUp." finished-at="2022-01-19T19:38:25 IST" duration-ms="3841" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[8076767315]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testLoginWithValidNumber -->
-        <test-method signature="testVerifyOTP(java.lang.String)[pri:3, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:25 IST" name="testVerifyOTP" description="Verify OTP." finished-at="2022-01-19T19:38:30 IST" duration-ms="5122" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[1234]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testVerifyOTP -->
-        <test-method signature="testBottomNavigationChats()[pri:4, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:30 IST" name="testBottomNavigationChats" description="Verify Chats in Home Page" finished-at="2022-01-19T19:38:33 IST" duration-ms="3225" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testBottomNavigationChats -->
-        <test-method signature="testStartBroadCast()[pri:5, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:33 IST" name="testStartBroadCast" description="Start a BroadCast in MoreOptions " finished-at="2022-01-19T19:38:37 IST" duration-ms="3889" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testStartBroadCast -->
-        <test-method signature="testSelectRecepients()[pri:6, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:37 IST" name="testSelectRecepients" description="Select Rcepients in Start a BroadCast " finished-at="2022-01-19T19:38:58 IST" duration-ms="20721" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSelectRecepients -->
-        <test-method signature="testSendStartBroadCast()[pri:7, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:38:58 IST" name="testSendStartBroadCast" description="Send a BroadCast with message/document/image/audio" finished-at="2022-01-19T19:39:21 IST" duration-ms="23338" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSendStartBroadCast -->
-        <test-method is-config="true" signature="quitDriver(java.lang.String)[pri:0, instance:com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest@f627d13]" started-at="2022-01-19T19:39:21 IST" name="quitDriver" finished-at="2022-01-19T19:39:22 IST" duration-ms="406" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[0c2aa304]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- quitDriver -->
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest -->
     </test> <!-- classplus chats automation -->
   </suite> <!-- automation-classplus-chat-mobile -->
 </testng-results>

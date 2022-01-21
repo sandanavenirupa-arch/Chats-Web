@@ -17,12 +17,17 @@ import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.mobile.chat.tests.login.StudentLoginTest;
 import com.classplusapp.vo.MobileConfigurationVO;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+
 public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 
 	public static final Logger logger = Logger.getLogger(StudentLoginTest.class.getName());
 
-	private LoginPage tutorLoginPage = null;
-	private StudentLoginPage studentLoginPage = null;
+	private LoginPage tutorLoginPage,studentLoginPage = null;
+	
 	private BatchChatGroupPage batchChatGroup = null;
 	private StudentInBatchChatGroupPage studentInBatchChatGroupPage = null;
 
@@ -38,539 +43,501 @@ public class BiDirectionalBatchChatGroupTest extends BaseMobileAutomationTest {
 		this.initMobileDriver(mobileConfigurationVO2);
 
 		this.tutorLoginPage = new LoginPage(this.getMobileDriver(udid1));
-		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
+		this.studentLoginPage = new LoginPage(this.getMobileDriver(udid2));
 		this.batchChatGroup = new BatchChatGroupPage(this.getMobileDriver(udid1));
 		this.studentInBatchChatGroupPage = new StudentInBatchChatGroupPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
 
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 1, description = "Click On InformationIcon Number")
-	public void clickOnInformationIconTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of  method clickOnInformationIcon");
+	@Test(priority = 1, description = "Verify Change Environment in CLP-Staging")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Verify Change Environment in CLP-Staging.")
+	@Story("Verify Change Environment in CLP-Staging.")
+	public void testChangeEnvironment() {
+		logger.info("Starting of testChangeEnvironment method ");
 
 		tutorLoginPage.clickOnInformationIcon();
 
-		logger.info("Ending of clickOnInformationIcon method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 2, description = "Click On InformationIcon Number")
-	public void clickOnInformationIconStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of  method clickOnInformationIcon");
+		// Assertion for 1-clp.staging Page Title
+		String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
+		Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 
 		studentLoginPage.clickOnInformationIcon();
 
-		logger.info("Ending of clickOnInformationIcon method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 3, description = "Click On clickOnChangeEvironment Number")
-	public void clickOnChangeEnvironmentTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of  method clickOnChangeEnvironment");
+		// Assertion for 1-clp.staging Page Title
+		String lblClpStaging1 = tutorLoginPage.assertChangeEnvironment();
+		Assert.assertEquals(lblClpStaging1, expectedAssertionsProp.getProperty("1-clp.staging"));
 
 		tutorLoginPage.clickOnChangeEnvironment();
-		
-		logger.info("Ending of clickOnChangeEnvironment method");
-	}
 
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 4, description = "Click On clickOnChangeEvironment Number")
-	public void clickOnChangeEnvironmentStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of  method clickOnChangeEnvironment");
+		// Assertion for LoginOrSignUp Page Title
+		String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
+		Assert.assertEquals(lblLoginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
 
 		studentLoginPage.clickOnChangeEnvironment();
+
+		// Assertion for LoginOrSignUp Page Title
+		String lblLoginOrSignUp1 = tutorLoginPage.assertLoginOrSignUp();
+		Assert.assertEquals(lblLoginOrSignUp1, expectedAssertionsProp.getProperty("login.or.signup"));
+
+		logger.info("Ending of testChangeEnvironment method");
+	}
 	
-		logger.info("Ending of clickOnChangeEnvironment method");
+	
+	@Parameters({ "tutorNumber","studentNumber"})
+	@Test(priority = 2, description = " Verify Login With Valid Number in Login or SignUp.")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Verify Login With Valid Number in Login or SignUp.") 
+	@Story(" Verify Login With Valid Number in Login or SignUp.")
+	public void testLoginWithValidNumber(String tutorNumber,String studentNumber) {
+		logger.info("Starting of testLoginWithValidNumber method");
+
+		tutorLoginPage.setMobileNumber(tutorNumber);
+		
+		//Assertion for Verify Your Mobile Number Page Title
+		String lblverifyNumber = tutorLoginPage.assertVerifyYourMobileNumber();
+		Assert.assertEquals(lblverifyNumber, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+		
+		studentLoginPage.setMobileNumber(studentNumber);
+		
+		//Assertion for Verify Your Mobile Number Page Title
+		String lblverifyNumber1 = tutorLoginPage.assertVerifyYourMobileNumber();
+		Assert.assertEquals(lblverifyNumber1, expectedAssertionsProp.getProperty("verify.your.mobilenumber"));
+
+
+		logger.info("Ending of testLoginWithValidNumber method");
 	}
 
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 5, description = "Set Mobile number")
-	public void loginWithMobileNumberTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of login method");
+	@Parameters({"otp"})
+	@Test(priority = 3, description = "Verify OTP.")
+	@Severity(SeverityLevel.BLOCKER)
+	@Description("Test Description: Verify OTP.") 
+	@Story(" Verify OTP.")
+	public void testVerifyOTP(String otp) {
+		logger.info("Starting of testOTPVerify method");
 
-		tutorLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.tutor.mobile.number"));
+		tutorLoginPage.verifyYourMobileNumberPage(otp);
 
-		/*
-		 * String actualTitle = "Verify your mobile number";
-		 * Assert.assertEquals(actualTitle,
-		 * expectedAssertionsProp.getProperty("verify.otp.page.title"));
-		 */
-		logger.info("Ending of login method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 6, description = "Set Mobile number")
-	public void loginWithMobileNumberStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of login method");
-
-		studentLoginPage.setMobileNumber(testDataProp.getProperty("login.chats.student.mobile.number"));
-
-		/*
-		 * String actualTitle = "Verify your mobile number";
-		 * Assert.assertEquals(actualTitle,
-		 * expectedAssertionsProp.getProperty("verify.otp.page.title"));
-		 */
-
-		logger.info("Ending of login method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 7, description = "Verify your Mobile Number Page")
-	public void verifyOTPTutorEnd(String deviceName, String udid) {
-		logger.info("Starting of verifyOTP method");
-
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
-
-		/*
-		 * String actualTitle = "CLASSPLUS"; Assert.assertEquals(actualTitle,
-		 * expectedAssertionsProp.getProperty("dashboard.page.title"));
-		 */
-
-		logger.info("Ending of verifyOTP method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 8, description = "Verify your Mobile Number Page")
-	public void verifyOTPStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of verifyOTP method");
-
-		studentLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.student.otp"));
-
-		/*
-		 * String actualTitle = "CLASSPLUS"; Assert.assertEquals(actualTitle,
-		 * expectedAssertionsProp.getProperty("dashboard.page.title"));
-		 */
-		logger.info("Ending of verifyOTP method");
-	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 9, description = "close popup")
-	public void clickOnCloseTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnClose method");
-
+		//Assertion for CongratesInfo PopUp  Page Info
+		String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
+		Assert.assertEquals(lblCongratesInfoPopUp, expectedAssertionsProp.getProperty("congratesInfo.popup"));
+		
 		tutorLoginPage.clickOnCloseButton();
-
-		logger.info("Ending of clickOnClose method");
+		
+		//Assertion for btnClose in PopUp Page Info
+		String btnClose1=tutorLoginPage.assertCloseButton();
+		Assert.assertEquals(btnClose1,expectedAssertionsProp.getProperty("homePage.title"));
+		
+		studentLoginPage.verifyYourMobileNumberPage(otp);
+		
+		//Assertion for btnClose in PopUp Page Info
+		String btnClose=tutorLoginPage.assertCloseButton();
+		Assert.assertEquals(btnClose,expectedAssertionsProp.getProperty("homePage.title"));
+				
+		logger.info("Ending of testOTPVerify method");
 	}
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 10, description = "clickonChats")
-	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnChats method");
-
+	
+	@Test(priority = 4, description = "Verify Chats in Home Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Chats in Home Page.") 
+	@Story(" Verify Chats in Home Page.")
+	public void testBottomNavigationChats() {
+		logger.info("Starting of testBottomNavigationChats method");
+		
 		batchChatGroup.clickOnChatsIcon();
-
-		logger.info("Ending of clickOnChats method");
-	}
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 11, description = "clickonChats")
-	public void clickOnChatsStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnChats method");
-
+		
+		//Assertion for label Chats in Home Page
+		//String lblChats=batchChatGroup.assertChatsButton();
+	//	Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+		
 		studentInBatchChatGroupPage.clickOnChatsIcon();
-
-		logger.info("Ending of clickOnChats method");
+		
+		//Assertion for label Chats in Home Page
+		//String lblChats1=studentInBatchChatGroupPage.assertChatsButton();
+	//	Assert.assertEquals(lblChats1,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
+		
+		logger.info("Ending of testBottomNavigationChats method");
 	}
-
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 12, description = "Tutor tries to Search a batchGroupName ")
-	public void clickOnSearchByNameTutorend(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSearchByName method");
-
+	
+	@Test(priority = 5, description = "Verify Tutor can able to send messages in New group chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send messages in New group chat Page.") 
+	@Story(" Verify Send Message By Tutor.")
+	public void testSearchBatchNameTutorEnd() {
+		logger.info("Starting of testSendMessageByTutor method");
+		
 		batchChatGroup.clickOnSearchByName();
-
-		logger.info("Ending of clickOnSearchByName method");
+		
+		logger.info("Ending of testSendMessageByTutor method");
 	}
 	
-
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 13, description = "ClearConversation in a Batch by Tutor")
-	public void clickOnClearConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnClearConversation method");
-
-		batchChatGroup.clickOnClearConversation();
-
-		logger.info("Ending of clickOnClearConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 14, description = "ReportConversation in a Batch by Tutor")
-	public void clickOnReportConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnReportConversation method");
-
-		batchChatGroup.clickOnReportConversation();
-
-		logger.info("Ending of clickOnReportConversation method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 15, description = "Send Text Message in a Batch by Pro Tutor")
-	public void clickOnSendTextMessageToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSendTextMessage method");
-
+	@Test(priority = 6, description = "Verify Tutor can able to send messages in New group chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send messages in New group chat Page.") 
+	@Story(" Verify Send Message By Tutor.")
+	public void testSendMessageByTutor() {
+		logger.info("Starting of testSendMessageByTutor method");
+		
 		batchChatGroup.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor"));
-
-		logger.info("Ending of clickOnSendTextMessage method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 16, description = "Back Navigation to Chat Page ")
-	public void clickOnBackIconTutorPage(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnBackIcon method");
-
 		batchChatGroup.clickOnBackIcon();
 		batchChatGroup.clickOnCloseBtn();
-
-		logger.info("Ending of clickOnBackIcon method");
+		
+		logger.info("Ending of testSendMessageByTutor method");
 	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 17, description = "Click on BatchChat Message Card")
-	public void clickOnSpecificBatchChatGroup1(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificBatchChatGroup method");
-
+		//assertion for received messages
+	@Test(priority = 7, description = "Verify Student can able to send messages in New group chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Student can able to send messages in New group chat Page.") 
+	@Story(" Verify Send Message By Student.")
+	public void testSendMessageByStudent(){
+		logger.info("Starting of testSendMessageByStudent method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
-
-		logger.info("Ending of clickOnSpecificBatchChatGroup method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 18, description = "Send Text Message in BatchChat by Specific Student")
-	public void clickOnSendTextMessageToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSendTextMessage method");
-
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student"));
-
-		logger.info("Ending of clickOnSendTextMessage method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 19, description = "Back Navigation to Chat Page ")
-	public void clickOnBackIconStudentPage(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnBackIcon method");
-
 		studentInBatchChatGroupPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnBackIcon method");
+		
+		logger.info("Ending of testSendMessageByStudent method");
 	}
 	
+	@Test(priority = 8, description = "Verify Tutor can able to send Document in New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:  Verify Tutor can able to send Document in New group chat Page.") 
+	@Story(" Verify Attach Document File By Tutor.")
+	public void testAttachDocumentFileByTutor(){
+		logger.info("Starting of testAttachDocumentFileByTutor method");
+		
+		batchChatGroup.clickOnAttachDocumentFile();
+		
+		logger.info("Ending of testAttachDocumentFileByTutor method");
+	}
+	
+	@Test(priority = 9, description = "Verify Student can able to send Document in New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Document in New group chat Page.") 
+	@Story(" Verify Attach Document File By Student.")
+	public void testAttachDocumentFileByStudent(){
+		logger.info("Starting of testAttachDocumentFileByStudent method");
+		
+		studentInBatchChatGroupPage.clickOnAttachDocumentFile();
+		
+		logger.info("Ending of testAttachDocumentFileByStudent method");
+	}
+	
+	@Test(priority = 10, description = "Verify Tutor can able to send Image in New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to send Image in New group chat Page.") 
+	@Story(" Verify Attach Image File By Tutor.")
+	public void testAttachImageFileByTutor(){
+		logger.info("Starting of testAttachImageFileByTutor method");
+	
+		batchChatGroup.clickOnAttachImageFile();
 
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 20, description = "Tutor tries to MuteConversation in BatchChatGroup")
-	public void clickOnMuteConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
+		logger.info("Ending of testAttachImageFileByTutor method");
+	}
+	
+	@Test(priority = 11, description = "Verify Student can able to send Image File in New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Image File in New group chat Page.") 
+	@Story(" Verify Attach Image File By Student.")
+	public void testAttachImageFileByStudent(){
+		logger.info("Starting of testAttachImageFileByStudent method");
+		
+		studentInBatchChatGroupPage.clickOnAttachImageFile();
+		
+		logger.info("Ending of testAttachImageFileByStudent method");
+	}
+	
+	@Test(priority = 12, description = "Verify Tutor can able to send Document File in New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to send Document File in New group chat Page") 
+	@Story(" Verify Attach Audio File By Tutor.")
+	public void testAttachAudioFileByTutor(){
+		logger.info("Starting of testAttachAudioFileByTutor method");
+	
+		batchChatGroup.clickOnAudioRecordButton();
+		
+		logger.info("Ending of testAttachAudioFileByTutor method");
+	}
+	
+	@Test(priority = 13, description = "Verify Student can able to send Audio File in New group chat  Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to send Audio File in New group chat Pagee.") 
+	@Story(" Verify Attach Audio File By Student.")
+	public void testAttachAudioFileByStudent(){
+		logger.info("Starting of testAttachAudioFileByStudent method");
+		
+		studentInBatchChatGroupPage.clickOnAudioRecordButton();
+		
+		logger.info("Ending of testAttachAudioFileByStudent method");
+	}
+	
+	@Test(priority = 14, description = "Verify Tutor can able to Mute Conversation for a New group chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute Conversation for a New group chat Page.") 
+	@Story(" Verify Mute Conversation At TutorEnd.")
+	public void testMuteConversationAtTutorEnd(){
+		logger.info("Starting of testMuteConversationAtTutorEnd method");
+		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnMuteOrUnmuteConversation();
 		batchChatGroup.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
+		logger.info("Ending of testMuteConversationAtTutorEnd method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 21, description = "Click on Student Message Card to send message while mute conversation")
-	public void clickOnSpecificBatchChatGroup2(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
+	@Test(priority = 15, description = "Validating the Mute Conversation by sending message in a group")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the Mute Conversation by sending message in a group.") 
+	@Story(" Verify Validate Mute Conversation.")
+	public void testValidateMuteConversation(){
+		logger.info("Starting of testValidateMuteConversation method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.Mute.Operation"));
 		studentInBatchChatGroupPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+		
+		logger.info("Ending of testValidateMuteConversation method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 22, description = "Tutor tries to UnmuteConversation for Specific Student")
-	public void clickOnUnmuteConversation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
+	@Test(priority = 16, description = "Verify Tutor can able to UnMute Conversation for a New group chat")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to UnMute Conversation for a New group chat.") 
+	@Story(" Verify UnMute Conversation At Tutor End.")
+	public void testUnMuteConversationAtTutorEnd(){
+		logger.info("Starting of testUnMuteConversationAtTutorEnd method");
+		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnMuteOrUnmuteConversation();
 		batchChatGroup.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
+		logger.info("Ending of testUnMuteConversationAtTutorEnd method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 23, description = "Click on Student Message Card to send message while Unmute conversation")
-	public void clickOnSpecificBatchChatGroup3(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
+	@Test(priority = 17, description = "Validating the UnMute Conversation by sending message in a group")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the UnMute Conversation by sending message in a group.") 
+	@Story("Validate UnMute Conversation.")
+	public void testValidateUnMuteConversation(){
+		logger.info("Starting of testValidateUnMuteConversation method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.UnMute.Operation"));
 		studentInBatchChatGroupPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+		
+		logger.info("Ending of testValidateUnMuteConversation method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 24, description = "Tutor tries to TurnOffReplies for Specific Student")
-	public void clickOnTurnOffReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOffReplies method");
+	@Test(priority = 18, description = "Verify Tutor can able to TurnOffReplies to NewGroupChat")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to TurnOffReplies to NewGroupChat.") 
+	@Story(" Verify TurnOffReplies.")
+	public void testTurnOffReplies(){
+		logger.info("Starting of testTurnOffReplies method");
 		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnTurnOffOnReplies();
 		batchChatGroup.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnTurnOffReplies method");
+		logger.info("Ending of testTurnOffReplies method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 25, description = "Click on Student Message Card to chech whether replies are turned off ")
-	public void clickOnSpecificBatchChatGroup4(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
+	@Test(priority = 19, description = "Validating the TurnOffReplies by sending message in a group")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the TurnOffReplies by sending message in a group.") 
+	@Story("Validate TurnOffReplies.")
+	public void testValidateTurnOffReplies(){
+		logger.info("Starting of testValidateTurnOffReplies method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnBackIcon();
 
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+		logger.info("Ending of testValidateTurnOffReplies method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 26, description = "Tutor tries to TurnOnReplies for Specific Student")
-	public void clickOnTurnOnReplies(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOnReplies method");
-
+	@Test(priority = 20, description = "Verify Tutor can able to TurnOnReplies to New group chat")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to TurnOnReplies to New group chat.") 
+	@Story(" Verify TurnOnReplies.")
+	public void testTurnOnReplies(){
+		logger.info("Starting of testTurnOnReplies method");
+		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnTurnOffOnReplies();
 		batchChatGroup.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnTurnOnReplies method");
+		logger.info("Ending of testTurnOnReplies method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 27, description = "Click on Student Message Card to chech whether replies are turned on")
-	public void clickOnSpecificBatchChatGroup5(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
+	@Test(priority = 21, description = "Validating the TurnOffReplies by sending message in a group.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:  Validating the TurnOffReplies by sending message in a group.") 
+	@Story("Validate TurnOnReplies.")
+	public void testValidateTurnOnReplies(){
+		logger.info("Starting of testValidateTurnOnReplies method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
 		studentInBatchChatGroupPage.clickOnBackIcon();
+		
+		logger.info("Ending of testValidateTurnOnReplies method");
+	}
 
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}	
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 28, description = "BatchInformation")
-	public void clickOnBatchInformation(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnBatchInformation method");
-
+	@Test(priority = 22, description = "Verify Tutor can able to view Group Information")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to view Group Information.") 
+	@Story(" Verify Group Information.")
+	public void testBatchInformation(){
+		logger.info("Starting of testGroupInformation method");
+		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnBatchInformation();
-
-		logger.info("Ending of clickOnBatchInformation method");
+		
+		logger.info("Ending of testGroupInformation method");
 	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 29, description = "Search Participant For TurnOffReplies")
-	public void clickOnSearchParticipant(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSearchParticipant method");
 
+	@Test(priority = 23, description = "Verify Tutor can able to search a participant in group Information")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to search a participant in group Information.") 
+	@Story(" Verify Search Participant in Group Information.")
+	public void testSearchParticipantInBaychInformation(){
+		logger.info("Starting of testSearchParticipantInGroupInformation method");
+		
 		batchChatGroup.clickOnSearchParticipant(testDataProp.getProperty("search.For.Participant"));
 		
-		logger.info("Ending of clickOnSearchParticipant method");
-
+		logger.info("Ending of testSearchParticipantInGroupInformation method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 30, description = "Tutor tries to TurnOffReplies In Batch information")
-	public void clickOnTurnOffRepliesParticipant(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOffReplies method");
-	
+	@Test(priority = 24, description = "Verify Tutor can able to TurnOffReplies for a participant in group Information")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Tutor can able to TurnOffReplies for a participant in group Information.") 
+	@Story(" Verify Individual TurnOffReplies Participant.")
+	public void testIndividualTurnOffRepliesParticipant(){
+		logger.info("Starting of testIndividualTurnOffRepliesParticipant method");
+		
 		batchChatGroup.clickOnIndividualTurnOffOnReplies();
 		
-		logger.info("Ending of clickOnTurnOffReplies method");
+		logger.info("Ending of testIndividualTurnOffRepliesParticipant method");
 	}
-	
-	@Parameters({"deviceName2", "udid2" })
-	@Test(priority = 31, description = "Click on NewGroupChat Group Message  Card to chech whether replies are turned on")
-	public void clickOnSpecificBatchChatGroup6(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
+	@Test(priority = 26, description = "Validating  Individual TurnOffReplies by sending messages in Group Chat")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Validating  Individual TurnOffReplies by sending messages in Group Chat.") 
+	@Story(" Validate Individual TurnOffReplies Participant.")
+	public void testValidateIndividualTurnOffRepliesParticipant(){
+		logger.info("Starting of testValidateIndividualTurnOffRepliesParticipant method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}	
+		
+		logger.info("Ending of testValidateIndividualTurnOffRepliesParticipant method");
+	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 32, description = "Tutor tries to TurnOnReplies In Group information")
-	public void clickOnTurnOnRepliesParticipant(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnTurnOffReplies method");
-	
+	@Test(priority = 27, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to TurnOnReplies for a participant in group Information.") 
+	@Story(" Verify Individual TurnOnReplies Participant.")
+	public void testIndividualTurnOnRepliesParticipant(){
+		logger.info("Starting of testIndividualTurnOnRepliesParticipant method");
+		
 		batchChatGroup.clickOnIndividualTurnOffOnReplies();
 		batchChatGroup.clickOnBackIconInBatch();
 		
-		logger.info("Ending of clickOnTurnOffReplies method");
+		logger.info("Ending of testIndividualTurnOnRepliesParticipant method");
 	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 33, description = "Click on NewGroupChat Group Message Card to chech whether replies are turned on")
-	public void clickOnSpecificBatchChatGroup7(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
 
+	@Test(priority = 28, description = "Validating  Individual TurnOnReplies by sending messages in Group Chat")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating  Individual TurnOnReplies by sending messages in Group Chat.") 
+	@Story(" Validate Individual TurnOnReplies Participant.")
+	public void testValidateIndividualTurnOnRepliesParticipant(){
+		logger.info("Starting of testValidateIndividualTurnOnRepliesParticipant method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Student.For.TurnOn.Operation"));
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 34, description = "Tutor tries to Attach Document File to Specific Student")
-	public void clickOnAttachDocumentFileToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachDocumentFile method");
 		
-		batchChatGroup.clickOnAttachDocumentFile();
-
-		logger.info("Ending of clickOnAttachDocumentFile method");
+		logger.info("Ending of testValidateIndividualTurnOnRepliesParticipant method");
 	}
+	
+	@Test(priority = 29, description = "Verify Tutor can able to Mute Conversation .")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute Conversation .") 
+	@Story(" Verify Mute Conversation At Student End.")
+	public void testMuteConversationAtStudentEnd(){
+		logger.info("Starting of testMuteConversationAtStudentEnd method");
 		
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 35, description = "Student tries to Attach Document File to Specific Tutor")
-	public void clickOnAttachDocumentFileToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnAttachDocumentFile method");
-
-		studentInBatchChatGroupPage.clickOnAttachDocumentFile();
-		
-		logger.info("Ending of clickOnAttachDocumentFile method");
-	}
-	
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 36, description = "Tutor tries to Attach Image File to Specific Student")
-	public void clickOnAttachImageFileToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachImageFile method");
-
-		batchChatGroup.clickOnAttachImageFile();
-
-		logger.info("Ending of clickOnAttachImageFile method");
-	}
- 
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 37, description = "Student tries to Attach Image File to Specific Tutor")
-	public void clickOnAttachImageFileToTutor(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAttachImageFile method");
-
-		studentInBatchChatGroupPage.clickOnAttachImageFile();
-
-		logger.info("Ending of clickOnAttachImageFile method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 38, description = "Tutor tries to Attach Audio File to Specific Student")
-	public void clickOnAudioRecordButtonToStudent(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnAudioRecordButton method");
-
-		batchChatGroup.clickOnAudioRecordButton();
-		
-		logger.info("Ending of clickOnAudioRecordButton method");
-	}
-	
-
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 39, description = "Student tries to Attach Audio File to Specific Tutor")
-	public void clickOnAudioRecordButtonToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnAudioRecordButton method");
-	
-		studentInBatchChatGroupPage.clickOnAudioRecordButton();
-
-		logger.info("Ending of clickOnAudioRecordButton method");
-	}
-	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 40, description = "Tutor tries to Cancel Button in Attach Icon")
-	public void clickOnCancelButtonAtStudentPage(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnCancelButton method");
-		
-		batchChatGroup.clickOnCancelButton();
-		batchChatGroup.clickOnBackIcon();
-		
-		logger.info("Ending of clickOnCancelButton method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 41, description = "Student tries to Cancel Button in Attach Icon")
-	public void clickOnCancelButtonToTutor(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnCancelButton method");
-
-		studentInBatchChatGroupPage.clickOnCancelButton();
-		studentInBatchChatGroupPage.clickOnBackIcon();
-
-		logger.info("Ending of clickOnCancelButton method");
-	}
-	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 42, description = "Student tries to MuteConversation for Specific Tutor")
-	public void clickOnMuteConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnMuteOrUnmuteConversation();
 		studentInBatchChatGroupPage.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
+		logger.info("Ending of testMuteConversationAtStudentEnd method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 43, description = "Click on Student Message Card to send message while mute conversation by Tutor")
-	public void clickOnSpecificBatchChatGroup8(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
-
+	@Test(priority = 30, description = "Validating the Mute Conversation by sending message from Tutor end")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the Mute Conversation by sending message from Tutor end.") 
+	@Story("Validate Mute Conversation.")
+	public void testValidateMuteConversationAtStudentEnd(){
+		logger.info("Starting of testValidateMuteConversationAtStudentEnd method");
+		
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.Mute.Operation"));
 		batchChatGroup.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+				
+		logger.info("Ending of testValidateMuteConversationAtStudentEnd method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 44, description = "Student tries to UnmuteConversation for Specific Tutor")
-	public void clickOnUnmuteConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
-
+	@Test(priority = 31, description = "Verify Tutor can able to UnMute Conversation ")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to UnMute Conversation .") 
+	@Story(" Verify UnMute Conversation At Student End.")
+	public void testUnMuteConversationAtStudentEnd(){
+		logger.info("Starting of testUnMuteConversationAtStudentEnd method");
+		
 		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
 		studentInBatchChatGroupPage.clickOnMuteOrUnmuteConversation();
 		studentInBatchChatGroupPage.clickOnBackIcon();
 		
-		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
+		logger.info("Ending of testUnMuteConversationAtStudentEnd method");
 	}
 	
-	@Parameters({ "deviceName1", "udid1" })
-	@Test(priority = 45, description = "Click on Student Message Card to send message while Unmute conversation by Tutor")
-	public void clickOnSpecificBatchChatGroup(String deviceName1, String udid1) {
-		logger.info("Starting of clickOnSpecificTutorMessageCard method");
+	@Test(priority = 32, description = "Validating the UnMute Conversation by sending message from Tutor end ")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Validating the UnMute Conversation by sending message from Tutor end.") 
+	@Story(" Validate UnMute Conversation At Student End.")
+	public void testValidateUnMuteConversationAtStudentEnd(){
+		logger.info("Starting of testValidateUnMuteConversationAtStudentEnd method");
+		
 
 		batchChatGroup.clickOnSpecificBatchChatGroup();
 		batchChatGroup.clickOnSendTextMessage(testDataProp.getProperty("send.Text.Message.by.Tutor.For.UnMute.Operation"));
 		batchChatGroup.clickOnBackIcon();
-
-		logger.info("Ending of clickOnSpecificTutorMessageCard method");
+		logger.info("Ending of testValidateUnMuteConversationAtStudentEnd method");
 	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 46, description = "clickO n ReportConversation at Student End")
-	public void clickOnReportConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnReportConversation method");
-
-		studentInBatchChatGroupPage.clickOnSpecificBatchChatGroup();
-		studentInBatchChatGroupPage.clickOnReportConversation();
-
-		logger.info("Ending of clickOnReportConversation method");
-	}
 	
-	@Parameters({ "deviceName2", "udid2" })
-	@Test(priority = 47, description = "click On Clea rConversation at Student End")
-	public void clickOnClearConversationStudentEnd(String deviceName2, String udid2) {
-		logger.info("Starting of clickOnClearConversation method");
-
+	@Test(priority = 33, description = "Verify Tutor can able to Cleat conversation in New group chat")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Cleat conversation in New group chat") 
+	@Story(" Verify Clear Conversation.")
+	public void testClearConversation(){
+		logger.info("Starting of testClearConversation method");
+	
 		studentInBatchChatGroupPage.clickOnClearConversation();
+		
+		logger.info("Ending of testClearConversation method");
+	}
 
-		logger.info("Ending of clickOnClearConversation method");
+	@Test(priority = 34, description = "Verify Tutor can able to Cleat conversation in New group chat")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Cleat conversation in New group chat") 
+	@Story(" Verify Clear Conversation.")
+	public void testReportConversation(){
+		logger.info("Starting of testClearConversation method");
+	
+		studentInBatchChatGroupPage.clickOnReportConversation();
+		
+		logger.info("Ending of testClearConversation method");
 	}
 	
 	@AfterClass

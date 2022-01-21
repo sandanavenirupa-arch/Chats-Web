@@ -23,17 +23,11 @@ public class FacultyNewGroupChatPage {
 	
 	private By newGroupChat =  By.xpath("//android.widget.TextView[@text = 'New group chat']");
 	
-	private By filtersIcon = By.xpath("//android.widget.TextView[@text = 'FILTERS']");
-
-	private By selectRecipient = By.xpath("//android.widget.LinearLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.LinearLayout[1]/android.widget.CheckBox");;
-
-	private By applyButton = By.xpath("//android.widget.Button[@text = 'APPLY']");
-	
 	private By searchStudent = By.id("co.classplus.app.test:id/et_search");
 	
-	private By addParticipantCheckBox =  By.xpath("//android.widget.TextView[@text = 'Raghuna']");
+	private By addParticipantCheckBox =  By.xpath("//android.widget.TextView[@text = 'Rajitha']");
 	
-	private By addParticipantCheckBox1 =  By.xpath("//android.widget.TextView[@text = 'Kiran']");
+	private By addParticipantCheckBox1 =  By.xpath("//android.widget.TextView[@text = 'Mallesh']");
 	
 	private By nextButton =  By.xpath("//android.widget.Button[@text = 'Next']");
 	
@@ -41,47 +35,17 @@ public class FacultyNewGroupChatPage {
 	
 	private By createGroup =  By.id("co.classplus.app.test:id/btn_done");
 	
-	private By newGroupChatName = By.xpath("//android.widget.TextView[@text = 'FacultyGrp']");
+	private By newGroupChatName = By.xpath("//android.widget.TextView[@text = 'facultyGrp']");
 	
 	private By textMsg = By.xpath("//android.widget.EditText[@text = 'Write something here…']");
 
 	private By sendButton = By.id("co.classplus.app.test:id/layoutSendChatMessage");
-	
-	private By enablePermissionsAcceptButton = By.id("co.classplus.app.test:id/btn_accept");
-	
-	private By whileUsingThisApp = By.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button");
-	
-	private By showRootsIcon = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
-	
-	private By Downloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
-
-	private By staggingClassplusAllowButton1 = By.id("com.android.permissioncontroller:id/permission_allow_button");
-	
-	private By fabSendButton = By.id("co.classplus.app.test:id/fabDoneDoodle");
 
 	private By attachFile = By.id("co.classplus.app.test:id/layoutAttachment");
 
-	private By selectDocument = By.id("co.classplus.app.test:id/tv_option_1");
-
-	private By selectTextFile = By.xpath("//android.widget.TextView[@text = 'soc2_csa_ccm_report (1).pdf']");
-
-	private By doneButton = By.xpath("//android.widget.TextView[@text = 'DONE']");
-
-	private By selectImage = By.id("co.classplus.app.test:id/tv_option_2");
-
-	private By selectMedia = By.xpath("//android.widget.RelativeLayout[2]/android.view.View");
-
-	private By selectimageFromMedia = By.xpath(	"//android.widget.FrameLayout[1]/android.widget.LinearLayout[1]/android.widget.FrameLayout[1]/android.widget.LinearLayout[1]/android.widget.FrameLayout[1]/android.widget.RelativeLayout[1]/androidx.recyclerview.widget.RecyclerView[1]/android.widget.RelativeLayout[1]/android.widget.ImageView[1]");
-
 	private By cancelButton = By.xpath("//android.widget.TextView[@text = 'CANCEL']");
-
-	private By audioRecordButton = By.xpath("//android.widget.LinearLayout[2]/android.widget.ImageView");
-
-	private By recordButton = By.xpath("//android.widget.Button[@text = 'TAP AND HOLD TO RECORD']");
 	
 	private By threeDotsIcon = By.id("co.classplus.app.test:id/imageViewInfo");
-	
-	private By threeDotsIconInGroup = By.id("co.classplus.app.test:id/ivOptions");
 
 	private By turnOffOrOnReplies =  By.id("co.classplus.app.test:id/tv_option_1");
 	
@@ -96,6 +60,52 @@ public class FacultyNewGroupChatPage {
 	private By enterGroupName = By.id("co.classplus.app.test:id/et_grp_name");
 	
 	private By saveButton = By.id("co.classplus.app.test:id/tv_edit");
+	
+	private By btnEnablePermissionsAccept = By.id("co.classplus.app.test:id/btn_accept");
+
+	private By btnWhileUsingThisApp = By.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button");
+
+	private By btnfabDoneDoddle = By.id("co.classplus.app.test:id/fabDoneDoodle");
+
+	private By imgAttachFile = By.id("co.classplus.app.test:id/layoutAttachment");
+
+	private By lblDocument = By.id("co.classplus.app.test:id/tv_option_1");
+	
+	private By imgshowRoots = By.xpath("//android.widget.ImageButton[@content-desc = 'Show roots']");
+	
+	private By lblDownloads = By.xpath("//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[@text = 'Downloads']");
+	
+	private By lblTxtFile = By.xpath("//android.widget.TextView[@text = 'soc2_csa_ccm_report (1).pdf']");
+
+	private By lblImage = By.id("co.classplus.app.test:id/tv_option_2");
+
+	private By imgSelectimageFromMedia = By.xpath("//android.widget.RelativeLayout[4]/android.widget.ImageView");
+
+	private By imgaudioRecord = By.xpath("//android.widget.LinearLayout[2]/android.widget.ImageView");
+
+	private By btnrecord = By.xpath("//android.widget.Button[@text = 'TAP AND HOLD TO RECORD']");
+
+	private By lblSelectMedia = By.xpath("//android.widget.RelativeLayout[2]/android.view.View");
+
+	private By lbldone = By.xpath("//android.widget.TextView[@text = 'DONE']");
+	
+	private By imgDownloadDocFile = By.id("co.classplus.app.test:id/imageView_download_left");
+	
+	private By imgDownloadImgFile = By.id("co.classplus.app.test:id/imageView_download_left");
+	
+	private By imgDownloadAudioFile = By.id("co.classplus.app.test:id/imageView_download_left");
+
+	private By imgViewDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
+	
+	private By imgViewImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
+	
+	private By imgViewAudioFile = By.id("co.classplus.app.test:id/imageView_message_left");
+
+	private By btnClose = By.id("com.search.music.mp3.musicplayer:id/play_close");
+	
+	private By btnNavigateFromDoc = By.xpath("//android.widget.ImageButton");
+	
+	private By btnNavigateBack = By.xpath("//android.view.ViewGroup/android.widget.ImageButton");
 	
 	private By deleteGroup =  By.id("co.classplus.app.test:id/tv_option_6");
 	
@@ -120,7 +130,6 @@ public class FacultyNewGroupChatPage {
 	public FacultyNewGroupChatPage(AppiumDriver<MobileElement> driver) {
 		
 		this.driver = driver;
-		
 	}
 	
 	public void clickOnChatsIcon()
@@ -224,6 +233,15 @@ public class FacultyNewGroupChatPage {
 		logger.info("Ending of clickOnCreateGroup method");
 	}
 	
+	public void clickOnNewGroupChatCreatedByFaculty(){
+		logger.info("Starting of clickOnNewGroupChatCreatedByTutor method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(newGroupChatName).click();
+
+		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
+	}
+	
 	public void clickOnSendTextMessage(String message){
 		logger.info("Starting of clickOnSendTextMessage method");
 
@@ -243,47 +261,42 @@ public class FacultyNewGroupChatPage {
 		logger.info("Starting of clickOnAttachDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(attachFile).click();
+		driver.findElement(imgAttachFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(selectDocument).click();
+		driver.findElement(btnEnablePermissionsAccept).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(enablePermissionsAcceptButton).click();
+		driver.findElement(btnEnablePermissionsAccept).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(whileUsingThisApp).click();
+		driver.findElement(btnWhileUsingThisApp).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(staggingClassplusAllowButton1).click();
+		driver.findElement(lblDocument).click();
 
-		try {
-			Thread.sleep(2000);
-		} catch (InterruptedException e2) {
-			// TODO Auto-generated catch block
-			e2.printStackTrace();
-		}
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(showRootsIcon).click();
+		driver.findElement(imgshowRoots).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(2000);
+			Thread.sleep(5000);
 		} catch (InterruptedException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		driver.findElement(Downloads).click();
+		driver.findElement(lblDownloads).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(selectTextFile).click();
+		driver.findElement(lblTxtFile).click();
+
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-	
+		
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
 
@@ -291,13 +304,13 @@ public class FacultyNewGroupChatPage {
 		logger.info("Starting of clickOnAttachImageFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(attachFile).click();
+		driver.findElement(imgAttachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(selectImage).click();
+		driver.findElement(lblImage).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(selectMedia).click();
+		driver.findElement(lblSelectMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
@@ -306,13 +319,13 @@ public class FacultyNewGroupChatPage {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		driver.findElement(selectimageFromMedia).click();
+		driver.findElement(imgSelectimageFromMedia).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
-		driver.findElement(doneButton).click();
+		driver.findElement(lbldone).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(fabSendButton).click();
+		driver.findElement(btnfabDoneDoddle).click();
 		
 		try {
 			Thread.sleep(5000);
@@ -323,20 +336,20 @@ public class FacultyNewGroupChatPage {
 
 		logger.info("Ending of clickOnAttachImageFile method");
 	}
-
+	
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(audioRecordButton).click();
+		driver.findElement(imgaudioRecord).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(enablePermissionsAcceptButton).click();
+		driver.findElement(btnEnablePermissionsAccept).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(whileUsingThisApp).click();
+		driver.findElement(btnWhileUsingThisApp).click();
 
-		WebElement holdElement= driver.findElement(recordButton);
+		WebElement holdElement= driver.findElement(btnrecord);
 		AndroidTouchAction t = new AndroidTouchAction(driver);   
 
 		  t.longPress(LongPressOptions.longPressOptions()
@@ -348,13 +361,57 @@ public class FacultyNewGroupChatPage {
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
 	
-	public void clickOnNewGroupChatCreatedByFaculty(){
-		logger.info("Starting of clickOnNewGroupChatCreatedByTutor method");
+
+	public void clickOnDocumentFile() {
+		logger.info("Starting of clickOnDocumentFile method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(newGroupChatName).click();
+		driver.findElement(imgDownloadDocFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewDocFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnNavigateFromDoc).click();
+		
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
-		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
+		logger.info("Ending of clickOnDocumentFile method");
+	}
+
+	public void clickOnImageFile() {
+		logger.info("Starting of clickOnImageFile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgDownloadImgFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewImgFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnNavigateBack).click();
+		
+		logger.info("Ending of clickOnImageFile method");
+	}
+
+	public void clickOnAudioFile() {
+		logger.info("Starting of clickAudioFile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgDownloadAudioFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewAudioFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnClose).click();
+
+		logger.info("Ending of clickAudioFile method");
 	}
 	
 	public void clickOnCancelButton(){
@@ -371,6 +428,14 @@ public class FacultyNewGroupChatPage {
 		logger.info("Ending of clickOnCancelButton method");
 	}
 	
+	public void clickOnNewGroupChatCreatedByStudent(){
+		logger.info("Starting of clickOnNewGroupChatCreatedByTutor method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(newGroupChatName).click();
+
+		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
+	}
 	
 	public void clickOnBackIcon() {
 		logger.info("Starting of clickOnBackIcon method");
@@ -500,17 +565,15 @@ public class FacultyNewGroupChatPage {
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
-
-	public void clickOnDeleteConversation() {
-		
+	
+	public void clickOnDeleteConversation(){
 		 logger.info("Starting of clickOnDeleteConversationStudentEnd method");
-		 
+			 
 		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 			
 		 driver.findElement(okayButton).click();
 			
 		 logger.info("Ending of clickOnDeleteConversationStudentEnd method"); 
-		
 	}
 	
 }
