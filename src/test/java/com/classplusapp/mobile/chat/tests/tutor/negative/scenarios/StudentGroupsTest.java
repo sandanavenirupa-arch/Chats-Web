@@ -38,7 +38,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	  public void testInformationIcon() {
 	  logger.info("Starting of  method clickOnInformationIcon");
 	  
-	  tutorLoginPage.clickOnInformationIcon();
+	  tutorLoginPage.clickOnImgInfo();
 	  
 	  logger.info("Ending of clickOnInformationIcon method");
 	 }
@@ -47,7 +47,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	public void testChangeEnvironment() {
 		logger.info("Starting of  method clickOnChangeEnvironment");
 
-		tutorLoginPage.clickOnChangeEnvironment();
+		tutorLoginPage.clickOnChangeEnvironmentButton();
 	
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
@@ -65,7 +65,7 @@ public class StudentGroupsTest extends BaseMobileAutomationTest {
 	public void testOTPVerify() {
 		logger.info("Starting of verifyOTP method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+		tutorLoginPage.setOTP(testDataProp.getProperty("login.tutor.otp"));
 
 		logger.info("Ending of verifyOTP method");
 	}

@@ -4,16 +4,12 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
-import org.openqa.selenium.OutputType;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.touch.TouchActions;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
-import io.appium.java_client.TouchAction;
 import io.appium.java_client.android.AndroidTouchAction;
 import io.appium.java_client.touch.LongPressOptions;
 import io.appium.java_client.touch.offset.ElementOption;
-import io.appium.java_client.touch.offset.PointOption;
 
 public class NewGroupChatPage {
 	
@@ -134,33 +130,28 @@ public class NewGroupChatPage {
 	private static final Logger logger = Logger.getLogger(NewGroupChatPage.class.getName());
 	
 	public NewGroupChatPage(AppiumDriver<MobileElement> driver) {
-		
 		this.driver = driver;
-		
 	}
 	
-	public void clickOnChatsIcon()
-	{
-		logger.info("Starting of clickOnChatsIcon method");
+	public void clickOnChatsTab(){
+		logger.info("Starting of clickOnChatsTab method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblChats).click();
 
-		logger.info("Ending of clickOnChatsIcon method");
+		logger.info("Ending of clickOnChatsTab method");
 	}
 	
-	public void clickOnMoreOptionsIcon()
-	{
-		logger.info("Starting of clickOnMoreOptionsIcon method");
+	public void clickOnMoreOptionsFAB(){
+		logger.info("Starting of clickOnMoreOptionsFAB method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnMoreOptions).click();
 
-		logger.info("Ending of clickOnMoreOptionsIcon method");
+		logger.info("Ending of clickOnMoreOptionsFAB method");
 	}
 	
-	public void clickOnNewGroupChat()
-	{
+	public void clickOnNewGroupChat(){
 		logger.info("Starting of clickOnNewGroupChat method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -173,49 +164,43 @@ public class NewGroupChatPage {
 		logger.info("Starting of clickOnFiltersIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(lblFilters).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(lblSelectRecipient).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(btnApply).click();
 
 		logger.info("Ending of clickOnFiltersIcon method");
 	}
 	
-	public void clickOnAddParticipantCheckBox(String studentName)
-	{
-		logger.info("Starting of clickOnaddParticipantCheckBox method");
+	public void clickOnAddParticipantCheckBox(String studentName){
+		logger.info("Starting of clickOnAddParticipantCheckBox method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(lblSearchStudent).sendKeys(studentName);
 		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(chkAddParticipant).click();
 		
-		logger.info("Ending of clickOnaddParticipantCheckBox method");
+		logger.info("Ending of clickOnAddParticipantCheckBox method");
 	}
 	
 
-	public void clickOnAddParticipantParentCheckBox(String studentName)
-	{
-		logger.info("Starting of clickOnaddParticipantCheckBox method");
+	public void clickOnAddParticipantParentCheckBox(String studentName){
+		logger.info("Starting of clickOnAddParticipantParentCheckBox method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		driver.findElement(lblSearchStudent).sendKeys(studentName);
 		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(chkAddParticipantParent).click();
 		
-		logger.info("Ending of clickOnaddParticipantCheckBox method");
+		logger.info("Ending of clickOnAddParticipantParentCheckBox method");
 	}
 	
-	public void clickOnNextButton()
-	{
+	public void clickOnNextButton(){
 		logger.info("Starting of clickOnNextButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -224,18 +209,16 @@ public class NewGroupChatPage {
 		logger.info("Ending of clickOnNextButton method");
 	}
 	
-	public void clickOnEnterGroupName(String newGroupName)
-	{
-		logger.info("Starting of clickOnGroupName method");
+	public void clickOnEnterGroupName(String newGroupName){
+		logger.info("Starting of clickOnEnterGroupName method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblEntergroupName).sendKeys(newGroupName);
 
-		logger.info("Ending of clickOnGroupName method");
+		logger.info("Ending of clickOnEnterGroupName method");
 	}
 	
-	public void clickOnCreateGroup()
-	{
+	public void clickOnCreateGroup(){
 		logger.info("Starting of clickOnCreateGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -248,11 +231,9 @@ public class NewGroupChatPage {
 		logger.info("Starting of clickOnSendTextMessage method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(lblTextMsg).sendKeys(message);
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(btnSend).click();
 
 		logger.info("Ending of clickOnSendTextMessage method");
@@ -282,21 +263,19 @@ public class NewGroupChatPage {
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+			Thread.sleep(3000);
+			driver.findElement(lblDownloads).click();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
-		driver.findElement(lblDownloads).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblTxtFile).click();
 
 		try {
 			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
 		
 		logger.info("Ending of clickOnAttachDocumentFile method");
@@ -316,13 +295,13 @@ public class NewGroupChatPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-		driver.findElement(imgSelectimageFromMedia).click();
+			Thread.sleep(3000);
+			driver.findElement(imgSelectimageFromMedia).click();
 
+		} catch (Exception e) {
+			logger.error(e.getMessage());
+		}
+	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
 		driver.findElement(lbldone).click();
 
@@ -331,9 +310,8 @@ public class NewGroupChatPage {
 		
 		try {
 			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
 
 		logger.info("Ending of clickOnAttachImageFile method");
@@ -363,15 +341,64 @@ public class NewGroupChatPage {
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
 	
+	public void clickOnViewDocumentFile() {
+		logger.info("Starting of clickOnViewDocumentFile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgDownloadDocFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewDocFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnNavigateFromDoc).click();
+		
+		try {
+			Thread.sleep(5000);
+		} catch (Exception e) {
+			logger.error(e.getMessage());
+		}
+
+		logger.info("Ending of clickOnViewDocumentFile method");
+	}
+
+	public void clickOnViewImageFile() {
+		logger.info("Starting of clickOnViewImageFile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgDownloadImgFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewImgFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnNavigateBack).click();
+		
+		logger.info("Ending of clickOnViewImageFile method");
+	}
+
+	public void clickOnViewAudioFile() {
+		logger.info("Starting of clickOnViewAudioFile method");
+
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgDownloadAudioFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewAudioFile).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(btnClose).click();
+
+		logger.info("Ending of clickOnViewAudioFile method");
+	}
+	
 	public void clickOnCancelButton(){
 		logger.info("Starting of clickOnCancelButton method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(imgAttachFile).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(btnCancel).click();
 
 		logger.info("Ending of clickOnCancelButton method");
@@ -386,67 +413,61 @@ public class NewGroupChatPage {
 		logger.info("Ending of clickOnNewGroupChatCreatedByTutor method");
 	}
 	
-	public void clickOnBackIcon() {
+	public void clickOnBtnBack() {
 		logger.info("Starting of clickOnBackIcon method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(btnBackIcon).click();
 
 		logger.info("Ending of clickAudioFile method");
 	}
 	
-	public void clickOnBackIconInGroup() {
-		
+	public void clickOnBtnBackInGroupInfo() {
 	logger.info("Starting of clickOnBackIcon method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(btnBackIconInGroup).click();
 
 		logger.info("Ending of clickAudioFile method");
 	}
+	
 	public void clickOnTurnOffOnReplies(){ 
 		 logger.info("Starting of clickOnTurnOffOnReplies method");
 			
 		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		 driver.findElement(mnuVerticalIcon).click();
 		 
 		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		
 		 driver.findElement(lblTurnOffOrOnReplies).click();
 			
 		 logger.info("Starting of clickOnTurnOffOnReplies method");	
 	}
 	
-	public void clickOnIndividualTurnOffOnReplies()
-	{
+	public void clickOnIndividualTurnOffOnReplies(){
 		 logger.info("Starting of clickOnIndividualTurnOffOnReplies method");
 			
 		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		 
 		 driver.findElement(chkAddParticipant).click();
 		
+		 driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		 driver.findElement(lblTurnOffOrOnReplies).click();
 			
 		 logger.info("Starting of clickOnIndividualTurnOffOnReplies method");	
 	}
 
-	public void clickOnMuteOrUnmuteConversation()
-	{ 
+	public void clickOnMuteOrUnmuteConversation(){ 
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	
 		driver.findElement(mnuVerticalIcon).click();
 	
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblMuteOrUnmuteConversation).click();
 	
 		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 	}
-	public void clickOnClearConversation()
-	{
+	
+	public void clickOnClearConversation(){
 		logger.info("Starting of clickOnClearConversation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -455,8 +476,8 @@ public class NewGroupChatPage {
 
 		logger.info("Ending of clickOnClearConversation method");
 	}
-	public void clickOnGroupInformation()
-	{
+	
+	public void clickOnGroupInformation(){
 		logger.info("Starting of clickOnGroupInformation method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -466,50 +487,58 @@ public class NewGroupChatPage {
 		logger.info("Ending of clickOnGroupInformation method");
 	}
 	
-	public void clickOnEditGroupName(String newGroupName)
-	{
-		
+	public void clickOnEditGroupName(String newGroupName){	
 		logger.info("Starting of clickOnEditGroupName method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnEdit).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblenterGroupName).sendKeys(newGroupName);
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnSave).click();
 		
-		logger.info("Ending of clickOnEditGroupName method");
-		
+		logger.info("Ending of clickOnEditGroupName method");	
 	}
 	
-	public void clickOnSearchParticipant(String searchParticipant)
-	{
+	public void clickOnSearchParticipant(String searchParticipant){
 		logger.info("Starting of clickOnSearchParticipant method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(lblSearchStudent).sendKeys(searchParticipant);
 				
 		logger.info("Ending of clickOnSearchParticipant method");
 	}
-	public void clickOnDeleteGroup()
-	{
+	
+	public void clickOnDeleteGroup(){
 		logger.info("Starting of clickOnDeleteGroup method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(mnuVerticalIcon).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnDeleteGroup).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnconfirmationDeleteGroup).click();
 
 		logger.info("Ending of clickOnDeleteGroup method");
 	}
 	
-	public void clickOnReportConversation()
-	{
+	public void clickOnReportConversation(){
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(mnuVerticalIcon).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblReportConversation).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(chkReport).click();
+		
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnReportSubmit).click();;
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
@@ -534,58 +563,6 @@ public class NewGroupChatPage {
 		
 		logger.info("ending of assertChatsButton method");
 		return lblAssertChat;
-	}
-	
-	public void clickOnDocumentFile() {
-		logger.info("Starting of clickOnDocumentFile method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgDownloadDocFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgViewDocFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnNavigateFromDoc).click();
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		logger.info("Ending of clickOnDocumentFile method");
-	}
-
-	public void clickOnImageFile() {
-		logger.info("Starting of clickOnImageFile method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgDownloadImgFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgViewImgFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnNavigateBack).click();
-		
-		logger.info("Ending of clickOnImageFile method");
-	}
-
-	public void clickOnAudioFile() {
-		logger.info("Starting of clickAudioFile method");
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgDownloadAudioFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(imgViewAudioFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnClose).click();
-
-		logger.info("Ending of clickAudioFile method");
 	}
 	
 }

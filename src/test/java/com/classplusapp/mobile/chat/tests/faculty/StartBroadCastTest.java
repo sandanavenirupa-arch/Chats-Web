@@ -47,13 +47,13 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			logger.info("Starting of testChangeEnvironment method ");
 			
 			try {
-				facultyLoginPage.clickOnInformationIcon();
+				facultyLoginPage.clickOnImgInfo();
 				
 				//Assertion for 1-clp.staging Page Title
 				String lblClpStaging = facultyLoginPage.assertChangeEnvironment();
 				Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 				
-				facultyLoginPage.clickOnChangeEnvironment();
+				facultyLoginPage.clickOnChangeEnvironmentButton();
 
 				//Assertion for LoginOrSignUp Page Title
 				String lblLoginOrSignUp = facultyLoginPage.assertLoginOrSignUp();
@@ -100,7 +100,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			logger.info("Starting of testOTPVerify method");
 			
 			try {
-				facultyLoginPage.verifyYourMobileNumberPage(otp);
+				facultyLoginPage.setOTP(otp);
 				//Assertion for label Chats in Home Page
 				String lblChats=startBroadCastPage.assertChatsButton();
 				Assert.assertEquals(lblChats,expectedAssertionsProp.getProperty("bottomNavigation.lblChats"));		
@@ -121,7 +121,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			logger.info("Starting of testChatsBottomNavigationIcon method");
 			
 			try {
-				startBroadCastPage.clickOnChatsIcon();
+				startBroadCastPage.clickOnChatsTab();
 				
 				//Assertion for label Chats in Home Page
 				String lblChats=startBroadCastPage.assertChatsButton();
@@ -140,7 +140,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 		public void testStartBroadCast() {
 			logger.info("Starting of testStartBroadCast method");
 			try {
-				startBroadCastPage.clickOnMoreOptionsIcon();
+				startBroadCastPage.clickOnMoreOptionsFAB();
 				
 				//Assertion for label StartBroadCast in MoreOptionsFAB PopUp
 				String lblStartBroadCast=startBroadCastPage.assertStartBroadCast();
@@ -166,14 +166,14 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 			logger.info("Starting of testSelectRecepients method");
 			try {
 				startBroadCastPage.clickOnSelectRecipientsFacultyEnd();
-				startBroadCastPage.clickOnNextButton();
+				startBroadCastPage.clickOnBtnNext();
 
 				//Assertion for label  in Start a BroadCast Page Title
 				String lblStartBroadCast=startBroadCastPage.assertStartBroadCastTitle();
 				Assert.assertEquals(lblStartBroadCast,expectedAssertionsProp.getProperty("chats.moreOptions.lblStartBroadcast.SelectRecepient.lblStartBroadCastTitle"));
 		
 				startBroadCastPage.clickOnAddRecipientsFacultyEnd();
-				startBroadCastPage.clickOnNextButton();
+				startBroadCastPage.clickOnBtnNext();
 			
 				//Assertion for label  in Start a BroadCast Page Title
 				String lblStartBroadCast1=startBroadCastPage.assertStartBroadCastTitle();

@@ -9,8 +9,8 @@ import org.testng.annotations.Test;
 import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.vo.MobileConfigurationVO;
 
-public class TutorLoginTest extends BaseMobileAutomationTest {
-	public static final Logger logger = Logger.getLogger(TutorLoginTest.class.getName());
+public class LoginTest extends BaseMobileAutomationTest {
+	public static final Logger logger = Logger.getLogger(LoginTest.class.getName());
 	LoginPage tutorLoginPage = null;
 
 	@BeforeClass
@@ -30,7 +30,7 @@ public class TutorLoginTest extends BaseMobileAutomationTest {
 	public void testInformationIcon() {
 		logger.info("Starting of  method testInformationIcon");
 
-		tutorLoginPage.clickOnInformationIcon();
+		tutorLoginPage.clickOnImgInfo();
 
 		String clpStaging = tutorLoginPage.assertChangeEnvironment();
 		Assert.assertEquals(clpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
@@ -42,7 +42,7 @@ public class TutorLoginTest extends BaseMobileAutomationTest {
 	public void testChangeEnvironment() {
 		logger.info("Starting of  method testChangeEvironment");
 
-		tutorLoginPage.clickOnChangeEnvironment();
+		tutorLoginPage.clickOnChangeEnvironmentButton();
 
 		String lblloginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
 		Assert.assertEquals(lblloginOrSignUp, expectedAssertionsProp.getProperty("login.or.signup"));
@@ -66,7 +66,7 @@ public class TutorLoginTest extends BaseMobileAutomationTest {
 	public void testOTPVerify() {
 		logger.info("Starting of testOTPVerify method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+		tutorLoginPage.setOTP(testDataProp.getProperty("login.tutor.otp"));
 
 		String lblCongratesPopUp = tutorLoginPage.assertCongratesPopup();
 		Assert.assertEquals(lblCongratesPopUp, expectedAssertionsProp.getProperty("congrates.popup"));

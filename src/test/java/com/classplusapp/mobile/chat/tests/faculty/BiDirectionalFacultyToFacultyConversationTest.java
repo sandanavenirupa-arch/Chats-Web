@@ -6,26 +6,29 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
 import com.classplusapp.mobile.chat.pages.faculty.Faculty1ToFaculty2ConversationPage;
 import com.classplusapp.mobile.chat.pages.faculty.Faculty2ToFaculty1ConversationPage;
 import com.classplusapp.mobile.chat.pages.login.FacultyLoginPage;
+import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest;
 import com.classplusapp.vo.MobileConfigurationVO;
 
-public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAutomationTest {
-	
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+
+/*public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAutomationTest {
 	public static final Logger logger = Logger.getLogger(BiDirectionalTutorToStudentConversationTest.class.getName());
 
-	private FacultyLoginPage  faculty1LoginPage= null;
-	private FacultyLoginPage  faculty2LoginPage= null;
+	private LoginPage  faculty1LoginPage,faculty2LoginPage= null;
 	private Faculty1ToFaculty2ConversationPage faculty1ToFaculty2ConversationPage = null;
 	private Faculty2ToFaculty1ConversationPage faculty2ToFaculty1ConversationPage = null;
 	
 	@BeforeClass 
 	@Parameters({ "deviceName1", "udid1", "platformName1", "platformVersion1", "deviceName2", "udid2", "platformName2", "platformVersion2"})
-	public void initClass(String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2)throws Exception {
+	public void initBiDirectionalFacultyToFacultyConversationClass(String deviceName1, String udid1, String platformName1, String platformVersion1,String deviceName2,String udid2, String platformName2, String platformVersion2)throws Exception {
 		logger.info("Starting of initClass method in ChatsLoginTest");
 
 		MobileConfigurationVO mobileConfigurationVO1 = new MobileConfigurationVO(deviceName1, udid1, platformName1,platformVersion1);
@@ -34,13 +37,14 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 		this.initMobileDriver(mobileConfigurationVO1);
 		this.initMobileDriver(mobileConfigurationVO2);
 		
-		this.faculty1LoginPage = new FacultyLoginPage(this.getMobileDriver(udid1));
-		this.faculty2LoginPage = new FacultyLoginPage(this.getMobileDriver(udid2));
+		this.faculty1LoginPage = new LoginPage(this.getMobileDriver(udid1));
+		this.faculty2LoginPage = new LoginPage(this.getMobileDriver(udid2));
 		this.faculty1ToFaculty2ConversationPage = new Faculty1ToFaculty2ConversationPage(this.getMobileDriver(udid1));
 		this.faculty2ToFaculty1ConversationPage = new Faculty2ToFaculty1ConversationPage(this.getMobileDriver(udid2));
 
 		logger.info("Ending of initClass method in ChatsLoginTest");
 	}
+	
 	
 	@Parameters({ "deviceName1", "udid1" })
 	@Test(priority = 1, description = "Click On clickOnInformationIcon  at Tutor Page")
@@ -521,3 +525,4 @@ public class BiDirectionalFacultyToFacultyConversationTest extends BaseMobileAut
 		}
 	}
 }
+*/

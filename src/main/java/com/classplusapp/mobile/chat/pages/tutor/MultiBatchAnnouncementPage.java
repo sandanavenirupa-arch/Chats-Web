@@ -4,8 +4,6 @@ import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.testng.Assert;
-
 import java.time.Duration;
 import io.appium.java_client.touch.offset.ElementOption;
 import io.appium.java_client.AppiumDriver;
@@ -66,17 +64,16 @@ public class MultiBatchAnnouncementPage {
 	private static final Logger logger = Logger.getLogger(MultiBatchAnnouncementPage.class.getName());
 
 	public MultiBatchAnnouncementPage(AppiumDriver<MobileElement> driver) {
-
 		this.driver = driver;
 	}
 
-	public void clickOnChatsIcon() {
-		logger.info("Starting of clickOnChatsIcon method");
+	public void clickOnChatsTab() {
+		logger.info("Starting of clickOnChatsTab method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblChat).click();
 
-		logger.info("Ending of clickOnChatsIcon method");
+		logger.info("Ending of clickOnChatsTab method");
 	}
 	
 	public void clickOnMoreOptionsFAB() {
@@ -86,8 +83,8 @@ public class MultiBatchAnnouncementPage {
 		driver.findElement(btnMoreOptionsFAB).click();
 
 		logger.info("Ending of clickOnMoreOptionsFAB method");
-		
 	}
+	
 	public void clickOnMultiBatchAnnocument() {
 		logger.info("Starting of clickOnMultiBatchAnnocument method");
 
@@ -107,9 +104,8 @@ public class MultiBatchAnnouncementPage {
 			Thread.sleep(5000);
 			driver.findElement(lblSearchByName).sendKeys(batchName);
 
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -127,13 +123,13 @@ public class MultiBatchAnnouncementPage {
 		logger.info("Ending of clickOnSelectBatches method");
 	}
 	
-	public void clickOnDoneButton() {
-		logger.info("Starting of clickOnDoneButton method");
+	public void clickOnBtnDone() {
+		logger.info("Starting of clickOnBtnDone method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnDone).click();
 
-		logger.info("Ending of clickOnDoneButton method");
+		logger.info("Ending of clickOnBtnDone method");
 	}
 
 	public void clickOnAttachDocumentFile(){
@@ -143,12 +139,10 @@ public class MultiBatchAnnouncementPage {
 		try {
 			Thread.sleep(5000);
 			driver.findElement(imgAttachFile).click();
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
 		
-
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblDocument).click();
 
@@ -185,9 +179,8 @@ public class MultiBatchAnnouncementPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
 			Thread.sleep(5000);
-		} catch (InterruptedException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+		} catch (Exception e) {
+			logger.error(e.getMessage());
 		}
 		driver.findElement(lblSelectImageFromMedia).click();
 
@@ -197,8 +190,7 @@ public class MultiBatchAnnouncementPage {
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 
 		logger.info("Ending of clickOnAttachImageFile method");
@@ -211,8 +203,7 @@ public class MultiBatchAnnouncementPage {
 		try {
 			Thread.sleep(5000);
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		driver.findElement(imgAttachFile).click();
 	
@@ -238,7 +229,7 @@ public class MultiBatchAnnouncementPage {
 	}
 
 	public void clickOnSendTextMsg(String name) {
-		logger.info("Starting of clickOntextMsg method");
+		logger.info("Starting of clickOnSendTextMsg method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(edtTxtMsg).sendKeys(name);
@@ -246,21 +237,21 @@ public class MultiBatchAnnouncementPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnSend).click();
 
-		logger.info("Ending of clickOntextMsg method");
+		logger.info("Ending of clickOnSendTextMsg method");
 	}
 	
 	public String assertChatsButton() {
 		logger.info("Starting of assertChatsButton method");
 		
 		WebElement lblChats = null;
+		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
 			Thread.sleep(3000);
 			 lblChats =  driver.findElement(By.xpath("//android.widget.TextView[@text = 'Chats']"));
 
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-						e.printStackTrace();
+			logger.error(e.getMessage());
 		}
 		lblAssertChat = lblChats.getText();
 	
@@ -328,7 +319,7 @@ public class MultiBatchAnnouncementPage {
 	
 	//Negative scenario  for SelectBatchesWithEmptySpace
 	public void clickOnSearchElementInSelectBatches(String batchName) {
-		logger.info("Starting of clickOnSelectBatches method");
+		logger.info("Starting of clickOnSearchElementInSelectBatches method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(imgAddRecipent).click();
@@ -336,26 +327,26 @@ public class MultiBatchAnnouncementPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblSearchByName).sendKeys(batchName);
 
-			logger.info("Ending of clickOnSelectBatches method");
+			logger.info("Ending of clickOnSearchElementInSelectBatches method");
 	}
 	
 	//Negative scenarios for sending announcement with empty message	
 	public void makeAnnouncementWithEmptyMessage(String name) {
-		logger.info("Starting of clickOntextMsg method");
+		logger.info("Starting of makeAnnouncementWithEmptyMessage method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(edtTxtMsg).sendKeys(name);
 
-		logger.info("Ending of clickOntextMsg method");
+		logger.info("Ending of makeAnnouncementWithEmptyMessage method");
 	}
 	
 	//Negative scenarios for send button 
-		public void clickOnSendButton() {
-			logger.info("Starting of clickOntextMsg method");
+		public void clickOnBtnSend() {
+			logger.info("Starting of clickOnBtnSend method");
 
 			driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 			driver.findElement(btnSend).click();
 
-			logger.info("Ending of clickOntextMsg method");
+			logger.info("Ending of clickOnBtnSend method");
 		}	
 }

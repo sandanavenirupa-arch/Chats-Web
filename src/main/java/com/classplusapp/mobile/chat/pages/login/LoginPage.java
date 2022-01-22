@@ -1,6 +1,7 @@
 package com.classplusapp.mobile.chat.pages.login;
 
 import java.util.concurrent.TimeUnit;
+
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -12,9 +13,9 @@ public class LoginPage {
 	
 	private By imgInformationIcon = By.id("co.classplus.app.test:id/iv_build_info");
 
-	private By edtMobileNumber = By.id("co.classplus.app.test:id/et_mobile");
+	private By etMobileNumber = By.id("co.classplus.app.test:id/et_mobile");
 	                                   
-	private By edtEnterMobileNumberField = By.xpath("//android.widget.EditText[@text = 'Mobile Number']");
+	private By etEnterMobileNumberField = By.xpath("//android.widget.EditText[@text = 'Mobile Number']");
 
 	private By btnProceedSecurelyButton = By.id("co.classplus.app.test:id/text_view");
 
@@ -48,16 +49,16 @@ public class LoginPage {
 		this.driver = driver;
 	}
 
-	public void clickOnInformationIcon(){
-		logger.info("Starting of clickOnInformationIcon method");
+	public void clickOnImgInfo(){
+		logger.info("Starting of clickOnImgInfo method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(imgInformationIcon).click();
 		
-		logger.info("Ending of clickOnInformationIcon method");
+		logger.info("Ending of clickOnImgInfo method");
 	}
 	
-	public void clickOnChangeEnvironment(){
+	public void clickOnChangeEnvironmentButton(){
 		logger.info("Starting of clickOnChangeEnvironment method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -87,8 +88,7 @@ public class LoginPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
 
-			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator(
-					"new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
+			scrollToElement = driver.findElement(MobileBy.AndroidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"SAVE\"));\""));
 
 		} catch (Exception e) {
 			logger.error(e.getMessage());
@@ -102,10 +102,10 @@ public class LoginPage {
 		logger.info("Starting of setMobileNumber method");
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(edtMobileNumber).click();
+		driver.findElement(etMobileNumber).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(edtEnterMobileNumberField).sendKeys(mobilenumber);
+		driver.findElement(etEnterMobileNumberField).sendKeys(mobilenumber);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnProceedSecurelyButton).click();
@@ -113,8 +113,8 @@ public class LoginPage {
 		logger.info("Ending of setMobileNumber method");
 	}
 
-	public void verifyYourMobileNumberPage(String otp) {
-		logger.info("Starting of verifyYourMobileNumberPage method");
+	public void setOTP(String otp) {
+		logger.info("Starting of setOTP method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(edtOTPField).sendKeys(otp);
@@ -122,39 +122,39 @@ public class LoginPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnVerifyOTP).click();
 		
-		logger.info("Ending of verifyYourMobileNumberPage method");
+		logger.info("Ending of setOTP method");
 	}
 
 	public void clickOnCloseButton() {
-		logger.info("Starting of clickOnCloseButton method");
+		logger.info("Starting of clickOnBtnClose method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnClose).click();
 
-		logger.info("Ending of clickOnCloseButton method");
+		logger.info("Ending of clickOnBtnClose method");
 	}
 
 	public String assertChangeEnvironment() {
-		logger.info("Starting of AssertChangeEnvironment method");
+		logger.info("Starting of assertChangeEnvironment method");
 	
 		WebElement lblClpStaging = driver.findElement(By.xpath("//android.widget.TextView[@text = '1 - clp | STAGING']"));
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		lblAssertClpStagingEnv = lblClpStaging.getText();
 		
-		logger.info("ending of AssertChangeEnvironment method");
+		logger.info("ending of assertChangeEnvironment method");
 		return lblAssertClpStagingEnv;
 	}
 	
 	public String assertLoginOrSignUp() {
-		logger.info("Starting of AssertChangeEnvironment method");
+		logger.info("Starting of assertLoginOrSignUp method");
 
 		WebElement lblLoginOrSignUp = driver.findElement(By.xpath("//android.widget.TextView[@text = 'Login or Signup']"));
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		lblAssertloginOrSignUp =lblLoginOrSignUp.getText();
 		
-		logger.info("ending of AssertChangeEnvironment method");
+		logger.info("ending of assertLoginOrSignUp method");
 		return lblAssertloginOrSignUp;
 	}
 	
@@ -201,7 +201,7 @@ public class LoginPage {
 		this.setMobileNumber(strMobileNumber);
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		this.verifyYourMobileNumberPage(strOTP);
+		this.setOTP(strOTP);
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		this.clickOnCloseButton();

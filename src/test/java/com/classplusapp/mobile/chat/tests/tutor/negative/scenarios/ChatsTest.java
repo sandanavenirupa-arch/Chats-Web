@@ -9,7 +9,7 @@ import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.negative.scenarios.ChatsPage;
 import com.classplusapp.mobile.chat.pages.tutor.TutorConversationPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
-import com.classplusapp.mobile.chat.tests.login.TutorLoginTest;
+import com.classplusapp.mobile.chat.tests.login.LoginTest;
 import com.classplusapp.vo.MobileConfigurationVO;
 
 public class ChatsTest extends BaseMobileAutomationTest {
@@ -36,7 +36,7 @@ public class ChatsTest extends BaseMobileAutomationTest {
 		  public void clickOnInformationIcon() {
 		  logger.info("Starting of  method clickOnInformationIcon");
 		  
-		  tutorLoginPage.clickOnInformationIcon();
+		  tutorLoginPage.clickOnImgInfo();
 		  
 		  logger.info("Ending of clickOnInformationIcon method");
 		 }
@@ -45,7 +45,7 @@ public class ChatsTest extends BaseMobileAutomationTest {
 		public void clickOnChangeEnvironment() {
 			logger.info("Starting of  method clickOnChangeEnvironment");
 
-			tutorLoginPage.clickOnChangeEnvironment();
+			tutorLoginPage.clickOnChangeEnvironmentButton();
 		
 			logger.info("Ending of clickOnChangeEnvironment method");
 		}
@@ -63,7 +63,7 @@ public class ChatsTest extends BaseMobileAutomationTest {
 		public void verifyOTP() {
 			logger.info("Starting of verifyOTP method");
 
-			tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+			tutorLoginPage.setOTP(testDataProp.getProperty("login.tutor.otp"));
 
 			logger.info("Ending of verifyOTP method");
 		}

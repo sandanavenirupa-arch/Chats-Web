@@ -54,10 +54,10 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 		
 		try {
 			
-			facultyLoginPage.clickOnInformationIcon();
-			faculty1LoginPage.clickOnInformationIcon();
-			facultyLoginPage.clickOnChangeEnvironment();
-			faculty1LoginPage.clickOnChangeEnvironment();
+			facultyLoginPage.clickOnImgInfo();
+			faculty1LoginPage.clickOnImgInfo();
+			facultyLoginPage.clickOnChangeEnvironmentButton();
+			faculty1LoginPage.clickOnChangeEnvironmentButton();
 		
 		} catch (Exception e) {
 			
@@ -100,8 +100,8 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 
 		try {
 			
-			facultyLoginPage.verifyYourMobileNumberPage(otp);
-			faculty1LoginPage.verifyYourMobileNumberPage(otp);
+			facultyLoginPage.setOTP(otp);
+			faculty1LoginPage.setOTP(otp);
 	
 		} catch (Exception e) {
 			

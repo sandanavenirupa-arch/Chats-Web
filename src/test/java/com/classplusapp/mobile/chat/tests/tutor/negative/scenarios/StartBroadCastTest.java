@@ -40,7 +40,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	public void clickOnInformationIconTutorEnd() {
 		logger.info("Starting of  method clickOnInformationIcon");
 
-		tutorLoginPage.clickOnInformationIcon();
+		tutorLoginPage.clickOnImgInfo();
 		
 		logger.info("Ending of clickOnInformationIcon method");
 	}
@@ -49,7 +49,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	public void clickOnChangeEnvironmentTutorEnd() {
 		logger.info("Starting of  method clickOnChanTutorEndgeEnvironment");
 
-		tutorLoginPage.clickOnChangeEnvironment();
+		tutorLoginPage.clickOnChangeEnvironmentButton();
 		
 		logger.info("Ending of clickOnChangeEnvironment method");
 	}
@@ -67,7 +67,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	public void verifyOTPTutorEnd() {
 		logger.info("Starting of verifyOTP method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+		tutorLoginPage.setOTP(testDataProp.getProperty("login.tutor.otp"));
 
 		logger.info("Ending of verifyOTP method");
 	}
@@ -86,7 +86,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	public void clickOnChatsTutorEnd(String deviceName1, String udid1) {
 		logger.info("Starting of clickOnChats method");
 
-		startBroadCastPage.clickOnChatsIcon();
+		startBroadCastPage.clickOnChatsTab();
 
 		logger.info("Ending of clickOnChats method");
 	}
@@ -95,7 +95,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 	public void clickOnMoreOptionsIcon() {
 		logger.info("Starting of clickOnMoreOptionsIcon method");
 
-		startBroadCastPage.clickOnMoreOptionsIcon();
+		startBroadCastPage.clickOnMoreOptionsFAB();
 
 		logger.info("Ending of clickOnMoreOptionsIcon method");
 	}
@@ -115,7 +115,7 @@ public class StartBroadCastTest extends BaseMobileAutomationTest {
 
 		//searchQuery with Empty space
 		startBroadCastPage.clickOnSearchElementInSelectRecepients(testDataProp.getProperty("searchQuery.with.emptyBlackSpace"));
-		startBroadCastPage.clickOnNextButton();
+		startBroadCastPage.clickOnBtnNext();
 		//Assertion for Select Recepient
 		
 		

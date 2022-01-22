@@ -47,13 +47,13 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 	public void testChangeEnvironment() {
 		logger.info("Starting of testChangeEnvironment method ");
 
-		tutorLoginPage.clickOnInformationIcon();
+		tutorLoginPage.clickOnImgInfo();
 		
 		//Assertion for 1-clp.staging Page Title
 		String lblClpStaging = tutorLoginPage.assertChangeEnvironment();
 		Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 		
-		tutorLoginPage.clickOnChangeEnvironment();
+		tutorLoginPage.clickOnChangeEnvironmentButton();
 
 		//Assertion for LoginOrSignUp Page Title
 		String lblLoginOrSignUp = tutorLoginPage.assertLoginOrSignUp();
@@ -85,7 +85,7 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 	public void testVerifyOTP() {
 		logger.info("Starting of testOTPVerify method");
 
-		tutorLoginPage.verifyYourMobileNumberPage(testDataProp.getProperty("login.tutor.otp"));
+		tutorLoginPage.setOTP(testDataProp.getProperty("login.tutor.otp"));
 
 		//Assertion for CongratesInfo PopUp  Page Info
 		String lblCongratesInfoPopUp = tutorLoginPage.assertCongratesPopup();
@@ -106,7 +106,7 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 	@Story(" Verify Chats in Home Page.")
 	public void testBottomNavigationChats() {
 		logger.info("Starting of testChatsBottomNavigationIcon method");
-		multiBatchAnnouncementPage.clickOnChatsIcon();
+		multiBatchAnnouncementPage.clickOnChatsTab();
 		
 		//Assertion for label Chats in Home Page
 		String lblChats=multiBatchAnnouncementPage.assertChatsButton();
@@ -146,7 +146,7 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 
 		//searchQuery with Empty space
 		multiBatchAnnouncementPage.clickOnSearchElementInSelectBatches(testDataProp.getProperty("searchQuery.with.emptyBlackSpace"));
-		multiBatchAnnouncementPage.clickOnDoneButton();
+		multiBatchAnnouncementPage.clickOnBtnDone();
 		//Assertion for Select Atleast 1 batch
 		
 		
@@ -171,7 +171,7 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 
 		//make announcement with empty blank space
 		multiBatchAnnouncementPage.makeAnnouncementWithEmptyMessage(testDataProp.getProperty("chatBox.with.emptyBlanckSpace"));
-		multiBatchAnnouncementPage.clickOnSendButton();
+		multiBatchAnnouncementPage.clickOnBtnSend();
 		//assertion as enter non empty message
 		
 		//make announcement without selecting batch with document,image,audio
@@ -179,7 +179,7 @@ public class MultiBatchAnnouncementTest extends  BaseMobileAutomationTest {
 		multiBatchAnnouncementPage.clickOnAttachDocumentFile();
 		multiBatchAnnouncementPage.clickOnAttachImageFile();
 		multiBatchAnnouncementPage.clickOnAudioRecordButton();
-		multiBatchAnnouncementPage.clickOnSendButton();
+		multiBatchAnnouncementPage.clickOnBtnSend();
 		//Assert as Select atleast one batch
 		
 		logger.info("Ending of testAttachDocumentFile method");

@@ -2,13 +2,9 @@ package com.classplusapp.mobile.chat.pages.parent;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-
-import com.classplusapp.mobile.chat.pages.student.StudentConversationPage;
-
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.android.AndroidTouchAction;
@@ -30,8 +26,6 @@ public class ParentConversationPage {
 	private By viewDocFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
 	private By viewAudioFile = By.id("co.classplus.app.test:id/imageView_message_left");
-
-	private By openDocFile = By.id("android:id/button_once");
 	
 	private By openImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
@@ -98,16 +92,13 @@ public class ParentConversationPage {
 	private static final Logger logger = Logger.getLogger(ParentConversationPage.class.getName());
 	
 	public ParentConversationPage(AppiumDriver<MobileElement> driver) {
-		
 		this.driver = driver;
-		
 	}
 	
 	public void clickOnChatsIcon(){
 		logger.info("Starting of clickOnChatsIcon method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-
 		driver.findElement(chatsIcon).click();
 		
 		try {

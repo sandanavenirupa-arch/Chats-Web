@@ -51,13 +51,13 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 		logger.info("Starting of testChangeEnvironment method ");
 
 		try {
-			facultyLogin.clickOnInformationIcon();
+			facultyLogin.clickOnImgInfo();
 			
 			//Assertion for 1-clp.staging Page Title
 			String lblClpStaging = facultyLogin.assertChangeEnvironment();
 			Assert.assertEquals(lblClpStaging, expectedAssertionsProp.getProperty("1-clp.staging"));
 			
-			facultyLogin.clickOnChangeEnvironment();
+			facultyLogin.clickOnChangeEnvironmentButton();
 
 			//Assertion for LoginOrSignUp Page Title
 			String lblLoginOrSignUp = facultyLogin.assertLoginOrSignUp();
@@ -103,7 +103,7 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 		logger.info("Starting of testOTPVerify method");
 
 		try {
-			facultyLogin.verifyYourMobileNumberPage(otp);
+			facultyLogin.setOTP(otp);
 
 			//Assertion for label Chats in Home Page
 			String lblChats=multiBatchAnnouncementPage.assertChatsButton();
@@ -125,7 +125,7 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 		logger.info("Starting of testBottomNavigationChats method");
 		
 		try {
-			multiBatchAnnouncementPage.clickOnChatsIcon();
+			multiBatchAnnouncementPage.clickOnChatsTab();
 			
 			//Assertion for label Chats in Home Page
 			String lblChats=multiBatchAnnouncementPage.assertChatsButton();
@@ -180,7 +180,7 @@ public class MultiBatchAnnouncementTest extends BaseMobileAutomationTest {
 			String imgAddOnSelectBatches=multiBatchAnnouncementPage.assertSelectBatches();
 			Assert.assertEquals(imgAddOnSelectBatches,expectedAssertionsProp.getProperty("chats.imgSelectBatches"));
 			
-			multiBatchAnnouncementPage.clickOnDoneButton();
+			multiBatchAnnouncementPage.clickOnBtnDone();
 			
 			//Assertion for Title MakeAnnouncement 
 			String lblMakeAnnouncement=multiBatchAnnouncementPage.assertMakeAnnouncement();
