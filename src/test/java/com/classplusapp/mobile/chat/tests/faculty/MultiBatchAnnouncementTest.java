@@ -6,7 +6,6 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-import com.classplusapp.mobile.chat.pages.login.FacultyLoginPage;
 import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.tutor.MultiBatchAnnouncementPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;

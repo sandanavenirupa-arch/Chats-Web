@@ -28,11 +28,29 @@
 
 		<classes>
 
+
+
+ <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest" 
+				/>
+
+				<class name="com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest" 
+				/> <class name="com.classplusapp.mobile.chat.tests.tutor.StudentGroupsTest" 
+				/> 
+
+
+			<!-- 
+			
+			<class name="com.classplusapp.mobile.chat.tests.login.LoginTest"/>
 			<class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest" />
 			<class name="com.classplusapp.mobile.chat.tests.student.BiDirectionalNewGroupChatTest" />
 			<class name="com.classplusapp.mobile.chat.tests.faculty.BiDirectionalNewGroupChatTest" />
-
-			<!-- <class name="com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest" 
+			
+				<class name="com.classplusapp.mobile.chat.tests.tutor.StartBroadCastTest" 
 				/> <class name="com.classplusapp.mobile.chat.tests.faculty.StartBroadCastTest" 
 				/> <class name="com.classplusapp.mobile.chat.tests.tutor.MultiBatchAnnouncementTest" 
 				/> <class name="com.classplusapp.mobile.chat.tests.faculty.MultiBatchAnnouncementTest" 

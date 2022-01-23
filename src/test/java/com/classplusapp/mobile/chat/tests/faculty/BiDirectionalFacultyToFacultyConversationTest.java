@@ -8,7 +8,6 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import com.classplusapp.mobile.chat.pages.faculty.Faculty1ToFaculty2ConversationPage;
 import com.classplusapp.mobile.chat.pages.faculty.Faculty2ToFaculty1ConversationPage;
-import com.classplusapp.mobile.chat.pages.login.FacultyLoginPage;
 import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.mobile.chat.tests.tutor.BiDirectionalTutorToStudentConversationTest;

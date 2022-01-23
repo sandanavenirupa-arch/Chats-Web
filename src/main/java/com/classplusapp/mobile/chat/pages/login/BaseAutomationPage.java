@@ -1,18 +1,28 @@
 package com.classplusapp.mobile.chat.pages.login;
 
 import java.util.Random;
+
 import org.apache.log4j.Logger;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 
 public class BaseAutomationPage {
-	
-	private AppiumDriver<MobileElement> driver = null;
-	
-	private static final Logger logger = Logger.getLogger(BaseAutomationPage.class);
+
+	protected AppiumDriver<MobileElement> driver = null;
+
+	static final Logger logger = Logger.getLogger(BaseAutomationPage.class);
+
+	public BaseAutomationPage(AppiumDriver<MobileElement> driver) {
+
+		this.driver = driver;
 		
+	}
+
 	public String getUniqueMail(String value) {
-		
+
 		logger.info("Starting of getUniqueMail method");
 		logger.info("Ending of getUniqueMail method");
 
@@ -23,7 +33,7 @@ public class BaseAutomationPage {
 	}
 
 	public String getUniqueNumber(String value) {
-		
+
 		logger.info("Starting of getUniqueNumber method");
 		logger.info("Ending of getUniqueNumber method");
 
@@ -33,4 +43,5 @@ public class BaseAutomationPage {
 
 		return value + rand_int1;
 	}
+
 }

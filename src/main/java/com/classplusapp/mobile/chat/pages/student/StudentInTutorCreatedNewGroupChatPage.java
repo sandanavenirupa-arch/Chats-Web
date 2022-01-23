@@ -55,6 +55,8 @@ public class StudentInTutorCreatedNewGroupChatPage {
 	
 	private By imgDownloadImgFile = By.id("co.classplus.app.test:id/imageView_download_left");
 	
+	private By imgOpenFile = By.id("co.classplus.app.test:id/imageView_message_left");
+	
 	private By openImgFile = By.id("co.classplus.app.test:id/imageView_message_left");
 	
 	private By imgDownloadAudioFile = By.id("co.classplus.app.test:id/imageView_download_left");
@@ -169,27 +171,28 @@ public class StudentInTutorCreatedNewGroupChatPage {
 		
 		try {
 			Thread.sleep(3000);
-			driver.findElement(imgshowRootsIcon).click();
-			
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgshowRootsIcon).click();
 		
 		try {
 			Thread.sleep(3000);
-			driver.findElement(lblDownloads).click();
-			
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
+		driver.findElement(lblDownloads).click();
 		
 		try {
 			Thread.sleep(3000);
-			driver.findElement(lblSelectTextFile).click();
-			
-		} catch (Exception e) {
-			logger.error(e.getMessage());
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(lblSelectTextFile).click();
 		
 		logger.info("Ending of clickOnAttachDocumentFile method");
 	}
@@ -209,12 +212,11 @@ public class StudentInTutorCreatedNewGroupChatPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
 			Thread.sleep(5000);
-			driver.findElement(lblSelectimageFromMedia).click();
-
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
-		
+		driver.findElement(lblSelectimageFromMedia).click();
+
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
 		driver.findElement(btnDone).click();
 
@@ -222,7 +224,7 @@ public class StudentInTutorCreatedNewGroupChatPage {
 		driver.findElement(btnFabSend).click();	
 		try {
 			Thread.sleep(5000);
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
 		logger.info("Ending of clickOnAttachImageFile method");		
@@ -266,11 +268,11 @@ public class StudentInTutorCreatedNewGroupChatPage {
 		
 		try {
 			Thread.sleep(3000);
-			driver.findElement(imgViewDocFile).click();
-			
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.findElement(imgViewDocFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnNavigateFromDoc).click();
@@ -288,7 +290,7 @@ public class StudentInTutorCreatedNewGroupChatPage {
 		driver.findElement(imgDownloadImgFile).click();
 		
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(openImgFile).click();
+		driver.findElement(imgOpenFile).click();
 	
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnNavigateBack).click();

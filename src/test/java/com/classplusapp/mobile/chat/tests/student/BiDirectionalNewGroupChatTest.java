@@ -6,8 +6,6 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
-import com.classplusapp.mobile.chat.pages.login.StudentLoginPage;
 import com.classplusapp.mobile.chat.pages.login.LoginPage;
 import com.classplusapp.mobile.chat.pages.student.StudentInNewGroupChatPage;
 import com.classplusapp.mobile.chat.pages.student.StudentNewGroupChatPage;
@@ -15,7 +13,6 @@ import com.classplusapp.mobile.chat.pages.tutor.NewGroupChatPage;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest;
 import com.classplusapp.mobile.chat.tests.login.BaseMobileAutomationTest.SCREEN_ID;
 import com.classplusapp.vo.MobileConfigurationVO;
-
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -29,8 +26,8 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 	
 	public static final Logger logger = Logger.getLogger(BiDirectionalNewGroupChatTest.class.getName());
 
-	private StudentLoginPage studentLoginPage = null;
-	private StudentLoginPage student1LoginPage = null;
+	private LoginPage studentLoginPage , student1LoginPage= null;
+	//private StudentLoginPage student1LoginPage = null;
 	private StudentNewGroupChatPage studentNewGroupChatPage = null;
 	private StudentInNewGroupChatPage studentInNewGroupChatPage = null;
 	
@@ -45,8 +42,8 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 		this.initMobileDriver(mobileConfigurationVO1);
 		this.initMobileDriver(mobileConfigurationVO2);
 		
-		this.studentLoginPage = new StudentLoginPage(this.getMobileDriver(udid1));
-		this.student1LoginPage = new StudentLoginPage(this.getMobileDriver(udid2));
+		this.studentLoginPage = new LoginPage(this.getMobileDriver(udid1));
+		this.student1LoginPage = new LoginPage(this.getMobileDriver(udid2));
 		this.studentNewGroupChatPage = new StudentNewGroupChatPage(this.getMobileDriver(udid1));
 		this.studentInNewGroupChatPage =new StudentInNewGroupChatPage(this.getMobileDriver(udid2));
 
@@ -62,7 +59,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 
 		try {
 			
-			studentLoginPage.clickOnInformationIcon();
+			studentLoginPage.clickOnImgInfo();
 
 			/*
 			 * // Assertion for 1-clp.staging Page Title String lblClpStaging =
@@ -70,21 +67,21 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 			 * expectedAssertionsProp.getProperty("1-clp.staging"));
 			 */
 
-			student1LoginPage.clickOnInformationIcon();
+			student1LoginPage.clickOnImgInfo();
 
 			/*
 			 * // Assertion for 1-clp.staging Page Title String lblClpStaging1 =
 			 * tutorLoginPage.assertChangeEnvironment(); Assert.assertEquals(lblClpStaging1,
 			 * expectedAssertionsProp.getProperty("1-clp.staging"));
 			 */
-			studentLoginPage.clickOnChangeEnvironment();
+			studentLoginPage.clickOnChangeEnvironmentButton();
 			
 			/*
 			 * // Assertion for LoginOrSignUp Page Title String lblLoginOrSignUp =
 			 * tutorLoginPage.assertLoginOrSignUp(); Assert.assertEquals(lblLoginOrSignUp,
 			 * expectedAssertionsProp.getProperty("login.or.signup"));
 			 */
-			student1LoginPage.clickOnChangeEnvironment();
+			student1LoginPage.clickOnChangeEnvironmentButton();
 
 			/*
 			 * // Assertion for LoginOrSignUp Page Title String lblLoginOrSignUp1 =
@@ -143,7 +140,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 		logger.info("Starting of testOTPVerify method");
 
 		try {
-			studentLoginPage.verifyYourMobileNumberPage(otp);
+			studentLoginPage.setMobileNumber(otp);
 
 			/*
 			 * //Assertion for CongratesInfo PopUp Page Info String lblCongratesInfoPopUp =
@@ -152,7 +149,7 @@ public class BiDirectionalNewGroupChatTest  extends BaseMobileAutomationTest {
 			 * expectedAssertionsProp.getProperty("congratesInfo.popup"));
 			 */
 		
-			student1LoginPage.verifyYourMobileNumberPage(otp);
+			student1LoginPage.setMobileNumber(otp);
 			
 			/*
 			 * //Assertion for btnClose in PopUp Page Info String

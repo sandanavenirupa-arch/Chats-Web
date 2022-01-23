@@ -245,15 +245,6 @@ public class NewGroupChatPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(imgAttachFile).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnEnablePermissionsAccept).click();
-		
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnEnablePermissionsAccept).click();
-
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		driver.findElement(btnWhileUsingThisApp).click();
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(lblDocument).click();
@@ -265,6 +256,7 @@ public class NewGroupChatPage {
 		try {
 			Thread.sleep(3000);
 			driver.findElement(lblDownloads).click();
+			
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
@@ -295,13 +287,13 @@ public class NewGroupChatPage {
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		try {
-			Thread.sleep(3000);
+			Thread.sleep(5000);
 			driver.findElement(imgSelectimageFromMedia).click();
-
+			
 		} catch (Exception e) {
 			logger.error(e.getMessage());
 		}
-	
+
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS); 
 		driver.findElement(lbldone).click();
 
@@ -310,13 +302,13 @@ public class NewGroupChatPage {
 		
 		try {
 			Thread.sleep(5000);
-		} catch (Exception e) {
+		} catch (InterruptedException e) {
 			logger.error(e.getMessage());
 		}
 
 		logger.info("Ending of clickOnAttachImageFile method");
 	}
-	
+
 	public void clickOnAudioRecordButton(){
 		logger.info("Starting of clickOnAudioRecordButton method");
 
@@ -340,7 +332,7 @@ public class NewGroupChatPage {
 		  
 		logger.info("Ending of clickOnAudioRecordButton method");
 	}
-	
+
 	public void clickOnViewDocumentFile() {
 		logger.info("Starting of clickOnViewDocumentFile method");
 
@@ -353,12 +345,6 @@ public class NewGroupChatPage {
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(btnNavigateFromDoc).click();
 		
-		try {
-			Thread.sleep(5000);
-		} catch (Exception e) {
-			logger.error(e.getMessage());
-		}
-
 		logger.info("Ending of clickOnViewDocumentFile method");
 	}
 
@@ -391,7 +377,6 @@ public class NewGroupChatPage {
 
 		logger.info("Ending of clickOnViewAudioFile method");
 	}
-	
 	public void clickOnCancelButton(){
 		logger.info("Starting of clickOnCancelButton method");
 

@@ -1,67 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [automation-classplus-chat-mobile]">
-  <parameter name="platformVersion1" value="11"/>
   <parameter name="deviceName2" value="vivo y73"/>
-  <parameter name="facultyNumber" value="9885672409"/>
   <parameter name="deviceName1" value="oneplus Nord 5G "/>
-  <parameter name="platformVersion2" value="11"/>
   <parameter name="tutorNumber" value="8076767315"/>
+  <parameter name="student2Number" value="9705696404"/>
   <parameter name="studentNumber" value="9885672408"/>
-  <parameter name="udid2" value="1361707706000MO"/>
-  <parameter name="udid1" value="0c2aa304"/>
   <parameter name="otp" value="1234"/>
   <parameter name="platformName1" value="Android"/>
   <parameter name="platformName2" value="Android"/>
+  <parameter name="platformVersion1" value="11"/>
+  <parameter name="facultyNumber" value="9885672409"/>
+  <parameter name="platformVersion2" value="11"/>
+  <parameter name="udid2" value="1361707706000MO"/>
+  <parameter name="udid1" value="0c2aa304"/>
   <test thread-count="5" name="classplus chats automation(failed)">
     <classes>
-      <class name="com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest">
+      <class name="com.classplusapp.mobile.chat.tests.login.LoginTest">
         <methods>
-          <include name="testValidateMuteConversation"/>
-          <include name="testViewImageFileByStudent"/>
+          <include name="testOTPVerify" invocation-numbers="0"/>
           <include name="quitDriver"/>
-          <include name="testSearchParticipantInGroupInformation"/>
-          <include name="testValidateIndividualTurnOffRepliesParticipant"/>
-          <include name="testValidateTurnOffReplies"/>
-          <include name="initApplication"/>
-          <include name="testValidateUnMuteConversation"/>
-          <include name="testDeleteGroup"/>
-          <include name="testViewAudioFileByStudent"/>
-          <include name="testEditGroupName"/>
-          <include name="testUnMuteConversationAtTutorEnd"/>
-          <include name="testGroupInformation"/>
-          <include name="testViewAudioFileByTutor"/>
-          <include name="testIndividualTurnOnRepliesParticipant"/>
-          <include name="testAttachAudioFileByTutor"/>
-          <include name="testSendMessageByTutor"/>
-          <include name="testValidateIndividualTurnOnRepliesParticipant"/>
-          <include name="testReportConversation"/>
-          <include name="testAttachImageFileByTutor"/>
-          <include name="testIndividualTurnOffRepliesParticipant"/>
-          <include name="testClearConversation"/>
-          <include name="testCreateNewGroupChat"/>
-          <include name="testAddParticipants"/>
-          <include name="testVerifyOTP"/>
-          <include name="testAttachAudioFileByStudent"/>
-          <include name="testSendMessageByStudent"/>
-          <include name="testBottomNavigationChats"/>
-          <include name="testAttachImageFileByStudent"/>
-          <include name="testChangeEnvironment"/>
-          <include name="testTurnOffReplies"/>
-          <include name="initNewGroupChatClass"/>
-          <include name="testAttachDocumentFileByStudent"/>
-          <include name="testAttachDocumentFileByTutor"/>
-          <include name="testValidateTurnOnReplies"/>
-          <include name="testNewGroupChat"/>
-          <include name="testTurnOnReplies"/>
-          <include name="testViewDocumentFileByTutor"/>
-          <include name="testViewImageFileByTutor"/>
-          <include name="testViewDocumentFileByStudent"/>
           <include name="testLoginWithValidNumber"/>
-          <include name="testMuteConversationAtTutorEnd"/>
-          <include name="testDeleteConversationAtStudentEnd"/>
+          <include name="initApplication"/>
+          <include name="initClass"/>
         </methods>
-      </class> <!-- com.classplusapp.mobile.chat.tests.tutor.BiDirectionalNewGroupChatTest -->
+      </class> <!-- com.classplusapp.mobile.chat.tests.login.LoginTest -->
     </classes>
   </test> <!-- classplus chats automation(failed) -->
 </suite> <!-- Failed suite [automation-classplus-chat-mobile] -->

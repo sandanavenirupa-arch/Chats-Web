@@ -5,14 +5,17 @@ import java.util.concurrent.TimeUnit;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileBy;
 import io.appium.java_client.MobileElement;
 
-public class LoginPage {
+public class LoginPage  {
 	
 	private By imgInformationIcon = By.id("co.classplus.app.test:id/iv_build_info");
-
+	
 	private By etMobileNumber = By.id("co.classplus.app.test:id/et_mobile");
 	                                   
 	private By etEnterMobileNumberField = By.xpath("//android.widget.EditText[@text = 'Mobile Number']");
@@ -40,20 +43,21 @@ public class LoginPage {
 	private String lblAssertClpStagingEnv , lblAssertloginOrSignUp,lblAssertVerifyNumber,lblAssertPopUpDescription,lblAssertHomePageTitle;
 	
 	public MobileElement scrollToElement = null;
-
+	
 	private AppiumDriver<MobileElement> driver = null;
 	
-	private static final Logger logger = Logger.getLogger(LoginPage.class.getName());
-
 	public LoginPage(AppiumDriver<MobileElement> driver) {
-		this.driver = driver;
+		this.driver=driver;
 	}
+	
+	private static final Logger logger = Logger.getLogger(LoginPage.class.getName());
 
 	public void clickOnImgInfo(){
 		logger.info("Starting of clickOnImgInfo method");
 
 		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 		driver.findElement(imgInformationIcon).click();
+		
 		
 		logger.info("Ending of clickOnImgInfo method");
 	}
@@ -209,3 +213,4 @@ public class LoginPage {
 		logger.info("Ending of LoginToClassplusUsingMobileNumber method");
 	}
 }
+

@@ -91,7 +91,7 @@ public class BiDirectionalNewGroupChatTest extends BaseMobileAutomationTest {
 		logger.info("Ending of testChangeEnvironment method");
 	}
 
-	@Parameters({ "studentNumber", "" })
+	@Parameters({ "tutorNumber", "studentNumber" })
 	@Test(priority = 2, description = " Verify Login With Valid Number in Login or SignUp.")
 	@Severity(SeverityLevel.BLOCKER)
 	@Description("Test Description: Verify Login With Valid Number in Login or SignUp")
