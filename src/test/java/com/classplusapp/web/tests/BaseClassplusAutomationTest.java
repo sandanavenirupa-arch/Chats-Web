@@ -1,0 +1,345 @@
+package com.classplusapp.web.tests;
+
+import static com.classplusapp.chat.util.Constants.*;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.Map;
+import java.util.Properties;
+import java.util.function.Function;
+
+import org.apache.log4j.Logger;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.ie.InternetExplorerDriver;
+import org.openqa.selenium.logging.LogEntries;
+import org.openqa.selenium.logging.LogEntry;
+import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
+import org.testng.Assert;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Parameters;
+
+import com.classplusapp.web.pages.ClassplusLoginPage;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class BaseClassplusAutomationTest {
+
+	protected static final String BASE_DIR = System.getProperty("user.dir");
+	protected static final String FILE_SEPARATOR = System.getProperty("file.separator");
+
+	protected static String browserDriverPath = null;
+	protected static WebDriver globalDriver = null;
+	private static String loginURL = "https://webp-gcp.classplusapp.com";
+	protected ClassplusLoginPage loginPage = null;
+	protected static Map<String, String> chromeDriverMap = new HashMap<String, String>();
+	private static final Logger logger = Logger.getLogger(BaseClassplusAutomationTest.class.getName());
+	protected static Properties testDataProp = null;
+	protected static Properties expectedAssertionsProp = null;
+	private static Map<WEB_DRIVER, WebDriver> webDriverPool = new Hashtable<WEB_DRIVER, WebDriver>();
+
+	protected enum WEB_DRIVER {
+
+		LOGIN_DRIVER_TEST,TUTOR_DRIVER_TEST,FACULTY_DRIVER_TEST
+	}
+
+	@BeforeSuite
+	@Parameters({ "siteURL" })
+	public void initTestData(String siteURL) {
+		if (siteURL != null) {
+
+			this.loginURL = siteURL;
+			chromeDriverMap.put("91", "src/main/resources/drivers/chromedriver91.exe");
+			chromeDriverMap.put("90", "src/main/resources/drivers/chromedriver90.exe");
+			chromeDriverMap.put("89", "src/main/resources/drivers/chromedriver89.exe");
+			chromeDriverMap.put("86", "src/main/resources/drivers/chromedriver86.exe");
+			chromeDriverMap.put("87", "src/main/resources/drivers/chromedriver87.exe");
+		}
+
+		if (testDataProp == null) {
+			FileReader testDataReader = null;
+			FileReader assertionsReader = null;
+
+			try {
+				testDataReader = new FileReader("src/main/resources/testdata.properties");
+				assertionsReader = new FileReader("src/main/resources/expectedassertions.properties");
+
+				testDataProp = new Properties();
+				testDataProp.load(testDataReader);
+
+				expectedAssertionsProp = new Properties();
+				expectedAssertionsProp.load(assertionsReader);
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			} finally {
+				try {
+
+					testDataReader.close();
+					assertionsReader.close();
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+		
+		logger.debug("Site URL : " + this.loginURL);
+	}
+
+	protected synchronized void quitDriver(WEB_DRIVER webDriver) {
+		logger.info("Starting of method quitDriver in BaseClassplusAutomationTest ");
+
+		WebDriver driver = webDriverPool.get(webDriver);
+		try {
+			if (driver != null) {
+				driver.quit();
+				driver = null;
+				webDriverPool.remove(webDriver);
+				logger.debug(webDriver + " Web driver quit successfully in BaseClassplusAutomationTest ");
+			}
+		} catch (Exception ex) {
+			logger.error(ex.getMessage());
+			driver = null;
+		}
+		
+		logger.info("Ending of method quitDriver in BaseClassplusAutomationTest");
+	}
+
+	// @AfterSuite
+	/*
+	 * protected synchronized void quitAllDrivers() { logger.
+	 * info("Starting of method quitAllDrivers in BaseClassplusAutomationTest ");
+	 * 
+	 * WebDriver driver = null;
+	 * 
+	 * synchronized (webDriverPool) { if (!webDriverPool.isEmpty()) { for
+	 * (WEB_DRIVER driverKey : webDriverPool.keySet()) {
+	 * logger.debug("Quitting driver key: " + driverKey); synchronized
+	 * (webDriverPool) { driver = webDriverPool.get(driverKey); try {
+	 * 
+	 * if (driver != null) { Thread.sleep(3000); driver.quit(); driver = null;
+	 * webDriverPool.remove(driverKey); Thread.sleep(3000);
+	 * logger.debug("Driver quit successfully in BaseClassplusAutomationTest "); } }
+	 * catch (Exception ex) { logger.error(ex.getMessage()); driver = null; } }
+	 * 
+	 * }
+	 * 
+	 * } }
+	 * logger.info("Ending of method quitAllDrivers in BaseClassplusAutomationTest"
+	 * ); }
+	 */
+
+	/**
+	 * This method is used for get driver
+	 * 
+	 * @param webDriver
+	 * @return
+	 */
+
+	protected synchronized WebDriver getWebDriver(String browser, WEB_DRIVER webDriver) {
+		logger.info("Starting of method getWebDriver");
+
+		WebDriver driver = webDriverPool.get(webDriver);
+
+		String osPath = System.getProperty("os.name");
+
+		// Use existing driver
+		if (driver != null) {
+			logger.debug("Using existing web driver " + webDriver);
+			return driver;
+		}
+
+		if (osPath.contains("Linux")) {
+
+			if (browser.equalsIgnoreCase("Firefox")) {
+				WebDriverManager.firefoxdriver().setup();
+				FirefoxOptions options = new FirefoxOptions();
+				options.setHeadless(true);
+				options.addArguments("--no-sandbox");
+				driver = new FirefoxDriver(options);
+			} else if (browser.equalsIgnoreCase("Chrome")) {
+				WebDriverManager.chromedriver().setup();
+				ChromeOptions options = new ChromeOptions();
+				options.setHeadless(true);
+				options.addArguments("--no-sandbox");
+				driver = new ChromeDriver(options);
+			}
+		} else if (osPath.contains("Mac OS X")) {
+			browserDriverPath = "/usr/bin/safaridriver";
+
+			if (browserDriverPath.contains("safaridriver")) {
+				System.setProperty("webdriver.safari.driver", browserDriverPath);
+				driver = new SafariDriver();
+
+				logger.debug("Safari driver path " + browserDriverPath);
+			}
+		} else {
+
+			if (browser.equalsIgnoreCase("Chrome")) {
+				WebDriverManager.chromedriver().setup();
+
+				/*
+				 * ChromeOptions options = new ChromeOptions(); options.setHeadless(true);
+				 * options.addArguments("--no-sandbox");
+				 */
+				driver = new ChromeDriver(/* options */);
+
+			} else if (browser.equalsIgnoreCase("Firefox")) {
+				WebDriverManager.firefoxdriver().setup();
+				driver = new FirefoxDriver();
+
+			} else if (browser.equalsIgnoreCase("Chromium")) {
+				WebDriverManager.chromiumdriver().setup();
+				driver = new EdgeDriver();
+
+			} else if (browser.equalsIgnoreCase("IEDriverServer")) {
+				WebDriverManager.iedriver().setup();
+				driver = new InternetExplorerDriver();
+
+			}
+		}
+
+		driver.manage().window().maximize();
+		driver.manage().deleteAllCookies();
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(50));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+
+		logger.info("***************** Driver Successfully Created **************** " + driver.getTitle());
+
+		logger.info("End of method getWebDriver");
+
+		webDriverPool.put(webDriver, driver);
+
+		return driver;
+	}
+
+	public void siteLogin(String strOrgCode, String strMobileNumber, String strEmailAddress, WebDriver driver) {
+		logger.info("Starting of siteLogin method");
+
+		driver.get(loginURL);
+
+		// String xPath = "//input[@class='accountLogin-input
+		// accountLogin-input-mobile']";
+		// this.fluentWaitForElement(driver, xPath);
+
+		this.loginPage.clickOutside();
+		this.loginPage.loginToClassplusUsingMobileNumber(strOrgCode, strMobileNumber, strEmailAddress);
+
+		logger.info("Ending of siteLogin method");
+	}
+
+	public void goToSite(WebDriver driver) throws Exception {
+
+		logger.debug("Login URL" + loginURL);
+
+		driver.get(loginURL);
+	}
+
+	public void logBrowserConsoleErrors(WebDriver driver) {
+		LogEntries logentries = driver.manage().logs().get(LogType.BROWSER);
+		for (LogEntry logentrey : logentries) {
+			logger.error("===========================");
+			logger.error(logentrey);
+			logger.error("===========================");
+		}
+	}
+
+	public WebDriver getDriver() {
+		return globalDriver = webDriverPool.get(WEB_DRIVER.LOGIN_DRIVER_TEST);
+
+	}
+
+	protected WebDriver loginClassPlusSite(String browser, String orgCode, String mobileNumber, String emailAddress,
+			WEB_DRIVER driverKey) throws Exception {
+
+		WebDriver childDriver = this.getWebDriver(browser, driverKey);
+		this.initClassplusSiteLogin(browser, childDriver);
+		this.testLoginSiteUI(orgCode, mobileNumber, emailAddress, childDriver);
+		this.testVerifyOTP(childDriver);
+
+		return childDriver;
+	}
+
+	public void initClassplusSiteLogin(String browser, WebDriver childDriver) throws Exception {
+		logger.info("Starting of initClassplusSiteLogin methond");
+
+		this.goToSite(childDriver);
+		this.loginPage = new ClassplusLoginPage(childDriver);
+
+		logger.info("Ending of initClassplusSiteLogin method");
+	}
+
+	public void testLoginSiteUI(String orgCode, String mobileNumber, String emailAddress, WebDriver childDriver) {
+		logger.info("Starting of LoginToSite method");
+		try {
+			this.siteLogin(orgCode, mobileNumber, emailAddress, childDriver);
+
+			String lblLoginHeading = this.loginPage.getLoginHeadingText();
+			Assert.assertEquals(lblLoginHeading, expectedAssertionsProp.getProperty(LABEL_LOGIN_HEADING));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing LoginTosite: " + e.getMessage());
+			logger.error("Error occured while testing the LoginTosite   ", e);
+		}
+
+		logger.info("Ending of LoginTo Site method");
+	}
+
+	public void fluentWaitForElement(WebDriver childDriver, String xPath) {
+
+		try {
+
+			// Reference : https://www.guru99.com/implicit-explicit-waits-selenium.html
+			Wait<WebDriver> wait = new FluentWait<WebDriver>(childDriver).withTimeout(Duration.ofSeconds(3))
+					.pollingEvery(Duration.ofSeconds(2)).ignoring(Exception.class);
+
+			WebElement webElement = wait.until(new Function<WebDriver, WebElement>() {
+				public WebElement apply(WebDriver driver) {
+					return driver.findElement(By.xpath(xPath));
+				}
+			});
+
+		} catch (Exception ex) {
+			ex.printStackTrace();
+		}
+	}
+
+	public void testVerifyOTP(WebDriver childDriver) {
+		logger.info("Starting of testVerifyOTP method");
+		try {
+
+			String xPath = "//p[contains(text(),'Enter OTP here')]";
+			this.fluentWaitForElement(childDriver, xPath);
+
+			String getOTPHeadingText = this.loginPage.getOTPHeadingText();
+			Assert.assertEquals(getOTPHeadingText, expectedAssertionsProp.getProperty(LABEL_OTP_HEADING));
+
+			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
+			this.loginPage.clickVerifyOTP();
+
+			/*
+			 * String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
+			 * Assert.assertEquals(getOTPVerifiedText,
+			 * expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+			 */
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());
+			logger.error("Error occured while testing the VerifyOTP  ", e);
+		}
+		logger.info("Ending of testVerifyOTP method");
+	}
+
+}
