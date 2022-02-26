@@ -32,12 +32,12 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber, String emailAddress)
+	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
+	public void initClassplusSiteLogin(String browser, String orgCode, String mobileNumber, String emailAddress)
 			throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 
-		this.driver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
+		this.driver = super.loginClassPlusSite(browser, orgCode, mobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
@@ -214,12 +214,9 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMakeAnnouncement method");
 
 		try {
-			multiBatchAnnouncementPage.clickOnSendSMS();
 			chatsPage.clickOnWriteSomeThingHereLabel();
 			chatsPage.clickOnSendButton();
-			
-			Thread.sleep(3000);
-
+		
 			// Assertion for MultipleBatchAnnouncement Sent
 			String LblMultiBatchAnnouncementSent = multiBatchAnnouncementPage.getLblMultiBatchAnnouncementSentText();
 			Assert.assertEquals(LblMultiBatchAnnouncementSent,

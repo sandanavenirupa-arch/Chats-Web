@@ -107,7 +107,7 @@ public class BaseClassplusAutomationPage {
 	public void explicitWait(WebElement categoryOptions) {
 		logger.info("Starting of explicitWait method");
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		wait.until(ExpectedConditions.visibilityOf(categoryOptions));
 
 		logger.info("Ending of explicitWait method");

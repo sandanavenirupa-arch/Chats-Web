@@ -1,6 +1,12 @@
 package com.classplusapp.web.pages.tutor;
 
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
+
 import org.apache.log4j.Logger;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -13,16 +19,16 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Start a broadcast']")
 	private WebElement lblStartBroadCast;
 
-	@FindBy(xpath = "/newApp/static/media/filter.979b8d83.svg")
+	@FindBy(xpath = "//img[@src='/newApp/static/media/filter.979b8d83.svg']")
 	private WebElement imgFilters;
 
 	@FindBy(xpath = "//span[text()='Filters']")
 	private WebElement lblFilters;
 
-	@FindBy(xpath = "//input[@placeholder='Search by name or number']")
+	@FindBy(xpath = "//div[contains(@class, 'FilterRecipient_ModalBody')]/div/*/input[@placeholder='Search by name or number']")
 	private WebElement etSearchBarInFilters;
 
-	@FindBy(xpath = "(//input[@type='checkbox'])[26]")
+	@FindBy(xpath = "//span[contains(text(), 'Filter recipients by')]/ancestor::div/div/*/*/following-sibling::div/*/*/following-sibling::div/*/*/div/input")
 	private WebElement lblAddParticipant1;
 
 	@FindBy(xpath = "//div[text()='Broadcast Message']")
@@ -31,13 +37,13 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='View more']")
 	private WebElement lblViewMore;
 
-	@FindBy(xpath = "(//input[@type='checkbox'])[2]")
+	@FindBy(xpath = "//lable[text()='Students']/parent::div/child::input")
 	private WebElement chkStudentRecipient;
 
-	@FindBy(xpath = "(//input[@type='checkbox'])[3]")
+	@FindBy(xpath = "//lable[text()='Faculty']/parent::div/child::input")
 	private WebElement chkFacultyRecipient;
 
-	@FindBy(xpath = "(//input[@type='checkbox'])[4]")
+	@FindBy(xpath = "//lable[text()='Parents']/parent::div/child::input")
 	private WebElement chkParentRecipient;
 
 	@FindBy(xpath = "//button[text()='Apply Filters']")
@@ -68,6 +74,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	private WebElement lblBroadCastMessageSent;
 
 	private static final Logger logger = Logger.getLogger(StartBroadCastPage.class.getName());
+	Robot robot = null;
 
 	public StartBroadCastPage(WebDriver driver) {
 		super(driver);
@@ -89,16 +96,17 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 	public void clickOnFilters() {
 		logger.info("Starting of clickOnFilters method");
-		
+
 		try {
 			this.explicitWait(imgFilters);
 			this.imgFilters.click();
-			
+			Thread.sleep(3000);
+
 		} catch (Exception e) {
 			this.explicitWait(imgFilters);
 			this.clickOnWebElement(imgFilters);
 		}
-		
+
 		logger.info("Starting of clickOnFilters method");
 	}
 
@@ -138,15 +146,27 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnViewMore method");
 	}
 
-	public void clickOnSearchRecipients(String batchName) {
+	public void clickOnSearchRecipients(String batchName) throws InterruptedException {
 		logger.info("Starting of clickOnSearchRecipients method");
 
 		this.explicitWait(etSearchBarInFilters);
-		this.clickOnWebElement(etSearchBarInFilters);
-		this.etSearchBarInFilters.sendKeys(batchName);
-		
-		this.explicitWait(lblAddParticipant1);
-		this.clickOnWebElement(lblAddParticipant1);
+		this.etSearchBarInFilters.click();
+		this.etSearchBarInFilters.clear();
+		try {
+
+			robot = new Robot();
+			StringSelection stringSelection = new StringSelection(batchName);
+			Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+			clipboard.setContents(stringSelection, null);
+			this.etSearchBarInFilters.sendKeys(Keys.ENTER);
+			this.etSearchBarInFilters.sendKeys(Keys.CONTROL + "v");
+			Thread.sleep(500);
+			this.etSearchBarInFilters.sendKeys(Keys.ENTER);
+			this.explicitWait(lblAddParticipant1);
+			this.clickOnWebElement(lblAddParticipant1);
+		} catch (Exception e) {
+
+		}
 
 		logger.info("Starting of clickOnSearchRecipients method");
 	}
@@ -179,14 +199,16 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	public String getLblSendBroadCastMessageSentText() {
 		logger.info("Starting of getLblSendBroadCastMessageSent method");
 		logger.info("Ending of getLblSendBroadCastMessageSent method");
-		
+
+		System.out.println(lblBroadCastMessageSent.getText());
+
 		return lblBroadCastMessageSent.getText();
 	}
 
 	public String getLblFiltersText() {
 		logger.info("Starting of getLblFiltersText method");
 		logger.info("Ending of getLblFiltersText method");
-		
+
 		return lblFilters.getText();
 	}
 }

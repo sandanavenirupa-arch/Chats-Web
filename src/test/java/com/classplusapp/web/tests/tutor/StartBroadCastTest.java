@@ -31,12 +31,12 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber, String emailAddress)
+	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
+	public void initClassplusSiteLogin(String browser, String orgCode, String mobileNumber, String emailAddress)
 			throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
+		this.driver = super.loginClassPlusSite(browser, orgCode, mobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
@@ -142,10 +142,11 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectRecipients method");
 
 		try {
+		
 			startBroadCastPage.clickOnStudentRecipient();
 			startBroadCastPage.clickOnFacultyRecipient();
 			startBroadCastPage.clickOnParentRecipient();
-
+			
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
@@ -166,9 +167,11 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectBatches method");
 
 		try {
+			
 			startBroadCastPage.clickOnViewMore();
 			startBroadCastPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			startBroadCastPage.clickOnApplyFiltersButton();
+			
 	
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
@@ -191,6 +194,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		try {
 			startBroadCastPage.clickOnSelectLabel();
+			Thread.sleep(2000);
 	
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
@@ -260,6 +264,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		try {
 			chatsPage.clickOnWriteSomeThingHereLabel();
 			chatsPage.clickOnSendButton();
+			Thread.sleep(3000);
 
 			// Assertion for Send BroadCast Message Sent
 			String lblBroadCastMessageSent = startBroadCastPage.getLblSendBroadCastMessageSentText();
