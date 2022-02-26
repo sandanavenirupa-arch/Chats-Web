@@ -92,7 +92,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testStartBroadCast method");
 	}
 
-	@Test(priority = 3 , description = "Verify Filters in Start a broadcast Select Recipients")
+	//@Test(priority = 3 , description = "Verify Filters in Start a broadcast Select Recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters in Start a broadcast Select Recipients")
 	@Story("Verify Filters in Start a broadcast Select Recipients")
@@ -114,7 +114,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testFilters method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast")
+	//@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -146,9 +146,9 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectBatches method");
 
 		try {
-			startBroadCastPage.clickOnViewMore();
+			//startBroadCastPage.clickOnViewMore();
 			startBroadCastPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
-			startBroadCastPage.clickOnApplyFiltersButton();
+			//startBroadCastPage.clickOnApplyFiltersButton();
 	
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();

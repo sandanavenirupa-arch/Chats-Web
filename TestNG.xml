@@ -18,25 +18,25 @@
 		<listener
 			class-name="com.classplusapp.chat.util.TestListener" />
 	</listeners>
-
+<!-- 
 	<test name="Tutor side automation">
 		<classes>
 			<parameter name="mobileNumber" value="9711153079" />
-			<class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			 <class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> 
 			<class
 				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
 
 			</class>
 		</classes>
-	</test>
-	<test name="Faculty side automation">
+	</test> -->
+	 <test name="Faculty side automation">
 		<classes>
 			<parameter name="mobileNumber" value="9885672409" />
+			<!-- <class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> -->
 			<class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest">
 				<methods>
 					<exclude name="testFilters" />
 				</methods>
