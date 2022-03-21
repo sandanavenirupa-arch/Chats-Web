@@ -280,9 +280,9 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	public String getOTPVerifiedMessageText() {
 		logger.info("Starting of getOTPVerifiedMessageText method");
-
+		
+		this.explicitWait(msgOTPVerified);
 		String otpVerifiedMessageText = this.msgOTPVerified.getText();
-
 		logger.info("Ending of getOTPVerifiedMessageText method");
 
 		return otpVerifiedMessageText;

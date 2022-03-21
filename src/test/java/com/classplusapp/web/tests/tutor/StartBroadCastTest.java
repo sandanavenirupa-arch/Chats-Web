@@ -28,7 +28,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
-	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
+	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
 
 	@BeforeClass
 	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
@@ -67,7 +67,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testCloseAddPopup method");
 	}
 
-	@Test(priority = 2, description = "Verify Tutor can able to click Chats Tab ")
+	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
 	@Description("Test Description:Verify Tutor can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to click Chats Tab")
@@ -78,7 +78,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			this.chatsPage.clickOnChatsTab();
 
 			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsText();
+			String lblChats = chatsPage.getLblChatsTxt();
 			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		} catch (Exception e) {
@@ -89,7 +89,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testChatsTab method");
 	}
 
-	@Test(priority = 3, description = "Verify Start a broadcast in moreOptions")
+	@Test(priority = 2, description = "Verify Start a broadcast in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
@@ -101,7 +101,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			startBroadCastPage.clickOnStartBroadCast();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -112,7 +112,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testStartBroadCast method");
 	}
 
-	@Test(priority = 4, description = "Verify Filters in Start a broadcast Select Recipients")
+	@Test(priority = 3, description = "Verify Filters in Start a broadcast Select Recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters in Start a broadcast Select Recipients")
 	@Story("Verify Filters in Start a broadcast Select Recipients")
@@ -120,7 +120,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testFilters method");
 
 		try {
-			startBroadCastPage.clickOnFilters();
+			chatsPage.clickOnFilters();
 	
 			// Assertion for SelectRecipients
 			String lblFilters = startBroadCastPage.getLblFiltersText();
@@ -134,7 +134,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testFilters method");
 	}
 
-	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast")
+	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -143,12 +143,12 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		try {
 		
-			startBroadCastPage.clickOnStudentRecipient();
+			chatsPage.clickOnStudentRecipient();
 			startBroadCastPage.clickOnFacultyRecipient();
 			startBroadCastPage.clickOnParentRecipient();
 			
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -159,7 +159,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectRecipients method");
 	}
 
-	@Test(priority = 6, description = "Verify Select Batches in Filter recipients")
+	@Test(priority = 5, description = "Verify Select Batches in Filter recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Batches in Filter recipients")
 	@Story("Verify Select Batches in Filter recipients")
@@ -169,12 +169,12 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		try {
 			
 			startBroadCastPage.clickOnViewMore();
-			startBroadCastPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
+			startBroadCastPage.clickOnSearchRecipientsInFilters(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			startBroadCastPage.clickOnApplyFiltersButton();
 			
 	
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -183,6 +183,30 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		}
 
 		logger.info("Ending of testSelectBatches method");
+	}
+	
+	@Test(priority = 6, description = "Verify Select Recipient in Start a broadcast")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Select Recipient in Start a broadcast")
+	@Story("Verify Select Recipient in Start a broadcast")
+	public void testSelectRecipient() {
+		logger.info("Starting of testSearchRecipient method");
+
+		try {
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
+			startBroadCastPage.clickOnRecipients();
+			
+
+			// Assertion for SelectRecipients
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
+			logger.error("Error occured while testing Search Recipient", e);
+		}
+
+		logger.info("Ending of testSearchRecipient method");
 	}
 
 	@Test(priority = 7, description = "Verify Select Recipients in Start a broadcast")
@@ -197,7 +221,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			Thread.sleep(2000);
 	
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {

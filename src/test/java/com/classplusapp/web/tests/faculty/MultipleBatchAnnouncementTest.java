@@ -56,7 +56,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 			this.chatsPage.clickOnChatsTab();
 
 			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsText();
+			String lblChats = chatsPage.getLblChatsTxt();
 			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		} catch (Exception e) {
@@ -79,7 +79,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 			multipleBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -101,7 +101,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 			multipleBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH),testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {

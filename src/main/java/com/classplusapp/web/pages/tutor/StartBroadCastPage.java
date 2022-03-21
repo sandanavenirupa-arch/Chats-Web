@@ -19,9 +19,6 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Start a broadcast']")
 	private WebElement lblStartBroadCast;
 
-	@FindBy(xpath = "//img[@src='/newApp/static/media/filter.979b8d83.svg']")
-	private WebElement imgFilters;
-
 	@FindBy(xpath = "//span[text()='Filters']")
 	private WebElement lblFilters;
 
@@ -36,9 +33,6 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='View more']")
 	private WebElement lblViewMore;
-
-	@FindBy(xpath = "//lable[text()='Students']/parent::div/child::input")
-	private WebElement chkStudentRecipient;
 
 	@FindBy(xpath = "//lable[text()='Faculty']/parent::div/child::input")
 	private WebElement chkFacultyRecipient;
@@ -72,6 +66,9 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Message broadcasted succesfully']")
 	private WebElement lblBroadCastMessageSent;
+	
+	@FindBy(xpath = "//div[text()='Raghuna']")
+	private WebElement lblSelectRecepient;
 
 	private static final Logger logger = Logger.getLogger(StartBroadCastPage.class.getName());
 	Robot robot = null;
@@ -92,31 +89,6 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.clickOnWebElement(lblStartBroadCast);
 
 		logger.info("Starting of clickOnStartBroadCast method");
-	}
-
-	public void clickOnFilters() {
-		logger.info("Starting of clickOnFilters method");
-
-		try {
-			this.explicitWait(imgFilters);
-			this.imgFilters.click();
-			Thread.sleep(3000);
-
-		} catch (Exception e) {
-			this.explicitWait(imgFilters);
-			this.clickOnWebElement(imgFilters);
-		}
-
-		logger.info("Starting of clickOnFilters method");
-	}
-
-	public void clickOnStudentRecipient() {
-		logger.info("Starting of clickOnStudentRecipient method");
-
-		this.explicitWait(chkStudentRecipient);
-		this.clickOnWebElement(chkStudentRecipient);
-
-		logger.info("Starting of clickOnStudentRecipient method");
 	}
 
 	public void clickOnFacultyRecipient() {
@@ -146,7 +118,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnViewMore method");
 	}
 
-	public void clickOnSearchRecipients(String batchName) throws InterruptedException {
+	public void clickOnSearchRecipientsInFilters(String batchName) throws InterruptedException {
 		logger.info("Starting of clickOnSearchRecipients method");
 
 		this.explicitWait(etSearchBarInFilters);
@@ -171,6 +143,17 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSearchRecipients method");
 	}
 
+
+	public void clickOnRecipients() {
+		logger.info("Starting of clickOnRecipients method");
+		
+		//this.explicitWait(lblSelectBatch);
+		this.waitForElementVisibilty(lblSelectRecepient);
+		this.lblSelectRecepient.click();
+		
+		logger.info("Starting of clickOnRecipients method");
+	}
+	
 	public void clickOnApplyFiltersButton() {
 		logger.info("Starting of clickOnApplyFilters method");
 

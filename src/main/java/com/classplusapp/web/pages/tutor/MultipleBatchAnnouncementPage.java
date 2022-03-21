@@ -46,11 +46,11 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnMultipleBatchAnnocument method");
 		
 		try {
-			this.explicitWait(lblMultipleBatchAnnouncement);
+		//	this.explicitWait(lblMultipleBatchAnnouncement);
 			this.lblMultipleBatchAnnouncement.click();
 		
 		} catch (Exception e) {
-			this.explicitWait(lblMultipleBatchAnnouncement);
+			//this.explicitWait(lblMultipleBatchAnnouncement);
 			this.clickOnWebElement(lblMultipleBatchAnnouncement);
 		}
 
@@ -60,18 +60,18 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	public void clickOnSearchRecipients(String batchName, String batchName2) {
 		logger.info("Starting of clickOnSearchRecipients method");
 	
-		this.explicitWait(txtSearchBar);
+		//this.explicitWait(txtSearchBar);
 		this.txtSearchBar.click();
 		this.txtSearchBar.sendKeys(batchName);
 		
-		this.explicitWait(lblSelectBatch);
+		//this.explicitWait(lblSelectBatch);
 		this.lblSelectBatch.click();
 		
-		this.explicitWait(txtSearchBar);
+		//this.explicitWait(txtSearchBar);
 		this.txtSearchBar.clear();
 		this.txtSearchBar.sendKeys(batchName2);
 		
-		this.explicitWait(lblSelectBatch);
+		//this.explicitWait(lblSelectBatch);
 		this.lblSelectBatch.click();
 		
 		logger.info("Starting of clickOnSearchRecipients method");
@@ -80,7 +80,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	public void clickOnSendSMS() {
 		logger.info("Starting of clickOnSendSMS method");
 
-		this.explicitWait(lblSendSMS);
+		//this.explicitWait(lblSendSMS);
 		this.clickOnWebElement(lblSendSMS);
 
 		logger.info("Starting of clickOnSendSMS method");

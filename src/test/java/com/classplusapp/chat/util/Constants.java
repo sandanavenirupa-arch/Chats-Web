@@ -10,6 +10,15 @@ public class Constants {
 	public static final String SEARCH_FOR_BATCH2="search.for.batch2.text";
 	public static final String SELECT_IMAGE_FILE="select.img.file";
 	public static final String SELECT_DOC_FILE="select.doc.file";
+	
+	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startBroadCast";
+	public static final String SEARCH_FOR_TUTOR_RECEPIENT = "tutor.recepient";
+	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
+	public static final String STUDENT_RECEPIENT = "student.recepient";
+	
+	
+	
+	
 	/* EXPECTED ASSERTIONS PROPERTIES */
 	/* Site Login */
 	public static final String LABEL_LOGIN_HEADING = "login.heading.text";
@@ -17,6 +26,10 @@ public class Constants {
 	public static final String LABEL_BATCHES = "label.batches";
 	/* Chats */
 	public static final String LABEL_CHATS = "label.chats.text";
+	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
+	
+	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
+	
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT ="label.multiBatchAnnouncement.text";
 	public static final String LABEL_SELECT_RECIPIENT = "label.select.recipient.text";
 	public static final String TITLE_MULTIPLE_BATCH_ANNOUNCEMENT = "label.titleMultiBatchAnnouncement.text";

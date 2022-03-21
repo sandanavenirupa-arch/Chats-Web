@@ -58,7 +58,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			this.chatsPage.clickOnChatsTab();
 
 			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsText();
+			String lblChats = chatsPage.getLblChatsTxt();
 			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		} catch (Exception e) {
@@ -81,7 +81,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			startBroadCastPage.clickOnStartBroadCast();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -100,7 +100,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testFilters method");
 
 		try {
-			startBroadCastPage.clickOnFilters();
+			chatsPage.clickOnFilters();
 	
 			// Assertion for SelectRecipients
 			String lblFilters = startBroadCastPage.getLblFiltersText();
@@ -122,12 +122,12 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectRecipients method");
 
 		try {
-			startBroadCastPage.clickOnStudentRecipient();
+			chatsPage.clickOnStudentRecipient();
 			startBroadCastPage.clickOnFacultyRecipient();
 			startBroadCastPage.clickOnParentRecipient();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -147,11 +147,11 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		try {
 			//startBroadCastPage.clickOnViewMore();
-			startBroadCastPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
+			startBroadCastPage.clickOnSearchRecipientsInFilters(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			//startBroadCastPage.clickOnApplyFiltersButton();
 	
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -173,7 +173,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			startBroadCastPage.clickOnSelectLabel();
 	
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsText();
+			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {

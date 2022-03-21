@@ -52,7 +52,7 @@ public class BaseClassplusAutomationTest {
 
 	protected enum WEB_DRIVER {
 
-		LOGIN_DRIVER_TEST,TUTOR_DRIVER_TEST,FACULTY_DRIVER_TEST
+		LOGIN_DRIVER_TEST,TUTOR_DRIVER_TEST,STUDENT_DRIVER_TEST,FACULTY_DRIVER_TEST
 	}
 
 	@BeforeSuite
@@ -329,11 +329,15 @@ public class BaseClassplusAutomationTest {
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickVerifyOTP();
 
-			/*
-			 * String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
-			 * Assert.assertEquals(getOTPVerifiedText,
-			 * expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
-			 */
+			
+			  String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
+			  Assert.assertEquals(getOTPVerifiedText,
+			  expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+			  
+			// Assertion for Dashboard Batches Tab
+			  String lblBatchesTxt = this.loginPage.getDashBoardText();
+			  Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
+			 
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());

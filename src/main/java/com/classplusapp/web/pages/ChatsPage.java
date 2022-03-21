@@ -22,6 +22,24 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Dropdown_ChatDropdown__34tKP ChatDropdown undefined']")
 	private WebElement imgMoreOptions;
 
+	@FindBy(xpath = "//span[text()='Filters']")
+	private WebElement lblFiltersTxt;
+
+	@FindBy(xpath = "//lable[text()='Students']")
+	private WebElement lblStudentsTxt;
+
+	@FindBy(xpath = "//img[@src='/newApp/static/media/filter.979b8d83.svg']")
+	private WebElement imgFilters;
+	
+	@FindBy(xpath="//span[contains(text(),'Apply')]")
+	private WebElement btnApply;
+
+	@FindBy(xpath = "//input[@placeholder='Search by name or number']")
+	private WebElement txtSearchBar;
+	
+	@FindBy(xpath = "//lable[text()='Students']/parent::div/child::input")
+	private WebElement chkStudentRecipient;
+
 	@FindBy(xpath = "//span[text()='Select recipient(s)']")
 	private WebElement lblSelectRecipients;
 	
@@ -31,17 +49,30 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@type='file']")
 	private WebElement etInputFile;
 
-	@FindBy(xpath = "//li[text()=' Documents']")
+	@FindBy(xpath = "//li[text()='Documents']")
 	private WebElement lblDocument;
 
-	@FindBy(xpath = "//li[text()=' Documents']")
+	@FindBy(xpath = "//li[text()='Images']")
 	private WebElement lblImage;
-
+	
+	@FindBy(xpath = "//img[@src='/newApp/static/media/SendIcon.8015788b.svg']")
+	private WebElement imgSendButton;
+	
 	@FindBy(xpath = "//textarea[@placeholder='Write something here …']")
-	private WebElement etWriteSomethingHere;
+	private WebElement txtWriteSomethingHere;
 
 	@FindBy(xpath = "//img[@class='input_right__2Z46_']")
 	private WebElement btnSend;
+	
+	@FindBy(xpath = "//span[@class='Header_verticalText__2JxzK']")
+	private WebElement mnuThreeDotVerticalIcon;
+	
+	//li[text()='Clear conversation']
+	//li[text()='Report Conversation']
+	//li[@class='Header_listItems__8Wkki'] //img[@src='/newApp/static/media/turnOffReplies.954f5a78.svg']
+	//li[@class='Header_listItems__8Wkki'] //img[@src='/newApp/static/media/unmute.1911ac56.svg']
+	
+	
 
 	public ChatsPage(WebDriver driver) {
 		super(driver);
@@ -63,7 +94,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnChatsTab() {
 		logger.info("Starting of clickOnChatsTab method");
 
-		this.explicitWait(lblChatsTab);
 		this.lblChatsTab.click();
 
 		logger.info("Starting of clickOnChatsTab method");
@@ -72,16 +102,62 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnImgMoreOptions() {
 		logger.info("Starting of clickOnImgMoreOptions method");
 
-		this.explicitWait(imgMoreOptions);
 		this.clickOnWebElement(imgMoreOptions);
 
 		logger.info("Starting of clickOnImgMoreOptions method");
 	}
 
+	public void clickOnFilters() {
+		logger.info("Starting of clickOnFilters method");
+
+		try {
+			this.explicitWait(imgFilters);
+			this.imgFilters.click();
+
+		} catch (Exception e) {
+			this.explicitWait(imgFilters);
+			this.clickOnWebElement(imgFilters);
+		}
+
+		logger.info("Starting of clickOnFilters method");
+	}
+	
+	public void clickOnStudentRecipient() {
+		logger.info("Starting of clickOnStudentRecipient method");
+
+		this.explicitWait(chkStudentRecipient);
+		this.clickOnWebElement(chkStudentRecipient);
+
+		logger.info("Starting of clickOnStudentRecipient method");
+	}
+	
+	public void clickOnApplyButton() {
+		logger.info("Starting of clickOnApplyButton method");
+		
+		this.btnApply.click();
+		
+		logger.info("Ending of clickOnApplyButton method");
+	}
+	
+	public void clickOnSearchRecipients(String userName) {
+		logger.info("Starting of clickOnSearchRecipients method");
+	
+		this.txtSearchBar.click();
+		this.txtSearchBar.sendKeys(userName);
+		
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	
+		logger.info("Starting of clickOnSearchRecipients method");
+	}
+
 	public void clickOnImgAttachment() {
 		logger.info("Starting of clickOnDocumentLabel method");
 
-		this.explicitWait(imgAttachment);
 		this.clickOnWebElement(imgAttachment);
 
 		logger.info("Starting of clickOnDocumentLabel method");
@@ -90,7 +166,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnDocumentLabel(String filePath) {
 		logger.info("Starting of clickOnDocumentLabel method");
 
-		this.explicitWait(lblDocument);
 		lblDocument.click();
 		etInputFile.sendKeys(filePath);
 		this.closeOSWindow();
@@ -101,9 +176,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void cllickOnImageLabel(String filePath) {
 		logger.info("Starting of cllickOnImageLabel method");
 
-		this.explicitWait(lblImage);
 		lblImage.click();
 		etInputFile.sendKeys(filePath);
+		imgSendButton.click();
 		this.closeOSWindow();
 
 		logger.info("Starting of cllickOnImageLabel method");
@@ -112,9 +187,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnWriteSomeThingHereLabel() {
 		logger.info("Starting of clickOnWriteSomeThingHereLabel method");
 
-		this.explicitWait(etWriteSomethingHere);
-		this.etWriteSomethingHere.click();
-		this.etWriteSomethingHere.sendKeys("testing send announcement");
+		this.txtWriteSomethingHere.click();
+		this.txtWriteSomethingHere.sendKeys("testing send announcement");
 
 		logger.info("Starting of clickOnWriteSomeThingHereLabel method");
 	}
@@ -122,7 +196,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnSendButton() {
 		logger.info("Starting of clickOnSendButton method");
 
-		this.explicitWait(btnSend);
 		this.btnSend.click();
 
 		logger.info("Starting of clickOnSendButton method");
@@ -135,18 +208,69 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		return dashBoard.getText();
 	}
+	
+	public String getLblChatsTabTxt() {
+		logger.info("Starting of getLblChatsTabTxt method");
+		logger.info("Ending of getLblChatsTabTxt method");
+		
+		return lblChatsTab.getText();
+	}
 
-	public String getLblChatsText() {
-		logger.info("Starting of getLblChatsText method");
-		logger.info("Ending of getLblChatsText method");
+	public String getLblChatsTxt() {
+		logger.info("Starting of getLblChatsTxt method");
+		logger.info("Ending of getLblChatsTxt method");
 
+		this.explicitWait(lblChats);
 		return lblChats.getText();
 	}
 
-	public String getLblSelectRecipientsText() {
+	public boolean getImgMoreOptions() {
+		logger.info("Starting of getImgMoreOptions method");
+		logger.info("Ending of getImgMoreOptions method");
+
+		return imgMoreOptions.isDisplayed();
+	}
+	
+	public String getLblFiltersTxt() {
+		logger.info("Starting of getLblFiltersTxt method");
+		logger.info("Ending of getLblFiltersTxt method");
+	
+		return lblFiltersTxt.getText();
+	}
+	
+	public String getLblStudentsTxt() {
+		logger.info("Starting of getLblStudentsTxt method");
+		logger.info("Ending of getLblStudentsTxt method");
+		
+		return lblStudentsTxt.getText();
+	}
+	
+	public String getLblSelectRecipientsTxt() {
 		logger.info("Starting of getLblSelectRecipientsText method");
 		logger.info("Ending of getLblSelectRecipientsText method");
 
 		return lblSelectRecipients.getText();
+	}
+	
+	public  boolean getImgFilters() {
+		logger.info("Starting of getImgFilters method");
+		logger.info("Ending of getImgFilters method");
+		
+		this.explicitWait(imgFilters);
+		return imgFilters.isDisplayed();
+	}
+
+	public boolean getBtnApply() {
+		logger.info("Starting of getBtnApply method");
+		logger.info("Ending of getBtnApply method");
+		
+		return btnApply.isDisplayed();
+	}
+	
+	public boolean getWriteSomethingHereTxt() {
+		logger.info("Starting of getWriteSomethingHereTxt method");
+		logger.info("Ending of getWriteSomethingHereTxt method");
+		
+		return txtWriteSomethingHere.isDisplayed();
 	}
 }
