@@ -4,19 +4,21 @@ public class Constants {
 	/* TEST DATA PROPERTIES */
 	/* Site Login */
 	public static final String LOGIN_OTP = "login.otp";
-	public static final String LOGIN_OTP_SUCCESS_MESSAGE="otp.verified.successfully.text";
+	public static final String LOGIN_OTP_SUCCESS_MESSAGE ="otp.verified.successfully.text";
 	
-	public static final String SEARCH_FOR_BATCH="search.for.batch.text";
-	public static final String SEARCH_FOR_BATCH2="search.for.batch2.text";
-	public static final String SELECT_IMAGE_FILE="select.img.file";
-	public static final String SELECT_DOC_FILE="select.doc.file";
+	public static final String SEARCH_FOR_BATCH = "search.for.batch.text";
+	public static final String SEARCH_FOR_BATCH2 = "search.for.batch2.text";
+	public static final String SELECT_IMAGE_FILE = "select.img.file";
+	public static final String SELECT_DOC_FILE = "select.doc.file";
+	public static final String SEND_MESSAGE = "send.message";
 	
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startBroadCast";
 	public static final String SEARCH_FOR_TUTOR_RECEPIENT = "tutor.recepient";
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	
-	
+	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";	
+	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";	
 	
 	
 	/* EXPECTED ASSERTIONS PROPERTIES */

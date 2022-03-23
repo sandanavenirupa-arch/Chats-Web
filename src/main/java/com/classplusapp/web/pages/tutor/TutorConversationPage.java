@@ -22,7 +22,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
 	private List<WebElement> lblListOfSenderNames;
 	
-	
 	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")//div[text()='Rupa']
 	private WebElement lblHeaderName;
 	
@@ -66,7 +65,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getLblSenderNameTxt method");
 		
 		this.explicitWait(lblHeaderName);
+		
 		return lblHeaderName.isDisplayed();
 	}
-
 }

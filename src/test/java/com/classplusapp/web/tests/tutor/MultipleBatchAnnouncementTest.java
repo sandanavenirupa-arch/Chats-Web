@@ -10,6 +10,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
+import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.MultipleBatchAnnouncementPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
@@ -214,7 +215,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMakeAnnouncement method");
 
 		try {
-			chatsPage.clickOnWriteSomeThingHereLabel();
+			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
 		
 			// Assertion for MultipleBatchAnnouncement Sent

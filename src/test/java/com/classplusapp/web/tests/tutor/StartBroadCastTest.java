@@ -286,7 +286,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSendBroadCastMessage method");
 
 		try {
-			chatsPage.clickOnWriteSomeThingHereLabel();
+			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
 			Thread.sleep(3000);
 
