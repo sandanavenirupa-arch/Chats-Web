@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="automation-classplus-chats">
+<suite name="automation-classplus-chats" >
 
 	<parameter name="browser" value="Chrome" />
 
@@ -11,39 +11,57 @@
 	<parameter name="tutorMobileNumber" value="9711153079" />
 	<parameter name="facultyMobileNumber" value="9885672409" />
 	<parameter name="emailAddress"
-		value="gunjan@classplusapp.com" />
-
+		value="gunjan@classplusapp.com" />			
 
 	<listeners>
 		<listener
 			class-name="com.classplusapp.chat.util.TestListener" />
 	</listeners>
-<!-- 
+
 	<test name="Tutor side automation">
 		<classes>
+			<parameter name="tutorMobileNumber" value="9711153079" />
+			<parameter name="studentMobileNumber" value="9885672410" />
 			<parameter name="mobileNumber" value="9711153079" />
+			
+			 <class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
+			 <class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" /> 
+				
+				
+			<!-- 
+			 <class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
 			 <class
 				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> 
 			<class
 				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
-
-			</class>
+				<methods>
+					<exclude name="testSelectRecipient"/>
+				</methods>				
+							
+							
+			</class> -->
 		</classes>
-	</test> -->
-	 <test name="Faculty side automation">
+	</test> 
+	
+	<!--  <test name="Faculty side automation">
 		<classes>
 			<parameter name="mobileNumber" value="9885672409" />
-			<!-- <class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> -->
 			<class
-				name="com.classplusapp.web.tests.faculty.StartBroadCastTest">
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
 				<methods>
-					<exclude name="testFilters" />
+					<exclude name="testFilters"/>
+					<exclude name="testSelectRecipientsInFilters"/>
+					<exclude name="testSelectBatches"/>
 				</methods>
 			</class>
 		</classes>
 	</test>
-
+ -->
 
 
 </suite>

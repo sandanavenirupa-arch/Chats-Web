@@ -5,10 +5,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.classplus</groupId>
-	<artifactId>automation-store</artifactId>
+	<artifactId>automation-chats</artifactId>
 	<version>1.0-SNAPSHOT</version>
-	<name>Automation for classplus store</name>
-	<description>Automation for classplus store</description>
+	<name>Automation for classplus chats</name>
+	<description>Automation for classplus chats</description>
 
 	<properties>
 		<!-- <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> -->
@@ -112,7 +112,7 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<suiteXmlFiles>
-						<suiteXmlFile>TestNG.xml</suiteXmlFile>
+						<!-- <suiteXmlFile>TestNG.xml</suiteXmlFile> -->
 					</suiteXmlFiles>
 					<argLine>
 						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"

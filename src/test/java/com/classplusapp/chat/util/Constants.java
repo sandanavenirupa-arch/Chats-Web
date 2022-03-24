@@ -20,6 +20,8 @@ public class Constants {
 	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";	
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";	
 	
+	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
+	
 	
 	/* EXPECTED ASSERTIONS PROPERTIES */
 	/* Site Login */
@@ -31,15 +33,24 @@ public class Constants {
 	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
 	
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
+	public static final String LABEL_FACULTY_TXT = "label.faculty.txt";
+	public static final String LABEL_PARENTS_TXT = "label.parents.txt";
 	
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT ="label.multiBatchAnnouncement.text";
 	public static final String LABEL_SELECT_RECIPIENT = "label.select.recipient.text";
+	
+	public static final String LABEL_ADD_RECIPIENT = "label.add.recipient.text";
+	
 	public static final String TITLE_MULTIPLE_BATCH_ANNOUNCEMENT = "label.titleMultiBatchAnnouncement.text";
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT = "label.multiBatchAnnouncementSent.text";
 	/* Broadcast */
 	public static final String TITLE_BROADCAST_MESSAGE = "label.title.broadcast.message.text";
 	public static final String LABEL_BROADCAST_MESSAGE_SENT = "label.broadcast.message.sent.text";
 	public static final String LABEL_FILTERS = "label.filters.text";
+	
+	
+	
+	
 	
 	
 	

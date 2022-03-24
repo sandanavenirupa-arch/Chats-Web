@@ -107,7 +107,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 			tutorChatsPage.clickOnImgMoreOptions();
 
 			// Assertion for Start a convdersation label
-			assertTrue(this.tutorConversationPage.getLblStartConversationTxt());
+			assertTrue(this.tutorConversationPage.getStartConversationTxt());
 
 			tutorConversationPage.clickOnStartConversation();
 
@@ -175,7 +175,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 			tutorConversationPage.clickOnRecipients(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
 
 			// Assertion for SenderName
-			assertTrue(this.tutorConversationPage.getLblSenderNameTxt());
+			assertTrue(this.tutorConversationPage.getSenderNameTxt());
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
@@ -185,7 +185,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSearchRecipient method");
 	}
 
-	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
+	//@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -203,7 +203,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 			assertTrue(this.studChatsPage.getSendMessageTxt());
 
 			// Assertion for SenderName
-			assertTrue(this.tutorConversationPage.getLblSenderNameTxt());
+			assertTrue(this.tutorConversationPage.getSenderNameTxt());
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message By Tutor", e);
@@ -234,7 +234,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSearchRecipient method");
 	}
 	
-	@Test(priority = 7, description = "Verify Student can able to send message in Chat Page")
+	//@Test(priority = 7, description = "Verify Student can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
@@ -261,7 +261,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSendMessage method");
 	}
 	
-	@Test(priority = 8, description = "Verify Add Document")
+	//@Test(priority = 8, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -289,7 +289,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Image")
+	//@Test(priority = 9, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
 	@Story("Verify Add Image")
@@ -357,131 +357,151 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testReportConversationByTutorAndStudent method");
 	}
 	
-	@Test(priority = 11, description = "Verify Tutor can able to Mute Conversation for a Student Conversation",invocationCount=2)
+	@Test(priority = 11, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation",invocationCount=2)
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Mute Conversation for a Student Conversation")
-	@Story("Verify Mute Conversation At Tutor End")
-	public void testMuteConversationByTutorAndStudent() {
-		logger.info("Starting of testMuteConversationByTutorAndStudent method");
+	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
+	@Story("Verify Mute and Unmute Conversation At Tutor End")
+	public void testMuteOrUnmuteConversationByTutor() {
+		logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnMuteConversation();
 			
-			String muteConversationTutorEnd = tutorChatsPage.getMuteConversationTxt();
-			Assert.assertEquals(muteConversationTutorEnd,
-					expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-			
-			//Validating the mute conversation
-			assertTrue(this.tutorChatsPage.getImgMuteIcon());	
-			
-			studChatsPage.clickOnMenuVerticalIcon();
-			studChatsPage.clickOnMuteConversation();
-			
-			String muteConversationStudentEnd = studChatsPage.getMuteConversationTxt();
-			Assert.assertEquals(muteConversationStudentEnd,
-					expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-			
-			//Validating the mute conversation
-			assertTrue(this.studChatsPage.getImgMuteIcon());	
+		try {
+				boolean txtMuteConversation = this.tutorChatsPage.getLblMuteConversation();
+				if(txtMuteConversation)
+				{
+					tutorChatsPage.clickOnMuteConversation();
+				
+					String muteConversationTutorEnd = tutorChatsPage.getMuteConversationTxt();
+					Assert.assertEquals(muteConversationTutorEnd,
+							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
+				
+					//Validating the mute conversation
+					assertTrue(this.tutorChatsPage.getImgMuteIcon());	
+				
+				}
 
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Mute Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Mute Conversation By Tutor and Student ", e);
+			}catch(Exception e)
+			{
+				boolean txtUnmuteConversation = this.tutorChatsPage.getLblUnmuteConversation();
+				if(txtUnmuteConversation) {
+					
+				tutorChatsPage.clickOnUnmuteConversation();
+				
+				String unmuteConversationTutorEnd = tutorChatsPage.getUnmuteConversationTxt();
+				Assert.assertEquals(unmuteConversationTutorEnd,
+						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
+				
+			}
 		}
 
-		logger.info("Ending of testMuteConversationByTutorAndStudent method");
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor : " + e.getMessage());
+			logger.error("Error occured while testing Mute and Unmute Conversation By Tutor", e);
+		}
+
+		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 12, description = "Verify Tutor can able to UnMute Conversation for a Student Conversation")
+	@Test(priority = 12, description = "Verify Student can able to Mute Conversation for a Tutor Conversation",invocationCount=2)
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to UnMute Conversation for a Student Conversation")
-	@Story("Verify UnMute Conversation At Tutor End")
-	public void testUnMuteConversationByTutorAndStudent() {
-		logger.info("Starting of testUnMuteConversationByTutorAndStudent method");
+	@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
+	@Story("Verify Mute and Unmute Conversation At Student End")
+	public void testMuteOrUnmuteConversationByStudent() {
+		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnUnmuteConversation();
 			
-			String unmuteConversationTutorEnd = tutorChatsPage.getUnmuteConversationTxt();
-			Assert.assertEquals(unmuteConversationTutorEnd,
-					expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-			
-			studChatsPage.clickOnMenuVerticalIcon();
-			studChatsPage.clickOnUnmuteConversation();
-			
-			String unmuteConversationStudentEnd = studChatsPage.getUnmuteConversationTxt();
-			Assert.assertEquals(unmuteConversationStudentEnd,
-					expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-			
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Unmute Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Unmute Conversation By Tutor and Student", e);
+		try {
+				boolean txtMuteConversation = this.tutorChatsPage.getLblMuteConversation();
+				if(txtMuteConversation)
+				{
+					studChatsPage.clickOnMuteConversation();
+				
+					String muteConversationStudentEnd = studChatsPage.getMuteConversationTxt();
+					Assert.assertEquals(muteConversationStudentEnd,
+							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
+				
+				//Validating the mute conversation
+				assertTrue(this.studChatsPage.getImgMuteIcon());
+				}
+
+			}catch(Exception e){
+				
+				boolean txtUnmuteConversation = this.tutorChatsPage.getLblUnmuteConversation();
+				if(txtUnmuteConversation) {
+				
+				studChatsPage.clickOnUnmuteConversation();
+				
+				String unmuteConversationStudentEnd = studChatsPage.getUnmuteConversationTxt();
+				Assert.assertEquals(unmuteConversationStudentEnd,
+						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
+			}
 		}
 
-		logger.info("Ending of testUnMuteConversationByTutorAndStudent method");
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
+			logger.error("Error occured while testing Mute and Unmute Conversation By Student", e);
+		}
+
+		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 	
-	@Test(priority = 13, description = "Verify Tutor can able to TurnOffReplies for a Student Conversation")
+	@Test(priority = 13, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation",invocationCount=2)
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to TurnOffReplies for a Student Conversation")
-	@Story("Verify TurnOffReplies")
-	public void testTurnOffRepliesByTutor() {
-		logger.info("Starting of testTurnOffRepliesByTutor method");
+	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Student Conversation")
+	@Story("Verify TurnOffOnReplies")
+	public void testTurnOffOnRepliesByTutor() {
+		logger.info("Starting of testTurnOffOnRepliesByTutor method");
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnTurnOnOffReplies();	
 			
-			String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
-			Assert.assertEquals(turnOffReplies,
-				expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
-				
-			// Assertion for label Chats in Home Page
-			String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
-			Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(Constants.TURN_OFF_REPLIES_INFO_TXT));
-			
-			// Assertion for label Chats in Home Page
-			String lblInfoStudentEnd =studChatsPage.getTurnedOffRepliesInfoTxt();
-			Assert.assertEquals(lblInfoStudentEnd, expectedAssertionsProp.getProperty(Constants.VALIDATE_TURN_OFF_REPLIES));
+			try {
+					boolean imgTurnOffReplies = this.tutorChatsPage.getImgTurnOfReplies();
+					if(imgTurnOffReplies)
+					{
+						tutorChatsPage.clickOnTurnOffReplies();	
 						
-		
+						String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
+						Assert.assertEquals(turnOffReplies,
+							expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
+							
+						// Assertion for label Chats in Home Page
+						String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+						Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(Constants.TURN_OFF_REPLIES_INFO_TXT));
+						
+						// Assertion for label Chats in Home Page
+						String lblInfoStudentEnd =studChatsPage.getTurnedOffRepliesInfoTxt();
+						Assert.assertEquals(lblInfoStudentEnd, expectedAssertionsProp.getProperty(Constants.VALIDATE_TURN_OFF_REPLIES));
+					
+					}
+
+				}catch(Exception e){
+					
+					boolean imgTurnOnReplies = this.tutorChatsPage.getImgTurnOnReplies();
+					if(imgTurnOnReplies) {
+					
+						tutorChatsPage.clickOnTurnOnReplies();
+						
+						String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
+						Assert.assertEquals(turnOnReplies,
+								expectedAssertionsProp.getProperty("toast.message.replies.turnedOn"));
+						
+						studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+				}
+			}
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing TurnOffReplies By Tutor: " + e.getMessage());
-			logger.error("Error occured while testing TurnOffReplies By Tutor", e);
+			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());
+			logger.error("Error occured while testing TurnOffOnReplies By Tutor", e);
 		}
 
-		logger.info("Ending of testTurnOffRepliesByTutor method");
+		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	@Test(priority = 14, description = "Verify Tutor can able to TurnOnReplies for a Student Conversation")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to TurnOnReplies for a Student Conversation")
-	@Story("Verify TurnOnReplies")
-	public void testTurnOnRepliesByTutor() {
-		logger.info("Starting of testTurnOnRepliesByTutor method");
-
-		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnTurnOnOffReplies();
-			
-			String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
-			Assert.assertEquals(turnOnReplies,
-					expectedAssertionsProp.getProperty("toast.message.replies.turnedOn"));
-			
-			studChatsPage
-			.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing TurnOnReplies By Tutor : " + e.getMessage());
-			logger.error("Error occured while testing TurnOnReplies By Tutor", e);
-		}
-
-		logger.info("Ending of testTurnOnRepliesByTutor method");
-	}
-
-	@Test(priority = 15, description = "Verify Clear Conversation in  Chat Page")
+	@Test(priority = 14, description = "Verify Clear Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -514,8 +534,71 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 
 		logger.info("Ending of testClearConversationByTutorAndStudent method");
 	}
+	
+	@Test(priority = 15, description = "Verify Tutor can able to copy a message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to copy a message in a chat body")
+	@Story("Verify Copy Message")
+	public void testCopyMessageByTutor() {
+		logger.info("Starting of testCopyMessageByTutor method");
 
-	@Test(priority = 16, description = "Verify Tutor can able to Delete Conversation")
+		try {
+		
+			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+			tutorChatsPage.clickOnDropDownButton();
+			tutorChatsPage.clickOnCopyMessage(testDataProp.getProperty(Constants.SEND_MESSAGE));
+		
+			String copyMessageTutorEnd = tutorChatsPage.getCopyMessageTxt();
+			Assert.assertEquals(copyMessageTutorEnd,
+					expectedAssertionsProp.getProperty("toast.message.copy.message"));
+			
+			// Assertion for Sent message
+			assertTrue(this.tutorChatsPage.getSendMessageTxt());
+						
+			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+			tutorChatsPage.clickOnDropDownButton();
+			tutorChatsPage.clickOnCopyMessage(testDataProp.getProperty(Constants.SEND_MESSAGE));
+					
+			String copyMessageStudentEnd = tutorChatsPage.getCopyMessageTxt();
+			Assert.assertEquals(copyMessageStudentEnd,
+					expectedAssertionsProp.getProperty("toast.message.copy.message"));
+						
+			// Assertion for Sent message
+			assertTrue(this.tutorChatsPage.getSendMessageTxt());
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Copy Message By Tutor", e);
+		}
+
+		logger.info("Ending of testCopyMessageByTutor method");
+	}
+
+	@Test(priority = 16, description = "Verify Tutor can able to delete single message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to delete single message in a chat body")
+	@Story("Verify Delete Single Message")
+	public void testDeleteSingleMessageByTutor() {
+		logger.info("Starting of testDeleteSingleMessageByTutor method");
+
+		try {
+			tutorChatsPage.clickOnDropDownButton();
+			tutorChatsPage.clickOnDeleteMessage();
+
+			String deleteSingleMessage = tutorChatsPage.getDeleteMessageTxt();
+			Assert.assertEquals(deleteSingleMessage,
+					expectedAssertionsProp.getProperty("toast.message.delete.message"));
+
+		
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Delete Single Message", e);
+		}
+
+		logger.info("Ending of testDeleteSingleMessageByTutor method");
+	}
+	
+
+	@Test(priority = 17, description = "Verify Tutor can able to Delete Conversation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to Delete Conversation")
 	@Story("Verify Delete Conversation.")
@@ -562,51 +645,3 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of quitDriver method");
 	}
 }
-/*
-try {
-	
-	boolean txtMuteConversation = this.tutorChatsPage.getLblMuteConversation();
-	if(txtMuteConversation)
-	{
-		tutorChatsPage.clickOnMuteConversation();
-	
-		String muteConversationTutorEnd = tutorChatsPage.getMuteConversationTxt();
-		Assert.assertEquals(muteConversationTutorEnd,
-				expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-	
-		//Validating the mute conversation
-		assertTrue(this.tutorChatsPage.getImgMuteIcon());	
-	
-		studChatsPage.clickOnMenuVerticalIcon();
-		studChatsPage.clickOnMuteConversation();
-	
-		String muteConversationStudentEnd = studChatsPage.getMuteConversationTxt();
-		Assert.assertEquals(muteConversationStudentEnd,
-				expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-	
-	//Validating the mute conversation
-	assertTrue(this.studChatsPage.getImgMuteIcon());
-	
-	}
-
-}catch(Exception e)
-{
-	boolean txtUnmuteConversation = this.tutorChatsPage.getLblUnmuteConversation();
-	if(txtUnmuteConversation) {
-		
-	//tutorChatsPage.clickOnMenuVerticalIcon();
-	tutorChatsPage.clickOnUnmuteConversation();
-	
-	String unmuteConversationTutorEnd = tutorChatsPage.getUnmuteConversationTxt();
-	Assert.assertEquals(unmuteConversationTutorEnd,
-			expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-	
-	studChatsPage.clickOnMenuVerticalIcon();
-	studChatsPage.clickOnUnmuteConversation();
-	
-	String unmuteConversationStudentEnd = studChatsPage.getUnmuteConversationTxt();
-	Assert.assertEquals(unmuteConversationStudentEnd,
-			expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-}
-}
-*/

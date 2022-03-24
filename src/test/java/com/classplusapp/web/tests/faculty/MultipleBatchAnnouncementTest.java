@@ -191,7 +191,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMakeAnnouncement method");
 
 		try {
-			chatsPage.clickOnWriteSomeThingHereLabel();
+			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
 
 			// Assertion for MultipleBatchAnnouncement Sent

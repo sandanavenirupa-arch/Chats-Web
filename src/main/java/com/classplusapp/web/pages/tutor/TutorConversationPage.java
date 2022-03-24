@@ -15,6 +15,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//li[text()='Start a conversation']")
 	private WebElement lblStartConversation;
+	
+	@FindBy(xpath = "//li[text()='New group chat']")
+	private WebElement lblNewGroupChat;
 
 	@FindBy(xpath = "//div[text()='Rupa'] ")  //div[@class='List_senderName__UvVhm']/div
 	private WebElement lblSenderName;
@@ -22,8 +25,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
 	private List<WebElement> lblListOfSenderNames;
 	
-	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")//div[text()='Rupa']
+	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")
 	private WebElement lblHeaderName;
+	
+	@FindBy(xpath = "//input[@placeholder='Enter group name (required)']")
+	private WebElement txtGroupName;
+	
+	@FindBy(xpath = "//button[@class='CreateGroup_done__2AIZr']")
+	private WebElement btnCreateGroup;
 	
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
@@ -53,14 +62,39 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnRecipients method");
 	}
 	
-	public boolean getLblStartConversationTxt() {
+	public void clickOnNewGroupChat() {
+		logger.info("Starting of clickOnNewGroupChat method");
+
+		this.clickOnWebElement(lblNewGroupChat);
+
+		logger.info("Starting of clickOnNewGroupChat method");
+	}
+	
+	public void setGroupName(String groupName) {
+		logger.info("Starting of setGroupName method");
+
+		this.txtGroupName.click();
+		this.txtGroupName.sendKeys(groupName);
+	
+		logger.info("Starting of setGroupName method");
+	}
+	
+	public void clickOnCreateGroupButton() {
+		logger.info("Starting of clickOnCreateGroupButton method");
+
+		this.btnCreateGroup.click();
+		
+		logger.info("Starting of clickOnCreateGroupButton method");
+	}
+	
+	public boolean getStartConversationTxt() {
 		logger.info("Starting of getLblStartConversationTxt method");
 		logger.info("Starting of getLblStartConversationTxt method");
 		
 		return lblStartConversation.isDisplayed();
 	}
 	
-	public boolean getLblSenderNameTxt() {
+	public boolean getSenderNameTxt() {
 		logger.info("Starting of getLblSenderNameTxt method");
 		logger.info("Starting of getLblSenderNameTxt method");
 		
@@ -68,4 +102,12 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		
 		return lblHeaderName.isDisplayed();
 	}
+	
+	public boolean getNewGroupChatTxt() {
+		logger.info("Starting of getNewGroupChatTxt method");
+		logger.info("Starting of getNewGroupChatTxt method");
+		
+		return lblNewGroupChat.isDisplayed();
+	}
+
 }
