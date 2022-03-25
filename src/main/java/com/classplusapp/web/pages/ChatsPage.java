@@ -65,16 +65,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@type='file']")
 	private WebElement etInputFile;
 
-	@FindBy(xpath = "//li[text()='Documents']")
+	@FindBy(xpath = "//img[@src='/newApp/static/media/Document.52fa0195.svg']")
 	private WebElement lblDocument;
 
-	@FindBy(xpath = "//li[text()='Images']")
+	@FindBy(xpath = "//img[@src='/newApp/static/media/ImageIcon.35a10c61.svg']")
 	private WebElement lblImage;
 	
 	@FindBy(xpath = "//img[@src='/newApp/static/media/SendIcon.8015788b.svg']")
 	private WebElement imgSendButton;
 	
-	@FindBy(xpath = "//textarea[@placeholder='Write something here …']")
+	@FindBy(xpath = "//textarea[@type='text']")
 	private WebElement txtWriteSomethingHere;
 
 	@FindBy(xpath = "//img[@class='input_right__2Z46_']")
@@ -286,6 +286,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 	
 		logger.info("Ending of clickOnSearchRecipients method");
+	}
+	
+	public void clickOnClearQuery() {
+		logger.info("Starting of clickOnSearchRecipients method");
+		
+		this.txtSearchBar.click();
+		
+		logger.info("Starting of clickOnSearchRecipients method");
 	}
 
 	public void clickOnImgAttachment() {
@@ -614,6 +622,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getTurnedOnRepliesTxt method");
 		logger.info("Ending of getTurnedOnRepliesTxt method");
 		
+		this.explicitWait(msgTurnedOnReplies);
+		
 		return msgTurnedOnReplies.getText();
 	}
 	public String getUnmuteConversationTxt() {
@@ -662,6 +672,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getLblUnmuteConversation method");
 		logger.info("Ending of getLblUnmuteConversation method");
 		
+		this.explicitWait(imgUnmuteConversation);
 		return imgUnmuteConversation.isDisplayed();
 	}
 	

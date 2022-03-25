@@ -185,7 +185,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSearchRecipient method");
 	}
 
-	//@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
+	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -234,7 +234,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSearchRecipient method");
 	}
 	
-	//@Test(priority = 7, description = "Verify Student can able to send message in Chat Page")
+	@Test(priority = 7, description = "Verify Student can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
@@ -261,7 +261,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testSendMessage method");
 	}
 	
-	//@Test(priority = 8, description = "Verify Add Document")
+	@Test(priority = 8, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -289,7 +289,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	//@Test(priority = 9, description = "Verify Add Image")
+	@Test(priority = 9, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
 	@Story("Verify Add Image")

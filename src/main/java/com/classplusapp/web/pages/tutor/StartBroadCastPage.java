@@ -58,7 +58,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()=' Documents']")
 	private WebElement lblImage;
 
-	@FindBy(xpath = "//textarea[@placeholder='Write something here …']")
+	@FindBy(xpath = "//textarea[@type='text']")
 	private WebElement txtWriteSomethingHere;
 
 	@FindBy(xpath = "//img[@class='input_right__2Z46_']")

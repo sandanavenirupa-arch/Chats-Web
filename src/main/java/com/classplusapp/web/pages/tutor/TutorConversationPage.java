@@ -34,6 +34,12 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//button[@class='CreateGroup_done__2AIZr']")
 	private WebElement btnCreateGroup;
 	
+	@FindBy(xpath = "//img[@src='/newApp/static/media/delete.1cde80b3.svg']")
+	private WebElement imgDeleteGroup;
+	
+	@FindBy(xpath = "//img[@src='/newApp/static/media/info.550547b5.svg']")
+	private WebElement imgGroupInformation;
+	
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of StartBroadCastPage method");
@@ -85,6 +91,22 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.btnCreateGroup.click();
 		
 		logger.info("Starting of clickOnCreateGroupButton method");
+	}
+	
+	public void clickOnDeleteGroup() {
+		logger.info("Starting of clickOnDeleteGroup method");
+
+		this.imgDeleteGroup.click();
+		
+		logger.info("Starting of clickOnDeleteGroup method");
+	}
+	
+	public void clickOnGroupInformation() {
+		logger.info("Starting of clickOnGroupInformation method");
+
+		this.imgGroupInformation.click();
+		
+		logger.info("Starting of clickOnGroupInformation method");
 	}
 	
 	public boolean getStartConversationTxt() {
