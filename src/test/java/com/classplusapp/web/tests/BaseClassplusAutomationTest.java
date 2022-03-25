@@ -13,6 +13,7 @@ import java.util.function.Function;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -24,6 +25,8 @@ import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.logging.LogEntries;
 import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.remote.CapabilityType;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
@@ -31,6 +34,7 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Parameters;
 
+import com.classplusapp.chat.util.ExecutionMode;
 import com.classplusapp.web.pages.ClassplusLoginPage;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -52,15 +56,13 @@ public class BaseClassplusAutomationTest {
 
 	protected enum WEB_DRIVER {
 
-		LOGIN_DRIVER_TEST,TUTOR_DRIVER_TEST,STUDENT_DRIVER_TEST,FACULTY_DRIVER_TEST
+		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_DRIVER_TEST, FACULTY_DRIVER_TEST
 	}
 
 	@BeforeSuite
-	@Parameters({ "siteURL" })
-	public void initTestData(String siteURL) {
+	public void initTestData() {
 		if (siteURL != null) {
 
-			this.loginURL = siteURL;
 			chromeDriverMap.put("91", "src/main/resources/drivers/chromedriver91.exe");
 			chromeDriverMap.put("90", "src/main/resources/drivers/chromedriver90.exe");
 			chromeDriverMap.put("89", "src/main/resources/drivers/chromedriver89.exe");
@@ -94,7 +96,7 @@ public class BaseClassplusAutomationTest {
 				}
 			}
 		}
-		
+
 		logger.debug("Site URL : " + this.loginURL);
 	}
 
@@ -113,7 +115,7 @@ public class BaseClassplusAutomationTest {
 			logger.error(ex.getMessage());
 			driver = null;
 		}
-		
+
 		logger.info("Ending of method quitDriver in BaseClassplusAutomationTest");
 	}
 
@@ -147,7 +149,6 @@ public class BaseClassplusAutomationTest {
 	 * @param webDriver
 	 * @return
 	 */
-
 	protected synchronized WebDriver getWebDriver(String browser, WEB_DRIVER webDriver) {
 		logger.info("Starting of method getWebDriver");
 
@@ -159,6 +160,7 @@ public class BaseClassplusAutomationTest {
 		if (driver != null) {
 			logger.debug("Using existing web driver " + webDriver);
 			return driver;
+
 		}
 
 		if (osPath.contains("Linux")) {
@@ -171,10 +173,39 @@ public class BaseClassplusAutomationTest {
 				driver = new FirefoxDriver(options);
 			} else if (browser.equalsIgnoreCase("Chrome")) {
 				WebDriverManager.chromedriver().setup();
+
 				ChromeOptions options = new ChromeOptions();
-				options.setHeadless(true);
+
+				options.addArguments("enable-automation");
+				options.addArguments("--headless");
 				options.addArguments("--no-sandbox");
+				options.addArguments("--disable-extensions");
+				options.addArguments("--dns-prefetch-disable");
+				options.addArguments("--disable-gpu");
+				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+
+				options.setHeadless(true);
+				options.addArguments("--headless"); // Bypass OS security model, MUST BE THE VERY FIRST OPTION
+				options.addArguments("--window-size=1920,1080");
+				options.setPageLoadStrategy(PageLoadStrategy.EAGER);// del
+				options.addArguments("--disable-browser-side-navigation"); // del
+				options.addArguments("--disable-dev-shm-usage"); // del
+				options.addArguments("--disable-gpu");
+				options.addArguments("--no-sandbox");
+
+				// options.setBinary("/opt/google/chrome/google-chrome");
+				Map<String, Object> prefs = new HashMap<String, Object>();
+				prefs.put("profile.default_content_settings.popups", 0);
+				options.setExperimentalOption("prefs", prefs);
+
+				DesiredCapabilities capabilities = new DesiredCapabilities();
+				capabilities.setBrowserName("CHROME");
+				capabilities.setCapability(ChromeOptions.CAPABILITY, options);
+				capabilities.setCapability(CapabilityType.SUPPORTS_NETWORK_CONNECTION, true);
+				capabilities.setCapability("applicationCacheEnabled", "true");
+
 				driver = new ChromeDriver(options);
+
 			}
 		} else if (osPath.contains("Mac OS X")) {
 			browserDriverPath = "/usr/bin/safaridriver";
@@ -190,11 +221,16 @@ public class BaseClassplusAutomationTest {
 			if (browser.equalsIgnoreCase("Chrome")) {
 				WebDriverManager.chromedriver().setup();
 
-				/*
-				 * ChromeOptions options = new ChromeOptions(); options.setHeadless(true);
-				 * options.addArguments("--no-sandbox");
-				 */
-				driver = new ChromeDriver(/* options */);
+				ChromeOptions options = new ChromeOptions();
+
+				options.addArguments("enable-automation");
+				options.addArguments("--no-sandbox");
+				options.addArguments("--disable-extensions");
+				options.addArguments("--dns-prefetch-disable");
+				options.addArguments("--disable-gpu");
+				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+
+				driver = new ChromeDriver(options);
 
 			} else if (browser.equalsIgnoreCase("Firefox")) {
 				WebDriverManager.firefoxdriver().setup();
@@ -213,17 +249,81 @@ public class BaseClassplusAutomationTest {
 
 		driver.manage().window().maximize();
 		driver.manage().deleteAllCookies();
-		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(50));
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
 
-		logger.info("***************** Driver Successfully Created **************** " + driver.getTitle());
+		logger.info("**************** Driver Successfully Created *************** " + driver.getTitle());
 
 		logger.info("End of method getWebDriver");
 
 		webDriverPool.put(webDriver, driver);
-
 		return driver;
 	}
+	/*
+	 * protected synchronized WebDriver getWebDriver(String browser, WEB_DRIVER
+	 * webDriver) { logger.info("Starting of method getWebDriver");
+	 * 
+	 * WebDriver driver = webDriverPool.get(webDriver);
+	 * 
+	 * String osPath = System.getProperty("os.name");
+	 * 
+	 * // Use existing driver if (driver != null) {
+	 * logger.debug("Using existing web driver " + webDriver); return driver; }
+	 * 
+	 * if (osPath.contains("Linux")) {
+	 * 
+	 * if (browser.equalsIgnoreCase("Firefox")) {
+	 * WebDriverManager.firefoxdriver().setup(); FirefoxOptions options = new
+	 * FirefoxOptions(); options.setHeadless(true);
+	 * options.addArguments("--no-sandbox"); driver = new FirefoxDriver(options); }
+	 * else if (browser.equalsIgnoreCase("Chrome")) {
+	 * WebDriverManager.chromedriver().setup(); ChromeOptions options = new
+	 * ChromeOptions(); options.setHeadless(true);
+	 * options.addArguments("--no-sandbox"); driver = new ChromeDriver(options); } }
+	 * else if (osPath.contains("Mac OS X")) { browserDriverPath =
+	 * "/usr/bin/safaridriver";
+	 * 
+	 * if (browserDriverPath.contains("safaridriver")) {
+	 * System.setProperty("webdriver.safari.driver", browserDriverPath); driver =
+	 * new SafariDriver();
+	 * 
+	 * logger.debug("Safari driver path " + browserDriverPath); } } else {
+	 * 
+	 * if (browser.equalsIgnoreCase("Chrome")) {
+	 * WebDriverManager.chromedriver().setup();
+	 * 
+	 * 
+	 * 
+	 * ChromeOptions options = new ChromeOptions(); options.setHeadless(true);
+	 * options.addArguments("--no-sandbox");
+	 * 
+	 * 
+	 * driver = new ChromeDriver( options );
+	 * 
+	 * } else if (browser.equalsIgnoreCase("Firefox")) {
+	 * WebDriverManager.firefoxdriver().setup(); driver = new FirefoxDriver();
+	 * 
+	 * } else if (browser.equalsIgnoreCase("Chromium")) {
+	 * WebDriverManager.chromiumdriver().setup(); driver = new EdgeDriver();
+	 * 
+	 * } else if (browser.equalsIgnoreCase("IEDriverServer")) {
+	 * WebDriverManager.iedriver().setup(); driver = new InternetExplorerDriver();
+	 * 
+	 * } }
+	 * 
+	 * driver.manage().window().maximize(); driver.manage().deleteAllCookies();
+	 * driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(50));
+	 * driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
+	 * 
+	 * logger.info("***************** Driver Successfully Created **************** "
+	 * + driver.getTitle());
+	 * 
+	 * logger.info("End of method getWebDriver");
+	 * 
+	 * webDriverPool.put(webDriver, driver);
+	 * 
+	 * return driver; }
+	 */
 
 	public void siteLogin(String strOrgCode, String strMobileNumber, String strEmailAddress, WebDriver driver) {
 		logger.info("Starting of siteLogin method");
@@ -344,6 +444,16 @@ public class BaseClassplusAutomationTest {
 			logger.error("Error occured while testing the VerifyOTP  ", e);
 		}
 		logger.info("Ending of testVerifyOTP method");
+	}
+
+
+protected boolean isHeadless() {
+
+		if (ExecutionMode.HEADLESS.getMode())
+			return true;
+		else
+			return false;
+
 	}
 
 }

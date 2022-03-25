@@ -151,9 +151,17 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
 				
 				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
-				tutorConversationPage.clickOnRecipients(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
+				tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
 				
 				tutorChatsPage.clickOnClearQuery();
+				
+				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
+				tutorConversationPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
+				
+				tutorChatsPage.clickOnClearQuery();
+				
+				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_PARENT_RECEPIENT));
+				tutorConversationPage.clickOnParentRecipient(testDataProp.getProperty(Constants.PARENT_RECEPIENT));
 				
 				tutorConversationPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
 				tutorConversationPage.clickOnCreateGroupButton();

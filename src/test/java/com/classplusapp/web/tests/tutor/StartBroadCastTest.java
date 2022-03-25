@@ -193,7 +193,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSearchRecipient method");
 
 		try {
-			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT_IN_START_BROAD_CAST));
 			startBroadCastPage.clickOnRecipients();
 			
 

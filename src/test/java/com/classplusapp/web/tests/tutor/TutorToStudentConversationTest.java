@@ -172,7 +172,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 
 		try {
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
-			tutorConversationPage.clickOnRecipients(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
+			tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
 
 			// Assertion for SenderName
 			assertTrue(this.tutorConversationPage.getSenderNameTxt());

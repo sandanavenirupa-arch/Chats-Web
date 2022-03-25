@@ -19,8 +19,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='New group chat']")
 	private WebElement lblNewGroupChat;
 
-	@FindBy(xpath = "//div[text()='Rupa'] ")  //div[@class='List_senderName__UvVhm']/div
-	private WebElement lblSenderName;
+	@FindBy(xpath = "//div[text()='Rupa'] ")  
+	private WebElement lblStudentSenderName;
+	
+	@FindBy(xpath = "//div[text()='Vijaya'] ") 
+	private WebElement lblFacultySenderName;
+	
+	@FindBy(xpath = "//div[text()='Rajeshwari'] ")  
+	private WebElement lblParentSenderName;
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
 	private List<WebElement> lblListOfSenderNames;
@@ -59,15 +65,33 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnStartConversation method");
 	}
 	
-	public void clickOnRecipients(String userName) {
-		logger.info("Starting of clickOnRecipients method");
+	public void clickOnStudentRecipient(String userName) {
+		logger.info("Starting of clickOnStudentRecipient method");
 		
 		this.pickFromWebElemetList(lblListOfSenderNames,userName);
-		this.lblSenderName.click();
+		this.lblStudentSenderName.click();
 		
-		logger.info("Starting of clickOnRecipients method");
+		logger.info("Starting of clickOnStudentRecipient method");
 	}
 	
+	public void clickOnFacultyRecipient(String userName) {
+		logger.info("Starting of clickOnFacultyRecipient method");
+		
+		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		this.lblFacultySenderName.click();
+		
+		logger.info("Starting of clickOnFacultyRecipient method");
+	}
+	
+	public void clickOnParentRecipient(String userName) {
+		logger.info("Starting of clickOnParentRecipient method");
+		
+		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		this.lblParentSenderName.click();
+		
+		logger.info("Starting of clickOnParentRecipient method");
+	}
+
 	public void clickOnNewGroupChat() {
 		logger.info("Starting of clickOnNewGroupChat method");
 
