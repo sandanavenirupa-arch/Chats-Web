@@ -5,8 +5,7 @@
 
 	<!--Chats-Web-Automation -->
 
-	<parameter name="siteURL"
-		value="https://webp-gcp.classplusapp.com" />
+	<parameter name="siteURL" value="https://webp-gcp.classplusapp.com" />
 	<parameter name="orgCode" value="learn" />
 	<parameter name="tutorMobileNumber" value="9711153079" />
 	<parameter name="facultyMobileNumber" value="9885672409" />
@@ -24,18 +23,16 @@
 			<parameter name="studentMobileNumber" value="9885672410" />
 			<parameter name="mobileNumber" value="9711153079" />
 			
-			 <class
-				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
+			
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" /> 
-				
-				
-			<!-- 
-			 <class
+			<!--  <class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
+					 <class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" /> 
 			 <class
 				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> 
-			<class
+			 <class
 				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
 				<methods>
 					<exclude name="testSelectRecipient"/>

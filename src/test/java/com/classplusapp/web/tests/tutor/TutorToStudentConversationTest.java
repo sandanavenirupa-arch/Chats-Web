@@ -38,7 +38,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "studentMobileNumber", "emailAddress" })
+	@Parameters({ "browser", "siteURL","orgCode", "tutorMobileNumber", "studentMobileNumber", "emailAddress" })
 	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber,
 			String studentMobileNumber, String emailAddress) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
