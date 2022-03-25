@@ -61,14 +61,7 @@ public class BaseClassplusAutomationTest {
 
 	@BeforeSuite
 	public void initTestData() {
-		if (siteURL != null) {
-
-			chromeDriverMap.put("91", "src/main/resources/drivers/chromedriver91.exe");
-			chromeDriverMap.put("90", "src/main/resources/drivers/chromedriver90.exe");
-			chromeDriverMap.put("89", "src/main/resources/drivers/chromedriver89.exe");
-			chromeDriverMap.put("86", "src/main/resources/drivers/chromedriver86.exe");
-			chromeDriverMap.put("87", "src/main/resources/drivers/chromedriver87.exe");
-		}
+	
 
 		if (testDataProp == null) {
 			FileReader testDataReader = null;
