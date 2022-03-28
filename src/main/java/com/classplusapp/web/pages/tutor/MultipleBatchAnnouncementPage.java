@@ -103,7 +103,11 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	public String getLblMultiBatchAnnouncementSentText() {
 		logger.info("Starting of getLblMultiBatchAnnouncementSentText method");
+		
+		this.explicitWait(lblMultiBatchAnnouncementSent);
+		
 		logger.info("Ending of getLblMultiBatchAnnouncementSentText method");
+		
 
 		return lblMultiBatchAnnouncementSent.getText();
 	}

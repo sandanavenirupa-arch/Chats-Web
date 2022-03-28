@@ -61,6 +61,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//img[@src='/newApp/static/media/info.550547b5.svg']")
 	private WebElement imgGroupInformation;
 	
+	//(//li[text()='Remove participant'])[1]
+	
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of StartBroadCastPage method");
