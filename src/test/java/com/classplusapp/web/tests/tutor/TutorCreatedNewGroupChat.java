@@ -190,7 +190,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 		}
 		
 		
-		//@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
+		@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
 		@Description("Test Description: Verify Group Information and Edit Group Name")
 		@Severity(SeverityLevel.MINOR)
 		@Story("Verify Group Information and Edit Group Name")
