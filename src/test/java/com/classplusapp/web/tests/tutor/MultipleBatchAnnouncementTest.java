@@ -25,12 +25,13 @@ import io.qameta.allure.Story;
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
-
+	
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multiBatchAnnouncementPage = null;
 	private ChatsPage chatsPage = null;
 
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
+
 
 	@BeforeClass
 	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
@@ -43,7 +44,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.multiBatchAnnouncementPage = new MultipleBatchAnnouncementPage(this.driver);
-
+		
 		logger.info("Ending of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 	}
 
@@ -69,7 +70,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testCloseAddPopup method");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
+	//@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
 	@Description("Test Description:Verify Tutor can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to click Chats Tab")
@@ -99,6 +100,8 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMultipleBatchAnnocument method");
 
 		try {
+			
+			chatsImplementation.testChatsTab();
 			chatsPage.clickOnImgMoreOptions();
 			multiBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
@@ -114,7 +117,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testMultipleBatchAnnocument method");
 	}
 
-	@Test(priority = 3, description = "Verify Select Recipient in Multiple batch announcement")
+	//@Test(priority = 3, description = "Verify Select Recipient in Multiple batch announcement")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
@@ -136,7 +139,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSearchRecipient method");
 	}
 
-	@Test(priority = 4, description = "Verify Add Document in Multiple batch announcement")
+	//@Test(priority = 4, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -160,7 +163,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 5, description = "Verify Add Image in Multiple batch announcement")
+	//@Test(priority = 5, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -184,7 +187,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 	
-	@Test(priority = 6, description = "Verify Send SMS")
+	//@Test(priority = 6, description = "Verify Send SMS")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Send SMS")
 	@Story("Verify Send SMS.")
@@ -207,7 +210,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSendSMS method");
 	}
 
-	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text")
+	//@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")

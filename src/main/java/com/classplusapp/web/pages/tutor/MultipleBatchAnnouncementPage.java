@@ -54,7 +54,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 			this.clickOnWebElement(lblMultipleBatchAnnouncement);
 		}
 
-		logger.info("Starting of clickOnMultipleBatchAnnocument method");
+		logger.info("Ending of clickOnMultipleBatchAnnocument method");
 	}
 
 	public void clickOnSearchRecipients(String batchName, String batchName2) {
@@ -74,7 +74,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		//this.explicitWait(lblSelectBatch);
 		this.lblSelectBatch.click();
 		
-		logger.info("Starting of clickOnSearchRecipients method");
+		logger.info("Ending of clickOnSearchRecipients method");
 	}
 
 	public void clickOnSendSMS() {
@@ -83,7 +83,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		//this.explicitWait(lblSendSMS);
 		this.clickOnWebElement(lblSendSMS);
 
-		logger.info("Starting of clickOnSendSMS method");
+		logger.info("Ending of clickOnSendSMS method");
 	}
 
 	// Assertion methods

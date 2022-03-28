@@ -6,6 +6,7 @@ import static org.testng.Assert.assertTrue;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
@@ -15,6 +16,7 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -91,10 +93,10 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testChatsTab method");
 		}
 
-		@Test(priority = 2, description = "Verify New group chat in moreOptions")
+		@Test(priority = 2, description = "Verify Create NewGroupChat By Tutor")
 		@Severity(SeverityLevel.CRITICAL)
-		@Description("Test Description:Verify New group chat in moreOptions")
-		@Story("Verify New group chat in moreOptions")
+		@Description("Test Description:Verify Create NewGroupChat By Tutors")
+		@Story("Verify Create NewGroupChat By Tutor")
 		public void testCreateNewGroupChatByTutor() {
 			logger.info("Starting of testCreateNewGroupChatByTutor method");
 
@@ -150,24 +152,34 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				String lblSelectRecipients = tutorChatsPage.getAddRecipientsTxt();
 				Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
 				
+				//Add Participants and Asserted whether added the participants or not
 				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
 				tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
+				
+				assertTrue(this.tutorConversationPage.getStudentSenderNameTxt());
 				
 				tutorChatsPage.clickOnClearQuery();
 				
 				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
 				tutorConversationPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
 				
+				assertTrue(this.tutorConversationPage.getFacultySenderNameTxt());
+				
 				tutorChatsPage.clickOnClearQuery();
 				
 				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_PARENT_RECEPIENT));
 				tutorConversationPage.clickOnParentRecipient(testDataProp.getProperty(Constants.PARENT_RECEPIENT));
 				
+				assertTrue(this.tutorConversationPage.getParentSenderNameTxt());
+				
+				//set the group name and able to create group and asserted it
+				assertTrue(this.tutorConversationPage.getGroupNameTxt());
+				
 				tutorConversationPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
+				
+				assertTrue(this.tutorConversationPage.getCreateGroupButton());
+				
 				tutorConversationPage.clickOnCreateGroupButton();
-				
-				//inprogress
-				
 				
 			} catch (Exception e) {
 				Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
@@ -176,6 +188,91 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 			logger.info("Ending of testNewGroupChatByTutor method");
 		}
+		
+		
+		//@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
+		@Description("Test Description: Verify Group Information and Edit Group Name")
+		@Severity(SeverityLevel.MINOR)
+		@Story("Verify Group Information and Edit Group Name")
+		public void testViewAndEditGroupInformation() {
+			logger.info("Starting of testViewAndEditGroupInformation method");
 
+			try {
+					
+				tutorChatsPage.clickOnMenuVerticalIcon();
+				tutorConversationPage.clickOnGroupInformation();
+				
+				assertTrue(this.tutorConversationPage.getGroupNameTxt());
+				
+				tutorConversationPage.clickOnClearQueryInGroupInformation();
+				
+				tutorConversationPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
+				
+				assertTrue(this.tutorConversationPage.getCreateGroupButton());
+				
+				tutorConversationPage.clickOnCreateGroupButton();
+				
+				String updatedGroupName = tutorConversationPage.getUpdatedGroupNameTxt();
+				Assert.assertEquals(updatedGroupName,
+						expectedAssertionsProp.getProperty("toast.message.updated.group.name"));
+				
+				// Assertion for Updated group name
+				assertTrue(this.tutorConversationPage.getHeaderNameTxt());
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing View and Edit Group Information: " + e.getMessage());
+				logger.error("Error occured while testing View and Edit Group Information:", e);
+			}
 
+			logger.info("Ending of testViewAndEditGroupInformation method");
+		}
+		
+		@Test(priority = 3, description = "Verify Tutor can able to Delete conversation in New group chat")
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description: Verify Tutor can able to Delete conversation in New group chat")
+		@Story(" Verify Delete Group.")
+		public void testDeleteGroup() {
+			logger.info("Starting of testDeleteGroup method");
+
+			try {
+				tutorChatsPage.clickOnMenuVerticalIcon();
+				tutorConversationPage.clickOnDeleteGroup();
+				
+				String deleteGroup = tutorConversationPage.getDeleteGroupTxt();
+				Assert.assertEquals(deleteGroup,
+						expectedAssertionsProp.getProperty("toast.message.delete.group.conversation"));
+				
+				//tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
+				
+				//Not working in the site in progress of assertion
+				
+				// Validating the Deleted Conversation
+				//assertTrue(this.tutorChatsPage.getNoConversationTxt());
+
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Delete Group: " + e.getMessage());
+				logger.error("Error occured while testing Delete Group", e);
+			}
+
+			logger.info("Ending of testDeleteGroup method");
+		}
+
+		@AfterClass
+		public void quitDriver() {
+			logger.info("Starting of quitDriver method");
+
+			try {
+				if (tutorDriver != null && studentDriver != null) {
+					Thread.sleep(5000);
+					this.loginPage.clickOnLogOut();
+					this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+					this.quitDriver(WEB_DRIVER.STUDENT_DRIVER_TEST);
+					logger.info("Driver quit successfully");
+				}
+			} catch (Exception ex) {
+				logger.error(ex.getMessage());
+			}
+
+			logger.info("Ending of quitDriver method");
+		}
 }

@@ -25,6 +25,7 @@ public class Constants {
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";	
 	
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
+	public static final String TUTOR_CREATED_UPDATED_GROUP_NAME = "tutor.create.updated.groupName";
 	
 	
 	/* EXPECTED ASSERTIONS PROPERTIES */

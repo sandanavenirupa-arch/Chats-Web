@@ -278,12 +278,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.txtSearchBar.click();
 		this.txtSearchBar.sendKeys(userName);
 		
-		try {
+		/*try {
 			Thread.sleep(3000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}
+		}*/
 	
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
@@ -291,7 +291,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnClearQuery() {
 		logger.info("Starting of clickOnSearchRecipients method");
 		
-		this.txtSearchBar.click();
+		this.txtSearchBar.clear();
 		
 		logger.info("Starting of clickOnSearchRecipients method");
 	}
