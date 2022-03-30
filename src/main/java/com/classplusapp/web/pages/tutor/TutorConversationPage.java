@@ -15,9 +15,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//li[text()='Start a conversation']")
 	private WebElement lblStartConversation;
-	
-	@FindBy(xpath = "//li[text()='New group chat']")
-	private WebElement lblNewGroupChat;
 
 	@FindBy(xpath = "//div[text()='Rupa'] ")  
 	private WebElement lblStudentSenderName;
@@ -40,15 +37,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
 	private List<WebElement> lblListOfSenderNames;
 	
-	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")
-	private WebElement lblHeaderName;
-	
-	@FindBy(xpath = "//input[@placeholder='Enter group name (required)']")
-	private WebElement txtGroupName;
-
-	@FindBy(xpath = "//button[@class='CreateGroup_done__2AIZr']")
-	private WebElement btnCreateGroup;
-	
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
 	
@@ -61,7 +49,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//img[@src='/newApp/static/media/info.550547b5.svg']")
 	private WebElement imgGroupInformation;
 	
-	//(//li[text()='Remove participant'])[1]
+	@FindBy(xpath = "//span[contains(text(),'Vijaya')]/parent::div/parent::div/parent::div/descendant::div[@class=\"Dropdown_Btn__3FGw8 \"]/descendant::img")
+	private WebElement mnuVerticalIconInGroupInformation;
 	
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
@@ -114,31 +103,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		
 		logger.info("Ending of clickOnParentRecipient method");
 	}
-
-	public void clickOnNewGroupChat() {
-		logger.info("Starting of clickOnNewGroupChat method");
-
-		this.clickOnWebElement(lblNewGroupChat);
-
-		logger.info("Ending of clickOnNewGroupChat method");
-	}
-	
-	public void setGroupName(String groupName) {
-		logger.info("Starting of setGroupName method");
-
-		this.txtGroupName.click();
-		this.txtGroupName.sendKeys(groupName);
-	
-		logger.info("Ending of setGroupName method");
-	}
-	
-	public void clickOnCreateGroupButton() {
-		logger.info("Starting of clickOnCreateGroupButton method");
-
-		this.btnCreateGroup.click();
-		
-		logger.info("Ending of clickOnCreateGroupButton method");
-	}
 	
 	public void clickOnDeleteGroup() {
 		logger.info("Starting of clickOnDeleteGroup method");
@@ -156,36 +120,19 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnGroupInformation method");
 	}
 	
-	public void clickOnClearQueryInGroupInformation() {
-		logger.info("Starting of clickOnGroupInformation method");
+	public void clickOnVertionIconInGroupInformation() {
+		logger.info("Starting of clickOnVertionIconInGroupInformation method");
 
-		this.txtGroupName.clear();
+		this.mnuVerticalIconInGroupInformation.click();
 		
-		logger.info("Ending of clickOnGroupInformation method");
+		logger.info("Ending of clickOnVertionIconInGroupInformation method");
 	}
-	
 	
 	public boolean getStartConversationTxt() {
 		logger.info("Starting of getLblStartConversationTxt method");
 		logger.info("Ending of getLblStartConversationTxt method");
 		
 		return lblStartConversation.isDisplayed();
-	}
-	
-	public boolean getHeaderNameTxt() {
-		logger.info("Starting of getLblSenderNameTxt method");
-		logger.info("Ending of getLblSenderNameTxt method");
-		
-		this.explicitWait(lblHeaderName);
-		
-		return lblHeaderName.isDisplayed();
-	}
-	
-	public boolean getNewGroupChatTxt() {
-		logger.info("Starting of getNewGroupChatTxt method");
-		logger.info("Ending of getNewGroupChatTxt method");
-		
-		return lblNewGroupChat.isDisplayed();
 	}
 	
 	public boolean getStudentSenderNameTxt() {
@@ -208,21 +155,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		
 		return txtParentSenderName.isDisplayed();
 	}
-	
-	public boolean getGroupNameTxt() {
-		logger.info("Starting of getGroupNameTxt method");
-		logger.info("Ending of getGroupNameTxt method");
-		
-		return txtGroupName.isDisplayed();
-	}
-	
-	public boolean getCreateGroupButton() {
-		logger.info("Starting of getCreateGroupButton method");
-		logger.info("Ending of getCreateGroupButton method");
-		
-		return btnCreateGroup.isDisplayed();
-	}
-	
+
 	public String getUpdatedGroupNameTxt() {
 		logger.info("Starting of getUpdatedGroupNameTxt method");
 		logger.info("Ending of getUpdatedGroupNameTxt method");

@@ -18,14 +18,20 @@ public class Constants {
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_PARENT_RECEPIENT = "parent.recepient.startConversation";
 	public static final String STUDENT_RECEPIENT = "student.recepient";
-	public static final String FACULTY_RECEPIENT = "student.recepient";
-	public static final String PARENT_RECEPIENT = "student.recepient";
+	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
+	public static final String STUDENT_TWO__RECEPIENT ="student.two.recepient";
+	public static final String SELECT_STUDENT_ONE__RECEPIENT = "select.student.one.recepient";
+	public static final String SELECT_STUDENT_TWO__RECEPIENT ="student.two.recepient";
+	public static final String FACULTY_RECEPIENT = "faculty.recepient";
+	public static final String PARENT_RECEPIENT = "parent.recepient";
 	
 	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";	
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";	
 	
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
+	public static final String STUDENT_CREATED_GROUP_NAME = "student.create.groupName";
 	public static final String TUTOR_CREATED_UPDATED_GROUP_NAME = "tutor.create.updated.groupName";
+	public static final String GROUP_CREATED_TXT = "toast.message,group.created.success";
 	
 	
 	/* EXPECTED ASSERTIONS PROPERTIES */
@@ -40,6 +46,12 @@ public class Constants {
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
 	public static final String LABEL_FACULTY_TXT = "label.faculty.txt";
 	public static final String LABEL_PARENTS_TXT = "label.parents.txt";
+	
+	public static final String LABEL_STUDENT1_NAME_TXT = "label.student1Name.txt";
+	public static final String LABEL_STUDENT2_NAME_TXT = "label.student2Name.txt";
+	public static final String LABEL_STUDENT3_NAME_TXT = "label.student3Name.txt";
+	public static final String LABEL_FACULTY_NAME_TXT = "label.facultyName.txt";
+	public static final String LABEL_PARENTS_NAME_TXT = "label.parentName.txt";
 	
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT ="label.multiBatchAnnouncement.text";
 	public static final String LABEL_SELECT_RECIPIENT = "label.select.recipient.text";

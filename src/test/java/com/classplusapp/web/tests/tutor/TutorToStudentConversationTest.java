@@ -15,7 +15,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -26,7 +26,7 @@ import io.qameta.allure.Story;
 
 @Epic("Start a conversation")
 @Feature("Tutor to Student Conversation")
-public class TutorToStudentConversationTest extends BaseClassplusAutomationTest {
+public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
@@ -48,7 +48,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
 		this.studentDriver = super.loginClassPlusSite(browser, orgCode, studentMobileNumber, emailAddress,
-				WEB_DRIVER.STUDENT_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.studChatsPage = new ChatsPage(this.studentDriver);
 
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
@@ -57,40 +57,26 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
-	@Description("Test Description:Verify Tutor can able to click Chats Tab")
+	@Test(priority = 1, description = "Verify Tutor and Student can able to click Chats Tab ")
+	@Description("Test Description:Verify Tutor and Student can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to click Chats Tab")
-	public void testChatsTab() {
-		logger.info("Starting of testChatsTab method");
+	@Story("Verify Tutor and Student can able to click Chats Tab")
+	public void testChatsTabAtTutorAndStudentEnd() {
+		logger.info("Starting of testChatsTabAtTutorAndStudentEnd method");
 
 		try {
-			// Assertion for Chats Tab
-			String lblTutorChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
-			Assert.assertEquals(lblTutorChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-			this.tutorChatsPage.clickOnChatsTab();
-
-			// Assertion for Chats Txt
-			String lblTutorChats = tutorChatsPage.getLblChatsTxt();
-			Assert.assertEquals(lblTutorChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-			// Assertion for Chats Tab
-			String lblStudentChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
-			Assert.assertEquals(lblStudentChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-			this.studChatsPage.clickOnChatsTab();
-
-			// Assertion for Chats Txt
-			String lblStudentChats = studChatsPage.getLblChatsTxt();
-			Assert.assertEquals(lblStudentChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
+			//Tutor End
+			super.testChatsTab(tutorChatsPage);
+			
+			//Student End
+			super.testChatsTab(studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
 			logger.error("Error occured while testing Chats Tab", e);
 		}
 
-		logger.info("Ending of testChatsTab method");
+		logger.info("Ending of testChatsTabAtTutorAndStudentEnd method");
 	}
 
 	@Test(priority = 2, description = "Verify Start a conversation in moreOptions")
@@ -100,89 +86,50 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 	public void testStartConversationByTutor() {
 		logger.info("Starting of testStartConversation method");
 
-		try {
-			// Assertion for ImgMoreOption
-			assertTrue(this.tutorChatsPage.getImgMoreOptions());
-
-			tutorChatsPage.clickOnImgMoreOptions();
-
-			// Assertion for Start a convdersation label
-			assertTrue(this.tutorConversationPage.getStartConversationTxt());
-
-			tutorConversationPage.clickOnStartConversation();
-
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = tutorChatsPage.getLblSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Start a conversation : " + e.getMessage());
-			logger.error("Error occured while testing Start a conversation", e);
-		}
+		//Tutor initiated Conversation
+		super.testStartConversation(tutorChatsPage,tutorConversationPage);
 
 		logger.info("Ending of testStartConversation method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters")
+	@Test(priority = 3, description = "Verify Filters for Students")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Filters")
-	@Story("Verify Filters")
-	public void testFilters() {
-		logger.info("Starting of testFilters method");
+	@Description("Test Description:Verify Filters for Students")
+	@Story("Verify Filters for Students")
+	public void testFiltersForStudents() {
+		logger.info("Starting of testFiltersForStudents method");
 
 		try {
-			// Assertion for ImgFilter
-			assertTrue(this.tutorChatsPage.getImgFilters());
-
-			tutorChatsPage.clickOnFilters();
-
-			// Assertion for Filters label
-			String LblFiltersTxt = tutorChatsPage.getLblFiltersTxt();
-			Assert.assertEquals(LblFiltersTxt, expectedAssertionsProp.getProperty(LABEL_FILTERS));
-
-			// Assertion for Students label
-			String LblStudentsTxt = tutorChatsPage.getLblStudentsTxt();
-			Assert.assertEquals(LblStudentsTxt, expectedAssertionsProp.getProperty(LABEL_STUDENTS_TXT));
-
-			tutorChatsPage.clickOnStudentRecipient();
-
-			// Assertion for Button presence
-			assertTrue(this.tutorChatsPage.getBtnApply());
-
-			tutorChatsPage.clickOnApplyButton();
-
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = tutorChatsPage.getLblSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+			//Filter and select the students list
+			super.testFilters(tutorChatsPage);
+			super.testSelectStudentInFilters(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
 			logger.error("Error occured while testing Filters", e);
 		}
 
-		logger.info("Ending of testFilters method");
+		logger.info("Ending of testFiltersForStudents method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipient")
+	@Test(priority = 4, description = "Verify Search and Select Recipient")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Select Recipient")
-	@Story("Verify Select Recipient")
-	public void testSelectRecipientByTutor() {
-		logger.info("Starting of testSearchRecipient method");
+	@Description("Test Description:Verify Search and Select Recipient")
+	@Story("Verify Search and Select Recipient")
+	public void testSearchAndSelectRecipientByTutor() {
+		logger.info("Starting of testSearchAndSelectRecipientByTutor method");
 
 		try {
-			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
-			tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
-
-			// Assertion for SenderName
-			assertTrue(this.tutorConversationPage.getHeaderNameTxt());
+			//Tutor Search and select the Student Recepient
+			super.testSearchRecepientForStudent(tutorChatsPage);
+			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
 			logger.error("Error occured while testing Search Recipient", e);
 		}
 
-		logger.info("Ending of testSearchRecipient method");
+		logger.info("Ending of testSearchAndSelectRecipientByTutor method");
 	}
 
 	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
@@ -193,17 +140,12 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Starting of testSendMessageByTutor method");
 
 		try {
-			//Assertipon for chat box
-			assertTrue(this.tutorChatsPage.getWriteSomethingHereTxt());
-
-			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
-			tutorChatsPage.clickOnSendButton();
+			super.testSendMessage(tutorChatsPage);
 			
-			// Assertion for Sent message
-			assertTrue(this.studChatsPage.getSendMessageTxt());
-
-			// Assertion for SenderName
-			assertTrue(this.tutorConversationPage.getHeaderNameTxt());
+			//Validation for sent message
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
+			super.testValidateSendMessage(studChatsPage);
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message By Tutor", e);
@@ -220,11 +162,18 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Starting of testSearchRecipient method");
 
 		try {
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_TUTOR_RECEPIENT));
-			studentConversationPage.clickOnRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_TUTOR_RECEPIENT));
 			
-			// Assertion for SenderName
-			assertTrue(this.studentConversationPage.getLblSenderNameTxt());
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(tutorChatsPage);
+			/*
+			 * studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.
+			 * SEARCH_FOR_TUTOR_RECEPIENT));
+			 * studChatsPage.clickOnRecipients(testDataProp.getProperty(Constants.
+			 * SEARCH_FOR_TUTOR_RECEPIENT));
+			 * 
+			 * // Assertion for SenderName
+			 * assertTrue(this.studentConversationPage.getLblSenderNameTxt());
+			 */
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
@@ -242,17 +191,26 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Starting of testSendMessage method");
 
 		try {
-			//Assertipon for chat box
-			assertTrue(this.studChatsPage.getWriteSomethingHereTxt());
 			
-			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
-			studChatsPage.clickOnSendButton();
+			super.testSendMessage(studChatsPage);
 			
-			// Assertion for Sent message
-			assertTrue(this.studChatsPage.getSendMessageTxt());
-			
-			// Assertion for SenderName
-			assertTrue(this.studentConversationPage.getLblSenderNameTxt());
+			//Validation for sent message
+			super.testSearchRecepientForStudent(tutorChatsPage);
+			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
+			super.testValidateSendMessage(tutorChatsPage);
+			/*
+			 * //Assertipon for chat box
+			 * assertTrue(this.studChatsPage.getWriteSomethingHereTxt());
+			 * 
+			 * studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(
+			 * Constants.SEND_MESSAGE)); studChatsPage.clickOnSendButton();
+			 * 
+			 * // Assertion for Sent message
+			 * assertTrue(this.studChatsPage.getSendMessageTxt());
+			 * 
+			 * // Assertion for SenderName
+			 * assertTrue(this.studentConversationPage.getLblSenderNameTxt());
+			 */
 		
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message By Tutor", e);
@@ -372,10 +330,10 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
 
 		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
+			studChatsPage.clickOnMenuVerticalIcon();
 			
 		try {
-				boolean txtMuteConversation = this.tutorChatsPage.getLblMuteConversation();
+				boolean txtMuteConversation = this.studChatsPage.getLblMuteConversation();
 				if(txtMuteConversation)
 				{
 					studChatsPage.clickOnMuteConversation();
@@ -553,7 +511,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 					expectedAssertionsProp.getProperty("toast.message.copy.message"));
 			
 			// Assertion for Sent message
-			assertTrue(this.tutorChatsPage.getSendMessageTxt());
+		//	assertTrue(this.tutorChatsPage.getSendMessageTxt());
 						
 			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			tutorChatsPage.clickOnDropDownButton();
@@ -564,7 +522,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 					expectedAssertionsProp.getProperty("toast.message.copy.message"));
 						
 			// Assertion for Sent message
-			assertTrue(this.tutorChatsPage.getSendMessageTxt());
+		//	assertTrue(this.tutorChatsPage.getSendMessageTxt());
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Copy Message By Tutor", e);
@@ -637,7 +595,7 @@ public class TutorToStudentConversationTest extends BaseClassplusAutomationTest 
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.STUDENT_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

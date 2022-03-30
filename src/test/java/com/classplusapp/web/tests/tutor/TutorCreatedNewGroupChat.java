@@ -49,7 +49,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
 			this.studentDriver = super.loginClassPlusSite(browser, orgCode, studentMobileNumber, emailAddress,
-					WEB_DRIVER.STUDENT_DRIVER_TEST);
+					WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 			this.studChatsPage = new ChatsPage(this.studentDriver);
 			
 			this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
@@ -107,9 +107,9 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				tutorChatsPage.clickOnImgMoreOptions();
 
 				// Assertion for New Group Chat label
-				assertTrue(this.tutorConversationPage.getNewGroupChatTxt());
+				assertTrue(this.tutorChatsPage.getNewGroupChatTxt());
 
-				tutorConversationPage.clickOnNewGroupChat();
+				tutorChatsPage.clickOnNewGroupChat();
 
 				// Assertion for AddRecipients
 				String lblAddRecipients = tutorChatsPage.getAddRecipientsTxt();
@@ -173,13 +173,22 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				assertTrue(this.tutorConversationPage.getParentSenderNameTxt());
 				
 				//set the group name and able to create group and asserted it
-				assertTrue(this.tutorConversationPage.getGroupNameTxt());
+				assertTrue(this.tutorChatsPage.getGroupNameTxt());
 				
-				tutorConversationPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
+				tutorChatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
 				
-				assertTrue(this.tutorConversationPage.getCreateGroupButton());
+				assertTrue(this.tutorChatsPage.getCreateGroupButton());
 				
-				tutorConversationPage.clickOnCreateGroupButton();
+				tutorChatsPage.clickOnCreateGroupButton();
+				
+				// Assertion for Group creation toast
+				String msgGroupCreated = tutorChatsPage.getGroupCreatedTxt();
+				Assert.assertEquals(msgGroupCreated, expectedAssertionsProp.getProperty(GROUP_CREATED_TXT));
+				
+				// Assertion for Updated group name
+			/*	String lblgroupName = tutorChatsPage.getGroupName();
+				Assert.assertEquals(lblgroupName,
+						expectedAssertionsProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));*/
 				
 			} catch (Exception e) {
 				Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
@@ -190,7 +199,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 		}
 		
 		
-		@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
+		//@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
 		@Description("Test Description: Verify Group Information and Edit Group Name")
 		@Severity(SeverityLevel.MINOR)
 		@Story("Verify Group Information and Edit Group Name")
@@ -202,22 +211,24 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				tutorChatsPage.clickOnMenuVerticalIcon();
 				tutorConversationPage.clickOnGroupInformation();
 				
-				assertTrue(this.tutorConversationPage.getGroupNameTxt());
+				assertTrue(this.tutorChatsPage.getGroupNameTxt());
 				
-				tutorConversationPage.clickOnClearQueryInGroupInformation();
+				tutorChatsPage.clickOnClearQueryInGroupInformation();
 				
-				tutorConversationPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
+				tutorChatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
 				
-				assertTrue(this.tutorConversationPage.getCreateGroupButton());
+				assertTrue(this.tutorChatsPage.getCreateGroupButton());
 				
-				tutorConversationPage.clickOnCreateGroupButton();
+				tutorChatsPage.clickOnCreateGroupButton();
 				
-				String updatedGroupName = tutorConversationPage.getUpdatedGroupNameTxt();
-				Assert.assertEquals(updatedGroupName,
+				String updateGroupName = tutorConversationPage.getUpdatedGroupNameTxt();
+				Assert.assertEquals(updateGroupName,
 						expectedAssertionsProp.getProperty("toast.message.updated.group.name"));
 				
 				// Assertion for Updated group name
-				assertTrue(this.tutorConversationPage.getHeaderNameTxt());
+				String updatedGroupName = tutorChatsPage.getGroupName();
+				Assert.assertEquals(updatedGroupName,
+						expectedAssertionsProp.getProperty("updated.group.name"));
 				
 			} catch (Exception e) {
 				Assert.fail("Exception occured while testing View and Edit Group Information: " + e.getMessage());
@@ -227,7 +238,84 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testViewAndEditGroupInformation method");
 		}
 		
+		//@Test(priority = 4, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description: Verify Tutor can able to TurnOnReplies for a participant in group Information.")
+		@Story(" Verify Individual TurnOnReplies Participant.")
+		public void testIndividualTurnOnRepliesParticipant() {
+			logger.info("Starting of testIndividualTurnOnRepliesParticipant method");
+
+			try {
+				tutorChatsPage.clickOnMenuVerticalIcon();
+				tutorConversationPage.clickOnGroupInformation();
+				
+				tutorConversationPage.clickOnVertionIconInGroupInformation();
+				
+				try {
+						boolean imgTurnOffReplies = this.tutorChatsPage.getImgTurnOfReplies();
+						if(imgTurnOffReplies)
+						{
+							tutorChatsPage.clickOnTurnOffReplies();	
+							
+							String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
+							Assert.assertEquals(turnOffReplies,
+								expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
+								
+							// Assertion for label Chats in Home Page
+							String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+							Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(Constants.TURN_OFF_REPLIES_INFO_TXT));
+							
+							// Assertion for label Chats in Home Page
+							String lblInfoStudentEnd =studChatsPage.getTurnedOffRepliesInfoTxt();
+							Assert.assertEquals(lblInfoStudentEnd, expectedAssertionsProp.getProperty(Constants.VALIDATE_TURN_OFF_REPLIES));
+						
+						}
+
+					}catch(Exception e){
+						
+						boolean imgTurnOnReplies = this.tutorChatsPage.getImgTurnOnReplies();
+						if(imgTurnOnReplies) {
+						
+							tutorChatsPage.clickOnTurnOnReplies();
+							
+							String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
+							Assert.assertEquals(turnOnReplies,
+									expectedAssertionsProp.getProperty("toast.message.replies.turnedOn"));
+							
+							studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+					}
+				}
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());
+				logger.error("Error occured while testing TurnOffOnReplies By Tutor", e);
+			}
+
+			logger.info("Ending of testIndividualTurnOnRepliesParticipant method");
+		}
 		
+		 // @Test(priority = 4, description = "Verify Tutor can able to Remove Participant in group Information")
+		  @Severity(SeverityLevel.MINOR)
+		  @Description("Test Description: Verify Tutor can able to Remove Participant in group Information.")
+		  @Story(" Verify  Remove Participant")
+				public void testRemoveParticipant() {
+					logger.info("Starting of testRemoveParticipant method");
+
+					try {
+						
+						tutorChatsPage.clickOnMenuVerticalIcon();
+						tutorConversationPage.clickOnGroupInformation();
+						
+						assertTrue(this.tutorChatsPage.getGroupNameTxt());
+						
+						
+						
+					} catch (Exception e) {
+						Assert.fail("Exception occured while testing Remove Participant " + e.getMessage());
+						logger.error("Error occured while testing View and Remove Participant:", e);
+					}
+
+					logger.info("Ending of testRemoveParticipant method");
+				}
 		
 		@Test(priority = 3, description = "Verify Tutor can able to Delete conversation in New group chat")
 		@Severity(SeverityLevel.CRITICAL)
@@ -268,7 +356,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 					Thread.sleep(5000);
 					this.loginPage.clickOnLogOut();
 					this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-					this.quitDriver(WEB_DRIVER.STUDENT_DRIVER_TEST);
+					this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 					logger.info("Driver quit successfully");
 				}
 			} catch (Exception ex) {
