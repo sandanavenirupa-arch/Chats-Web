@@ -41,6 +41,7 @@ public class Constants {
 	public static final String LABEL_BATCHES = "label.batches";
 	/* Chats */
 	public static final String LABEL_CHATS = "label.chats.text";
+	public static final String LABEL_MESSAGES ="label.message";
 	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
 	
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
@@ -57,7 +58,7 @@ public class Constants {
 	public static final String LABEL_SELECT_RECIPIENT = "label.select.recipient.text";
 	
 	public static final String LABEL_ADD_RECIPIENT = "label.add.recipient.text";
-	
+	public static final String LABEL_SEND_SMS = "label.sendSMS";
 	public static final String TITLE_MULTIPLE_BATCH_ANNOUNCEMENT = "label.titleMultiBatchAnnouncement.text";
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT = "label.multiBatchAnnouncementSent.text";
 	/* Broadcast */

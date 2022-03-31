@@ -21,7 +21,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='Chats']")
 	private WebElement lblChats;
-
+	
+	@FindBy(xpath = "//div[@class='tooltip']")
+	private WebElement imgStudentGroupsToolTip;
+	
+	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']")
+	private WebElement lblMessages;
+	
 	@FindBy(xpath = "//div[@class='Dropdown_ChatDropdown__34tKP ChatDropdown undefined']")
 	private WebElement imgMoreOptions;
 	
@@ -258,7 +264,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		logger.info("Ending of clickOnChatsTab method");
 	}
-
+	
 	public void clickOnImgMoreOptions() {
 		logger.info("Starting of clickOnImgMoreOptions method");
 
@@ -605,6 +611,21 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		return lblChatsTab.getText();
 	}
+	
+	public boolean getStudentGroupsToolTip() {
+		logger.info("Starting of clickOnStudentGroupsToolTip method");
+		logger.info("Ending of clickOnStudentGroupsToolTip method");
+		
+		return imgStudentGroupsToolTip.isDisplayed();
+	}
+	
+	public String getMessageTxt() {
+		logger.info("Starting of getMessageTxt method");
+		logger.info("Ending of getMessageTxt method");
+		
+		return lblMessages.getText();
+	}
+	
 
 	public String getLblChatsTxt() {
 		logger.info("Starting of getLblChatsTxt method");

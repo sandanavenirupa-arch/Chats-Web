@@ -25,13 +25,11 @@
 				<parameter name="student2MobileNumber" value="9705696404" />
 			
 			<parameter name="mobileNumber" value="9711153079" />
-			
-		 	
-			
- 			 <class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" /> 
+				
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 	 
+				 <class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" /> 	 
 		
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" /> 

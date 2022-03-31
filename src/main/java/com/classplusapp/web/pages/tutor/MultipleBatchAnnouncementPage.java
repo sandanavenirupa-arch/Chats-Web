@@ -23,6 +23,9 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	private WebElement lblSelectBatch;
 
 	@FindBy(xpath = "//input[@class='input_sendSMSInput__ViNsw']")
+	private WebElement chkSendSMS;
+	
+	@FindBy(xpath = "//input[@class='input_sendSMSInput__ViNsw']")
 	private WebElement lblSendSMS;
 
 	@FindBy(xpath = "//div[text()='Multiple Batch Announcement']")
@@ -81,7 +84,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSendSMS method");
 
 		//this.explicitWait(lblSendSMS);
-		this.clickOnWebElement(lblSendSMS);
+		this.clickOnWebElement(chkSendSMS);
 
 		logger.info("Ending of clickOnSendSMS method");
 	}
@@ -94,6 +97,13 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		return lblMultipleBatchAnnouncement.getText();
 	}
 
+	public String getSendTxtSMS() {
+		logger.info("Starting of getSendTxtSMS method");
+		logger.info("Ending of getSendTxtSMS method");
+		
+		return lblSendSMS.getText();
+	}
+	
 	public String getTitleMultipleBatchAnnouncementText() {
 		logger.info("Starting of getTitleMultipleBatchAnnouncementText method");
 		logger.info("Ending of getTitleMultipleBatchAnnouncementText method");

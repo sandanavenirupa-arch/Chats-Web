@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -14,6 +15,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.MultipleBatchAnnouncementPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -24,7 +26,7 @@ import io.qameta.allure.Story;
 
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
-public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
+public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multiBatchAnnouncementPage = null;
@@ -78,11 +80,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testChatsTab method");
 
 		try {
-			this.chatsPage.clickOnChatsTab();
-
-			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsTxt();
-			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
+		super.testChatsTab(chatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -100,13 +98,24 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMultipleBatchAnnocument method");
 
 		try {
+			assertTrue(chatsPage.getImgMoreOptions());
 			
 			chatsPage.clickOnImgMoreOptions();
+
+			// Assertion for Multiple batch announcement
+			String lblMultipleBatchAnnouncement = multiBatchAnnouncementPage.getlblMultipleBatchAnnouncementText();
+			Assert.assertEquals(lblMultipleBatchAnnouncement, expectedAssertionsProp.getProperty(LABEL_MULTIPLE_BATCH_ANNOUNCEMENT));
+			
 			multiBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+			
+			// Assertion for MultipleBatchAnnouncement Title
+			String titleMultipleBatchAnnouncement = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
+			Assert.assertEquals(titleMultipleBatchAnnouncement,
+								expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Multiple batch announcement : " + e.getMessage());
@@ -124,10 +133,12 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSearchRecipient method");
 
 		try {
+			// Assertion for SenderName
+			assertTrue(chatsPage.getTxtSearchBar());
 			multiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -146,14 +157,8 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testAddDocumentFile method");
 
 		try {
-			chatsPage.clickOnImgAttachment();
-			chatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
-
-			// Assertion for MultipleBatchAnnouncement Title
-			String lblMultipleBatchAnnouncement = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
-			Assert.assertEquals(lblMultipleBatchAnnouncement,
-					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
-
+			super.testAddDocumentFile(chatsPage);
+			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
 			logger.error("Error occured while testing Add Document File", e);
@@ -170,13 +175,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testAddImageFile method");
 
 		try {
-			chatsPage.clickOnImgAttachment();
-			chatsPage.cllickOnImageLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
-
-			// Assertion for MultipleBatchAnnouncement Title
-			String lblMultipleBatchAnnouncement = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
-			Assert.assertEquals(lblMultipleBatchAnnouncement,
-					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
+			super.testAddImageFile(chatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
@@ -194,6 +193,11 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSendSMS method");
 
 		try {
+			// Assertion for MultipleBatchAnnouncement Title
+			String lblSendSMS = multiBatchAnnouncementPage.getSendTxtSMS();
+			Assert.assertEquals(lblSendSMS,
+								expectedAssertionsProp.getProperty(LABEL_SEND_SMS));
+			
 			multiBatchAnnouncementPage.clickOnSendSMS();
 
 			// Assertion for MultipleBatchAnnouncement Title
@@ -217,8 +221,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testMakeAnnouncement method");
 
 		try {
-			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
-			chatsPage.clickOnSendButton();
+			super.testSendMessage(chatsPage);
 		
 			// Assertion for MultipleBatchAnnouncement Sent
 			String LblMultiBatchAnnouncementSent = multiBatchAnnouncementPage.getLblMultiBatchAnnouncementSentText();

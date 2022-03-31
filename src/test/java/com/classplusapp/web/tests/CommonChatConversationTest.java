@@ -32,7 +32,20 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		// Assertion for Chats Txt
 		String lblChats = chatsPage.getLblChatsTxt();
 		Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
+		
+		// Assertion for Student Groups tool tip
+		assertTrue(chatsPage.getStudentGroupsToolTip());
+		
+		// Assertion for ImgMoreOption
+		assertTrue(chatsPage.getImgMoreOptions());		
+		
+		// Assertion for SenderName
+		assertTrue(chatsPage.getTxtSearchBar());
 
+		// Assertion for Label Messages
+		String lblMessages = chatsPage.getMessageTxt();
+		Assert.assertEquals(lblMessages, expectedAssertionsProp.getProperty(LABEL_MESSAGES));
+				
 		logger.info("Ending of testChatsTab method");
 	}
 
@@ -344,7 +357,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			tutorChatsPage.clickOnReportConversation();
 			
-			assertTrue(tutorChatsPage.getLblRepportHeaderName());			
+			assertTrue(tutorChatsPage.getLblRepportHeaderName());	//naming convention		
 			
 			tutorChatsPage.clickOnAbusiveContentCheckBox();
 			tutorChatsPage.clickOnSubmitButton();
@@ -396,12 +409,12 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		
 			String copyMessageTutorEnd = chatsPage.getCopyMessageTxt();
 			Assert.assertEquals(copyMessageTutorEnd,
-					expectedAssertionsProp.getProperty("toast.message.copy.message"));
+					expectedAssertionsProp.getProperty("toast.message.copy.message"));//constants declaration
 			
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			
 			String sentMessageTxt = chatsPage.getSendMessageTxt();
-			Assert.assertEquals(sentMessageTxt, expectedAssertionsProp.getProperty(Constants.SEND_MESSAGE));
+			Assert.assertEquals(sentMessageTxt, expectedAssertionsProp.getProperty(Constants.SEND_MESSAGE));// import constants class as static
 		
 		} catch (Exception e) {
 			logger.error("Error occured while testing Copy Message By Tutor", e);
@@ -447,8 +460,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testDeleteConversationByTutor method");
 	}
 	
-	public void validateStudentDeleteConversation(ChatsPage chatsPage) 
-	{
+	public void validateStudentDeleteConversation(ChatsPage chatsPage) {
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
 		
 		//Not working in the site in progress of assertion
@@ -457,8 +469,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		assertTrue(chatsPage.getNoConversationTxt());
 	}
 	
-	public void validateFacultyDeleteConversation(ChatsPage chatsPage) 
-	{
+	public void validateFacultyDeleteConversation(ChatsPage chatsPage) 	{
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
 		
 		//Not working in the site in progress of assertion
@@ -467,8 +478,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		assertTrue(chatsPage.getNoConversationTxt());
 	}
 	
-	public void validateParentyDeleteConversation(ChatsPage chatsPage) 
-	{
+	public void validateParentyDeleteConversation(ChatsPage chatsPage) {
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_PARENT_RECEPIENT));
 		
 		//Not working in the site in progress of assertion
