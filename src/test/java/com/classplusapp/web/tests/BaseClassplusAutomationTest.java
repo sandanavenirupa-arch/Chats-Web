@@ -32,18 +32,20 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.Parameters;
+import org.testng.annotations.Listeners;
 
 import com.classplusapp.chat.util.ExecutionMode;
+import com.classplusapp.chat.util.TestListener;
 import com.classplusapp.web.pages.ClassplusLoginPage;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
+@Listeners(TestListener.class)
 public class BaseClassplusAutomationTest {
 
 	protected static final String BASE_DIR = System.getProperty("user.dir");
 	protected static final String FILE_SEPARATOR = System.getProperty("file.separator");
-
+	protected WebDriver childWebDriver = null;
 	protected static String browserDriverPath = null;
 	protected static WebDriver globalDriver = null;
 	private static String loginURL = "https://webp-gcp.classplusapp.com";
@@ -322,6 +324,7 @@ public class BaseClassplusAutomationTest {
 		logger.info("Starting of siteLogin method");
 
 		driver.get(loginURL);
+		this.childWebDriver = driver;
 
 		// String xPath = "//input[@class='accountLogin-input
 		// accountLogin-input-mobile']";
@@ -348,6 +351,11 @@ public class BaseClassplusAutomationTest {
 			logger.error("===========================");
 		}
 	}
+	
+	public WebDriver getChildWebDriver() {
+		return this.childWebDriver;
+	}
+
 
 	public WebDriver getDriver() {
 		return globalDriver = webDriverPool.get(WEB_DRIVER.LOGIN_DRIVER_TEST);
@@ -439,8 +447,7 @@ public class BaseClassplusAutomationTest {
 		logger.info("Ending of testVerifyOTP method");
 	}
 
-
-protected boolean isHeadless() {
+	protected boolean isHeadless() {
 
 		if (ExecutionMode.HEADLESS.getMode())
 			return true;

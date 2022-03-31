@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests.tutor;
 
 import org.apache.log4j.Logger;
+
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
@@ -13,10 +14,14 @@ import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
+@Epic("Start a conversation")
+@Feature("Tutor to Faculty Conversation")
 public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 	private WebDriver tutorDriver = null;
@@ -241,7 +246,13 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	public void testMuteOrUnmuteConversationByTutor() {
 		logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
 
-		super.testMuteOrUnmuteConversation(tutorChatsPage);
+		try {
+			super.testMuteOrUnmuteConversation(tutorChatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Tutor End : " + e.getMessage());
+			logger.error("Error occured while testing Mute Or UnMute Conversation at Tutor End", e);
+		}
 
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
@@ -253,9 +264,110 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	public void testMuteOrUnmuteConversationByStudent() {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
 
-		super.testMuteOrUnmuteConversation(facultyChatsPage);
-	
+		try {
+			super.testMuteOrUnmuteConversation(facultyChatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Student End : " + e.getMessage());
+			logger.error("Error occured while testing Mute Or UnMute Conversation at Student End", e);
+		}
+		
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
+	}
+	
+	@Test(priority = 12, description = "Verify Report Conversation in  Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Report Conversation in  Chat Page")
+	@Story("Verify Report Conversation")
+	public void testReportConversationByTutorAndFaculty() {
+		logger.info("Starting of testReportConversationByTutorAndFaculty method");
+		
+		try {
+			super.testReportConversation(tutorChatsPage);
+			super.testReportConversation(facultyChatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Report Conversation at Tutor and Faculty End : " + e.getMessage());
+			logger.error("Error occured while testing Report Conversation at Tutor and Faculty End ", e);
+		}
+		
+		logger.info("Ending of testReportConversationByTutorAndFaculty method");
+	}
+
+	@Test(priority = 13, description = "Verify Clear Conversation in  Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Clear Conversation in Chat Page.")
+	@Story(" Verify Clear Conversation")
+	public void testClearConversationByTutorAndFaculty() {
+		logger.info("Starting of testClearConversationByTutorAndFaculty method");
+		
+		try {
+			super.testClearConversation(tutorChatsPage);
+			super.testClearConversation(facultyChatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Clear Conversation at Tutor and Faculty End : " + e.getMessage());
+			logger.error("Error occured while testing Clear Conversation at Tutor and Faculty End ", e);
+		}
+		
+		logger.info("Ending of testClearConversationByTutorAndFaculty method");
+	}
+	
+	@Test(priority = 14, description = "Verify Tutor can able to copy a message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to copy a message in a chat body")
+	@Story("Verify Copy Message")
+	public void testCopyMessageByTutorAndFaculty() {
+		logger.info("Starting of testCopyMessageByTutor method");
+
+		try {
+			super.testCopyMessage(tutorChatsPage);
+			super.testCopyMessage(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Copy Message By Tutor and Faculty End : " + e.getMessage());
+			logger.error("Error occured while testing Copy Message By Tutor and Faculty End", e);
+		}
+
+		logger.info("Ending of testCopyMessageByTutor method");
+	}
+
+	@Test(priority = 15, description = "Verify Tutor can able to delete single message in a chat body")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to delete single message in a chat body")
+	@Story("Verify Delete Single Message")
+	public void testDeleteSingleMessageByTutor() {
+		logger.info("Starting of testDeleteSingleMessageByTutor method");
+		
+		try {
+			super.testDeleteSingleMessage(tutorChatsPage);
+			super.testDeleteSingleMessage(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Delete Single Message By Tutor : " + e.getMessage());
+			logger.error("Error occured while testing Delete Single Message By Tutor", e);
+		}
+
+		logger.info("Ending of testDeleteSingleMessageByTutor method");
+	}
+	
+	@Test(priority = 16, description = "Verify Tutor can able to Delete Conversation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to Delete Conversation")
+	@Story("Verify Delete Conversation.")
+	public void testDeleteConversationByTutor() {
+		logger.info("Starting of testDeleteConversationByTutor method");
+
+		try {
+			
+			super.testDeleteConversation(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Delete Conversation By Tutor : " + e.getMessage());
+			logger.error("Error occured while Delete Conversation By Tutor", e);
+		}
+
+		logger.info("Ending of testDeleteConversationByTutor method");
 	}
 
 	@AfterClass

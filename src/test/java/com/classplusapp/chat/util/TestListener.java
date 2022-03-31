@@ -1,30 +1,41 @@
 package com.classplusapp.chat.util;
+import java.io.ByteArrayInputStream;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.UUID;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
-import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
 
+import io.qameta.allure.Allure;
 import io.qameta.allure.Attachment;
+import org.testng.TestListenerAdapter;
 
-public class TestListener extends BaseClassplusAutomationTest implements ITestListener {
+
+public class TestListener extends TestListenerAdapter {
 	
-	private static final Logger logger = Logger.getLogger(BaseClassplusAutomationTest.class.getName());
+	private static final Logger logger = Logger.getLogger(TestListener.class.getName());
 
 
 	private static String getTestMethodName(ITestResult iTestResult) {
 		return iTestResult.getMethod().getConstructorOrMethod().getName();
 	}
 
-	// Text attachments for Allure
-	@Attachment(value = "Test failure page screenshot", type = "image/png")
-	public byte[] saveScreenshotPNG(WebDriver driver) {
-		return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+	public void saveScreenshotPNG(String screenshotType, WebDriver driver) {
+		
+		/*Allure.addAttachment(screenshotType + UUID.randomUUID().toString(),
+				new ByteArrayInputStream(((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES)));
+		*/
+		byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+		Allure.getLifecycle().addAttachment(
+				screenshotType + LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yy_hh:mm:ss")),
+				"image/png", "png", screenshot);
 	}
 
 	// Text attachments for Allure
@@ -60,16 +71,16 @@ public class TestListener extends BaseClassplusAutomationTest implements ITestLi
 
 		// Get driver from BaseClassplusAutomationTest and assign to local webdriver
 		Object testClass = iTestResult.getInstance();
-		WebDriver driver = ((BaseClassplusAutomationTest) testClass).getDriver();
-			
+		WebDriver driver = ((BaseClassplusAutomationTest) testClass).getChildWebDriver();
+		
 		// Allure ScreenShotRobot and SaveTestLog
 		if (driver != null) {
 			logger.info("Screenshot captured for test case:" + getTestMethodName(iTestResult));
-			saveScreenshotPNG(driver);
+			saveScreenshotPNG("Test_Failure_Screenshot_", driver);
 		}
 		
 	}
-
+	
 	@Override
 	public void onTestSkipped(ITestResult iTestResult) {
 		logger.info(getTestMethodName(iTestResult) + " test is skipped.");
@@ -78,6 +89,11 @@ public class TestListener extends BaseClassplusAutomationTest implements ITestLi
 	@Override
 	public void onTestFailedButWithinSuccessPercentage(ITestResult iTestResult) {
 		logger.info("Test failed but it is in defined success ratio " + getTestMethodName(iTestResult));
+	}
+	
+	public void onTestFailedWithTimeout(ITestResult iTestResult) {
+		logger.info(getTestMethodName(iTestResult) + " test is failed with Timeout.");
+		onTestFailure(iTestResult);
 	}
 
 }

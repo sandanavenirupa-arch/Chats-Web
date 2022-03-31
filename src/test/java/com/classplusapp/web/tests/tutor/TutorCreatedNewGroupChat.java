@@ -199,7 +199,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 		}
 		
 		
-		//@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
+		@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
 		@Description("Test Description: Verify Group Information and Edit Group Name")
 		@Severity(SeverityLevel.MINOR)
 		@Story("Verify Group Information and Edit Group Name")
@@ -238,7 +238,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testViewAndEditGroupInformation method");
 		}
 		
-		//@Test(priority = 4, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
+		@Test(priority = 4, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
 		@Severity(SeverityLevel.MINOR)
 		@Description("Test Description: Verify Tutor can able to TurnOnReplies for a participant in group Information.")
 		@Story(" Verify Individual TurnOnReplies Participant.")
@@ -293,7 +293,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testIndividualTurnOnRepliesParticipant method");
 		}
 		
-		 // @Test(priority = 4, description = "Verify Tutor can able to Remove Participant in group Information")
+		  @Test(priority = 5, description = "Verify Tutor can able to Remove Participant in group Information")
 		  @Severity(SeverityLevel.MINOR)
 		  @Description("Test Description: Verify Tutor can able to Remove Participant in group Information.")
 		  @Story(" Verify  Remove Participant")
@@ -317,7 +317,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 					logger.info("Ending of testRemoveParticipant method");
 				}
 		
-		@Test(priority = 3, description = "Verify Tutor can able to Delete conversation in New group chat")
+		@Test(priority = 6, description = "Verify Tutor can able to Delete conversation in New group chat")
 		@Severity(SeverityLevel.CRITICAL)
 		@Description("Test Description: Verify Tutor can able to Delete conversation in New group chat")
 		@Story(" Verify Delete Group.")
