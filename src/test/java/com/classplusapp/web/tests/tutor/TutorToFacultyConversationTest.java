@@ -150,6 +150,113 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendMessageByTutorToFaculty method");
 	}
+	
+	@Test(priority = 6, description = "Verify Select Recipient")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Select Recipient")
+	@Story("Verify Select Recipient")
+	public void testSearchAndSelectRecipientByFaculty() {
+		logger.info("Starting of testSearchAndSelectRecipientByFaculty method");
+
+		try {
+			
+			super.testSearchRecepientForTutor(facultyChatsPage);
+			super.testSelectTutorRecepient(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
+			logger.error("Error occured while testing Search Recipient", e);
+		}
+
+		logger.info("Ending of testSearchAndSelectRecipientByFaculty method");
+	}
+	
+	@Test(priority = 7, description = "Verify Tutor can able to send message to Faculty in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
+	@Story("Verify Send Message By Tutor to Faculty")
+	public void testSendMessageByFacultyToTutor() {
+		logger.info("Starting of testSendMessageByTutorToFaculty method");
+
+		try {
+			// Tutor sent message to Faculty
+			super.testSendMessage(facultyChatsPage);
+
+			// Validation for sent message
+			super.testSearchRecepientForFaculty(tutorChatsPage);
+			super.testSelectFacultyRecepient(tutorChatsPage,tutorConversationPage);
+			super.testValidateSendMessage(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
+			logger.error("Error occured while testing Send Message By Tutor to Faculty", e);
+		}
+
+		logger.info("Ending of testSendMessageByTutorToFaculty method");
+	}
+	
+	@Test(priority = 8, description = "Verify Add Document")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Add Document")
+	@Story("Verify Add Document")
+	public void testAddDocumentFileByTutorAndFaculty() {
+		logger.info("Starting of testAddDocumentFileByTutor method");
+
+		try {
+			
+			super.testAddDocumentFile(tutorChatsPage);
+			super.testAddDocumentFile(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
+			logger.error("Error occured while testing Add Document File", e);
+		}
+		
+		logger.info("Ending of testAddDocumentFileByTutor method");
+	}
+
+	@Test(priority = 9, description = "Verify Add Image")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Add Image")
+	@Story("Verify Add Image")
+	public void testAddImageFileByTutorAndFaculty() {
+		logger.info("Starting of testAddImageFileByTutor method");
+
+		try {
+			super.testAddImageFile(tutorChatsPage);
+			super.testAddImageFile(facultyChatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
+			logger.error("Error occured while testing Add Image File ", e);
+		}
+
+		logger.info("Ending of testAddImageFileByTutor method");
+	}
+	
+	@Test(priority = 10, description = "Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation",invocationCount=2)
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation")
+	@Story("Verify Mute and Unmute Conversation At Tutor End")
+	public void testMuteOrUnmuteConversationByTutor() {
+		logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
+
+		super.testMuteOrUnmuteConversation(tutorChatsPage);
+
+		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
+	}
+
+	@Test(priority = 11, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation",invocationCount=2)
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Faculty can able to Mute Conversation for a Tutor Conversation")
+	@Story("Verify Mute and Unmute Conversation At Student End")
+	public void testMuteOrUnmuteConversationByStudent() {
+		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
+
+		super.testMuteOrUnmuteConversation(facultyChatsPage);
+	
+		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
+	}
 
 	@AfterClass
 	public void quitDriver() {

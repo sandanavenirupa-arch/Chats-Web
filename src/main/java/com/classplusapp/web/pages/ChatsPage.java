@@ -73,7 +73,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@placeholder='Enter group name (required)']")
 	private WebElement txtGroupName;
 	
-	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")
+	@FindBy(xpath = "(//div[@class='Header_nameContainer__3MWIq']//span)[2]")
 	private WebElement lblHeaderName;
 
 	@FindBy(xpath = "//button[@class='CreateGroup_done__2AIZr']")
@@ -199,8 +199,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Successfully deleted the conversation']")
 	private WebElement msgDeleteConversation;
 	
-	@FindBy(xpath = "//div[@class='List_senderName__UvVhm']/span[text()='Rupa']/parent::div/following-sibling::div/img")
+	@FindBy(xpath = "//img[@alt='mute']")
 	private WebElement imgMuteIcon;
+	//div[@class='List_senderName__UvVhm']/span[text()='Rupa']/parent::div/following-sibling::div/img
+
+	@FindBy(xpath = "//img[@class='List_muteIcon__1y1rn']")
+	private List<WebElement> imgMuteIconInList;
 	
 	@FindBy(xpath = "//div[text()='No conversations found']")
 	private WebElement msgNoConversation;
@@ -211,7 +215,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[1]")
 	private WebElement lblDeleteMessage;
 	
-	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[2]")
+	@FindBy(xpath = "//li[@class='MsgItem_listItems__176hU']")
 	private WebElement lblCopyMessage;
 	
 	@FindBy(xpath = "//div[text()='Message copied successfully']")
@@ -371,6 +375,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.explicitWait(lblHeaderName);
 		
 		return lblHeaderName.isDisplayed();
+	}
+	
+	public String getHeaderName() {
+		logger.info("Starting of getLblSenderNameTxt method");
+		logger.info("Ending of getLblSenderNameTxt method");
+		
+		this.explicitWait(lblHeaderName);
+		
+		return lblHeaderName.getText();
 	}
 	
 	public String getGroupName() {
@@ -556,13 +569,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnDeleteMessage method");
 	}
 	
-	public void clickOnCopyMessage(String sendMessage) {
+	public void clickOnCopyMessage() {
 		logger.info("Starting of clickOnCopyMessage method");
 		
-		this.lblCopyMessage.click();
-		this.txtWriteSomethingHere.sendKeys(sendMessage);
-		this.btnSend.click();
+		try {
+			this.lblCopyMessage.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblCopyMessage);
+		}
 		
+	
 		logger.info("Ending of clickOnCopyMessage method");
 	}
 	
@@ -592,10 +608,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getLblChatsTxt() {
 		logger.info("Starting of getLblChatsTxt method");
+		
+		try {
+			this.explicitWait(lblChats);
+		} catch (StaleElementReferenceException e) {
+			this.explicitWait(lblChats);
+		}
+		
 		logger.info("Ending of getLblChatsTxt method");
 
-		this.explicitWait(lblChats);
-		
 		return lblChats.getText();
 	}
 	
@@ -802,15 +823,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getUnmuteConversationTxt method");
 		logger.info("Ending of getUnmuteConversationTxt method");
 		
+		this.explicitWait(msgUnmuteConversation);
+		
 		return msgUnmuteConversation.getText();
 	}
 	
 	public String getMuteConversationTxt() {
 		logger.info("Starting of getMuteConversationTxt method");
-		logger.info("Ending of getMuteConversationTxt method");
 		
 		this.explicitWait(msgMuteConversation);
 		
+		logger.info("Ending of getMuteConversationTxt method");
+			
 		return msgMuteConversation.getText();
 	}
 	
@@ -828,8 +852,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return msgNoConversation.isDisplayed();
 	}
 	
-	public boolean getImgMuteIcon() {
+	public boolean getImgMuteIcon(String containsText ) {
 		logger.info("Starting of getImgMuteIcon method");
+		
+		for (WebElement webElement : imgMuteIconInList) {
+			if (webElement.getText().contains(containsText)) {
+				
+			}
+		}
+		this.explicitWait(imgMuteIcon);
+		
 		logger.info("Ending of getImgMuteIcon method");
 		
 		return imgMuteIcon.isDisplayed();
@@ -882,6 +914,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	
 	public String getDeleteMessageTxt() {
 		logger.info("Starting of getDeleteMessageTxt method");
+		
+		this.explicitWait(txtDeleteMessage);
 		logger.info("Ending of getDeleteMessageTxt method");
 		
 		return txtDeleteMessage.getText();
