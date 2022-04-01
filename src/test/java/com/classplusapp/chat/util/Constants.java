@@ -50,7 +50,7 @@ public class Constants {
 	
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
 	public static final String LABEL_FACULTY_TXT = "label.faculty.txt";
-	public static final String LABEL_FACULTY_TWO_TXT = "label.facultyTwoName.txt";
+	public static final String LABEL_FACULTY_TWO_TXT = "label.facultyTwo.name.txt";
 	
 	public static final String LABEL_PARENTS_TXT = "label.parents.txt";
 	

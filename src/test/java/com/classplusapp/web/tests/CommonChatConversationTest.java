@@ -208,6 +208,18 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectFacultyRecepient method");
 	}
 	
+	public void testSelectFacultyTwoRecepient(ChatsPage tutorChatsPage) {
+		logger.info("Starting of testSelectFacultyTwoRecepient method");
+
+		tutorChatsPage.clickOnFacultyTwoRecipient(testDataProp.getProperty(Constants.FACULTY_TWO_RECEPIENT));
+		
+		// Assertion for Faculty label
+		String LblFacultyHeaderName = tutorChatsPage.getHeaderName();
+		Assert.assertEquals(LblFacultyHeaderName, expectedAssertionsProp.getProperty(Constants.LABEL_FACULTY_TWO_TXT));
+	
+		logger.info("Ending of testSelectFacultyTwoRecepient method");
+	}
+	
 	public void testSelectTutorRecepient(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSelectTutorRecepient method");
 

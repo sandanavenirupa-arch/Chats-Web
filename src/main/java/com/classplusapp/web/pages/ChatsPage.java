@@ -67,6 +67,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Vijaya']") 
 	private WebElement lblFacultySenderName;
 	
+	@FindBy(xpath = "//div[text()='Raghuna']") 
+	private WebElement lblFacultyTwoSenderName;
+	
 	@FindBy(xpath = "//div[text()='Vijaya']")
 	private WebElement lblFacultyName;
 	
@@ -623,6 +626,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
 	
+	public void clickOnFacultyTwoRecipient(String userName) {
+		logger.info("Starting of clickOnFacultyRecipient method");
+		
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		this.explicitWait(lblFacultyTwoSenderName);
+		this.lblFacultyTwoSenderName.click();
+		
+		logger.info("Ending of clickOnFacultyRecipient method");
+	}
 	
 	
 	// Assertions for Home Page

@@ -26,7 +26,7 @@
 			
 			<parameter name="mobileNumber" value="9711153079" />
 			
-			
+		
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 	 
 				 <class
@@ -45,11 +45,11 @@
 				</methods>				
 							
 							
-			</class>  -->
+			</class> 
 		</classes>
 	</test> 
 	
-	<!--  <test name="Faculty side automation">
+	 <test name="Faculty side automation">
 		<classes>
 			<parameter name="mobileNumber" value="9885672409" />
 			<class
@@ -63,7 +63,7 @@
 				</methods>
 			</class>
 		</classes>
-	</test> -->
+	</test>
 
 
 
