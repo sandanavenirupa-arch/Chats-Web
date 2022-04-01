@@ -400,7 +400,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testCopyMessageByTutor method");
 
 		try {
-		
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
 			

@@ -10,6 +10,9 @@ import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
+	@FindBy(xpath = "//li[text()=' Multiple batch announcement']")
+	private WebElement txtMultipleBatchAnnouncement;
+	
 	@FindBy(xpath = "//li[text()='Multiple batch announcement']")
 	private WebElement lblMultipleBatchAnnouncement;
 
@@ -25,7 +28,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@class='input_sendSMSInput__ViNsw']")
 	private WebElement chkSendSMS;
 	
-	@FindBy(xpath = "//input[@class='input_sendSMSInput__ViNsw']")
+	@FindBy(xpath = "//p[text()='Send SMS']")
 	private WebElement lblSendSMS;
 
 	@FindBy(xpath = "//div[text()='Multiple Batch Announcement']")
@@ -94,11 +97,13 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getlblMultipleBatchAnnouncementText method");
 		logger.info("Ending of getlblMultipleBatchAnnouncementText method");
 
-		return lblMultipleBatchAnnouncement.getText();
+		return txtMultipleBatchAnnouncement.getText();
 	}
 
 	public String getSendTxtSMS() {
 		logger.info("Starting of getSendTxtSMS method");
+		
+		this.explicitWait(lblSendSMS);
 		logger.info("Ending of getSendTxtSMS method");
 		
 		return lblSendSMS.getText();

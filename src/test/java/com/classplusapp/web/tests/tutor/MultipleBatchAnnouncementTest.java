@@ -98,14 +98,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleBatchAnnocument method");
 
 		try {
-			assertTrue(chatsPage.getImgMoreOptions());
-			
 			chatsPage.clickOnImgMoreOptions();
-
-			// Assertion for Multiple batch announcement
-			String lblMultipleBatchAnnouncement = multiBatchAnnouncementPage.getlblMultipleBatchAnnouncementText();
-			Assert.assertEquals(lblMultipleBatchAnnouncement, expectedAssertionsProp.getProperty(LABEL_MULTIPLE_BATCH_ANNOUNCEMENT));
-			
 			multiBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
 			// Assertion for SelectRecipients
@@ -137,10 +130,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			assertTrue(chatsPage.getTxtSearchBar());
 			multiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
+			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
 			logger.error("Error occured while testing Search Recipient", e);

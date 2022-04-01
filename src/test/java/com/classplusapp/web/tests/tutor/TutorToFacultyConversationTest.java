@@ -33,16 +33,16 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "facultyMobileNumber", "emailAddress" })
+	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "facultyOneMobileNumber", "emailAddress" })
 	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber,
-			String facultyMobileNumber, String emailAddress) throws Exception {
+			String facultyOneMobileNumber, String emailAddress) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
-		this.facultyDriver = super.loginClassPlusSite(browser, orgCode, facultyMobileNumber, emailAddress,
+		this.facultyDriver = super.loginClassPlusSite(browser, orgCode, facultyOneMobileNumber, emailAddress,
 				WEB_DRIVER.FACULTY_DRIVER_TEST);
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 
@@ -144,9 +144,9 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			super.testSendMessage(tutorChatsPage);
 
 			// Validation for sent message
-			super.testSearchRecepientForTutor(facultyChatsPage);
-			super.testSelectTutorRecepient(facultyChatsPage);
-			super.testValidateSendMessage(facultyChatsPage);
+		//	super.testSearchRecepientForTutor(facultyChatsPage);
+		//	super.testSelectTutorRecepient(facultyChatsPage);
+		//	super.testValidateSendMessage(facultyChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
@@ -163,8 +163,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	public void testSearchAndSelectRecipientByFaculty() {
 		logger.info("Starting of testSearchAndSelectRecipientByFaculty method");
 
-		try {
-			
+		try {		
 			super.testSearchRecepientForTutor(facultyChatsPage);
 			super.testSelectTutorRecepient(facultyChatsPage);
 
@@ -188,9 +187,9 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			super.testSendMessage(facultyChatsPage);
 
 			// Validation for sent message
-			super.testSearchRecepientForFaculty(tutorChatsPage);
-			super.testSelectFacultyRecepient(tutorChatsPage,tutorConversationPage);
-			super.testValidateSendMessage(tutorChatsPage);
+		//	super.testSearchRecepientForFaculty(tutorChatsPage);
+		//	super.testSelectFacultyRecepient(tutorChatsPage,tutorConversationPage);
+		//	super.testValidateSendMessage(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
@@ -207,8 +206,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	public void testAddDocumentFileByTutorAndFaculty() {
 		logger.info("Starting of testAddDocumentFileByTutor method");
 
-		try {
-			
+		try {		
 			super.testAddDocumentFile(tutorChatsPage);
 			super.testAddDocumentFile(facultyChatsPage);
 

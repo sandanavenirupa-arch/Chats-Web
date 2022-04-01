@@ -151,10 +151,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Conversation cleared successfully']")//div[@class='rrt-title']
 	private WebElement msgClearConversation;
 
-	@FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']/span[text()='addDocument.pdf']")
+	@FindBy(xpath = "//span[text()='addDocument.pdf']")
 	private WebElement lblAddDocument;
 	
-	@FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']/span[text()='addImage.png']")
+	//@FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']/span[text()='addDocument.pdf']")
+
+	
+	@FindBy(xpath = "//span[text()='addImage.png']")
 	private WebElement lblAddImage;
 
 	@FindBy(xpath = "//span[text()='Testdata for sending message']")
@@ -221,7 +224,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[1]")
 	private WebElement lblDeleteMessage;
 	
-	@FindBy(xpath = "//li[@class='MsgItem_listItems__176hU']")
+	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[2]")
 	private WebElement lblCopyMessage;
 	
 	@FindBy(xpath = "//div[text()='Message copied successfully']")
@@ -458,7 +461,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnWriteSomeThingHereLabel(String sendMessage) {
 		logger.info("Starting of clickOnWriteSomeThingHereLabel method");
 
-		this.txtWriteSomethingHere.click();
+		//this.txtWriteSomethingHere.click();
 		this.txtWriteSomethingHere.sendKeys(sendMessage);
 
 		logger.info("Ending of clickOnWriteSomeThingHereLabel method");
@@ -614,6 +617,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	
 	public boolean getStudentGroupsToolTip() {
 		logger.info("Starting of clickOnStudentGroupsToolTip method");
+		
+		this.explicitWait(imgStudentGroupsToolTip);
+		
 		logger.info("Ending of clickOnStudentGroupsToolTip method");
 		
 		return imgStudentGroupsToolTip.isDisplayed();
