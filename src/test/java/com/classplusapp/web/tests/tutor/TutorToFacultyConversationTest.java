@@ -82,7 +82,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Tutor Initiated Chat With Faculty
-			super.testStartConversation(tutorChatsPage, tutorConversationPage);
+			super.testStartConversation(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Start a conversation : " + e.getMessage());
@@ -122,7 +122,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			//Search and select the faculty recepient
 			super.testSearchRecepientForFaculty(tutorChatsPage);
-			super.testSelectFacultyRecepient(tutorChatsPage, tutorConversationPage);
+			super.testSelectFacultyRecepient(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search and Select Recipient : " + e.getMessage());

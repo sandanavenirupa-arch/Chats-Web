@@ -87,7 +87,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testStartConversation method");
 
 		//Tutor initiated Conversation
-		super.testStartConversation(tutorChatsPage,tutorConversationPage);
+		super.testStartConversation(tutorChatsPage);
 
 		logger.info("Ending of testStartConversation method");
 	}

@@ -49,7 +49,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testChatsTab method");
 	}
 
-	public void testStartConversation(ChatsPage tutorChatsPage,TutorConversationPage tutorConversationPage) {
+	public void testStartConversation(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testStartConversation method");
 
 		// Assertion for ImgMoreOption
@@ -57,8 +57,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		tutorChatsPage.clickOnImgMoreOptions();
 
 		// Assertion for Start a convdersation label
-		assertTrue(tutorConversationPage.getStartConversationTxt());
-		tutorConversationPage.clickOnStartConversation();
+		assertTrue(tutorChatsPage.getStartConversationTxt());
+		tutorChatsPage.clickOnStartConversation();
 
 		// Assertion for SelectRecipients
 		String lblSelectRecipients = tutorChatsPage.getLblSelectRecipientsTxt();
@@ -152,6 +152,22 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSearchRecepientForFaculty method");
 	}
 	
+	public void testSearchRecepientForFacultyTwo(ChatsPage tutorChatsPage) {
+		logger.info("Starting of testSearchRecepientForFaculty method");
+
+		// Assertion for SenderName
+		assertTrue(tutorChatsPage.getTxtSearchBar());
+				
+		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_TWO_RECEPIENT));
+		
+		// Assertion for Students label
+		String LblFacultyTxt = tutorChatsPage.getFacultyName();
+		Assert.assertEquals(LblFacultyTxt, expectedAssertionsProp.getProperty(LABEL_FACULTY_TWO_TXT));
+	
+		logger.info("Ending of testSearchRecepientForFaculty method");
+	}
+	
+	
 	public void testSearchRecepientForTutor(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForTutor method");
 
@@ -180,10 +196,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectStudentRecepient method");
 	}
 	
-	public void testSelectFacultyRecepient(ChatsPage tutorChatsPage,TutorConversationPage tutorConversationPage) {
+	public void testSelectFacultyRecepient(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSelectFacultyRecepient method");
 
-		tutorConversationPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
+		tutorChatsPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
 		
 		// Assertion for Students label
 		String LblFacultyHeaderName = tutorChatsPage.getHeaderName();

@@ -89,26 +89,6 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testStartConversationByTutorToFaculty method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters for Faculty")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Filters for Faculty")
-	@Story("Verify Filters for Faculty")
-	public void testFiltersForFaculty() {
-		logger.info("Starting of testFiltersForFaculty method");
-
-		try {
-			// Filter and Select the Faculty list
-			super.testFilters(facultyOneChatsPage);
-			super.testSelectFacultyInFilters(facultyOneChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
-			logger.error("Error occured while testing Filters", e);
-		}
-
-		logger.info("Ending of testFiltersForFaculty method");
-	}
-
 	@Test(priority = 4, description = "Verify Search and Select Faculty Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search and Select Faculty Recipient")
@@ -118,8 +98,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			//Search and select the faculty recepient
-			super.testSearchRecepientForFaculty(facultyTwoChatsPage);
-			super.testSelectFacultyRecepient(tutorChatsPage, tutorConversationPage);
+			super.testSearchRecepientForFacultyTwo(facultyOneChatsPage);
+			super.testSelectFacultyRecepient(facultyOneChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search and Select Recipient : " + e.getMessage());
@@ -138,7 +118,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(tutorChatsPage);
+			super.testSendMessage(facultyOneChatsPage);
 
 			// Validation for sent message
 		//	super.testSearchRecepientForTutor(facultyChatsPage);
@@ -161,8 +141,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Starting of testSearchAndSelectRecipientByFaculty method");
 
 		try {		
-			super.testSearchRecepientForTutor(facultyChatsPage);
-			super.testSelectTutorRecepient(facultyChatsPage);
+			super.testSearchRecepientForFaculty(facultyTwoChatsPage);
+			super.testSelectFacultyRecepient(facultyTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
@@ -181,7 +161,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(facultyChatsPage);
+			super.testSendMessage(facultyTwoChatsPage);
 
 			// Validation for sent message
 		//	super.testSearchRecepientForFaculty(tutorChatsPage);

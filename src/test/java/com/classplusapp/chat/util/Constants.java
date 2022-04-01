@@ -16,6 +16,8 @@ public class Constants {
 	public static final String SEARCH_FOR_TUTOR_RECEPIENT = "tutor.recepient";
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
+	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT ="facultyTwo.recepient.startConversation";
+
 	public static final String SEARCH_FOR_PARENT_RECEPIENT = "parent.recepient.startConversation";
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
@@ -23,6 +25,8 @@ public class Constants {
 	public static final String SELECT_STUDENT_ONE__RECEPIENT = "select.student.one.recepient";
 	public static final String SELECT_STUDENT_TWO__RECEPIENT ="student.two.recepient";
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
+	public static final String FACULTY_TWO_RECEPIENT = "facultyTwo.recepient";
+	
 	public static final String PARENT_RECEPIENT = "parent.recepient";
 	
 	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";	
@@ -46,12 +50,16 @@ public class Constants {
 	
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
 	public static final String LABEL_FACULTY_TXT = "label.faculty.txt";
+	public static final String LABEL_FACULTY_TWO_TXT = "label.facultyTwoName.txt";
+	
 	public static final String LABEL_PARENTS_TXT = "label.parents.txt";
 	
 	public static final String LABEL_STUDENT1_NAME_TXT = "label.student1Name.txt";
 	public static final String LABEL_STUDENT2_NAME_TXT = "label.student2Name.txt";
 	public static final String LABEL_STUDENT3_NAME_TXT = "label.student3Name.txt";
 	public static final String LABEL_FACULTY_NAME_TXT = "label.facultyName.txt";
+	
+	
 	public static final String LABEL_PARENTS_NAME_TXT = "label.parentName.txt";
 	
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT ="label.multiBatchAnnouncement.text";

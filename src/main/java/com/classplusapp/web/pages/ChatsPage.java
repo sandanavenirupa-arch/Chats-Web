@@ -12,6 +12,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//img[@alt='close']")
 	private WebElement imgClose;
+	
+	@FindBy(xpath = "//li[text()='Start a conversation']")
+	private WebElement lblStartConversation;
 
 	@FindBy(xpath = "//p[contains(text(),'Batches')]")
 	private WebElement dashBoard;
@@ -60,6 +63,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
 	private List<WebElement> lblListOfSenderNames;
+	
+	@FindBy(xpath = "//div[text()='Vijaya']") 
+	private WebElement lblFacultySenderName;
 	
 	@FindBy(xpath = "//div[text()='Vijaya']")
 	private WebElement lblFacultyName;
@@ -274,6 +280,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.clickOnWebElement(imgMoreOptions);
 
 		logger.info("Ending of clickOnImgMoreOptions method");
+	}
+	
+	public void clickOnStartConversation() {
+		logger.info("Starting of clickOnStartConversation method");
+
+		this.clickOnWebElement(lblStartConversation);
+
+		logger.info("Ending of clickOnStartConversation method");
 	}
 	
 	public void clickOnNewGroupChat() {
@@ -587,7 +601,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 			this.clickOnWebElement(lblCopyMessage);
 		}
 		
-	
 		logger.info("Ending of clickOnCopyMessage method");
 	}
 	
@@ -598,6 +611,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		logger.info("Ending of clickOnRemoveParticipants method");	
 	}
+	
+	public void clickOnFacultyRecipient(String userName) {
+		logger.info("Starting of clickOnFacultyRecipient method");
+		
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		this.explicitWait(lblFacultySenderName);
+		this.lblFacultySenderName.click();
+		
+		logger.info("Ending of clickOnFacultyRecipient method");
+	}
+	
 	
 	
 	// Assertions for Home Page
@@ -632,6 +657,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return lblMessages.getText();
 	}
 	
+	public boolean getStartConversationTxt() {
+		logger.info("Starting of getLblStartConversationTxt method");
+		logger.info("Ending of getLblStartConversationTxt method");
+		
+		return lblStartConversation.isDisplayed();
+	}
 
 	public String getLblChatsTxt() {
 		logger.info("Starting of getLblChatsTxt method");

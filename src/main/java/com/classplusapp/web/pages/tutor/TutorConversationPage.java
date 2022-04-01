@@ -13,9 +13,6 @@ import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class TutorConversationPage extends BaseClassplusAutomationPage {
 
-	@FindBy(xpath = "//li[text()='Start a conversation']")
-	private WebElement lblStartConversation;
-
 	@FindBy(xpath = "//div[text()='Rupa'] ")  
 	private WebElement lblStudentSenderName;
 	
@@ -27,9 +24,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")  
 	private WebElement txtParentSenderName;
-
-	@FindBy(xpath = "//div[text()='Vijaya']") 
-	private WebElement lblFacultySenderName;
 	
 	@FindBy(xpath = "//div[text()='Rajeshwari']")  
 	private WebElement lblParentSenderName;
@@ -63,13 +57,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	
 	private static final Logger logger = Logger.getLogger(TutorConversationPage.class.getName());
 
-	public void clickOnStartConversation() {
-		logger.info("Starting of clickOnStartConversation method");
-
-		this.clickOnWebElement(lblStartConversation);
-
-		logger.info("Ending of clickOnStartConversation method");
-	}
 	
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
@@ -80,17 +67,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.lblStudentSenderName.click();
 		
 		logger.info("Ending of clickOnStudentRecipient method");
-	}
-	
-	public void clickOnFacultyRecipient(String userName) {
-		logger.info("Starting of clickOnFacultyRecipient method");
-		
-		this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames,userName);
-		this.explicitWait(lblFacultySenderName);
-		this.lblFacultySenderName.click();
-		
-		logger.info("Ending of clickOnFacultyRecipient method");
 	}
 	
 	public void clickOnParentRecipient(String userName) {
@@ -126,13 +102,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.mnuVerticalIconInGroupInformation.click();
 		
 		logger.info("Ending of clickOnVertionIconInGroupInformation method");
-	}
-	
-	public boolean getStartConversationTxt() {
-		logger.info("Starting of getLblStartConversationTxt method");
-		logger.info("Ending of getLblStartConversationTxt method");
-		
-		return lblStartConversation.isDisplayed();
 	}
 	
 	public boolean getStudentSenderNameTxt() {

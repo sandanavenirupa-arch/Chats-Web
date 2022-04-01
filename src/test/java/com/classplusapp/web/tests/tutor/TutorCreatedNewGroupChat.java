@@ -161,7 +161,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				tutorChatsPage.clickOnClearQuery();
 				
 				tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
-				tutorConversationPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
+				tutorChatsPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
 				
 				assertTrue(this.tutorConversationPage.getFacultySenderNameTxt());
 				
