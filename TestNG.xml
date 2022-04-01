@@ -8,8 +8,8 @@
 	<parameter name="siteURL" value="https://webp-gcp.classplusapp.com" />
 	<parameter name="orgCode" value="learn" />
 	<parameter name="tutorMobileNumber" value="9711153079" />
-	<parameter name="facultyMobileNumber" value="9885672409" />
-	<parameter name="faculty2MobileNumber" value="9885672403" />
+	<parameter name="facultyOneMobileNumber" value="9885672409" />
+	<parameter name="facultyTwoMobileNumber" value="9885672403" />
 	<parameter name="emailAddress"
 		value="gunjan@classplusapp.com" />			
 
@@ -25,7 +25,8 @@
 				<parameter name="student2MobileNumber" value="9705696404" />
 			
 			<parameter name="mobileNumber" value="9711153079" />
-				
+			
+			
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 	 
 				 <class
@@ -44,11 +45,11 @@
 				</methods>				
 							
 							
-			</class> 
+			</class>  -->
 		</classes>
 	</test> 
 	
-	 <test name="Faculty side automation">
+	<!--  <test name="Faculty side automation">
 		<classes>
 			<parameter name="mobileNumber" value="9885672409" />
 			<class
@@ -62,7 +63,7 @@
 				</methods>
 			</class>
 		</classes>
-	</test>
+	</test> -->
 
 
 
