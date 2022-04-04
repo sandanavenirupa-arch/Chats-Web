@@ -37,7 +37,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
 		this.driver = super.loginClassPlusSite(browser, orgCode, facultyMobileNumber, emailAddress,
-				WEB_DRIVER.FACULTY_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.multipleBatchAnnouncementPage = new MultipleBatchAnnouncementPage(this.driver);
@@ -215,7 +215,7 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 			if (driver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.FACULTY_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

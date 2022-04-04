@@ -248,5 +248,13 @@ public class BaseClassplusAutomationPage {
 			e.printStackTrace();
 		}
 	}
+	
+	public void implicitWait(Duration duration) {
+		logger.info("Starting of implicitWait Method");
+
+		driver.manage().timeouts().implicitlyWait(duration);
+
+		logger.info("Ending of implicitWait Method");
+	}
 
 }

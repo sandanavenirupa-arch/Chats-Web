@@ -30,7 +30,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
 		this.parentDriver = super.loginClassPlusSite(browser, orgCode, parentMobileNumber, emailAddress,
-				WEB_DRIVER.FACULTY_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 		this.parentChatsPage = new ChatsPage(this.parentDriver);
 
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);

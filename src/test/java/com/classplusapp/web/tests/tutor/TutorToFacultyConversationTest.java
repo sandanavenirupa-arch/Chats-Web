@@ -43,7 +43,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
 		this.facultyDriver = super.loginClassPlusSite(browser, orgCode, facultyOneMobileNumber, emailAddress,
-				WEB_DRIVER.FACULTY_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
@@ -377,7 +377,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.FACULTY_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

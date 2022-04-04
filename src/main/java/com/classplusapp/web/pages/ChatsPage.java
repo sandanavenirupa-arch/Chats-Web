@@ -1,5 +1,6 @@
 package com.classplusapp.web.pages;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.StaleElementReferenceException;
@@ -25,7 +26,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Chats']")
 	private WebElement lblChats;
 	
-	@FindBy(xpath = "//div[@class='tooltip']")
+	@FindBy(xpath = "//img[@src='/newApp/static/media/studyGroup.60098d9c.svg']")
 	private WebElement imgStudentGroupsToolTip;
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']")
@@ -67,7 +68,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Vijaya']") 
 	private WebElement lblFacultySenderName;
 	
-	@FindBy(xpath = "//div[text()='Raghuna']") 
+	@FindBy(xpath = "//div[contains(text(),'Raghuna ')]") 
+	private WebElement txtFacultyTwoSenderName;
+	
+	@FindBy(xpath = "//div[contains(text(),'Raghuna')]") 
 	private WebElement lblFacultyTwoSenderName;
 	
 	@FindBy(xpath = "//div[text()='Vijaya']")
@@ -658,6 +662,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		this.explicitWait(imgStudentGroupsToolTip);
 		
+		//this.implicitWait(Duration.ofMinutes(2L));
+		
 		logger.info("Ending of clickOnStudentGroupsToolTip method");
 		
 		return imgStudentGroupsToolTip.isDisplayed();
@@ -680,11 +686,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getLblChatsTxt() {
 		logger.info("Starting of getLblChatsTxt method");
 		
-		try {
-			this.explicitWait(lblChats);
-		} catch (StaleElementReferenceException e) {
-			this.explicitWait(lblChats);
-		}
+		/*
+		 * try { this.explicitWait(lblChats); } catch (StaleElementReferenceException e)
+		 * { this.explicitWait(lblChats); }
+		 */
+		
+		this.implicitWait(Duration.ofMinutes(2L));
 		
 		logger.info("Ending of getLblChatsTxt method");
 
@@ -703,6 +710,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getFacultyName method");
 		
 		return lblFacultyName.getText();
+	}
+	
+	public String getFacultyTwoName() {
+		logger.info("Starting of getFacultyTwoName method");
+		logger.info("Ending of getFacultyTwoName method");
+		
+		return txtFacultyTwoSenderName.getText();
 	}
 	
 	public String getTutorName() {

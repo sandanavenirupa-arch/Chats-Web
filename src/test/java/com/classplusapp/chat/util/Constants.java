@@ -74,6 +74,14 @@ public class Constants {
 	public static final String LABEL_BROADCAST_MESSAGE_SENT = "label.broadcast.message.sent.text";
 	public static final String LABEL_FILTERS = "label.filters.text";
 	
+	public static final String STUDENT_GROUPS_HEADER_INFO_TXT = "label.studentGroupsInfo.header.text";
+	
+	public static final String DELETE_CONFIRMATION_TXT = "label.delete.confirmation";
+	
+	public static final String STUDENT_GROUPS_INFO_TXT = "label.studentGroupsInfo.text";
+	
+	
+	
 	
 	
 	

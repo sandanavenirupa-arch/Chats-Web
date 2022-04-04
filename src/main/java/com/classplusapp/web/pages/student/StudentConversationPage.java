@@ -70,7 +70,7 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
-	
+
 	public String getStudent1SenderNameTxt() {
 		logger.info("Starting of getStudentSenderNameTxt method");
 		logger.info("Ending of getStudentSenderNameTxt method");
@@ -85,7 +85,7 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		return txtStudent2SenderName.getText();
 	}
 	
-	public boolean getLblSenderNameTxt() {
+	public boolean getSenderNameTxt() {
 		logger.info("Starting of getLblSenderNameTxt method");
 		logger.info("Starting of getLblSenderNameTxt method");
 		

@@ -56,9 +56,9 @@ public class BaseClassplusAutomationTest {
 	protected static Properties expectedAssertionsProp = null;
 	private static Map<WEB_DRIVER, WebDriver> webDriverPool = new Hashtable<WEB_DRIVER, WebDriver>();
 
-	protected enum WEB_DRIVER {
+	public enum WEB_DRIVER {
 
-		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST,FACULTY_DRIVER_TEST
+		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST,FACULTY_ONE_DRIVER_TEST ,FACULTY_TWO_DRIVER_TEST
 	}
 
 	@BeforeSuite
@@ -455,5 +455,4 @@ public class BaseClassplusAutomationTest {
 			return false;
 
 	}
-
 }

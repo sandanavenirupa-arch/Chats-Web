@@ -39,7 +39,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
 		this.driver = super.loginClassPlusSite(browser, orgCode, facultyMobileNumber, emailAddress,
-				WEB_DRIVER.FACULTY_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.startBroadCastPage = new StartBroadCastPage(this.driver);
