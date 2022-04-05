@@ -237,6 +237,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	
 	public String getDeleteGroupTxt() {
 		logger.info("Starting of getDeleteGroupTxt method");
+		
+		this.explicitWait(msgDeleteGroup);
+		
 		logger.info("Ending of getDeleteGroupTxt method");
 		
 		return msgDeleteGroup.getText();

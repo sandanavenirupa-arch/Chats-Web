@@ -20,10 +20,14 @@ import com.classplusapp.web.tests.BaseClassplusAutomationTest;
 import com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
+@Epic("New group chat")
+@Feature("Student Created New group chat")
 public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 	private WebDriver studentDriver1 = null;

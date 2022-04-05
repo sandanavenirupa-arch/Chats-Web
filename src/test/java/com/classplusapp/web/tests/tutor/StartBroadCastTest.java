@@ -22,7 +22,7 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
-@Epic("Start a broadcast - Tutor End")
+@Epic("Broadcast Message")
 @Feature("Start a broadcast")
 public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	private WebDriver driver = null;

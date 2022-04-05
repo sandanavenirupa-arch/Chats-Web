@@ -292,7 +292,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testIndividualTurnOnRepliesParticipant method");
 		}
 		
-		 @Test(priority = 5, description = "Verify Tutor can able to Remove Participant in group Information")
+		 @Test(priority = 4, description = "Verify Tutor can able to Remove Participant in group Information")
 		  @Severity(SeverityLevel.MINOR)
 		  @Description("Test Description: Verify Tutor can able to Remove Participant in group Information.")
 		  @Story(" Verify  Remove Participant")
@@ -316,7 +316,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 					logger.info("Ending of testRemoveParticipant method");
 				}
 		
-		@Test(priority = 6, description = "Verify Tutor can able to Delete conversation in New group chat")
+		@Test(priority = 5, description = "Verify Tutor can able to Delete conversation in New group chat")
 		@Severity(SeverityLevel.CRITICAL)
 		@Description("Test Description: Verify Tutor can able to Delete conversation in New group chat")
 		@Story(" Verify Delete Group.")
