@@ -358,16 +358,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnSearchRecipients(String userName) {
 		logger.info("Starting of clickOnSearchRecipients method");
 	
-		this.txtSearchBar.click();
+		//this.txtSearchBar.click();
+		this.clickOnWebElement(txtSearchBar);
 		this.txtSearchBar.sendKeys(userName);
 		
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
 	
@@ -650,7 +644,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return dashBoard.getText();
 	}
 	
-	public String getLblChatsTabTxt() {
+	public String getChatsTabTxt() {
 		logger.info("Starting of getLblChatsTabTxt method");
 		logger.info("Ending of getLblChatsTabTxt method");
 		

@@ -18,7 +18,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testChatsTab method");
 
 		// Assertion for Chats Tab
-		String lblChatsTab= chatsPage.getLblChatsTabTxt();
+		String lblChatsTab= chatsPage.getChatsTabTxt();
 		Assert.assertEquals(lblChatsTab, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		chatsPage.clickOnChatsTab();

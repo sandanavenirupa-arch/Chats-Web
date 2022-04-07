@@ -66,7 +66,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 			try {
 				// Assertion for Chats Tab
-				String lblTutorChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
+				String lblTutorChatsTabTxt = tutorChatsPage.getChatsTabTxt();
 				Assert.assertEquals(lblTutorChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 				this.tutorChatsPage.clickOnChatsTab();
@@ -76,7 +76,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				Assert.assertEquals(lblTutorChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 				// Assertion for Chats Tab
-				String lblStudentChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
+				String lblStudentChatsTabTxt = tutorChatsPage.getChatsTabTxt();
 				Assert.assertEquals(lblStudentChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 				this.studChatsPage.clickOnChatsTab();

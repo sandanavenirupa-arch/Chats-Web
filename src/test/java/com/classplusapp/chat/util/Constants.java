@@ -34,6 +34,8 @@ public class Constants {
 	
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
 	public static final String STUDENT_CREATED_GROUP_NAME = "student.create.groupName";
+	public static final String STUDENT_CREATED_LEAVE_GROUP_NAME = "student.create.leave.groupName";
+	
 	public static final String TUTOR_CREATED_UPDATED_GROUP_NAME = "tutor.create.updated.groupName";
 	public static final String GROUP_CREATED_TXT = "toast.message,group.created.success";
 	
@@ -77,6 +79,12 @@ public class Constants {
 	public static final String STUDENT_GROUPS_HEADER_INFO_TXT = "label.studentGroupsInfo.header.text";
 	
 	public static final String DELETE_CONFIRMATION_TXT = "label.delete.confirmation";
+	
+	public static final String LEAVE_CONFIRMATION_TXT = "label.leave.confirmation";
+	
+	public static final String PARTICIPANTS_INFO = "label.participants.info";
+	
+	
 	
 	public static final String STUDENT_GROUPS_INFO_TXT = "label.studentGroupsInfo.text";
 	
