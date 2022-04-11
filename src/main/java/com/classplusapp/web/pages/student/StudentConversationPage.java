@@ -36,6 +36,12 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Mallesh']")  
 	private WebElement txtStudent2SenderName;
+	
+	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']") 
+	private List<WebElement> lblListStudentGroupContainer;
+	
+	@FindBy(xpath = "//span[text()='StudentCreatedGroup']")
+	private WebElement lblStudentGroupName;
 
 	public StudentConversationPage(WebDriver driver) {
 		super(driver);
@@ -69,6 +75,18 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		this.lblStudent2SenderName.click();
 		
 		logger.info("Ending of clickOnStudentRecipient method");
+	}
+	
+	public void clickOnStudentGroup(String groupName) {
+		logger.info("Starting of clickOnStudentGroup method");
+		
+		this.explicitWait(lblListStudentGroupContainer);
+		this.pickFromWebElemetList(lblListStudentGroupContainer,groupName);
+		this.explicitWait(lblStudentGroupName);
+		this.clickOnWebElement(lblStudentGroupName);
+	//	this.lblStudentGroupName.click();
+		
+		logger.info("Ending of clickOnStudentGroup method");
 	}
 
 	public String getStudent1SenderNameTxt() {

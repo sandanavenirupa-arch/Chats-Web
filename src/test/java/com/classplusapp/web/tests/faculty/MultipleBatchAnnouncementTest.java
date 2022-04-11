@@ -13,6 +13,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.MultipleBatchAnnouncementPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -23,7 +24,7 @@ import io.qameta.allure.Story;
 
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
-public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
+public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multipleBatchAnnouncementPage = null;
 	private ChatsPage chatsPage = null;
@@ -53,12 +54,8 @@ public class MultipleBatchAnnouncementTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testChatsTab method");
 
 		try {
-			this.chatsPage.clickOnChatsTab();
-
-			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsTxt();
-			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
+			super.testChatsTab(chatsPage);
+			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
 			logger.error("Error occured while testing Chats Tab", e);
