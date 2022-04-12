@@ -46,34 +46,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 				
 		logger.info("Ending of testChatsTab method");
 	}
-
-	public void  assertImgMoreOptions(ChatsPage chatsPage) {
-		// Assertion for ImgMoreOption
-		assertTrue(chatsPage.getImgMoreOptions());	
-	}
-	
-	public void  assertSearchBar(ChatsPage chatsPage) {
-		// Assertion for ImgMoreOption
-		assertTrue(chatsPage.getImgMoreOptions());
-		chatsPage.clickOnImgMoreOptions();
-	}
-	
-	public void assertMessagesTxt(ChatsPage chatsPage) {
-		// Assertion for Label Messages
-		String lblMessages = chatsPage.getMessageTxt();
-		Assert.assertEquals(lblMessages, expectedAssertionsProp.getProperty(LABEL_MESSAGES));
-	}
-	
-	public void testApplyButton(ChatsPage chatsPage) {
-		// Assertion for Button presence
-		assertTrue(chatsPage.getBtnApply());
-		chatsPage.clickOnApplyButton();
-		
-		// Assertion for SelectRecipients
-		String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
-		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
-	}
 	
 	public void testStartConversation(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testStartConversation method");
@@ -157,6 +129,14 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		
 		parChatsPage.clickOnParentRecipient();
 		
+		// Assertion for Button presence
+		assertTrue(parChatsPage.getBtnApply());
+		parChatsPage.clickOnApplyButton();
+
+		// Assertion for SelectRecipients
+		String lblSelectRecipients = parChatsPage.getLblSelectRecipientsTxt();
+		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+		
 		logger.info("Ending of testSelectFacultyInFilters method");
 	}
 	
@@ -206,21 +186,35 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 	
 	
-	public void testSearchRecepientForTutor(ChatsPage tutorChatsPage) {
+	public void testSearchRecepientForTutor(ChatsPage chatsPage) {
 		logger.info("Starting of testSearchRecepientForTutor method");
 
 		// Assertion for SenderName
-		assertTrue(tutorChatsPage.getTxtSearchBar());
+		assertTrue(chatsPage.getTxtSearchBar());
 				
-		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 		
 		// Assertion for Students label
-		String LblTutorName = tutorChatsPage.getTutorName();
+		String LblTutorName = chatsPage.getTutorName();
 		Assert.assertEquals(LblTutorName, expectedAssertionsProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 	
 		logger.info("Ending of testSearchRecepientForTutor method");
 	}
 	
+	public void testSearchRecepientForParent(ChatsPage tutorChatsPage) {
+		logger.info("Starting of testSearchRecepientForTutor method");
+
+		// Assertion for SenderName
+		assertTrue(tutorChatsPage.getTxtSearchBar());
+				
+		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_PARENT_RECEPIENT));
+		
+		// Assertion for Students label
+		String LblParentName = tutorChatsPage.getParentName();
+		Assert.assertEquals(LblParentName, expectedAssertionsProp.getProperty(LABEL_PARENT_NAME_TXT));
+	
+		logger.info("Ending of testSearchRecepientForTutor method");
+	}
 	
 	public void testSelectStudentRecepient(ChatsPage tutorChatsPage,TutorConversationPage tutorConversationPage) {
 		logger.info("Starting of testSelectStudentRecepient method");
@@ -266,6 +260,18 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		// Assertion for Students label
 		String LblTutorHeaderName = tutorChatsPage.getHeaderName();
 		Assert.assertEquals(LblTutorHeaderName, expectedAssertionsProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+	
+		logger.info("Ending of testSelectTutorRecepient method");
+	}
+	
+	public void testSelectParentRecepient(ChatsPage tutorChatsPage,TutorConversationPage tutorConversationPage) {
+		logger.info("Starting of testSelectTutorRecepient method");
+
+		tutorConversationPage.clickOnParentRecipient(testDataProp.getProperty(SEARCH_FOR_PARENT_RECEPIENT));
+		
+		// Assertion for Students label
+		String LblHeaderName = tutorChatsPage.getHeaderName();
+		Assert.assertEquals(LblHeaderName, expectedAssertionsProp.getProperty(LABEL_PARENT_NAME_TXT));
 	
 		logger.info("Ending of testSelectTutorRecepient method");
 	}
@@ -327,6 +333,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 	
+	
 	public void testMuteOrUnmuteConversation(ChatsPage chatsPage) {
 		logger.info("Starting of testMuteOrUnmuteConversation method");
 
@@ -344,7 +351,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 				
 				//Validating the mute conversation
-				assertTrue(chatsPage.getImgMuteIcon(testDataProp.getProperty(FACULTY_RECEPIENT)));
+			//	assertTrue(chatsPage.getImgMuteIcon(testDataProp.getProperty(FACULTY_RECEPIENT)));
 				}
 
 			}catch(Exception e){
@@ -415,7 +422,78 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testTurnOffOnReplies method");
 	}
+	
+	/*public void testMuteOrUnmuteConversation(ChatsPage chatsPage) {
+		logger.info("Starting of testMuteOrUnmuteConversation method");
 
+				chatsPage.clickOnMenuVerticalIcon();
+				String txtMuteConversation = chatsPage.getLblMuteConversation();
+				if(txtMuteConversation=="Mute")
+				{
+					
+					chatsPage.clickOnMuteConversation();
+				
+					String muteConversationStudentEnd = chatsPage.getMuteConversationTxt();
+					Assert.assertEquals(muteConversationStudentEnd,
+							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
+				
+				//Validating the mute conversation
+				assertTrue(chatsPage.getImgMuteIcon(testDataProp.getProperty(FACULTY_RECEPIENT)));
+				}else {
+					chatsPage.clickOnUnmuteConversation();
+					
+					String unmuteConversationStudentEnd = chatsPage.getUnmuteConversationTxt();
+					Assert.assertEquals(unmuteConversationStudentEnd,
+							expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
+				}
+
+		logger.info("Ending of testMuteOrUnmuteConversation method");
+	}
+	
+	public void testTurnOffOnReplies(ChatsPage tutorChatsPage,ChatsPage studChatsPage) {
+		logger.info("Starting of testTurnOffOnReplies method");
+		
+		tutorChatsPage.clickOnMenuVerticalIcon();
+		
+		try {
+		
+			boolean imgTurnOffReplies = tutorChatsPage.getImgTurnOfReplies();
+			if(imgTurnOffReplies){
+				
+				tutorChatsPage.clickOnTurnOffReplies();	
+						
+				String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
+				Assert.assertEquals(turnOffReplies,
+							expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
+				
+				// Assertion for label Chats in Home Page
+				String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_INFO_TXT));
+					
+				// Assertion for label Chats in Home Page
+				String lblInfoStudentEnd =studChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoStudentEnd, expectedAssertionsProp.getProperty(VALIDATE_TURN_OFF_REPLIES));
+	
+			}
+			
+		}catch(Exception e){
+		
+			boolean imgTurnOnReplies = tutorChatsPage.getImgTurnOnReplies();
+			if(imgTurnOnReplies) {
+				tutorChatsPage.clickOnTurnOnReplies();
+				
+				String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
+				Assert.assertEquals(turnOnReplies,
+						expectedAssertionsProp.getProperty("toast.message.replies.turnedOn"));
+				
+				studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			}	
+					
+		}	
+			
+		logger.info("Ending of testTurnOffOnReplies method");
+	}
+*/
 	public void testReportConversation(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testReportConversation method");
 

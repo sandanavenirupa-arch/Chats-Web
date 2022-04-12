@@ -62,7 +62,7 @@ public class Constants {
 	public static final String LABEL_FACULTY_NAME_TXT = "label.facultyName.txt";
 	
 	
-	public static final String LABEL_PARENTS_NAME_TXT = "label.parentName.txt";
+	public static final String LABEL_PARENT_NAME_TXT = "label.parentName.txt";
 	
 	public static final String LABEL_MULTIPLE_BATCH_ANNOUNCEMENT ="label.multiBatchAnnouncement.text";
 	public static final String LABEL_SELECT_RECIPIENT = "label.select.recipient.text";

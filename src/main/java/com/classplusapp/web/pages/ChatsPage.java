@@ -80,6 +80,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
 	private WebElement 	lblTutorName;
 	
+	@FindBy(xpath = "//div[text()='Kumar']")
+	private WebElement lblParentName;
+	
 	@FindBy(xpath = "//div[text()='Rupa']")
 	private WebElement lblStudentName;
 	
@@ -125,7 +128,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Images']")
 	private WebElement lblImage;
 	
-	@FindBy(xpath = "//div[@class='Attachment_footer__gqTpe']//img)[2]")
+	@FindBy(xpath = "//span[@class='Attachment_attachmentNumb__32aOs']/following-sibling::img")
 	private WebElement imgSendButton;
 	
 	@FindBy(xpath = "//textarea[@type='text']")
@@ -137,19 +140,19 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[@class='Header_verticalText__2JxzK']")
 	private WebElement mnuThreeDotVerticalIcon;
 	
-	@FindBy(xpath = "//li[text()='Turn']") 
+	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[1]") 
 	private WebElement lblTurnOnReplies;
 	
-	@FindBy(xpath = "//li[text()='Turn']") 
+	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[1]") 
 	private WebElement lblTurnOfReplies;
 	
 	@FindBy(xpath = "(//li[text()='Remove participant'])[1]") 
 	private WebElement lblRemoveParticipants;
 
-	@FindBy(xpath = "//li[text()='Mute']")
+	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
 	private WebElement imgMuteConversation;
 	
-	@FindBy(xpath = "//li[text()='UnMute']")
+	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
 	private WebElement imgUnmuteConversation;
 
 	@FindBy(xpath = "//li[text()='Clear conversation']")
@@ -737,6 +740,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return lblTutorName.getText();
 	}
 	
+	public String getParentName() {
+		logger.info("Starting of getParentName method");
+		logger.info("Ending of getParentName method");
+		
+		System.out.println(lblParentName.getText());
+		
+		return lblParentName.getText();
+	}
+	
 	public String getStudentName() {
 		logger.info("Starting of getStudentName method");
 		logger.info("Ending of getStudentName method");
@@ -987,6 +999,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean getImgTurnOfReplies() {
 		logger.info("Starting of getImgTurnOfReplies method");
 		logger.info("Ending of getImgTurnOfReplies method");
+		
+		System.out.println(lblTurnOfReplies.getText());
 		
 		return lblTurnOfReplies.isDisplayed();
 	}

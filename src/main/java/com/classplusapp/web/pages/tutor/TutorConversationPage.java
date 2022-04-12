@@ -26,7 +26,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")  
 	private WebElement txtParentSenderName;
 	
-	@FindBy(xpath = "//div[text()='Rajeshwari']")  
+	@FindBy(xpath = "//div[text()='Kumar']")  
 	private WebElement lblParentSenderName;
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div") 
@@ -47,10 +47,10 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Leave Group']")
 	private WebElement lblLeaveGroup;
 	
-	@FindBy(xpath = "//div[text()='Are you sure you want to delete this chat group? This will be removed from your friends’ end as well.']")
+	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
 	private WebElement lblHeaderDeleteConfirmation;
 
-	@FindBy(xpath = "//div[text()='Are you sure you want to leave this chat group? All related information will be lost forever.']")
+	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
 	private WebElement lblHeaderConfirmationTxt;
 	
 	@FindBy(xpath = "//button[text()='Delete']")
