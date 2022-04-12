@@ -749,8 +749,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return lblParentName.getText();
 	}
 	
-	public String getStudentName() {
+	public String getStudentName(String userName) {
 		logger.info("Starting of getStudentName method");
+		
+		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		
 		logger.info("Ending of getStudentName method");
 		
 		return lblStudentName.getText();

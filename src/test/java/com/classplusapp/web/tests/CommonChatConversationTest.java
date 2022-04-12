@@ -149,8 +149,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_STUDENT_RECEPIENT));
 		
 		// Assertion for Students label
-		String LblFacultyTxt = tutorChatsPage.getStudentName();
-		Assert.assertEquals(LblFacultyTxt, expectedAssertionsProp.getProperty(LABEL_STUDENT1_NAME_TXT));
+		String LblStudentTxt = tutorChatsPage.getStudentName(expectedAssertionsProp.getProperty(LABEL_STUDENT1_NAME_TXT));
+		Assert.assertEquals(LblStudentTxt, expectedAssertionsProp.getProperty(LABEL_STUDENT1_NAME_TXT));
 		
 		logger.info("Ending of testSearchRecepientForStudent method");
 	}

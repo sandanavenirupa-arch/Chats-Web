@@ -1,6 +1,7 @@
 package com.classplusapp.web.pages.tutor;
 
 import java.awt.Robot;
+import java.time.Duration;
 import java.util.List;
 
 import org.apache.log4j.Logger;
@@ -88,6 +89,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//button[text()='Leave']")
 	private WebElement btnLeave;
+	
+	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
+	private WebElement txtSearchBar;
+	
+	@FindBy(xpath = "/p[@class='batch-heading']")
+	private WebElement lblBatch;
+	
+	
 	
 	@FindBys({ @FindBy(xpath = "//div[contains(text(), 'Participants')]/following-sibling::div/div[@class='Item_item__1PDSu  item undefined ']") })
 	private List<WebElement> participantCount;
@@ -234,6 +243,31 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.lblLeaveStudentGroupName.click();
 		
 		logger.info("Ending of clickOnLeaveStudentGroup method");
+	}
+	
+	public void setSearchBar(String strBatchName) {
+		logger.info("Starting setSearchBar method");
+		
+        this.explicitWait(txtSearchBar);
+		this.txtSearchBar.click();
+		this.txtSearchBar.sendKeys(strBatchName);
+
+		logger.info("Ending setSearchBar method");
+	}
+	
+	public void clickOnBatch() {
+		logger.info("Starting of clickOnBatch method");
+
+		//this.driver.navigate().refresh();
+	   this.implicitWait(Duration.ofMinutes(2L));
+	   //this.explicitWait(lblBatch);
+		try {
+			this.lblBatch.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblBatch);
+		}
+
+		logger.info("Ending of clickOnBatch method");
 	}
 	
 	public String getStudentGroupNameTxt() {
