@@ -38,16 +38,15 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser","orgCode", "tutorMobileNumber", "studentMobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber,
-			String studentMobileNumber, String emailAddress) throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
-		this.studentDriver = super.loginClassPlusSite(browser, orgCode, studentMobileNumber, emailAddress,
+		this.studentDriver = super.loginClassPlusSite(browser, orgCode, parentMobileNubmer, emailAddress,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.studChatsPage = new ChatsPage(this.studentDriver);
 
