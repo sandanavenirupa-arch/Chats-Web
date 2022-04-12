@@ -16,7 +16,7 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
-
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -28,7 +28,7 @@ import io.qameta.allure.Story;
 @Epic("New group chat")
 @Feature("Tutor Created New group chat")
 
-public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
+public class TutorCreatedNewGroupChat extends CommonChatConversationTest {
 
 		private WebDriver tutorDriver = null;
 		private WebDriver studentDriver = null;
@@ -65,25 +65,8 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Starting of testChatsTab method");
 
 			try {
-				// Assertion for Chats Tab
-				String lblTutorChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
-				Assert.assertEquals(lblTutorChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-				this.tutorChatsPage.clickOnChatsTab();
-
-				// Assertion for Chats Txt
-				String lblTutorChats = tutorChatsPage.getLblChatsTxt();
-				Assert.assertEquals(lblTutorChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-				// Assertion for Chats Tab
-				String lblStudentChatsTabTxt = tutorChatsPage.getLblChatsTabTxt();
-				Assert.assertEquals(lblStudentChatsTabTxt, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
-				this.studChatsPage.clickOnChatsTab();
-
-				// Assertion for Chats Txt
-				String lblStudentChats = studChatsPage.getLblChatsTxt();
-				Assert.assertEquals(lblStudentChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
+				super.testChatsTab(tutorChatsPage);
+				super.testChatsTab(studChatsPage);
 
 			} catch (Exception e) {
 				Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -197,8 +180,192 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 			logger.info("Ending of testNewGroupChatByTutor method");
 		}
+		
+		@Test(priority = 3, description = "Verify Tutor can able to send message in Chat Page")
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description: Verify Tutor can able to send message in Chat Page")
+		@Story("Verify Send Message By Tutor")
+		public void testSendMessageByTutor() {
+			logger.info("Starting of testSendMessageByTutor method");
+
+			try {
+				super.testSendMessage(tutorChatsPage);
+
+			} catch (Exception e) {
+				logger.error("Error occured while testing Send Message By Tutor", e);
+			}
+
+			logger.info("Ending of testSendMessageByTutor method");
+		}
+		
+		@Test(priority = 4, description = "Verify Select Recipient")
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description:Verify Select Recipient")
+		@Story("Verify Select Recipient")
+		public void testSearchAndSelectRecipientByStudent() {
+			logger.info("Starting of testSearchAndSelectRecipientByStudent method");
+
+			try {	
+				super.testSearchRecepientForTutor(studChatsPage);
+				super.testSelectTutorRecepient(studChatsPage);
+		
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
+				logger.error("Error occured while testing Search Recipient", e);
+			}
+
+			logger.info("Ending of testSearchAndSelectRecipientByStudent method");
+		}
+		
+		@Test(priority = 5, description = "Verify Student can able to send message in Chat Page")
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description: Verify Student can able to send message in Chat Page")
+		@Story("Verify Send Message By Student")
+		public void testSendMessageByStudent() {
+			logger.info("Starting of testSendMessage method");
+			try {
+				super.testSendMessage(studChatsPage);
 			
-		@Test(priority = 3, description = "Verify Group Information and Edit Group Name")
+			} catch (Exception e) {
+				logger.error("Error occured while testing Send Message By Tutor", e);
+			}
+
+			logger.info("Ending of testSendMessage method");
+		}
+		
+		//@Test(priority = 6, description = "Verify Add Document")
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description:Verify Add Document")
+		@Story("Verify Add Document")
+		public void testAddDocumentFileByTutorAndStudent() {
+			logger.info("Starting of testAddDocumentFileByTutor method");
+
+			try {	
+				super.testAddDocumentFile(tutorChatsPage);
+				super.testAddDocumentFile(studChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
+				logger.error("Error occured while testing Add Document File", e);
+			}
+			
+			logger.info("Ending of testAddDocumentFileByTutor method");
+		}
+
+		//@Test(priority = 7, description = "Verify Add Image")
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description:Verify Add Image")
+		@Story("Verify Add Image")
+		public void testAddImageFileByTutorAndStudent() {
+			logger.info("Starting of testAddImageFileByTutor method");
+
+			try {
+				super.testAddImageFile(tutorChatsPage);
+				super.testAddImageFile(studChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
+				logger.error("Error occured while testing Add Image File ", e);
+			}
+
+			logger.info("Ending of testAddImageFileByTutor method");
+		}
+		
+		//@Test(priority = 8, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation",invocationCount=2)
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
+		@Story("Verify Mute and Unmute Conversation At Tutor End")
+		public void testMuteOrUnmuteConversationByTutor() {
+			logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
+
+			try {
+				super.testMuteOrUnmuteConversation(tutorChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor : " + e.getMessage());
+				logger.error("Error occured while testing Mute and Unmute Conversation By Tutor", e);
+			}
+
+			logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
+		}
+
+	//	@Test(priority = 9, description = "Verify Student can able to Mute Conversation for a Tutor Conversation",invocationCount=2)
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
+		@Story("Verify Mute and Unmute Conversation At Student End")
+		public void testMuteOrUnmuteConversationByStudent() {
+			logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
+			
+			try {
+					super.testMuteOrUnmuteConversation(studChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
+				logger.error("Error occured while testing Mute and Unmute Conversation By Student", e);
+			}
+
+			logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
+		}
+		
+		//@Test(priority = 10, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation",invocationCount=2)
+		@Severity(SeverityLevel.CRITICAL)
+		@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Student Conversation")
+		@Story("Verify TurnOffOnReplies")
+		public void testTurnOffOnRepliesByTutor() {
+			logger.info("Starting of testTurnOffOnRepliesByTutor method");
+					
+			try {
+				super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());
+				logger.error("Error occured while testing TurnOffOnReplies By Tutor", e);
+			}
+
+			logger.info("Ending of testTurnOffOnRepliesByTutor method");
+		}
+		
+		//@Test(priority = 11, description = "Verify Report Conversation in  Chat Page")
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description:Verify Report Conversation in  Chat Page")
+		@Story("Verify Report Conversation")
+		public void testReportConversationByTutorAndStudent() {
+			logger.info("Starting of testReportConversationByTutorAndStudent method");
+			
+			try {
+				super.testReportConversation(tutorChatsPage);		
+				super.testReportConversation(studChatsPage);
+				
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Report Conversation By Tutor and Student : " + e.getMessage());
+				logger.error("Error occured while testing Repor Conversation By Tutor and Student", e);
+			}
+
+			logger.info("Ending of testReportConversationByTutorAndStudent method");
+		}
+
+		//@Test(priority = 12, description = "Verify Clear Conversation in  Chat Page")
+		@Severity(SeverityLevel.MINOR)
+		@Description("Test Description: Verify Clear Conversation in Chat Page.")
+		@Story(" Verify Clear Conversation")
+		public void testClearConversationByTutorAndStudent() {
+			logger.info("Starting of testClearConversationByTutorAndStudent method");		
+			
+			try {
+				super.testClearConversation(tutorChatsPage);
+				super.testClearConversation(studChatsPage);
+				
+
+			} catch (Exception e) {
+				Assert.fail("Exception occured while testing Clear Conversation By Tutor and Student : " + e.getMessage());
+				logger.error("Error occured while testing Clear Conversation  By Tutor and Studen", e);
+			}
+
+			logger.info("Ending of testClearConversationByTutorAndStudent method");
+		}
+		
+			
+		//@Test(priority =13, description = "Verify Group Information and Edit Group Name")
 		@Description("Test Description: Verify Group Information and Edit Group Name")
 		@Severity(SeverityLevel.MINOR)
 		@Story("Verify Group Information and Edit Group Name")
@@ -208,7 +375,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			try {
 					
 				tutorChatsPage.clickOnMenuVerticalIcon();
-				tutorConversationPage.clickOnGroupInformation();
+				tutorChatsPage.clickOnGroupInformation();
 				
 				assertTrue(this.tutorChatsPage.getGroupNameTxt());
 				
@@ -220,7 +387,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 				
 				tutorChatsPage.clickOnCreateGroupButton();
 				
-				String updateGroupName = tutorConversationPage.getUpdatedGroupNameTxt();
+				String updateGroupName = tutorChatsPage.getUpdatedGroupNameTxt();
 				Assert.assertEquals(updateGroupName,
 						expectedAssertionsProp.getProperty("toast.message.updated.group.name"));
 				
@@ -237,7 +404,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testViewAndEditGroupInformation method");
 		}
 		
-		//@Test(priority = 4, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
+		@Test(priority = 14, description = "Verify Tutor can able to TurnOnReplies for a participant in group Information")
 		@Severity(SeverityLevel.MINOR)
 		@Description("Test Description: Verify Tutor can able to TurnOnReplies for a participant in group Information.")
 		@Story(" Verify Individual TurnOnReplies Participant.")
@@ -246,7 +413,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 			try {
 				tutorChatsPage.clickOnMenuVerticalIcon();
-				tutorConversationPage.clickOnGroupInformation();
+				tutorChatsPage.clickOnGroupInformation();
 				
 				tutorConversationPage.clickOnVertionIconInGroupInformation();
 				
@@ -292,17 +459,17 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			logger.info("Ending of testIndividualTurnOnRepliesParticipant method");
 		}
 		
-		 @Test(priority = 4, description = "Verify Tutor can able to Remove Participant in group Information")
-		  @Severity(SeverityLevel.MINOR)
-		  @Description("Test Description: Verify Tutor can able to Remove Participant in group Information.")
-		  @Story(" Verify  Remove Participant")
+		@Test(priority = 15, description = "Verify Tutor can able to Remove Participant in group Information")
+	    @Severity(SeverityLevel.MINOR)
+	    @Description("Test Description: Verify Tutor can able to Remove Participant in group Information.")
+	    @Story(" Verify  Remove Participant")
 				public void testRemoveParticipant() {
 					logger.info("Starting of testRemoveParticipant method");
 
 					try {
 						
 						tutorChatsPage.clickOnMenuVerticalIcon();
-						tutorConversationPage.clickOnGroupInformation();
+						tutorChatsPage.clickOnGroupInformation();
 						
 						assertTrue(this.tutorChatsPage.getGroupNameTxt());
 						
@@ -316,7 +483,7 @@ public class TutorCreatedNewGroupChat extends BaseClassplusAutomationTest {
 					logger.info("Ending of testRemoveParticipant method");
 				}
 		
-		@Test(priority = 5, description = "Verify Tutor can able to Delete conversation in New group chat")
+		@Test(priority = 16, description = "Verify Tutor can able to Delete conversation in New group chat")
 		@Severity(SeverityLevel.CRITICAL)
 		@Description("Test Description: Verify Tutor can able to Delete conversation in New group chat")
 		@Story(" Verify Delete Group.")

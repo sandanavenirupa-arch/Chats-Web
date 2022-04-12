@@ -1,12 +1,14 @@
 package com.classplusapp.web.pages.tutor;
 
 import java.awt.Robot;
+import java.time.Duration;
 import java.util.List;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
 
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
@@ -25,7 +27,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")  
 	private WebElement txtParentSenderName;
 	
-	@FindBy(xpath = "//div[text()='Rajeshwari']")  
+	@FindBy(xpath = "//div[text()='Kumar']")  
 	private WebElement lblParentSenderName;
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div") 
@@ -34,8 +36,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']") 
 	private List<WebElement> lblListStudentGroupContainer;
 	
-	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
-	private WebElement msgUpdatedGroupName;
+	@FindBy(xpath = "//div[text()='Successfully left the group']")
+	private WebElement msgLeftGroup;
 	
 	@FindBy(xpath = "//div[text()='Successfully deleted the group']")
 	private WebElement msgDeleteGroup;
@@ -43,14 +45,23 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Delete']")
 	private WebElement lblDeleteGroup;
 	
-	@FindBy(xpath = "//div[text()='Are you sure you want to delete this chat group? This will be removed from your friends’ end as well.']")
+	@FindBy(xpath = "//li[text()='Leave Group']")
+	private WebElement lblLeaveGroup;
+	
+	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
 	private WebElement lblHeaderDeleteConfirmation;
 
+	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
+	private WebElement lblHeaderConfirmationTxt;
+	
 	@FindBy(xpath = "//button[text()='Delete']")
 	private WebElement btnDelete;
 
-	@FindBy(xpath = "//img[@src='/newApp/static/media/info.550547b5.svg']")
-	private WebElement imgGroupInformation;
+	@FindBy(xpath = "//div[@class='CreateGroup_participants__23gXR']")
+	private WebElement lblParticipantsInfo;
+	
+	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
+	private WebElement btnHeaderBack;
 	
 	@FindBy(xpath = "//span[contains(text(),'Vijaya')]/parent::div/parent::div/parent::div/descendant::div[@class=\"Dropdown_Btn__3FGw8 \"]/descendant::img")
 	private WebElement mnuVerticalIconInGroupInformation;
@@ -61,10 +72,13 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='StudentCreatedGroup']")
 	private WebElement lblStudentGroupName;
 	
+	@FindBy(xpath = "//span[text()='leaveGrp']")
+	private WebElement lblLeaveStudentGroupName;
+	
 	@FindBy(xpath = "//span[text()='StudentCreatedGroup']")
 	private WebElement lblGroupHeaderName;
 	
-	@FindBy(xpath = "//img[@src='/newApp/static/media/studyGroup.60098d9c.svg']")
+	@FindBy(xpath = "//div[@class='tooltip']")
 	private WebElement imgStudentGroups;
 	
 	@FindBy(xpath = "//span[@class='Header_studentGroups__1KRsz']")
@@ -72,6 +86,20 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//div[@class='List_studentviewingWarning__ulCGX']")
 	private WebElement lblStudentGroupsInfo;
+	
+	@FindBy(xpath = "//button[text()='Leave']")
+	private WebElement btnLeave;
+	
+	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
+	private WebElement txtSearchBar;
+	
+	@FindBy(xpath = "/p[@class='batch-heading']")
+	private WebElement lblBatch;
+	
+	
+	
+	@FindBys({ @FindBy(xpath = "//div[contains(text(), 'Participants')]/following-sibling::div/div[@class='Item_item__1PDSu  item undefined ']") })
+	private List<WebElement> participantCount;
 
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
@@ -115,6 +143,31 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnStudentGroups method");
 	}
 	
+	public void clickOnHeaderBackButton() {
+		logger.info("Starting of clickOnHeaderBackButton method");
+
+		this.btnHeaderBack.click();
+
+		logger.info("Ending of clickOnHeaderBackButton method");
+	}
+	
+	public String getParticipantsInfoTxt() {
+		logger.info("Starting of getParticipantsInfoTxt method");
+		
+		String participantsCount = lblParticipantsInfo.getText().substring(12, 16);
+		
+		logger.info("Ending of getParticipantsInfoTxt method");
+		
+		return participantsCount;
+	}
+	
+	public int getParticipantCountTxt() {
+		logger.info("Starting of getParticipantCountTxt method");
+		logger.info("Ending of getParticipantCountTxt method");
+		
+		return participantCount.size();
+	}
+	
 	public boolean getStudentGroupsTxt() {
 		logger.info("Starting of getStudentGroupsTxt method");
 		logger.info("Ending of getStudentGroupsTxt method");
@@ -137,20 +190,20 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnDeleteGroup method");
 	}
 	
+	public void clickOnLeaveGroup() {
+		logger.info("Starting of clickOnLeaveGroup method");
+
+		this.lblLeaveGroup.click();
+		
+		logger.info("Ending of clickOnLeaveGroup method");
+	}
+	
 	public void clickOnDeleteButton() {
 		logger.info("Starting of clickOnDeleteButton method");
 
 		this.btnDelete.click();
 		
 		logger.info("Ending of clickOnDeleteButton method");	
-	}
-	
-	public void clickOnGroupInformation() {
-		logger.info("Starting of clickOnGroupInformation method");
-
-		this.imgGroupInformation.click();
-		
-		logger.info("Ending of clickOnGroupInformation method");
 	}
 	
 	public void clickOnVertionIconInGroupInformation() {
@@ -161,20 +214,65 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnVertionIconInGroupInformation method");
 	}
 	
+	public void clickOnLeaveButton() {
+		logger.info("Starting of clickOnLeaveButton method");
+
+		this.btnLeave.click();
+		
+		logger.info("Ending of clickOnLeaveButton method");
+	}
+	
 	public void clickOnStudentGroup(String groupName) {
-		logger.info("Starting of clickOnStudentRecipient method");
+		logger.info("Starting of clickOnStudentGroup method");
 		
 		this.explicitWait(lblListStudentGroupContainer);
 		this.pickFromWebElemetList(lblListStudentGroupContainer,groupName);
 		this.explicitWait(lblStudentGroupName);
-		this.lblStudentGroupName.click();
+		this.clickOnWebElement(lblStudentGroupName);
+	//	this.lblStudentGroupName.click();
 		
-		logger.info("Ending of clickOnStudentRecipient method");
+		logger.info("Ending of clickOnStudentGroup method");
+	}
+	
+	public void clickOnLeaveStudentGroup(String groupName) {
+		logger.info("Starting of clickOnLeaveStudentGroup method");
+		
+		this.explicitWait(lblListStudentGroupContainer);
+		this.pickFromWebElemetList(lblListStudentGroupContainer,groupName);
+		this.explicitWait(lblLeaveStudentGroupName);
+		this.lblLeaveStudentGroupName.click();
+		
+		logger.info("Ending of clickOnLeaveStudentGroup method");
+	}
+	
+	public void setSearchBar(String strBatchName) {
+		logger.info("Starting setSearchBar method");
+		
+        this.explicitWait(txtSearchBar);
+		this.txtSearchBar.click();
+		this.txtSearchBar.sendKeys(strBatchName);
+
+		logger.info("Ending setSearchBar method");
+	}
+	
+	public void clickOnBatch() {
+		logger.info("Starting of clickOnBatch method");
+
+		//this.driver.navigate().refresh();
+	   this.implicitWait(Duration.ofMinutes(2L));
+	   //this.explicitWait(lblBatch);
+		try {
+			this.lblBatch.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblBatch);
+		}
+
+		logger.info("Ending of clickOnBatch method");
 	}
 	
 	public String getStudentGroupNameTxt() {
-		logger.info("Starting of getStudentGroupName method");
-		logger.info("Ending of getStudentGroupName method");
+		logger.info("Starting of getStudentGroupNameTxt method");
+		logger.info("Ending of getStudentGroupNameTxt method");
 		
 		return lblStudentGroupName.getText();
 	}
@@ -183,10 +281,12 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getHeaderDeleteConfirmationTxt method");
 		logger.info("Ending of getHeaderDeleteConfirmationTxt method");
 		
+		this.explicitWait(lblHeaderDeleteConfirmation);
+		
 		return lblHeaderDeleteConfirmation.getText();
 	}
 	
-	public String getStudentGropsHeaderInfoTxt() {
+	public String getStudentGroupsHeaderInfoTxt() {
 		logger.info("Starting of getStudentGropsHeaderTxt method");
 		logger.info("Ending of getStudentGropsHeaderTxt method");
 		
@@ -228,11 +328,13 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		return txtParentSenderName.isDisplayed();
 	}
 
-	public String getUpdatedGroupNameTxt() {
-		logger.info("Starting of getUpdatedGroupNameTxt method");
-		logger.info("Ending of getUpdatedGroupNameTxt method");
+	public String getHeaderConfirmationTxt() {
+		logger.info("Starting of getHeaderConfirmationTxt method");
+		logger.info("Ending of getHeaderConfirmationTxt method");
 		
-		return msgUpdatedGroupName.getText();
+		System.out.println(lblHeaderConfirmationTxt.getText());
+		
+		return lblHeaderConfirmationTxt.getText();
 	}
 	
 	public String getDeleteGroupTxt() {
@@ -244,4 +346,16 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		
 		return msgDeleteGroup.getText();
 	}
+	
+	public String getLeftGroupTxt() {
+		logger.info("Starting of getLeftGroupTxt method");
+		
+		this.explicitWait(msgLeftGroup);
+		
+		logger.info("Ending of getLeftGroupTxt method");
+		
+		return msgLeftGroup.getText();
+	}
+	
+	
 }
