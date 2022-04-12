@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="automation-classplus-chats" >
+<suite name="automation-classplus-chats">
 
 	<parameter name="browser" value="Chrome" />
 
 	<!--Chats-Web-Automation -->
-<!-- 
-<parameter name="siteURL" value="https://webp-gcp.classplusapp.com/newApp/login" /> -->
-	<parameter name="siteURL" value="https://webp-gcp.classplusapp.com" />
+	<!-- <parameter name="siteURL" value="https://webp-gcp.classplusapp.com/newApp/login" 
+		/> -->
+	<parameter name="siteURL"
+		value="https://webp-gcp.classplusapp.com" />
 	<parameter name="orgCode" value="learn" />
 	<parameter name="tutorMobileNumber" value="9711153079" />
 	<parameter name="facultyOneMobileNumber" value="9885672409" />
 	<parameter name="facultyTwoMobileNumber" value="9885672403" />
-		<parameter name="parentNumber" value="9705696401" />
+	<parameter name="parentNumber" value="9705696401" />
 	<parameter name="emailAddress"
-		value="gunjan@classplusapp.com" />			
+		value="gunjan@classplusapp.com" />
 
 	<listeners>
 		<listener
@@ -24,47 +25,36 @@
 		<classes>
 			<parameter name="tutorMobileNumber" value="9711153079" />
 			<parameter name="studentMobileNumber" value="9885672410" />
-				<parameter name="student2MobileNumber" value="9705696404" />
-			
+			<parameter name="student2MobileNumber" value="9705696404" />
+
 			<parameter name="mobileNumber" value="9711153079" />
-			
-			
-			 <class
-				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 	 
-			 <class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" /> 
-			 <class
-				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" /> 	 	
-			 <class
-				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" /> 
+
+
 			<class
-				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChat" /> 
-			 <class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" /> 
-			 <class
-				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
-				<methods>
-					<exclude name="testSelectRecipient"/>
-				</methods>										
-			</class> 
-		</classes>
-	</test> 
-	<!-- 
-	 <test name="Faculty side automation">
-		<classes>
-			<parameter name="mobileNumber" value="9885672409" />
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" />
+			<class
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChat" />
 			<class
 				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
 				<methods>
-					<exclude name="testFilters"/>
-					<exclude name="testSelectRecipientsInFilters"/>
-					<exclude name="testSelectBatches"/>
+					<exclude name="testSelectRecipient" />
 				</methods>
 			</class>
 		</classes>
-	</test> -->
+	</test>
+	<!-- <test name="Faculty side automation"> <classes> <parameter name="mobileNumber" 
+		value="9885672409" /> <class name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" 
+		/> <class name="com.classplusapp.web.tests.tutor.StartBroadCastTest"> <methods> 
+		<exclude name="testFilters"/> <exclude name="testSelectRecipientsInFilters"/> 
+		<exclude name="testSelectBatches"/> </methods> </class> </classes> </test> -->
 
 
 

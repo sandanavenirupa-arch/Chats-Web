@@ -90,29 +90,40 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.8.1</version>
-					<configuration>
-					<source>1.8</source>					
-					<target>1.8</target> 
+				<configuration>
+					<source>1.8</source>
+					<target>1.8</target>
 				</configuration>
 			</plugin>
 			<plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-failsafe-plugin</artifactId>
-        <!-- I don't specify version at all (Spring Boot can autoconfigure plugin version) -->
-        <executions>
-            <execution>
-                <!-- changed <id> to <phase>, but I don't know whether it's important or not. -->
-                <phase>integration-test</phase>
-                <!-- ... no changes here: the same as in the question ... -->
-            </execution>
-        </executions>
-    </plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-failsafe-plugin</artifactId>
+				<!-- I don't specify version at all (Spring Boot can autoconfigure plugin 
+					version) -->
+				<executions>
+					<execution>
+						<!-- changed <id> to <phase>, but I don't know whether it's important 
+							or not. -->
+						<phase>integration-test</phase>
+						<!-- ... no changes here: the same as in the question ... -->
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
+					<systemPropertyVariables>
+						<chat_org_code>${chat_org_code}</chat_org_code>
+						<chat_email_address>${chat_email_address}</chat_email_address>
+						<chat_tutor_mobile_number>${chat_tutor_mobile_number}</chat_tutor_mobile_number>
+						<chat_facultyOne_mobile_number>${chat_facultyOne_mobile_number}</chat_facultyOne_mobile_number>
+						<chat_facultyTwo_mobile_number>${chat_facultyTwo_mobile_number}</chat_facultyTwo_mobile_number>
+						<chat_parent_mobile_number>${chat_parent_mobile_number}</chat_parent_mobile_number>
+
+					</systemPropertyVariables>
 					<suiteXmlFiles>
-						<suiteXmlFile>TestNG.xml</suiteXmlFile>
+						<!-- <suiteXmlFile>TestNG.xml</suiteXmlFile> -->
 					</suiteXmlFiles>
 					<argLine>
 						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
