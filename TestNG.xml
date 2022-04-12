@@ -11,7 +11,7 @@
 	<parameter name="tutorMobileNumber" value="9711153079" />
 	<parameter name="facultyOneMobileNumber" value="9885672409" />
 	<parameter name="facultyTwoMobileNumber" value="9885672403" />
-		<parameter name="parentNumber" value="9705696401" />
+		<parameter name="parentMobileNumber" value="9705686403" />
 	<parameter name="emailAddress"
 		value="gunjan@classplusapp.com" />			
 
