@@ -15,19 +15,40 @@ import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class TutorConversationPage extends BaseClassplusAutomationPage {
 
+	@FindBy(xpath = "//div[@class='ui transparent left icon input']")  
+	private WebElement icnSearch;
+	
+	@FindBy(xpath = "(//p[text()='Rupa Batch'])[1]")  
+	private WebElement lblSearchBatchName;
+	
+	@FindBy(xpath = "//span[text()='Students']")  
+	private WebElement lblStudentslabel;
+	
 	@FindBy(xpath = "//div[text()='Rupa'] ")  
 	private WebElement lblStudentSenderName;
 	
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rupa']")  
 	private WebElement txtStudentSenderName;
 
+	@FindBy(xpath = "//button[text()='Add Students']")  
+	private WebElement lblAddStudentsLabel;
+	
+	@FindBy(xpath = "(//span[@class='SingleStudent_StudentLabel__33sIf'])[1]")  
+	private WebElement lblSearchAddStudentsLabel;
+	
+	@FindBy(xpath = "//p[text()='Chat']")  
+	private WebElement lblChatLabel;
+	
+	@FindBy(xpath = "//span[text()='Chats']")  
+	private WebElement lblChatsLabel;
+	
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Vijaya']")  
 	private WebElement txtFacultySenderName;
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")  
 	private WebElement txtParentSenderName;
 	
-	@FindBy(xpath = "//div[text()='Kumar']")  
+	@FindBy(xpath = "//div[text()='Parent of: Rupa']")  
 	private WebElement lblParentSenderName;
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div") 
@@ -93,10 +114,24 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
 	private WebElement txtSearchBar;
 	
-	@FindBy(xpath = "/p[@class='batch-heading']")
+	@FindBy(xpath = "//input[@placeholder='Search students']")
+	private WebElement txtSearchBarInStudentTab;
+	
+	@FindBy(xpath = "//p[text()='Batches']")
+	private WebElement lblBatchesTab;
+	
+	@FindBy(xpath = "//p[@class='batch-heading']")
 	private WebElement lblBatch;
 	
+	@FindBy(xpath = "//span[text()='Students']")
+	private WebElement lblStudentsTab;
 	
+	//student need to select
+	@FindBy(xpath = "//span[text()='Rupa']")
+	private WebElement lblStudent;
+	
+	@FindBy(xpath = "//div[@class='profile-option']")
+	private WebElement imgProfileChatOption;
 	
 	@FindBys({ @FindBy(xpath = "//div[contains(text(), 'Participants')]/following-sibling::div/div[@class='Item_item__1PDSu  item undefined ']") })
 	private List<WebElement> participantCount;
@@ -113,6 +148,55 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	private static final Logger logger = Logger.getLogger(TutorConversationPage.class.getName());
 
 	
+	public boolean getIconSearch() {
+		logger.info("Starting of getIconSearch method");
+		logger.info("Ending of getIconSearch method");
+		
+		return icnSearch.isDisplayed();
+	}
+	
+	public String getSearchBatchNameLabel() {
+		logger.info("Starting of getSearchBatchNameLabel method");
+		logger.info("Ending of getSearchBatchNameLabel method");
+		
+		return lblSearchBatchName.getText();
+	}	
+	
+	public String getStudentslabel() {
+		logger.info("Starting of getStudentslabel method");
+		logger.info("Ending of getStudentslabel method");
+		
+		return lblStudentslabel.getText();
+	}	
+	
+	public String getAddStudentsLabel() {
+		logger.info("Starting of getAddStudentsLabel method");
+		logger.info("Ending of getAddStudentsLabel method");
+		
+		return lblAddStudentsLabel.getText();
+	}	
+	
+	public String getSearchAddStudentsLabel() {
+		logger.info("Starting of getSearchAddStudentsLabel method");
+		logger.info("Ending of getSearchAddStudentsLabel method");
+		
+		return lblSearchAddStudentsLabel.getText();
+	}	
+	
+	public String getChatLabel() {
+		logger.info("Starting of getChatLabel method");
+		logger.info("Ending of getChatLabel method");
+		
+		return lblChatLabel.getText();
+	}	
+	
+	public String getChatsLabel() {
+		logger.info("Starting of getChatsLabel method");
+		logger.info("Ending of getChatsLabel method");
+		
+		return lblChatsLabel.getText();
+	}	
+		
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 		
@@ -245,30 +329,40 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnLeaveStudentGroup method");
 	}
 	
-	public void setSearchBar(String strBatchName) {
-		logger.info("Starting setSearchBar method");
+	public void setSearchBarInStudentsTab(String strStudentName) {
+		logger.info("Starting setSearchBarInStudentsTab method");
 		
-        this.explicitWait(txtSearchBar);
-		this.txtSearchBar.click();
-		this.txtSearchBar.sendKeys(strBatchName);
+        this.explicitWait(txtSearchBarInStudentTab);
+		this.txtSearchBarInStudentTab.click();
+		this.txtSearchBarInStudentTab.sendKeys(strStudentName);
 
-		logger.info("Ending setSearchBar method");
+		logger.info("Ending setSearchBarInStudentsTab method");
 	}
 	
-	public void clickOnBatch() {
-		logger.info("Starting of clickOnBatch method");
+	public void clickOnStudentsTab() {
+		logger.info("Starting of clickOnStudentsTab method");
 
-		//this.driver.navigate().refresh();
-	   this.implicitWait(Duration.ofMinutes(2L));
-	   //this.explicitWait(lblBatch);
-		try {
-			this.lblBatch.click();
-		} catch (Exception e) {
-			this.clickOnWebElement(lblBatch);
-		}
-
-		logger.info("Ending of clickOnBatch method");
+		this.lblStudentsTab.click();
+	
+		logger.info("Ending of clickOnStudentsTab method");
 	}
+	
+	public void clickOnStudent() {
+		logger.info("Starting of clickOnStudent method");
+
+		this.lblStudent.click();
+	
+		logger.info("Ending of clickOnStudent method");
+	}
+	
+	public void clickOnProfileChatOption() {
+		logger.info("Starting of clickOnProfileChatOption method");
+
+		this.imgProfileChatOption.click();;
+	
+		logger.info("Ending of clickOnProfileChatOption method");
+	}
+	
 	
 	public String getStudentGroupNameTxt() {
 		logger.info("Starting of getStudentGroupNameTxt method");

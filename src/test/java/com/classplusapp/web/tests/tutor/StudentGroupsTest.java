@@ -29,30 +29,30 @@ import io.qameta.allure.Story;
 public class StudentGroupsTest extends CommonChatConversationTest {
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
-	private ChatsPage tutorChatsPage = null;	
+	private ChatsPage tutorChatsPage = null;
 	private ChatsPage studChatsPage = null;
 	private TutorConversationPage tutorConversationPage = null;
 	private StudentConversationPage studentConversationPage = null;
-	
+
 	private static final Logger logger = Logger.getLogger(StudentGroupsTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "tutorMobileNumber", "studentMobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String tutorMobileNumber,
-			String studentMobileNumber, String emailAddress) throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
-	
-		this.studentDriver = super.loginClassPlusSite(browser, orgCode, studentMobileNumber, emailAddress, WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
-		
+
+		this.studentDriver = super.loginClassPlusSite(browser, orgCode, studentOneMobileNumber, emailAddress,
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+
 		this.studChatsPage = new ChatsPage(this.studentDriver);
 
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 		this.studentConversationPage = new StudentConversationPage(this.studentDriver);
-	
+
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
@@ -68,7 +68,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			super.testChatsTab(tutorChatsPage);
 
 			// Student End
-			 super.testChatsTab(studChatsPage);
+			super.testChatsTab(studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -105,7 +105,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testStudentGroups method");
 	}
 
-	 @Test(priority = 3, description = "Verify Search for Student Created Group Student Groups Page")
+	@Test(priority = 3, description = "Verify Search for Student Created Group Student Groups Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Search for Student Created Group in Student Groups Page")
 	@Story("Verify Search for Student Created Group")
@@ -137,7 +137,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchStudentGroup method");
 	}
 
-	@Test(priority = 4, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page",invocationCount = 2)
+	@Test(priority = 4, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
 	@Story("Verify Mute Conversation")
@@ -145,7 +145,26 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testMuteConversation method");
 
 		try {
-			super.testMuteOrUnmuteConversation(tutorChatsPage);
+			tutorChatsPage.clickOnMenuVerticalIcon();
+			try {
+				if (tutorChatsPage.isDisplayedImageMute()) {
+					tutorChatsPage.clickOnMuteConversation();
+
+					String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
+					Assert.assertEquals(muteConversationStudentEnd,
+							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
+
+					// Validating the mute conversation
+					// assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_RECEPIENT)));
+				}
+			} catch (Exception e) {
+
+				tutorChatsPage.clickOnUnmuteConversation();
+
+				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
+				Assert.assertEquals(unmuteConversationStudentEnd,
+						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
+			}
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Conversation : " + e.getMessage());
@@ -165,9 +184,10 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			tutorChatsPage.clickOnGroupInformation();
-			
-			Assert.assertEquals(this.tutorConversationPage.getParticipantsInfoTxt(), this.tutorConversationPage.getParticipantCountTxt());
-			
+
+			Assert.assertEquals(this.tutorConversationPage.getParticipantsInfoTxt(),
+					this.tutorConversationPage.getParticipantCountTxt());
+
 			tutorConversationPage.clickOnHeaderBackButton();
 
 		} catch (Exception e) {
@@ -186,12 +206,12 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testReportConversationByTutorAndStudent method");
 
 		try {
-			//chat need to present in the body in order to pass report on conversation 
+			// chat need to present in the body in order to pass report on conversation
 			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			
+
 			super.testSendMessage(studChatsPage);
-			
+
 			super.testReportConversation(tutorChatsPage);
 
 		} catch (Exception e) {
@@ -232,11 +252,10 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			tutorConversationPage.clickOnLeaveStudentGroup(testDataProp.getProperty(STUDENT_CREATED_LEAVE_GROUP_NAME));
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			tutorConversationPage.clickOnLeaveGroup();
-	
-			  String deleteConfirmationTxt =
-			  tutorConversationPage.getHeaderConfirmationTxt();
-			  Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
-			 
+
+			String deleteConfirmationTxt = tutorConversationPage.getHeaderConfirmationTxt();
+			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
+
 			tutorConversationPage.clickOnLeaveButton();
 
 			String leaveGroup = tutorConversationPage.getLeftGroupTxt();
@@ -287,7 +306,6 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteGroup method");
 	}
-	
 
 	@AfterClass
 	public void quitDriver() {

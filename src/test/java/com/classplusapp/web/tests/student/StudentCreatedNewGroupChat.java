@@ -39,24 +39,23 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 	private static final Logger logger = Logger.getLogger(TutorCreatedNewGroupChat.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "studentMobileNumber", "student2MobileNumber","emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String studentMobileNumber, String student2MobileNumber,
-			 String emailAddress) throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
-		this.studentDriver1 = super.loginClassPlusSite(browser, orgCode, studentMobileNumber, emailAddress,
+		this.studentDriver1 = super.loginClassPlusSite(browser, orgCode, studentOneMobileNumber, emailAddress,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.student1ChatsPage = new ChatsPage(this.studentDriver1);
 
-		this.studentDriver2 = super.loginClassPlusSite(browser, orgCode, student2MobileNumber, emailAddress,
+		this.studentDriver2 = super.loginClassPlusSite(browser, orgCode, studentTwoMobileNumber, emailAddress,
 				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
-		
+
 		this.studentConversationPage = new StudentConversationPage(this.studentDriver1);
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
-	
+
 	@Test(priority = 1, description = "Verify Student can able to click Chats Tab ")
 	@Description("Test Description:Verify Student can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
@@ -92,7 +91,7 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testChatsTab method");
 	}
-	
+
 	@Test(priority = 2, description = "Verify Create NewGroupChat By Student")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Create NewGroupChat By Student")
@@ -114,45 +113,48 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 			// Assertion for AddRecipients
 			String lblAddRecipients = student1ChatsPage.getAddRecipientsTxt();
 			Assert.assertEquals(lblAddRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
-			
-			
-			//Add Participants and Asserted whether added the participants or not
+
+			// Add Participants and Asserted whether added the participants or not
 			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
-			studentConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.SELECT_STUDENT_ONE__RECEPIENT));
-			
+			studentConversationPage
+					.clickOnStudentRecipient(testDataProp.getProperty(Constants.SELECT_STUDENT_ONE__RECEPIENT));
+
 			// Assertion for AddRecipientsS
 			String studentSenderName = studentConversationPage.getStudent1SenderNameTxt();
 			Assert.assertEquals(studentSenderName, expectedAssertionsProp.getProperty(LABEL_STUDENT2_NAME_TXT));
-			
+
 			student1ChatsPage.clickOnClearQuery();
-			
+
 			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_TWO__RECEPIENT));
-			studentConversationPage.clickOnStudent2Recipient(testDataProp.getProperty(Constants.SELECT_STUDENT_TWO__RECEPIENT));
-			
+			studentConversationPage
+					.clickOnStudent2Recipient(testDataProp.getProperty(Constants.SELECT_STUDENT_TWO__RECEPIENT));
+
 			// Assertion for AddRecipients
 			String student2SenderName = studentConversationPage.getStudent2SenderNameTxt();
 			Assert.assertEquals(student2SenderName, expectedAssertionsProp.getProperty(LABEL_STUDENT3_NAME_TXT));
-			
+
 			student1ChatsPage.clickOnClearQuery();
-			
-			//set the group name and able to create group and asserted it
+
+			// set the group name and able to create group and asserted it
 			assertTrue(this.student1ChatsPage.getGroupNameTxt());
-			
+
 			student1ChatsPage.setGroupName(testDataProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
-			
+
 			assertTrue(this.student1ChatsPage.getCreateGroupButton());
-			
+
 			student1ChatsPage.clickOnCreateGroupButton();
-			
+
 			// Assertion for Group creation toast
 			String msgGroupCreated = student1ChatsPage.getGroupCreatedTxt();
 			Assert.assertEquals(msgGroupCreated, expectedAssertionsProp.getProperty(GROUP_CREATED_TXT));
-			
+
 			// Assertion for Updated group name
-		/*	String lblgroupName = student1ChatsPage.getGroupName();
-			Assert.assertEquals(lblgroupName,
-					expectedAssertionsProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));*/
-			
+			/*
+			 * String lblgroupName = student1ChatsPage.getGroupName();
+			 * Assert.assertEquals(lblgroupName,
+			 * expectedAssertionsProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
+			 */
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
 			logger.error("Error occured while testing New group chat", e);
@@ -160,7 +162,7 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testCreateNewGroupChatByStudent method");
 	}
-	
+
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
@@ -179,6 +181,5 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of quitDriver method");
 	}
-	
+
 }
-	

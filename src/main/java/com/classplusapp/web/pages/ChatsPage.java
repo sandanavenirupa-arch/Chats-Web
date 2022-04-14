@@ -146,14 +146,25 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[1]") 
 	private WebElement lblTurnOfReplies;
 	
+	@FindBy(xpath = "//img[@src='/static/media/turnOffReplies.954f5a78.svg']") 
+	private WebElement imgTurnOfReplies;
+	
+
+
 	@FindBy(xpath = "(//li[text()='Remove participant'])[1]") 
 	private WebElement lblRemoveParticipants;
 
 	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
-	private WebElement imgMuteConversation;
+	private WebElement lblMuteConversation;
 	
 	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
 	private WebElement imgUnmuteConversation;
+	
+	@FindBy(xpath = "//img[@src='/static/media/mute.ceb7bca9.svg']")
+	private WebElement imgMuteConversation;
+	
+	@FindBy(xpath = "//img[@src='/static/media/unmute.1911ac56.svg']")
+	private WebElement imgUnMuteConversation;
 
 	@FindBy(xpath = "//li[text()='Clear conversation']")
 	private WebElement lblClearConversation;
@@ -515,7 +526,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnTurnOnReplies() {
 		logger.info("Starting of clickOnTurnOnReplies method");
 
-		this.lblTurnOnReplies.click();
+	//	this.lblTurnOnReplies.click();
+		this.clickOnWebElement(lblTurnOnReplies);
 
 		logger.info("Ending of clickOnTurnOnReplies method");
 	}
@@ -523,7 +535,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnTurnOffReplies() {
 		logger.info("Starting of clickOnTurnOfReplies method");
 
-		this.lblTurnOfReplies.click();
+		//this.lblTurnOfReplies.click();
+		this.clickOnWebElement(lblTurnOfReplies);
 
 		logger.info("Ending of clickOnTurnOfReplies method");
 	}
@@ -531,7 +544,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnMuteConversation() {
 		logger.info("Starting of clickOnMuteConversation method");
 
-		this.imgMuteConversation.click();
+		this.lblMuteConversation.click();
 
 		logger.info("Ending of clickOnMuteConversation method");
 	}
@@ -913,6 +926,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		return txtTurnedOffReplies.getText();
 	}
+	
 	public String getTurnedOffRepliesTxt() {
 		logger.info("Starting of getTurnedOffRepliesTxt method");
 		logger.info("Ending of getTurnedOffRepliesTxt method");
@@ -977,12 +991,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return imgMuteIcon.isDisplayed();
 	}
 	
-	public boolean getLblMuteConversation() {
-		logger.info("Starting of getLblMuteConversation method");
-		logger.info("Ending of getLblMuteConversation method");
-		
+	public boolean isDisplayedImageMute() {
 		return imgMuteConversation.isDisplayed();
 	}
+
+	
+	public boolean isDisplayedImageUnMute() {
+		return imgUnMuteConversation.isDisplayed();
+	}
+
 
 	public boolean getLblUnmuteConversation() {
 		logger.info("Starting of getLblUnmuteConversation method");
@@ -992,20 +1009,20 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return imgUnmuteConversation.isDisplayed();
 	}
 	
-	public boolean getImgTurnOnReplies() {
+	public boolean isDisplayedImgTurnOnReplies() {
 		logger.info("Starting of getImgTurnOnReplies method");
 		logger.info("Ending of getImgTurnOnReplies method");
 		
-		return lblTurnOnReplies.isDisplayed();
+		return imgTurnOfReplies.isDisplayed();
 	}
 	
-	public boolean getImgTurnOfReplies() {
+	public String getImgTurnOfReplies() {
 		logger.info("Starting of getImgTurnOfReplies method");
 		logger.info("Ending of getImgTurnOfReplies method");
 		
-		System.out.println(lblTurnOfReplies.getText());
+		System.out.println(imgTurnOfReplies.getText());
 		
-		return lblTurnOfReplies.isDisplayed();
+		return imgTurnOfReplies.getText();
 	}
 	
 	public String getCopyMessageTxt() {

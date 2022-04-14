@@ -31,40 +31,17 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String mobileNumber, String emailAddress)
-			throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, orgCode, mobileNumber, emailAddress,
+		this.driver = super.loginClassPlusSite(browser, orgCode, tutorMobileNumber, emailAddress,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.startBroadCastPage = new StartBroadCastPage(this.driver);
 
 		logger.info("Ending of initClassplusSiteLogin method");
-	}
-
-	//@Test(priority = 1, description = "Verify Tutor can able to click Close Add Popup ")
-	@Description("Test Description:Verify Tutor can able to click Close Add Popup ")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to click Close Add Popup")
-	public void testCloseAddPopup() {
-		logger.info("Starting of testCloseAddPopup method");
-
-		try {
-			this.chatsPage.clickOnCloseAddPopup();
-
-			// Assertion for Chats Tab
-			String lblDshBoardText = chatsPage.getDashBoardText();
-			Assert.assertEquals(lblDshBoardText, expectedAssertionsProp.getProperty(LABEL_BATCHES));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Close Add Popup : " + e.getMessage());
-			logger.error("Error occured while testing Close Add Popup", e);
-		}
-
-		logger.info("Ending of testCloseAddPopup method");
 	}
 
 	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
@@ -121,7 +98,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		try {
 			chatsPage.clickOnFilters();
-	
+
 			// Assertion for SelectRecipients
 			String lblFilters = startBroadCastPage.getLblFiltersText();
 			Assert.assertEquals(lblFilters, expectedAssertionsProp.getProperty(LABEL_FILTERS));
@@ -134,32 +111,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testFilters method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Select Recipients in Start a broadcast")
-	@Story("Verify Select Recipients in Start a broadcast")
-	public void testSelectRecipientsInFilters() {
-		logger.info("Starting of testSelectRecipients method");
-
-		try {
-		
-			chatsPage.clickOnStudentRecipient();
-			startBroadCastPage.clickOnFacultyRecipient();
-			startBroadCastPage.clickOnParentRecipient();
-			
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
-			logger.error("Error occured while testing Filters", e);
-		}
-
-		logger.info("Ending of testSelectRecipients method");
-	}
-
-	@Test(priority = 5, description = "Verify Select Batches in Filter recipients")
+	@Test(priority = 4, description = "Verify Select Batches in Filter recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Batches in Filter recipients")
 	@Story("Verify Select Batches in Filter recipients")
@@ -167,12 +119,11 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectBatches method");
 
 		try {
-			
+
 			startBroadCastPage.clickOnViewMore();
 			startBroadCastPage.clickOnSearchRecipientsInFilters(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			startBroadCastPage.clickOnApplyFiltersButton();
-			
-	
+
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
@@ -184,32 +135,8 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSelectBatches method");
 	}
-	
-	@Test(priority = 6, description = "Verify Select Recipient in Start a broadcast")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Select Recipient in Start a broadcast")
-	@Story("Verify Select Recipient in Start a broadcast")
-	public void testSelectRecipient() {
-		logger.info("Starting of testSearchRecipient method");
 
-		try {
-			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT_IN_START_BROAD_CAST));
-			startBroadCastPage.clickOnRecipients();
-			
-
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
-			logger.error("Error occured while testing Search Recipient", e);
-		}
-
-		logger.info("Ending of testSearchRecipient method");
-	}
-
-	@Test(priority = 7, description = "Verify Select Recipients in Start a broadcast")
+	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -219,7 +146,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		try {
 			startBroadCastPage.clickOnSelectLabel();
 			Thread.sleep(2000);
-	
+
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
@@ -232,7 +159,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Test(priority = 8, description = "Verify Add Document in Multiple batch announcement")
+	@Test(priority = 6, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -251,11 +178,11 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
 			logger.error("Error occured while testing Add Document File", e);
 		}
-		
+
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Image in Multiple batch announcement")
+	@Test(priority = 7, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -278,7 +205,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 10, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 8, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -299,14 +226,14 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			Assert.fail("Exception occured while testing Send BroadCast Message: " + e.getMessage());
 			logger.error("Error occured while testing Send BroadCast Message", e);
 		}
-		
+
 		logger.info("Ending of testSendBroadCastMessage method");
 	}
 
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
-		
+
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
@@ -317,7 +244,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
 		}
-		
+
 		logger.info("Ending of quitDriver method");
 	}
 }

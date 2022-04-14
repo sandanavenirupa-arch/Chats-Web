@@ -117,6 +117,8 @@
 						<chat_org_code>${chat_org_code}</chat_org_code>
 						<chat_email_address>${chat_email_address}</chat_email_address>
 						<chat_tutor_mobile_number>${chat_tutor_mobile_number}</chat_tutor_mobile_number>
+						<chat_studentOne_mobile_number>${chat_studentOne_mobile_number}</chat_studentOne_mobile_number>
+						<chat_studentTwo_mobile_number>${chat_studentTwo_mobile_number}</chat_studentTwo_mobile_number>
 						<chat_facultyOne_mobile_number>${chat_facultyOne_mobile_number}</chat_facultyOne_mobile_number>
 						<chat_facultyTwo_mobile_number>${chat_facultyTwo_mobile_number}</chat_facultyTwo_mobile_number>
 						<chat_parent_mobile_number>${chat_parent_mobile_number}</chat_parent_mobile_number>

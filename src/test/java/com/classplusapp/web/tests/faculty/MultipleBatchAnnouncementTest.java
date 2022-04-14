@@ -32,12 +32,11 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "facultyMobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String facultyMobileNumber, String emailAddress)
-			throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, orgCode, facultyMobileNumber, emailAddress,
+		this.driver = super.loginClassPlusSite(browser, orgCode, facultyOneMobileNumber, emailAddress,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
@@ -55,7 +54,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		try {
 			super.testChatsTab(chatsPage);
-			
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
 			logger.error("Error occured while testing Chats Tab", e);
@@ -95,7 +94,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchRecipient method");
 
 		try {
-			multipleBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH),testDataProp.getProperty(SEARCH_FOR_BATCH2));
+			multipleBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH),
+					testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
@@ -105,7 +105,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
 			logger.error("Error occured while testing Search Recipient", e);
 		}
-		
+
 		logger.info("Ending of testSearchRecipient method");
 	}
 
@@ -129,7 +129,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
 			logger.error("Error occured while testing Add Document File", e);
 		}
-		
+
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
@@ -170,7 +170,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			// Assertion for MultipleBatchAnnouncement Title
 			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,
-								expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
+					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send SMS : " + e.getMessage());
@@ -200,14 +200,14 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			Assert.fail("Exception occured while testing Make Annocument : " + e.getMessage());
 			logger.error("Error occured while testing Make Annocument", e);
 		}
-		
+
 		logger.info("Ending of testMakeAnnouncement method");
 	}
 
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
-		
+
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
@@ -218,7 +218,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
 		}
-		
+
 		logger.info("Ending of quitDriver method");
 	}
 }

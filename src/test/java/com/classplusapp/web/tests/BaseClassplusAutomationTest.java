@@ -59,6 +59,8 @@ public class BaseClassplusAutomationTest {
 	protected static String orgCode = System.getProperty("chat_org_code");
 	protected static String emailAddress = System.getProperty("chat_email_address");
 	protected static String tutorMobileNumber = System.getProperty("chat_tutor_mobile_number");
+	protected static String studentOneMobileNumber = System.getProperty("chat_studentOne_mobile_number");
+	protected static String studentTwoMobileNumber = System.getProperty("chat_studentTwo_mobile_number");
 	protected static String facultyOneMobileNumber = System.getProperty("chat_facultyOne_mobile_number");
 	protected static String facultyTwoMobileNumber = System.getProperty("chat_facultyTwo_mobile_number");
 	protected static String parentMobileNubmer = System.getProperty("chat_parent_mobile_number");
