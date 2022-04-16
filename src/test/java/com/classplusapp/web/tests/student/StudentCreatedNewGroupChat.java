@@ -43,11 +43,11 @@ public class StudentCreatedNewGroupChat extends BaseClassplusAutomationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
-		this.studentDriver1 = super.loginClassPlusSite(browser, orgCode, studentOneMobileNumber, emailAddress,
+		this.studentDriver1 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.student1ChatsPage = new ChatsPage(this.studentDriver1);
 
-		this.studentDriver2 = super.loginClassPlusSite(browser, orgCode, studentTwoMobileNumber, emailAddress,
+		this.studentDriver2 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
 

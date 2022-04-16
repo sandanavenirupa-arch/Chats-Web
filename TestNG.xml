@@ -16,7 +16,6 @@
 	<test name="Tutor side automation">
 		<classes>
 
-
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
 			<class
