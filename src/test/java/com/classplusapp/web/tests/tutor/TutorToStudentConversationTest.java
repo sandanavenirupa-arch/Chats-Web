@@ -1,8 +1,6 @@
 package com.classplusapp.web.tests.tutor;
 
-import static com.classplusapp.chat.util.Constants.STUDENT_RECEPIENT;
-import static com.classplusapp.chat.util.Constants.TURN_OFF_REPLIES_INFO_TXT;
-import static com.classplusapp.chat.util.Constants.VALIDATE_TURN_OFF_REPLIES;
+import static com.classplusapp.chat.util.Constants.*;
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -92,7 +90,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversation method");
 	}
 
-	// @Test(priority = 3, description = "Verify Filters for Students")
+	@Test(priority = 3, description = "Verify Filters for Students")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Students")
 	@Story("Verify Filters for Students")
@@ -201,7 +199,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Story("Verify Add Document")
 	public void testAddDocumentFileByTutorAndStudent() {
 		logger.info("Starting of testAddDocumentFileByTutor method");
-
 		try {
 			super.testAddDocumentFile(tutorChatsPage);
 			super.testAddDocumentFile(studChatsPage);
@@ -242,8 +239,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
+
 			try {
 				if (tutorChatsPage.isDisplayedImageMute()) {
+
 					tutorChatsPage.clickOnMuteConversation();
 
 					String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
@@ -288,7 +287,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 
 					// Validating the mute conversation
-					// assertTrue(chatsPage.getImgMuteIcon(testDataProp.getProperty(FACULTY_RECEPIENT)));
+					assertTrue(studChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_RECEPIENT)));
 				}
 			} catch (Exception e) {
 
@@ -318,7 +317,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			try {
-				if (tutorChatsPage.isDisplayedImgTurnOnReplies()) {
+				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
 					tutorChatsPage.clickOnTurnOffReplies();
 
 					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
@@ -392,8 +391,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a chat body")
 	@Story("Verify Copy Message")
-	public void testCopyMessageByTutor() {
-		logger.info("Starting of testCopyMessageByTutor method");
+	public void testCopyMessageByTutorAndStudent() {
+		logger.info("Starting of testCopyMessageByTutorAndStudent method");
 
 		try {
 			super.testCopyMessage(tutorChatsPage);
@@ -404,14 +403,14 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Copy Message By Tutor and Student", e);
 		}
 
-		logger.info("Ending of testCopyMessageByTutor method");
+		logger.info("Ending of testCopyMessageByTutorAndStudent method");
 	}
 
 	@Test(priority = 16, description = "Verify Tutor can able to delete single message in a chat body")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a chat body")
 	@Story("Verify Delete Single Message")
-	public void testDeleteSingleMessageByTutor() {
+	public void testDeleteSingleMessageByTutorAndStudent() {
 		logger.info("Starting of testDeleteSingleMessageByTutor method");
 
 		try {
@@ -424,10 +423,111 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Delete Single Message  By Tutor and Student", e);
 		}
 
-		logger.info("Ending of testDeleteSingleMessageByTutor method");
+		logger.info("Ending of testDeleteSingleMessageByTutorAndStudent method");
 	}
 
-	@Test(priority = 17, description = "Verify Tutor can able to Delete Conversation")
+	@Test(priority = 18, description = "Verify Tutor can able to navigate from Batch Chat Profile")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Tutor can able to navigate from Batch Chat Profile ")
+	@Story("Verify Tutor can able to navigate from Batch Chat Profile")
+	public void testNavigateBatchProfileChatByTutor() {
+		logger.info("Starting of testNavigateBatchProfileChat method");
+
+		try {
+			tutorChatsPage.clickOnBatchsTab();
+
+			assertTrue(tutorConversationPage.getIconSearch());
+
+			tutorChatsPage.setSearchBar(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			String lblSearchBatchName = tutorConversationPage.getSearchBatchNameLabel();
+			Assert.assertEquals(lblSearchBatchName, expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
+
+			tutorChatsPage.clickOnBatch();
+
+			String lblStudentslabel = tutorConversationPage.getStudentslabel();
+			Assert.assertEquals(lblStudentslabel, expectedAssertionsProp.getProperty(STUDENTS_LABEL));
+
+			tutorConversationPage.clickOnStudentsTab();
+
+			String lblAddStudentsLabel = tutorConversationPage.getStudentsLabelInStudentsTab();
+			Assert.assertEquals(lblAddStudentsLabel, expectedAssertionsProp.getProperty(STUDENTS_LABEL_IN_STUDENT_TAB));
+
+			tutorConversationPage.setSearchBarInStudentsTab(testDataProp.getProperty(STUDENT_RECEPIENT));
+
+			String lblSearchAddStudentsLabel = tutorConversationPage.getSearchAddStudentsLabel();
+			Assert.assertEquals(lblSearchAddStudentsLabel, expectedAssertionsProp.getProperty(STUDENT_RECEPIENT));
+
+			tutorConversationPage.clickOnStudent();
+
+			String lblChatLabel = tutorConversationPage.getChatLabel();
+			Assert.assertEquals(lblChatLabel, expectedAssertionsProp.getProperty(CHAT_LABEL));
+
+			tutorConversationPage.clickOnProfileChatOption();
+
+			super.testSendMessage(tutorChatsPage);
+
+			String lblChatsLabel = tutorConversationPage.getChatsLabel();
+			Assert.assertEquals(lblChatsLabel, expectedAssertionsProp.getProperty(CHATS_LABEL));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  : " + e.getMessage());
+			logger.error("Error occured while testNavigateBatchProfileChat", e);
+		}
+
+		logger.info("Ending of testNavigateBatchProfileChat method");
+	}
+
+	@Test(priority = 19, description = "Verify Tutor can able to navigate from Batch Chat Profile")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Tutor can able to navigate from Batch Chat Profile ")
+	@Story("Verify Tutor can able to navigate from Batch Chat Profile")
+	public void testNavigateAssignmentsTalkToTutorByStudent() {
+		logger.info("Starting of testNavigateAssignmentsTalkToTutorByStudent method");
+
+		try {
+			studChatsPage.clickOnBatchsTab();
+
+			assertTrue(studentConversationPage.getIconSearch());
+
+			studChatsPage.setSearchBar(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			String lblSearchBatchName = studentConversationPage.getSearchBatchNameLabel();
+			Assert.assertEquals(lblSearchBatchName, expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
+
+			studChatsPage.clickOnBatch();
+
+			String lblAssignmentslabel = studentConversationPage.getAssignmentslabel();
+			Assert.assertEquals(lblAssignmentslabel, expectedAssertionsProp.getProperty(ASSIGNMENTS_LABEL));
+
+			studentConversationPage.clickOnAssignmentsTab();
+
+			String lblAssignmentsHeadinglabel = studentConversationPage.getAssignmentsHeadinglabel();
+			Assert.assertEquals(lblAssignmentsHeadinglabel, expectedAssertionsProp.getProperty(ASSIGNMENTS_LABEL));
+
+			assertTrue(studentConversationPage.getIconSearch());
+
+			String lblAssignmentHeading = studentConversationPage.getAssignmentHeading();
+			Assert.assertEquals(lblAssignmentHeading, expectedAssertionsProp.getProperty(ASSIGNMENTS_HEADING_LABEL));
+
+			studentConversationPage.clickOnAssignmentsHeading();
+
+			String lblTalkToTutor = studentConversationPage.getTalkToTutorlabel();
+			Assert.assertEquals(lblTalkToTutor, expectedAssertionsProp.getProperty(TALK_TO_TUTOR));
+
+			studentConversationPage.clickOnTalkToTutor();
+
+			super.testSendMessage(studChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  : " + e.getMessage());
+			logger.error("Error occured while testNavigateAssignmentsTalkToTutorByStudent", e);
+		}
+
+		logger.info("Ending of testNavigateBatchProfileChat method");
+	}
+
+	@Test(priority = 20, description = "Verify Tutor can able to Delete Conversation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to Delete Conversation")
 	@Story("Verify Delete Conversation.")

@@ -44,7 +44,7 @@ public class ClassplusLoginTest extends BaseClassplusAutomationTest {
 	@Story("Verify Tutor can login the page")
 	public void testLoginSiteUI(String orgCode, String mobileNumber, String emailAddress) {
 		logger.info("Startitng of LoginToSite method");
-		
+
 		try {
 			this.siteLogin(orgCode, mobileNumber, emailAddress, this.driver);
 
@@ -86,7 +86,7 @@ public class ClassplusLoginTest extends BaseClassplusAutomationTest {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());
 			logger.error("Error occured while testing the VerifyOTP  ", e);
 		}
-		
+
 		logger.info("Ending of testVerifyOTP method");
 	}
 
@@ -104,7 +104,7 @@ public class ClassplusLoginTest extends BaseClassplusAutomationTest {
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
 		}
-		
+
 		logger.info("Ending of quitDriver method");
 	}
 }

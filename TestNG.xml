@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="automation-classplus-chats">
-
 	<parameter name="browser" value="Chrome" />
-
 	<!--Chats-Web-Automation -->
 	<parameter name="siteURL"
-		value="https://webp-gcp.classplusapp.com" />
-
+		value="//https://webp-gcp.classplusapp.com " />
 	<listeners>
 		<listener
 			class-name="com.classplusapp.chat.util.TestListener" />
 	</listeners>
-
-
 	<test name="Tutor side automation">
 		<classes>
-
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
 			<class
@@ -23,25 +21,19 @@
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			<class
-				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChat" />
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
 			<class
-				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChat" />
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
 			<class
-				name="com.classplusapp.web.tests.tutor.StartBroadCastTest">
-			</class>
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
 			<class
-				name="com.classplusapp.web.tests.faculty.StartBroadCastTest">
-
-			</class>
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 		</classes>
 	</test>
-
-
-
-
-
 </suite>

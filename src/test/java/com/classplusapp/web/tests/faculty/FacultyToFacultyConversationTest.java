@@ -1,8 +1,5 @@
 package com.classplusapp.web.tests.faculty;
 
-import static com.classplusapp.chat.util.Constants.STUDENT_RECEPIENT;
-import static org.testng.Assert.assertTrue;
-
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -12,10 +9,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.classplusapp.web.pages.ChatsPage;
-import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
-import com.classplusapp.web.tests.tutor.TutorToStudentConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;

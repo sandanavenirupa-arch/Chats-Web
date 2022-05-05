@@ -70,8 +70,8 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
-	public void testStartBroadCast() {
-		logger.info("Starting of testStartBroadCast method");
+	public void testStartBroadCastByTutor() {
+		logger.info("Starting of testStartBroadCastByTutor method");
 
 		try {
 			chatsPage.clickOnImgMoreOptions();
@@ -86,15 +86,45 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while testing Start a broad cast", e);
 		}
 
-		logger.info("Ending of testStartBroadCast method");
+		logger.info("Ending of testStartBroadCastByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters in Start a broadcast Select Recipients")
+	@Test(priority = 3, description = "Verify Search with Invalid Queries")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Search with Invalid Queries")
+	@Story("Verify Search with Invalid Queries")
+	public void testSearchWithInvalidQuery() {
+		logger.info("Starting of testSearchWithInvalidQuery method");
+
+		try {
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			String lblErrorFetchingInConveration = chatsPage.getErrorFetchingConversationTxt();
+			Assert.assertEquals(lblErrorFetchingInConveration,
+					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
+
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+
+			String lblItsEmptyOUtHere = chatsPage.getItsEmptyOutHereTxt();
+			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+
+			chatsPage.clickOnClearQuery();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In Start a broadcast ", e);
+		}
+
+		logger.info("Ending of testSearchWithInvalidQuery method");
+	}
+
+	@Test(priority = 4, description = "Verify Filters in Start a broadcast Select Recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters in Start a broadcast Select Recipients")
 	@Story("Verify Filters in Start a broadcast Select Recipients")
-	public void testFilters() {
-		logger.info("Starting of testFilters method");
+	public void testFiltersByTutor() {
+		logger.info("Starting of testFiltersByTutor method");
 
 		try {
 			chatsPage.clickOnFilters();
@@ -108,15 +138,15 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while testing Filters", e);
 		}
 
-		logger.info("Ending of testFilters method");
+		logger.info("Ending of testFiltersByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Batches in Filter recipients")
+	@Test(priority = 5, description = "Verify Select Batches in Filter recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Batches in Filter recipients")
 	@Story("Verify Select Batches in Filter recipients")
-	public void testSelectBatches() {
-		logger.info("Starting of testSelectBatches method");
+	public void testSelectBatchesInFilters() {
+		logger.info("Starting of testSelectBatchesInFilters method");
 
 		try {
 
@@ -133,10 +163,10 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while testing Select Batches in filter recipients", e);
 		}
 
-		logger.info("Ending of testSelectBatches method");
+		logger.info("Ending of testSelectBatchesInFilters method");
 	}
 
-	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast")
+	@Test(priority = 6, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -159,7 +189,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Test(priority = 6, description = "Verify Add Document in Multiple batch announcement")
+	@Test(priority = 7, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -182,7 +212,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 7, description = "Verify Add Image in Multiple batch announcement")
+	@Test(priority = 8, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -205,7 +235,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 8, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 9, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")

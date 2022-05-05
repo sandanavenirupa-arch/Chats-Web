@@ -71,8 +71,8 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
-	public void testStartBroadCast() {
-		logger.info("Starting of testStartBroadCast method");
+	public void testStartBroadCastByFaculty() {
+		logger.info("Starting of testStartBroadCastByFaculty method");
 
 		try {
 			chatsPage.clickOnImgMoreOptions();
@@ -87,7 +87,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while testing Start a broad cast", e);
 		}
 
-		logger.info("Ending of testStartBroadCast method");
+		logger.info("Ending of testStartBroadCastByFaculty method");
 	}
 
 	@Test(priority = 4, description = "Verify Select Recipient in Start a broadcast")
