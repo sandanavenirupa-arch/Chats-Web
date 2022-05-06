@@ -1,9 +1,6 @@
 package com.classplusapp.web.tests.tutor;
 
-import static com.classplusapp.chat.util.Constants.STUDENT_RECEPIENT;
-import static com.classplusapp.chat.util.Constants.TURN_OFF_REPLIES_INFO_TXT;
-import static com.classplusapp.chat.util.Constants.VALIDATE_TURN_OFF_REPLIES;
-import static org.testng.Assert.assertTrue;
+import static com.classplusapp.chat.util.Constants.*;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -304,7 +301,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			try {
-				if (tutorChatsPage.isDisplayedImgTurnOnReplies()) {
+				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
 					tutorChatsPage.clickOnTurnOffReplies();
 
 					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();

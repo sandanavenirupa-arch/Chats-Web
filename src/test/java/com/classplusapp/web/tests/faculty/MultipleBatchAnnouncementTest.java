@@ -1,5 +1,12 @@
 package com.classplusapp.web.tests.faculty;
 
+import static com.classplusapp.chat.util.Constants.LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT;
+import static com.classplusapp.chat.util.Constants.LABEL_SELECT_RECIPIENT;
+import static com.classplusapp.chat.util.Constants.SEARCH_FOR_BATCH2;
+import static com.classplusapp.chat.util.Constants.SELECT_DOC_FILE;
+import static com.classplusapp.chat.util.Constants.SELECT_IMAGE_FILE;
+import static com.classplusapp.chat.util.Constants.TITLE_MULTIPLE_BATCH_ANNOUNCEMENT;
+
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -7,12 +14,10 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-import static com.classplusapp.chat.util.Constants.*;
 
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.MultipleBatchAnnouncementPage;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest;
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -90,8 +95,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
-	public void testSearchRecipient() {
-		logger.info("Starting of testSearchRecipient method");
+	public void testSearchAndSelectRecipientByFaculty() {
+		logger.info("Starting of testSearchAndSelectRecipientByFaculty method");
 
 		try {
 			multipleBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH),
@@ -106,7 +111,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Search Recipient", e);
 		}
 
-		logger.info("Ending of testSearchRecipient method");
+		logger.info("Ending of testSearchAndSelectRecipientByFaculty method");
 	}
 
 	@Test(priority = 4, description = "Verify Add Document in Multiple batch announcement")
@@ -184,8 +189,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
-	public void testMakeAnnouncement() {
-		logger.info("Starting of testMakeAnnouncement method");
+	public void testMakeAnnouncementByFaculty() {
+		logger.info("Starting of testMakeAnnouncementByFaculty method");
 
 		try {
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
@@ -201,7 +206,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Make Annocument", e);
 		}
 
-		logger.info("Ending of testMakeAnnouncement method");
+		logger.info("Ending of testMakeAnnouncementByFaculty method");
 	}
 
 	@AfterClass
