@@ -1,5 +1,4 @@
 package com.classplusapp.web.pages.student;
-
 import java.util.List;
 
 import org.apache.log4j.Logger;
@@ -9,11 +8,16 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
-import com.classplusapp.web.pages.tutor.TutorConversationPage;
 
 public class StudentConversationPage  extends BaseClassplusAutomationPage {
 	
-	@FindBy(xpath = "//span[text()='Gunjan Gupta']")//div[@class='List_senderName__UvVhm']/div
+	@FindBy(xpath = "//span[text()='Assignments']")  
+	private WebElement lblAssignmentslabel;
+	
+	@FindBy(xpath = "//span[@class='headerValue']")  
+	private WebElement lblAssignmentsHeadinglabel;
+
+	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
 	private WebElement lblSenderName;
 	
 	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")
@@ -43,6 +47,25 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='StudentCreatedGroup']")
 	private WebElement lblStudentGroupName;
 
+	@FindBy(xpath = "//span[text()='Assignments']")
+	private WebElement lblAssignmentsTab;
+	
+	@FindBy(xpath = "//div[@class='twelve wide computer column assignmentHeading ml-3 pl-0']")
+	private WebElement lblAssignmentHeading;	
+	
+	@FindBy(xpath = "//div[text()='Talk to tutor']")
+	private WebElement lblTalkToTutor;	
+	
+	@FindBy(xpath = "//div[@class='ui transparent left icon input']")  
+	private WebElement icnSearch;
+	
+	@FindBy(xpath = "//p[text()='Rupa Batch']")  
+	private WebElement lblSearchBatchName;
+	
+	@FindBy(xpath = "//input[@value='StudentCreatedGroup']")
+	private WebElement lblGroupName;
+	
+	
 	public StudentConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of StudentConversationPage method");
@@ -54,6 +77,27 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 	}
 	
 	private static final Logger logger = Logger.getLogger(StudentConversationPage.class.getName());
+	
+	public String getAssignmentslabel() {
+		logger.info("Starting of getAssignmentslabel method");
+		logger.info("Ending of getAssignmentslabel method");
+		
+		return lblAssignmentslabel.getText();
+	}
+	
+	public String getAssignmentsHeadinglabel() {
+		logger.info("Starting of getAssignmentsHeadinglabel method");
+		logger.info("Ending of getAssignmentsHeadinglabel method");
+		
+		return lblAssignmentsHeadinglabel.getText();
+	}
+	
+	public String getTalkToTutorlabel() {
+		logger.info("Starting of getTalkToTutorlabel method");
+		logger.info("Ending of getTalkToTutorlabel method");
+		
+		return lblTalkToTutor.getText();
+	}
 	
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
@@ -89,6 +133,48 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnStudentGroup method");
 	}
 
+	public void clickOnStudentCreatedGroupName(String userName) {
+		logger.info("Starting of clickOnStudentCreatedGroupName method");
+
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblStudentGroupName);
+		this.lblStudentGroupName.click();
+
+		logger.info("Ending of clickOnStudentCreatedGroupName method");
+	}
+	
+	public void clickOnAssignmentsTab() {
+		logger.info("Starting of clickOnAssignmentsTab method");
+
+		this.lblAssignmentsTab.click();
+	
+		logger.info("Ending of clickOnAssignmentsTab method");
+	}
+	
+	public void clickOnAssignmentsHeading() {
+		logger.info("Starting of clickOnAssignmentsHeading method");
+
+		this.lblAssignmentHeading.click();
+	
+		logger.info("Ending of clickOnAssignmentsHeading method");
+	}
+	
+	public String getAssignmentHeading() {
+		logger.info("Starting of getAssignmentHeading method");
+		logger.info("Ending of getAssignmentHeading method");
+		
+		return lblAssignmentHeading.getText();
+	}
+	
+	public void clickOnTalkToTutor() {
+		logger.info("Starting of clickOnTalkToTutor method");
+
+		this.lblTalkToTutor.click();
+	
+		logger.info("Ending of clickOnTalkToTutor method");
+	}
+	
 	public String getStudent1SenderNameTxt() {
 		logger.info("Starting of getStudentSenderNameTxt method");
 		logger.info("Ending of getStudentSenderNameTxt method");
@@ -109,6 +195,29 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		
 		return lblSenderName.isDisplayed();
 	}
-
 	
+	public boolean getIconSearch() {
+		logger.info("Starting of getIconSearch method");
+		logger.info("Ending of getIconSearch method");
+		
+		return icnSearch.isDisplayed();
+	}
+
+	public String getSearchBatchNameLabel() {
+		logger.info("Starting of getSearchBatchNameLabel method");
+		logger.info("Ending of getSearchBatchNameLabel method");
+		
+		return lblSearchBatchName.getText();
+	}	
+
+	public String getGroupNameInGroupInformation() {
+		logger.info("Starting of getGroupNameInGroupInformation method");
+		
+		this.explicitWait(lblGroupName);
+		System.out.println(lblGroupName.getText());
+		
+		logger.info("Ending of getGroupNameInGroupInformation method");
+
+		return lblGroupName.getAttribute("value");
+	}
 }

@@ -49,28 +49,31 @@ public class BaseClassplusAutomationTest {
 	protected static String browserDriverPath = null;
 	protected static WebDriver globalDriver = null;
 	private static String loginURL = "https://webp-gcp.classplusapp.com";
+
 	protected ClassplusLoginPage loginPage = null;
 	protected static Map<String, String> chromeDriverMap = new HashMap<String, String>();
 	private static final Logger logger = Logger.getLogger(BaseClassplusAutomationTest.class.getName());
 	protected static Properties testDataProp = null;
 	protected static Properties expectedAssertionsProp = null;
 	private static Map<WEB_DRIVER, WebDriver> webDriverPool = new Hashtable<WEB_DRIVER, WebDriver>();
-	
-	protected static String orgCode = System.getProperty("chat_org_code");
-	protected static String emailAddress = System.getProperty("chat_email_address");
-	protected static String tutorMobileNumber = System.getProperty("chat_tutor_mobile_number");
-	protected static String facultyOneMobileNumber = System.getProperty("chat_facultyOne_mobile_number");
-	protected static String facultyTwoMobileNumber = System.getProperty("chat_facultyTwo_mobile_number");
-	protected static String parentMobileNubmer = System.getProperty("chat_parent_mobile_number");
+
+	protected static final String ORG_CODE = System.getProperty("chat_org_code");
+	protected static final String EMAIL_ADDRESS = System.getProperty("chat_email_address");
+	protected static final String TUTOR_MOBILENUMBER = System.getProperty("chat_tutor_mobile_number");
+	protected static final String STUDENTONE_MOBILE_NUMBER = System.getProperty("chat_studentOne_mobile_number");
+	protected static final String STUDENTTWO_MOBILE_NUMBER = System.getProperty("chat_studentTwo_mobile_number");
+	protected static final String FACULTYONE_MOBILE_NUMBER = System.getProperty("chat_facultyOne_mobile_number");
+	protected static final String FACULTYTWO_MOBILE_NUMBER = System.getProperty("chat_facultyTwo_mobile_number");
+	protected static final String PARENT_MOBILE_NUBMER = System.getProperty("chat_parent_mobile_number");
 
 	public enum WEB_DRIVER {
 
-		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST,FACULTY_ONE_DRIVER_TEST ,FACULTY_TWO_DRIVER_TEST,PARENT_ONE_DRIVER_TEST
+		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST, FACULTY_ONE_DRIVER_TEST,
+		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST
 	}
 
 	@BeforeSuite
 	public void initTestData() {
-	
 
 		if (testDataProp == null) {
 			FileReader testDataReader = null;
@@ -369,11 +372,10 @@ public class BaseClassplusAutomationTest {
 			logger.error("===========================");
 		}
 	}
-	
+
 	public WebDriver getChildWebDriver() {
 		return this.childWebDriver;
 	}
-
 
 	public WebDriver getDriver() {
 		return globalDriver = webDriverPool.get(WEB_DRIVER.LOGIN_DRIVER_TEST);
@@ -448,15 +450,12 @@ public class BaseClassplusAutomationTest {
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickVerifyOTP();
 
-			
-			  String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
-			  Assert.assertEquals(getOTPVerifiedText,
-			  expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
-			  
+			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
+			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+
 			// Assertion for Dashboard Batches Tab
-			  String lblBatchesTxt = this.loginPage.getDashBoardText();
-			  Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
-			 
+			String lblBatchesTxt = this.loginPage.getDashBoardText();
+			Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());

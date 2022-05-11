@@ -249,6 +249,24 @@ public class BaseClassplusAutomationPage {
 		}
 	}
 	
+	public Integer getCountText(WebElement lblCount) {
+		logger.info("Starting of getCountText method");
+		logger.info("Ending of getCountText method");
+		String participantsCount = lblCount.getText();
+		String returnCount="";
+		System.out.println("Participants count is   " + participantsCount);
+		String str[] = participantsCount.split("\\D");
+		for(String s:str)
+			if(s!="")
+				returnCount=s;
+		int countValue=0;
+		if(!returnCount.equals(""))
+		countValue=Integer.parseInt(returnCount);
+		System.out.println("Count" + countValue);
+		return countValue;
+	}
+	
+	
 	public void implicitWait(Duration duration) {
 		logger.info("Starting of implicitWait Method");
 

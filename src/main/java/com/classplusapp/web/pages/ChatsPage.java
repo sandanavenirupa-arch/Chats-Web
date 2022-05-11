@@ -1,19 +1,33 @@
 package com.classplusapp.web.pages;
 
+import java.awt.image.BufferedImage;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.security.Key;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 
+import javax.imageio.ImageIO;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
 
 public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//img[@alt='close']")
 	private WebElement imgClose;
-	
+
 	@FindBy(xpath = "//li[text()='Start a conversation']")
 	private WebElement lblStartConversation;
 
@@ -25,16 +39,25 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='Chats']")
 	private WebElement lblChats;
-	
+
+	@FindBy(xpath = "//p[text()='Batches']")
+	private WebElement lblBatchesTab;
+
+	@FindBy(xpath = "//p[@class='batch-heading']")
+	private WebElement lblBatch;
+
+	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
+	private WebElement txtSearchBarInBatches;
+
 	@FindBy(xpath = "//div[@class='tooltip']")
 	private WebElement imgStudentGroupsToolTip;
-	
+
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']")
 	private WebElement lblMessages;
-	
+
 	@FindBy(xpath = "//div[@class='Dropdown_ChatDropdown__34tKP ChatDropdown undefined']")
 	private WebElement imgMoreOptions;
-	
+
 	@FindBy(xpath = "//li[text()='New group chat']")
 	private WebElement lblNewGroupChat;
 
@@ -43,79 +66,109 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//lable[text()='Students']")
 	private WebElement lblStudentsTxt;
-	
+
 	@FindBy(xpath = "//lable[text()='Faculty']")
 	private WebElement lblFacultyTxt;
-	
+
 	@FindBy(xpath = "//lable[text()='Parents']")
 	private WebElement lblParentTxt;
 
 	@FindBy(xpath = "//div[@class='Dropdown_Btn__3FGw8 ']")
 	private WebElement imgFilters;
-	
-	@FindBy(xpath="//span[contains(text(),'Apply')]")
+
+	@FindBy(xpath = "//span[contains(text(),'Apply')]")
 	private WebElement btnApply;
 
 	@FindBy(xpath = "//input[@placeholder='Search by name or number']")
 	private WebElement txtSearchBar;
-	
-	@FindBy(xpath = "//span[text()='Gunjan Gupta']")//div[@class='List_senderName__UvVhm']/div
+
+	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
 	private WebElement lblSenderName;
-	
-	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")  
+
+	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
 	private List<WebElement> lblListOfSenderNames;
-	
-	@FindBy(xpath = "//div[text()='Vijaya']") 
+
+	@FindBy(xpath = "//span[text()='Rupa Batch']")
+	private WebElement lblBatchName;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='Dropdown_Btn__3FGw8 ']") })
+	private List<WebElement> mnuThreeDottedVerticalIcon;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='Dropdown_Items__IR149  ']") })
+	private List<WebElement> lblIndividualTurnOfRepllies;
+
+	@FindBys({ @FindBy(xpath = "//li[text()='Turn' and contains(., 'off') and contains(., 'replies')]") })
+	private List<WebElement> lblIndividualTurnOffrepllies;
+
+	@FindBys({ @FindBy(xpath = "//li[text()='Turn' and contains(., 'on') and contains(., 'replies')]") })
+	private List<WebElement> lblIndividualTurnOnrepllies;
+
+	@FindBy(xpath = "//div[@class='CreateGroup_participants__23gXR']")
+	private WebElement lblParticipantsInfo;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='Dropdown_Btn__3FGw8 ']") })
+	private List<WebElement> lblListOfParticipantsCount;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='CreateGroup_senderName__anM05']") })
+	private List<WebElement> lblListOfParticipantst;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='MsgItem_alignSelfRight__2ff7z']/div") })
+	private List<WebElement> lblListMessageContainer;
+
+	@FindBy(xpath = "//div[text()='Vijaya']")
 	private WebElement lblFacultySenderName;
-	
-	@FindBy(xpath = "//div[contains(text(),'Raghuna ')]") 
+
+	@FindBy(xpath = "//div[contains(text(),'Raghuna ')]")
 	private WebElement txtFacultyTwoSenderName;
-	
-	@FindBy(xpath = "//div[contains(text(),'Raghuna')]") 
+
+	@FindBy(xpath = "//div[contains(text(),'Raghuna')]")
 	private WebElement lblFacultyTwoSenderName;
-	
+
 	@FindBy(xpath = "//div[text()='Vijaya']")
 	private WebElement lblFacultyName;
-	
+
 	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
-	private WebElement 	lblTutorName;
-	
+	private WebElement lblTutorName;
+
 	@FindBy(xpath = "//div[text()='Kumar']")
 	private WebElement lblParentName;
-	
+
 	@FindBy(xpath = "//div[text()='Rupa']")
 	private WebElement lblStudentName;
-	
+
 	@FindBy(xpath = "(//span[text()='Vijaya'])[2]")
 	private WebElement lblFacultyHeaderName;
 
 	@FindBy(xpath = "//span[text()='Rupa']")
 	private WebElement lblStudentHeaderName;
 
+	@FindBy(xpath = "//span[text()='Rupa Batch']")
+	private WebElement lblBatchHeaderName;
+
 	@FindBy(xpath = "//input[@placeholder='Enter group name (required)']")
 	private WebElement txtGroupName;
-	
+
 	@FindBy(xpath = "(//div[@class='Header_nameContainer__3MWIq']//span)[2]")
 	private WebElement lblHeaderName;
 
 	@FindBy(xpath = "//button[@class='CreateGroup_done__2AIZr']")
 	private WebElement btnCreateGroup;
-	
+
 	@FindBy(xpath = "//lable[text()='Students']/parent::div/child::input")
 	private WebElement chkStudentRecipient;
-	
+
 	@FindBy(xpath = "//lable[text()='Faculty']/parent::div/child::input")
 	private WebElement chkFacultyRecipient;
-	
+
 	@FindBy(xpath = "//lable[text()='Parents']/parent::div/child::input")
 	private WebElement chkParentRecipient;
-	
+
 	@FindBy(xpath = "//span[text()='Select recipient(s)']")
 	private WebElement lblSelectRecipients;
-	
+
 	@FindBy(xpath = "//span[text()='Add recipient(s)']")
 	private WebElement lblAddRecipients;
-	
+
 	@FindBy(xpath = "//img[@class='input_left__2FOuN input_attachmentImg__3M88i']")
 	private WebElement imgAttachment;
 
@@ -127,94 +180,112 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//li[text()='Images']")
 	private WebElement lblImage;
-	
+
 	@FindBy(xpath = "//span[@class='Attachment_attachmentNumb__32aOs']/following-sibling::img")
 	private WebElement imgSendButton;
-	
+
 	@FindBy(xpath = "//textarea[@type='text']")
 	private WebElement txtWriteSomethingHere;
 
+	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABySURBVHgBlZHRDYAgDERPXYARHI1NdAUnQifQDZjDLzwIKAFD6DUv/blLmxZIclBkIYakOolGJYeZ2MxYlg2eLNAy5yE1xZE/YyspciPu2VtmCE2gEUL5wC7wXz5wCAJbeljfWV+JH/cFdXFmQ9awRdQDI96DZkVQ9CYAAAAASUVORK5CYII=']")
+	private WebElement imgGreenColor;
+
+	@FindBys({ @FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']") })
+	private List<WebElement> lblItemActiveDot;
+
+	@FindBy(xpath = "(//img[@src='/static/media/attachmentDownload.968d66c8.svg'])[last()]")
+	private WebElement btnDownload;
+
 	@FindBy(xpath = "//img[@class='input_right__2Z46_']")
 	private WebElement btnSend;
-	
+
 	@FindBy(xpath = "//span[@class='Header_verticalText__2JxzK']")
 	private WebElement mnuThreeDotVerticalIcon;
-	
-	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[1]") 
+
+	@FindBy(xpath = "//li[text()='Turn' and contains(., 'On') and contains(., 'replies')]")
 	private WebElement lblTurnOnReplies;
-	
-	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[1]") 
+
+	@FindBy(xpath = "//li[text()='Turn' and contains(., 'Off') and contains(., 'replies')]")
 	private WebElement lblTurnOfReplies;
-	
-	@FindBy(xpath = "(//li[text()='Remove participant'])[1]") 
+
+	@FindBy(xpath = "//img[@src='/static/media/turnOffReplies.954f5a78.svg']")
+	private WebElement imgTurnOfReplies;
+
+	@FindBy(xpath = "(//li[text()='Remove participant'])[1]")
 	private WebElement lblRemoveParticipants;
 
-	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
+	@FindBy(xpath = "//li[text()='Mute' and contains(., 'Conversation')]")
+	private WebElement lblMuteConversation;
+
+	@FindBy(xpath = "//li[text()='Unmute' and contains(., 'Conversation')]")
+	private WebElement lblUnmuteConversation;
+
+	@FindBy(xpath = "//img[@src='/static/media/mute.ceb7bca9.svg']")
 	private WebElement imgMuteConversation;
-	
-	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
-	private WebElement imgUnmuteConversation;
+
+	@FindBy(xpath = "//img[@src='/static/media/unmute.1911ac56.svg']")
+	private WebElement imgUnMuteConversation;
 
 	@FindBy(xpath = "//li[text()='Clear conversation']")
 	private WebElement lblClearConversation;
-		
+
 	@FindBy(xpath = "//li[text()='Report Conversation']")
 	private WebElement lblReportConversation;
-	
+
 	@FindBy(xpath = "//li[text()='Delete']")
 	private WebElement lblDeleteConversation;
-	
-	@FindBy(xpath = "//div[text()='Conversation cleared successfully']")//div[@class='rrt-title']
+
+	@FindBy(xpath = "//div[text()='Conversation cleared successfully']") // div[@class='rrt-title']
 	private WebElement msgClearConversation;
 
 	@FindBy(xpath = "//span[text()='addDocument.pdf']")
 	private WebElement lblAddDocument;
-	
-	//@FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']/span[text()='addDocument.pdf']")
 
-	
 	@FindBy(xpath = "//span[text()='addImage.png']")
 	private WebElement lblAddImage;
 
 	@FindBy(xpath = "//span[text()='Testdata for sending message']")
 	private WebElement lblSendMessage;
-	
+
 	@FindBy(xpath = "//div[@class='Header_header__1V2oq']/following-sibling::img")
 	private WebElement imgHello;
-	
+
 	@FindBy(xpath = "//div[@class='Report-Modal-Header']")
 	private WebElement lblRepportHeaderName;
-	
+
 	@FindBy(xpath = "(//div[contains(@class,'ui fitted')]/following-sibling::div)[1]")
 	private WebElement chkAbusiveContent;
-	
+
 	@FindBy(xpath = "(//div[contains(@class,'ui fitted')]/following-sibling::div)[2]")
 	private WebElement chkIncludeHarassment;
-	
+
 	@FindBy(xpath = "(//div[contains(@class,'ui fitted')]/following-sibling::div)[3]")
 	private WebElement chkIrrelevantConversation;
-	
+
 	@FindBy(xpath = "(//div[contains(@class,'ui fitted')]/following-sibling::div)[4]")
 	private WebElement chkIrrelevantInfo;
-	
+
 	@FindBy(xpath = "(//div[contains(@class,'ui fitted')]/following-sibling::div)[5]")
 	private WebElement chkInappropraiteBehaviour;
-	
+
 	@FindBy(xpath = "//button[contains(@class,'ui large')]")
 	private WebElement btnSubmit;
-	
+
 	@FindBy(xpath = "//div[text()='Report submitted successfully. Relevant action will be taken soon!']")
 	private WebElement msgReportConversation;
-	
+
 	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
 	private WebElement txtTurnedOffReplies;
 
 	@FindBy(xpath = "//div[text()='Replies turned  + Off']")
 	private WebElement msgTurnedOffReplies;
 
-	@FindBy(xpath ="//div[text()='Replies turned  + On']")
+	@FindBy(xpath = "//div[text()='success']")
+	private WebElement msgTurnedOffRepliesInBatchGroup;
+
+	@FindBy(xpath = "//div[text()='Replies turned  + On']")
 	private WebElement msgTurnedOnReplies;
-	
+
 	@FindBy(xpath = "//div[text()='Conversation unmuted']")
 	private WebElement msgUnmuteConversation;
 
@@ -223,41 +294,79 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Successfully deleted the conversation']")
 	private WebElement msgDeleteConversation;
-	
+
 	@FindBy(xpath = "//img[@alt='mute']")
 	private WebElement imgMuteIcon;
-	//div[@class='List_senderName__UvVhm']/span[text()='Rupa']/parent::div/following-sibling::div/img
+	// div[@class='List_senderName__UvVhm']/span[text()='Rupa']/parent::div/following-sibling::div/img
 
 	@FindBy(xpath = "//img[@class='List_muteIcon__1y1rn']")
 	private List<WebElement> imgMuteIconInList;
-	
+
 	@FindBy(xpath = "//div[text()='No conversations found']")
 	private WebElement msgNoConversation;
-	
+
+	@FindBy(xpath = "//div[text()='error in fetching conversation list']")
+	private WebElement msgErrorFetchingInConversation;
+
+	@FindBy(xpath = "//div[text()='It’s empty out here']")
+	private WebElement msgitsEmptyOutHere;
+
+	@FindBy(xpath = "//div[text()='No matches Found']")
+	private WebElement msgNoConversationFouond;
+
 	@FindBy(xpath = "(//div[@class='Dropdown_ChatDropdown__34tKP ChatDropdown undefined'])[3]  ")
 	private WebElement btnDropDown;
-	
-	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[1]")
-	private WebElement lblDeleteMessage;
-	
-	@FindBy(xpath = "(//li[@class='MsgItem_listItems__176hU'])[2]")
-	private WebElement lblCopyMessage;
-	
+
+	@FindBys({ @FindBy(xpath = "//li[text()='Delete message']") })
+	private List<WebElement> lblDeleteMessage;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']") })
+	private List<WebElement> lblDeletedMessage;
+
+	@FindBys({ @FindBy(xpath = "//li[text()='Copy message ']") })
+	private List<WebElement> lblCopyMessage;
+
 	@FindBy(xpath = "//div[text()='Message copied successfully']")
 	private WebElement txtCopyMessage;
-	
+
 	@FindBy(xpath = "//div[text()='Message deleted successfully']")
 	private WebElement txtDeleteMessage;
-	
+
 	@FindBy(xpath = "//div[text()='A group is created !']")
 	private WebElement msgGroupCreated;
-	
-	@FindBy(xpath = "//img[@src='/newApp/static/media/info.550547b5.svg']")
+
+	@FindBy(xpath = "//li[text()='Group' and contains(., 'Information')]")
 	private WebElement imgGroupInformation;
-	
+
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
-	
+
+	@FindBy(xpath = "//span[text()='Gunjan Gupta added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
+	private WebElement lblVideoAddedInBatches;
+
+	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
+	private WebElement btnBackInGroupInformation;
+
+	@FindBy(xpath = "//li[text()='Delete' and contains(., 'Group')]")
+	private WebElement lblDeleteGroup;
+
+	@FindBy(xpath = "//div[text()='Successfully deleted the group']")
+	private WebElement msgDeleteGroup;
+
+	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
+	private WebElement lblHeaderDeleteConfirmation;
+
+	@FindBy(xpath = "//button[text()='Delete']")
+	private WebElement btnDelete;
+
+	@FindBy(xpath = "(//span[@class='MsgItem_timeStamp__2Wifz'])[last()]")
+	private WebElement lblMsgUpdatedTime;
+
+	@FindBy(xpath = "//div[text()='We need atleast two participants in this group!']")
+	private WebElement lblWeNeedParticipantsTxt;
+
+	String getText;
+	WebElement lastElement;
 
 	public ChatsPage(WebDriver driver) {
 		super(driver);
@@ -281,14 +390,47 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		try {
 			this.lblChatsTab.click();
-			
+
 		} catch (StaleElementReferenceException e) {
 			this.lblChatsTab.click();
 		}
-		
+
 		logger.info("Ending of clickOnChatsTab method");
 	}
-	
+
+	public void clickOnBatchsTab() {
+		logger.info("Starting of clickOnBatchsTab method");
+
+		// this.driver.navigate().refresh();
+		this.implicitWait(Duration.ofMinutes(2L));
+		// this.explicitWait(lblBatch);
+		try {
+			this.lblBatchesTab.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblBatchesTab);
+		}
+
+		logger.info("Ending of clickOnBatchsTab method");
+	}
+
+	public void clickOnBatch() {
+		logger.info("Starting of clickOnBatch method");
+
+		this.lblBatch.click();
+
+		logger.info("Ending of clickOnBatch method");
+	}
+
+	public void setSearchBar(String strBatchName) {
+		logger.info("Starting setSearchBar method");
+
+		this.explicitWait(txtSearchBarInBatches);
+		this.txtSearchBarInBatches.click();
+		this.txtSearchBarInBatches.sendKeys(strBatchName);
+
+		logger.info("Ending setSearchBar method");
+	}
+
 	public void clickOnImgMoreOptions() {
 		logger.info("Starting of clickOnImgMoreOptions method");
 
@@ -296,7 +438,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnImgMoreOptions method");
 	}
-	
+
 	public void clickOnStartConversation() {
 		logger.info("Starting of clickOnStartConversation method");
 
@@ -304,7 +446,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnStartConversation method");
 	}
-	
+
 	public void clickOnNewGroupChat() {
 		logger.info("Starting of clickOnNewGroupChat method");
 
@@ -327,7 +469,23 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnFilters method");
 	}
+
+	public boolean getImgFilter() {
+		logger.info("Starting of getImgFilter method");
 	
+		Object result = ((JavascriptExecutor) driver).executeScript(
+				   "return arguments[0].complete && "+
+						   "typeof arguments[0].naturalWidth != \"undefined\" && "+
+						   "arguments[0].naturalWidth > 0",imgFilters);
+
+						    boolean loaded = false;
+						    if (result instanceof Boolean) {
+						      loaded = (Boolean) result;
+						      System.out.println(loaded);
+						    }
+		return loaded;
+	}
+
 	public void clickOnStudentRecipient() {
 		logger.info("Starting of clickOnStudentRecipient method");
 
@@ -336,7 +494,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
-	
+
 	public void clickOnFacultyRecipient() {
 		logger.info("Starting of clickOnFacultyRecipient method");
 
@@ -345,7 +503,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
-	
+
 	public void clickOnParentRecipient() {
 		logger.info("Starting of clickOnParentRecipient method");
 
@@ -354,101 +512,99 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnParentRecipient method");
 	}
-	
+
 	public void clickOnApplyButton() {
 		logger.info("Starting of clickOnApplyButton method");
-		
+
 		this.btnApply.click();
-		
+
 		logger.info("Ending of clickOnApplyButton method");
 	}
-	
+
 	public void clickOnSearchRecipients(String userName) {
 		logger.info("Starting of clickOnSearchRecipients method");
-	
-		//this.txtSearchBar.click();
+
+		// this.txtSearchBar.click();
 		this.clickOnWebElement(txtSearchBar);
 		this.txtSearchBar.sendKeys(userName);
-		
+
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
-	
+
 	public void clickOnRecipients(String userName) {
 		logger.info("Starting of clickOnRecipients method");
-		
-		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.explicitWait(lblSenderName);
 		this.lblSenderName.click();
-		
+
 		logger.info("Starting of clickOnRecipients method");
 	}
-	
+
 	public void setGroupName(String groupName) {
 		logger.info("Starting of setGroupName method");
 
 		this.txtGroupName.click();
 		this.txtGroupName.sendKeys(groupName);
-	
+
 		logger.info("Ending of setGroupName method");
 	}
-	
+
 	public void clickOnCreateGroupButton() {
 		logger.info("Starting of clickOnCreateGroupButton method");
 
 		this.btnCreateGroup.click();
-		
+
 		logger.info("Ending of clickOnCreateGroupButton method");
 	}
-	
+
 	public boolean getHeaderNameTxt() {
 		logger.info("Starting of getLblSenderNameTxt method");
 		logger.info("Ending of getLblSenderNameTxt method");
-		
+
 		this.explicitWait(lblHeaderName);
-		
+
 		return lblHeaderName.isDisplayed();
 	}
-	
+
 	public String getHeaderName() {
 		logger.info("Starting of getLblSenderNameTxt method");
 		logger.info("Ending of getLblSenderNameTxt method");
-		
+
 		this.explicitWait(lblHeaderName);
-		
+
 		return lblHeaderName.getText();
 	}
-	
+
 	public String getGroupName() {
 		logger.info("Starting of getGroupName method");
 		logger.info("Ending of getGroupName method");
-		
+
 		this.implicitWait(Duration.ofMinutes(2L));
-		
+
 		return lblHeaderName.getText();
 	}
-	
-	
+
 	public boolean getGroupNameTxt() {
 		logger.info("Starting of getGroupNameTxt method");
 		logger.info("Ending of getGroupNameTxt method");
-		
+
 		return txtGroupName.isDisplayed();
 	}
-	
-	
+
 	public void clickOnClearQueryInGroupInformation() {
 		logger.info("Starting of clickOnGroupInformation method");
 
 		this.txtGroupName.clear();
-		
+
 		logger.info("Ending of clickOnGroupInformation method");
 	}
-	
+
 	public void clickOnClearQuery() {
 		logger.info("Starting of clickOnSearchRecipients method");
-		
+
 		this.txtSearchBar.clear();
-		
+
 		logger.info("Starting of clickOnSearchRecipients method");
 	}
 
@@ -456,6 +612,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnDocumentLabel method");
 
 		this.clickOnWebElement(imgAttachment);
+		lblImage.click();
 
 		logger.info("Ending of clickOnDocumentLabel method");
 	}
@@ -473,7 +630,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void cllickOnImageLabel(String filePath) {
 		logger.info("Starting of cllickOnImageLabel method");
 
-		lblImage.click();
+		//lblImage.click();
 		etInputFile.sendKeys(filePath);
 		imgSendButton.click();
 		this.closeOSWindow();
@@ -484,10 +641,28 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnWriteSomeThingHereLabel(String sendMessage) {
 		logger.info("Starting of clickOnWriteSomeThingHereLabel method");
 
-		//this.txtWriteSomethingHere.click();
+		this.txtWriteSomethingHere.click();
 		this.txtWriteSomethingHere.sendKeys(sendMessage);
 
 		logger.info("Ending of clickOnWriteSomeThingHereLabel method");
+	}
+
+	public void setBlankMesssage() {
+		logger.info("Starting of setBlankMesssage method");
+
+		driver.manage().deleteAllCookies();
+		this.txtWriteSomethingHere.click();
+		this.txtWriteSomethingHere.sendKeys("     ");
+
+		logger.info("Ending of setBlankMesssage method");
+	}
+
+	public void clickOnEnterKeyUsingKeyBoard() {
+		logger.info("Starting of clickOnEnterKeyUsingKeyBoard method");
+
+		this.txtWriteSomethingHere.sendKeys(Keys.ENTER);
+
+		logger.info("Ending of clickOnEnterKeyUsingKeyBoard method");
 	}
 
 	public void clickOnSendButton() {
@@ -497,33 +672,62 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnSendButton method");
 	}
-	
+
+	public void scrollup() {
+		logger.info("Starting of clickOnSendButton method");
+
+		this.scrollDown(500);
+
+		logger.info("Ending of clickOnSendButton method");
+	}
+
+	public void scrolldown() {
+		logger.info("Starting of clickOnSendButton method");
+
+		this.scrollDown(-200);
+
+		logger.info("Ending of clickOnSendButton method");
+	}
+
 	public void clickOnMenuVerticalIcon() {
 		logger.info("Starting of clickOnMenuVerticalIcon method");
 
 		try {
 			this.mnuThreeDotVerticalIcon.click();
-			
+
 		} catch (Exception e) {
-			
+
 			this.clickOnWebElement(mnuThreeDotVerticalIcon);
 		}
 
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
-	
+
 	public void clickOnTurnOnReplies() {
 		logger.info("Starting of clickOnTurnOnReplies method");
 
-		this.lblTurnOnReplies.click();
+		// this.lblTurnOnReplies.click();
+		try {
+			this.lblTurnOnReplies.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblTurnOnReplies);
+
+		}
 
 		logger.info("Ending of clickOnTurnOnReplies method");
 	}
-	
+
 	public void clickOnTurnOffReplies() {
 		logger.info("Starting of clickOnTurnOfReplies method");
 
-		this.lblTurnOfReplies.click();
+		// this.lblTurnOfReplies.click();
+
+		try {
+			this.lblTurnOfReplies.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblTurnOfReplies);
+
+		}
 
 		logger.info("Ending of clickOnTurnOfReplies method");
 	}
@@ -531,24 +735,28 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnMuteConversation() {
 		logger.info("Starting of clickOnMuteConversation method");
 
-		this.imgMuteConversation.click();
+		this.lblMuteConversation.click();
 
 		logger.info("Ending of clickOnMuteConversation method");
 	}
 
 	public void clickOnUnmuteConversation() {
-		logger.info("Starting of clickOnUnmuteConversation method");
+		logger.info("Starting of clickOnMuteOrUnmuteConversation method");
 
-		this.explicitWait(imgUnmuteConversation);
-		this.imgUnmuteConversation.click();
+		this.explicitWait(lblUnmuteConversation);
+		this.lblUnmuteConversation.click();
 
-		logger.info("Ending of clickOnUnmuteConversation method");
+		logger.info("Ending of clickOnMuteOrUnmuteConversation method");
 	}
-	
+
 	public void clickOnClearConversation() {
 		logger.info("Starting of clickOnClearConversation method");
 
-		this.lblClearConversation.click();
+		try {
+			this.lblClearConversation.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblClearConversation);
+		}
 
 		logger.info("Ending of clickOnClearConversation method");
 	}
@@ -560,7 +768,49 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnReportConversation method");
 	}
-	
+
+	public String getReportConversationLabel() {
+		logger.info("Starting of getReportConversationLabel method");
+		logger.info("Ending of getReportConversationLabel method");
+
+		return lblReportConversation.getText();
+	}
+
+	public String getClearConversationLabel() {
+		logger.info("Starting of getClearConversationLabel method");
+		logger.info("Ending of getClearConversationLabel method");
+
+		return lblClearConversation.getText();
+	}
+
+	public String getMuteConversationLabel() {
+		logger.info("Starting of getMuteConversationLabel method");
+		logger.info("Ending of getMuteConversationLabel method");
+
+		return lblMuteConversation.getText();
+	}
+
+	public String getTurnOnRepliesLabel() {
+		logger.info("Starting of getTurnOnRepliesLabel method");
+		logger.info("Ending of getTurnOnRepliesLabel method");
+
+		return lblTurnOnReplies.getText();
+	}
+
+	public String getTurnOffRepliesLabel() {
+		logger.info("Starting of getTurnOffRepliesLabel method");
+		logger.info("Ending of getTurnOffRepliesLabel method");
+
+		return lblTurnOfReplies.getText();
+	}
+
+	public String getUnmuteConversationLabel() {
+		logger.info("Starting of getUnmuteConversationLabel method");
+		logger.info("Ending of getUnmuteConversationLabel method");
+
+		return lblUnmuteConversation.getText();
+	}
+
 	public void clickOnDeleteConversation() {
 		logger.info("Starting of clickOnDeleteConversation method");
 
@@ -571,206 +821,235 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public void clickOnAbusiveContentCheckBox() {
 		logger.info("Starting of clickOnAbusiveContentCheckBox method");
-		
+
 		this.chkAbusiveContent.click();
-		
+
 		logger.info("Starting of clickOnAbusiveContentCheckBox method");
 	}
-	
+
 	public void clickOnSubmitButton() {
 		logger.info("Starting of clickOnSubmitButton method");
-		
+
 		this.btnSubmit.click();
-		
+
 		logger.info("Starting of clickOnSubmitButton method");
 	}
-	
+
 	public void clickOnDropDownButton() {
 		logger.info("Starting of clickOnDropDownButton method");
-		
-		this.btnDropDown.click();;
-		
+
+		// this.btnDropDown.click();
+		WebElement lastElement = lblListMessageContainer.get(lblListMessageContainer.size() - 1);
+		lastElement.click();
+
 		logger.info("Ending of clickOnDropDownButton method");
 	}
-	
+
 	public void clickOnDeleteMessage() {
 		logger.info("Starting of clickOnDeleteMessage method");
-		
-		this.lblDeleteMessage.click();
-		
+
+		WebElement lastElement = lblDeleteMessage.get(lblDeleteMessage.size() - 1);
+
+		try {
+			lastElement.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lastElement);
+		}
+
 		logger.info("Ending of clickOnDeleteMessage method");
 	}
-	
+
+	public String getLastElementText() {
+		logger.info("Starting of getLastElementText method");
+
+		WebElement lastElement = lblDeletedMessage.get(lblDeletedMessage.size() - 1);
+		System.out.println(lastElement.getText() + "Last element text");
+		logger.info("Starting of getLastElementText method");
+
+		return lastElement.getText();
+	}
+
 	public void clickOnCopyMessage() {
 		logger.info("Starting of clickOnCopyMessage method");
-		
+
+		/*
+		 * try { this.lblCopyMessage.click(); } catch (Exception e) {
+		 * this.clickOnWebElement(lblCopyMessage); }
+		 */
+
+		WebElement lastElement = lblCopyMessage.get(lblCopyMessage.size() - 1);
 		try {
-			this.lblCopyMessage.click();
+			lastElement.click();
 		} catch (Exception e) {
-			this.clickOnWebElement(lblCopyMessage);
+			this.clickOnWebElement(lastElement);
 		}
-		
+
 		logger.info("Ending of clickOnCopyMessage method");
 	}
-	
+
 	public void clickOnRemoveParticipants() {
 		logger.info("Starting of clickOnRemoveParticipants method");
-		
+
 		this.lblRemoveParticipants.click();
-		
-		logger.info("Ending of clickOnRemoveParticipants method");	
+
+		logger.info("Ending of clickOnRemoveParticipants method");
 	}
-	
+
 	public void clickOnFacultyRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyRecipient method");
-		
-		this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames,userName);
-		this.explicitWait(lblFacultySenderName);
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.lblFacultySenderName.click();
-		
+
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
-	
+
 	public void clickOnFacultyTwoRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyRecipient method");
-		
+
 		this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames,userName);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.explicitWait(lblFacultyTwoSenderName);
 		this.lblFacultyTwoSenderName.click();
-		
+
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
-	
+
 	public void clickOnGroupInformation() {
 		logger.info("Starting of clickOnGroupInformation method");
 
 		this.imgGroupInformation.click();
-		
+
 		logger.info("Ending of clickOnGroupInformation method");
 	}
-	
+
 	public String getUpdatedGroupNameTxt() {
 		logger.info("Starting of getUpdatedGroupNameTxt method");
 		logger.info("Ending of getUpdatedGroupNameTxt method");
-		
+
 		return msgUpdatedGroupName.getText();
 	}
-	
+
 	// Assertions for Home Page
 	public String getDashBoardText() {
 		logger.info("Starting of getDashBoardText method");
 		logger.info("Ending of getDashBoardText method");
-		
+
 		return dashBoard.getText();
 	}
-	
+
 	public String getChatsTabTxt() {
 		logger.info("Starting of getLblChatsTabTxt method");
 		logger.info("Ending of getLblChatsTabTxt method");
-		
+
 		return lblChatsTab.getText();
 	}
-	
+
 	public boolean getStudentGroupsToolTip() {
 		logger.info("Starting of clickOnStudentGroupsToolTip method");
-		
+
 		this.explicitWait(imgStudentGroupsToolTip);
-		
+
 		logger.info("Ending of clickOnStudentGroupsToolTip method");
-		
+
 		return imgStudentGroupsToolTip.isDisplayed();
 	}
-	
+
 	public String getMessageTxt() {
 		logger.info("Starting of getMessageTxt method");
 		logger.info("Ending of getMessageTxt method");
-		
+
 		return lblMessages.getText();
 	}
-	
+
 	public boolean getStartConversationTxt() {
 		logger.info("Starting of getLblStartConversationTxt method");
 		logger.info("Ending of getLblStartConversationTxt method");
-		
+
 		return lblStartConversation.isDisplayed();
 	}
 
 	public String getLblChatsTxt() {
 		logger.info("Starting of getLblChatsTxt method");
-		
+
 		/*
 		 * try { this.explicitWait(lblChats); } catch (StaleElementReferenceException e)
 		 * { this.explicitWait(lblChats); }
 		 */
-		
+
 		this.implicitWait(Duration.ofMinutes(2L));
-		
+
 		logger.info("Ending of getLblChatsTxt method");
 
 		return lblChats.getText();
 	}
-	
+
 	public boolean getTxtSearchBar() {
 		logger.info("Starting of getTxtSearchBar method");
 		logger.info("Ending of getTxtSearchBar method");
-		
+
 		return txtSearchBar.isDisplayed();
 	}
-	
+
 	public String getFacultyName() {
 		logger.info("Starting of getFacultyName method");
 		logger.info("Ending of getFacultyName method");
-		
+
 		return lblFacultyName.getText();
 	}
-	
+
 	public String getFacultyTwoName() {
 		logger.info("Starting of getFacultyTwoName method");
 		logger.info("Ending of getFacultyTwoName method");
-		
+
 		return txtFacultyTwoSenderName.getText();
 	}
-	
+
 	public String getTutorName() {
 		logger.info("Starting of getTutorName method");
 		logger.info("Ending of getTutorName method");
-		
+
 		return lblTutorName.getText();
 	}
-	
+
 	public String getParentName() {
 		logger.info("Starting of getParentName method");
 		logger.info("Ending of getParentName method");
-		
+
 		System.out.println(lblParentName.getText());
-		
+
 		return lblParentName.getText();
 	}
-	
+
 	public String getStudentName(String userName) {
 		logger.info("Starting of getStudentName method");
-		
-		this.pickFromWebElemetList(lblListOfSenderNames,userName);
-		
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+
 		logger.info("Ending of getStudentName method");
-		
+
 		return lblStudentName.getText();
 	}
 
 	public String getFacultyHeaderNameTxt() {
 		logger.info("Starting of getFacultyHeaderNameTxt method");
 		logger.info("Ending of getFacultyHeaderNameTxt method");
-		
+
 		return lblFacultyHeaderName.getText();
 	}
-	
+
 	public String getStudentHeaderNameTxt() {
 		logger.info("Starting of getStudentHeaderNameTxt method");
 		logger.info("Ending of getStudentHeaderNameTxt method");
-		
+
 		return lblStudentHeaderName.getText();
+	}
+
+	public String getBatchGroupHeaderNameTxt() {
+		logger.info("Starting of getBatchGroupHeaderNameTxt method");
+		logger.info("Ending of getBatchGroupHeaderNameTxt method");
+
+		return lblBatchHeaderName.getText();
 	}
 
 	public boolean getImgMoreOptions() {
@@ -779,276 +1058,547 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		return imgMoreOptions.isDisplayed();
 	}
-	
+
 	public boolean getNewGroupChatTxt() {
 		logger.info("Starting of getNewGroupChatTxt method");
 		logger.info("Ending of getNewGroupChatTxt method");
-		
+
 		return lblNewGroupChat.isDisplayed();
 	}
-	
+
 	public String getLblFiltersTxt() {
 		logger.info("Starting of getLblFiltersTxt method");
 		logger.info("Ending of getLblFiltersTxt method");
-	
+
 		return lblFiltersTxt.getText();
 	}
-	
+
 	public String getLblStudentsTxt() {
 		logger.info("Starting of getLblStudentsTxt method");
 		logger.info("Ending of getLblStudentsTxt method");
-		
+
 		this.explicitWait(lblStudentsTxt);
-		
+
 		return lblStudentsTxt.getText();
 	}
-	
+
 	public String getLblFacultyTxt() {
 		logger.info("Starting of getLblFacultyTxt method");
 		logger.info("Ending of getLblFacultyTxt method");
-		
+
 		this.explicitWait(lblFacultyTxt);
-		
+
 		return lblFacultyTxt.getText();
 	}
-	
+
 	public String getLblParentTxt() {
 		logger.info("Starting of getLblParentTxt method");
 		logger.info("Ending of getLblParentTxt method");
-		
+
 		this.explicitWait(lblParentTxt);
-		
+
 		return lblParentTxt.getText();
 	}
-	
+
 	public String getLblSelectRecipientsTxt() {
 		logger.info("Starting of getLblSelectRecipientsText method");
 		logger.info("Ending of getLblSelectRecipientsText method");
 
 		return lblSelectRecipients.getText();
 	}
-	
-	public  boolean getImgFilters() {
+
+	public boolean getImgFilters() {
 		logger.info("Starting of getImgFilters method");
 		logger.info("Ending of getImgFilters method");
-		
+
 		this.explicitWait(imgFilters);
-		
+
 		return imgFilters.isDisplayed();
 	}
 
 	public boolean getBtnApply() {
 		logger.info("Starting of getBtnApply method");
 		logger.info("Ending of getBtnApply method");
-		
+
 		return btnApply.isDisplayed();
 	}
-	
+
 	public boolean getWriteSomethingHereTxt() {
 		logger.info("Starting of getWriteSomethingHereTxt method");
+
+		this.explicitWait(txtWriteSomethingHere);
+
 		logger.info("Ending of getWriteSomethingHereTxt method");
-		
+
 		return txtWriteSomethingHere.isDisplayed();
 	}
-	
+
+	public void clickOnClearQueryInWriteSomethingHere() {
+		logger.info("Starting of clickOnClearQueryInWriteSomethingHere method");
+
+		this.txtWriteSomethingHere.clear();
+
+		logger.info("Ending of clickOnClearQueryInWriteSomethingHere method");
+	}
+
 	public boolean getLblAddDocument() {
 		logger.info("Starting of getLblAddDocument method");
 		logger.info("Ending of getLblAddDocument method");
-		
+
 		return lblAddDocument.isDisplayed();
-	}	
-	
+	}
+
 	public boolean getLblAddImage() {
 		logger.info("Starting of getLblAddImage method");
 		logger.info("Ending of getLblAddImage method");
-		
+
 		return lblAddImage.isDisplayed();
 	}
-	
+
 	public String getSendMessageTxt() {
 		logger.info("Starting of getLblSendMessage method");
-		
+
 		this.explicitWait(lblSendMessage);
-		
+
 		logger.info("Ending of getLblSendMessage method");
-		
+
 		return lblSendMessage.getText();
 	}
-	
+
 	public String getClearConversationTxt() {
 		logger.info("Starting of getClearConversationTxt method");
 		logger.info("Ending of getClearConversationTxt method");
-		
+
 		this.explicitWait(msgClearConversation);
-		
-		return msgClearConversation.getText();	
+
+		return msgClearConversation.getText();
 	}
-	
+
 	public boolean getImgHello() {
 		logger.info("Starting of getImgHello method");
 		logger.info("Ending of getImgHello method");
-		
+
 		return imgHello.isDisplayed();
 	}
-	
+
 	public boolean getLblRepportHeaderName() {
 		logger.info("Starting of getLblRepportHeaderName method");
 		logger.info("Ending of getLblRepportHeaderName method");
-		
+
 		return lblRepportHeaderName.isDisplayed();
 	}
-	
+
 	public String getReportConversationTxt() {
 		logger.info("Starting of getReportConversationTxt method");
 		logger.info("Ending of getReportConversationTxt method");
-		
+
 		this.waitForElementVisibilty(msgReportConversation);
-		
+
 		return msgReportConversation.getText();
 	}
-	
+
 	public String getTurnedOffRepliesInfoTxt() {
 		logger.info("Starting of getTurnedOffRepliesInfoTxt method");
 		logger.info("Ending of getTurnedOffRepliesInfoTxt method");
-		
+
 		return txtTurnedOffReplies.getText();
 	}
+
 	public String getTurnedOffRepliesTxt() {
 		logger.info("Starting of getTurnedOffRepliesTxt method");
+
+		this.explicitWait(msgTurnedOffReplies);
+
 		logger.info("Ending of getTurnedOffRepliesTxt method");
-		
+
 		return msgTurnedOffReplies.getText();
 	}
-	
+
+	public String getIndividualTurnedOnOffRepliesTxt() {
+		logger.info("Starting of getIndividualTurnedOnOffRepliesTxt method");
+
+		this.explicitWait(msgTurnedOffRepliesInBatchGroup);
+
+		logger.info("Ending of getIndividualTurnedOnOffRepliesTxt method");
+
+		return msgTurnedOffRepliesInBatchGroup.getText();
+	}
+
 	public String getTurnedOnRepliesTxt() {
 		logger.info("Starting of getTurnedOnRepliesTxt method");
 		logger.info("Ending of getTurnedOnRepliesTxt method");
-		
+
 		this.explicitWait(msgTurnedOnReplies);
-		
+
 		return msgTurnedOnReplies.getText();
 	}
-	
+
 	public String getUnmuteConversationTxt() {
 		logger.info("Starting of getUnmuteConversationTxt method");
 		logger.info("Ending of getUnmuteConversationTxt method");
-		
+
 		this.explicitWait(msgUnmuteConversation);
-		
+
 		return msgUnmuteConversation.getText();
 	}
-	
+
 	public String getMuteConversationTxt() {
 		logger.info("Starting of getMuteConversationTxt method");
-		
+
 		this.explicitWait(msgMuteConversation);
-		
+
 		logger.info("Ending of getMuteConversationTxt method");
-			
+
 		return msgMuteConversation.getText();
 	}
-	
+
 	public String getDeleteConversationTxt() {
 		logger.info("Starting of getDeleteConversationTxt method");
 		logger.info("Ending of getDeleteConversationTxt method");
-		
+
 		return msgDeleteConversation.getText();
 	}
-	
-	public boolean getNoConversationTxt() {
+
+	public String getNoConversationTxt() {
 		logger.info("Starting of getNoConversationTxt method");
 		logger.info("Ending of getNoConversationTxt method");
-		
-		return msgNoConversation.isDisplayed();
+
+		return msgNoConversation.getText();
 	}
-	
-	public boolean getImgMuteIcon(String containsText ) {
+
+	public String getErrorFetchingConversationTxt() {
+		logger.info("Starting of getErrorFetchingConversationTxt method");
+
+		this.explicitWait(msgErrorFetchingInConversation);
+
+		logger.info("Ending of getErrorFetchingConversationTxt method");
+
+		return msgErrorFetchingInConversation.getText();
+	}
+
+	public String getItsEmptyOutHereTxt() {
+		logger.info("Starting of getItsEmptyOutHereTxt method");
+		logger.info("Ending of getItsEmptyOutHereTxt method");
+
+		return msgitsEmptyOutHere.getText();
+	}
+
+	public String getNoConversationFoundTxt() {
+		logger.info("Starting of getNoConversationFoundTxt method");
+		logger.info("Ending of getNoConversationFoundTxt method");
+
+		return msgNoConversationFouond.getText();
+	}
+
+	public boolean getImgMuteIcon(String containsText) {
 		logger.info("Starting of getImgMuteIcon method");
-		
+
 		for (WebElement webElement : imgMuteIconInList) {
 			if (webElement.getText().contains(containsText)) {
-				
+				this.explicitWait(imgMuteIcon);
 			}
 		}
-		this.explicitWait(imgMuteIcon);
-		
 		logger.info("Ending of getImgMuteIcon method");
-		
+
 		return imgMuteIcon.isDisplayed();
 	}
-	
-	public boolean getLblMuteConversation() {
-		logger.info("Starting of getLblMuteConversation method");
-		logger.info("Ending of getLblMuteConversation method");
-		
+
+	public boolean isDisplayedImageMute() {
 		return imgMuteConversation.isDisplayed();
+	}
+
+	public boolean isDisplayedImageUnMute() {
+		return imgUnMuteConversation.isDisplayed();
 	}
 
 	public boolean getLblUnmuteConversation() {
 		logger.info("Starting of getLblUnmuteConversation method");
 		logger.info("Ending of getLblUnmuteConversation method");
-		
-		this.explicitWait(imgUnmuteConversation);
-		return imgUnmuteConversation.isDisplayed();
+
+		this.explicitWait(lblUnmuteConversation);
+		return lblUnmuteConversation.isDisplayed();
 	}
-	
-	public boolean getImgTurnOnReplies() {
-		logger.info("Starting of getImgTurnOnReplies method");
-		logger.info("Ending of getImgTurnOnReplies method");
-		
-		return lblTurnOnReplies.isDisplayed();
+
+	public boolean isDisplayedImgTurnOffReplies() {
+		logger.info("Starting of isDisplayedImgTurnOffReplies method");
+		logger.info("Ending of isDisplayedImgTurnOffReplies method");
+
+		return imgTurnOfReplies.isDisplayed();
 	}
-	
-	public boolean getImgTurnOfReplies() {
+
+	public String getImgTurnOfReplies() {
 		logger.info("Starting of getImgTurnOfReplies method");
 		logger.info("Ending of getImgTurnOfReplies method");
-		
-		System.out.println(lblTurnOfReplies.getText());
-		
-		return lblTurnOfReplies.isDisplayed();
+
+		System.out.println(imgTurnOfReplies.getText());
+
+		return imgTurnOfReplies.getText();
 	}
-	
+
 	public String getCopyMessageTxt() {
 		logger.info("Starting of getCopyMessageTxt method");
+
+		this.explicitWait(txtCopyMessage);
+
 		logger.info("Ending of getCopyMessageTxt method");
-		
+
 		return txtCopyMessage.getText();
 	}
-	
+
 	public String getAddRecipientsTxt() {
 		logger.info("Starting of getAddRecipientsTxt method");
 		logger.info("Ending of getAddRecipientsTxt method");
 
 		this.explicitWait(lblAddRecipients);
-		
+
 		return lblAddRecipients.getText();
 	}
-	
+
 	public String getDeleteMessageTxt() {
 		logger.info("Starting of getDeleteMessageTxt method");
-		
+
 		this.explicitWait(txtDeleteMessage);
 		logger.info("Ending of getDeleteMessageTxt method");
-		
+
 		return txtDeleteMessage.getText();
 	}
-	
+
 	public boolean getCreateGroupButton() {
 		logger.info("Starting of getCreateGroupButton method");
 		logger.info("Ending of getCreateGroupButton method");
-		
+
 		return btnCreateGroup.isDisplayed();
 	}
-	
+
 	public String getGroupCreatedTxt() {
 		logger.info("Starting of getGroupCreatedTxt method");
-		
+
 		this.explicitWait(msgGroupCreated);
-		
+
 		logger.info("Ending of getGroupCreatedTxt method");
-		
+
 		return msgGroupCreated.getText();
 	}
-	
 
+	public void clickOnBatchChatGroup(String userName) {
+		logger.info("Starting of clickOnBatchChatGroup method");
+
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblBatchName);
+		this.lblBatchName.click();
+
+		logger.info("Ending of clickOnBatchChatGroup method");
+	}
+
+	public void clickOnIndividualMenuVerticalIcon(String userName) {
+		logger.info("Starting of clickOnIndividualMenuVerticalIcon method");
+
+		WebElement lastElement = lblListOfParticipantsCount.get(lblListOfParticipantsCount.size() - 1);
+		lastElement.click();
+
+		logger.info("Ending of clickOnIndividualMenuVerticalIcon method");
+	}
+
+	public void clickOnIndividualTurnOffReplies() {
+		logger.info("Starting of clickOnIndividualTurnOffReplies method");
+
+		WebElement lastElement = lblIndividualTurnOffrepllies.get(lblIndividualTurnOffrepllies.size() - 1);
+		lastElement.click();
+
+		logger.info("Ending of clickOnIndividualTurnOffReplies method");
+	}
+
+	public void clickOnIndividualTurnOnReplies() {
+		logger.info("Starting of clickOnIndividualTurnOnReplies method");
+
+		WebElement lastElement = lblIndividualTurnOffrepllies.get(lblIndividualTurnOffrepllies.size() - 1);
+		lastElement.click();
+
+		logger.info("Ending of clickOnIndividualTurnOnReplies method");
+	}
+
+	public void clickOnIndividualTurnOnOffReplies() {
+		logger.info("Starting of clickOnIndividualTurnOnOffReplies method");
+
+		WebElement lastElement = lblIndividualTurnOfRepllies.get(lblIndividualTurnOfRepllies.size() - 1);
+		System.out.println(lastElement.getText() + "returned text");
+		lastElement.click();
+
+		logger.info("Ending of clickOnIndividualTurnOnOffReplies method");
+	}
+
+	public String getTurnOffRepliesTxt() {
+		logger.info("Starting of getTurnOffRepliesTxt method");
+
+		WebElement lastElement = lblIndividualTurnOfRepllies.get(lblIndividualTurnOfRepllies.size() - 1);
+		System.out.println(lastElement.getText() + "returned text");
+		logger.info("Ending of getTurnOffRepliesTxt method");
+		return lastElement.getText();
+	}
+
+	public int getParticipantCountTxt() {
+		logger.info("Starting of getParticipantCount method");
+
+		// String participantsInfo = lblParticipantsInfo.getText().substring(13, 14);
+
+		// int i=Integer.parseInt(participantsInfo);
+
+		int participantsInfo = this.getCountText(lblParticipantsInfo);
+
+		logger.info("Ending of getParticipantCount method");
+
+		return participantsInfo;
+	}
+
+	public int getListOfParticipantsCountTxt() {
+		logger.info("Starting of getListOfParticipantsCount method");
+		logger.info("Ending of getListOfParticipantsCount method");
+
+		return this.lblListOfParticipantst.size();
+	}
+
+	public String getVideoAddedInBatchesTxt() {
+		logger.info("Starting of getVideoAddedInBatchesTxt method");
+		logger.info("Ending of getVideoAddedInBatchesTxt method");
+
+		return lblVideoAddedInBatches.getText();
+	}
+
+	public void clickOnBackInGroupInformation() {
+		logger.info("Starting of clickOnBackInGroupInformation method");
+
+		this.btnBackInGroupInformation.click();
+
+		logger.info("Ending of clickOnBackInGroupInformation method");
+	}
+
+	public void clickOnDeleteGroup() {
+		logger.info("Starting of clickOnDeleteGroup method");
+
+		try {
+			this.lblDeleteGroup.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblDeleteGroup);
+		}
+
+		logger.info("Ending of clickOnDeleteGroup method");
+	}
+
+	public String getDeleteGroupTxt() {
+		logger.info("Starting of getDeleteGroupTxt method");
+
+		this.explicitWait(msgDeleteGroup);
+
+		logger.info("Ending of getDeleteGroupTxt method");
+
+		return msgDeleteGroup.getText();
+	}
+
+	public String getHeaderDeleteConfirmationTxt() {
+		logger.info("Starting of getHeaderDeleteConfirmationTxt method");
+		logger.info("Ending of getHeaderDeleteConfirmationTxt method");
+
+		this.explicitWait(lblHeaderDeleteConfirmation);
+
+		return lblHeaderDeleteConfirmation.getText();
+	}
+
+	public void clickOnDeleteButton() {
+		logger.info("Starting of clickOnDeleteButton method");
+
+		this.btnDelete.click();
+
+		logger.info("Ending of clickOnDeleteButton method");
+	}
+
+	public String getMeaasageTimeStampTxt() {
+		logger.info("Starting of getLblMsgUpdatedTime method");
+		logger.info("Ending of getLblMsgUpdatedTime method");
+
+		return lblMsgUpdatedTime.getText();
+	}
+
+	public BufferedImage getImgGreenColor() {
+		BufferedImage img = null;
+
+		String data = imgGreenColor.getAttribute("src");
+
+		String base64Image = data.split(",")[1];
+		byte[] imageBytes = javax.xml.bind.DatatypeConverter.parseBase64Binary(base64Image);
+
+		try {
+			img = ImageIO.read(new ByteArrayInputStream(imageBytes));
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return img;
+	}
+
+	public boolean getActiveChatColor() {
+		logger.info("Starting of getActiveChatColor method");
+		logger.info("Ending of getActiveChatColor method");
+
+		return imgGreenColor.isDisplayed();
+	}
+
+	public String getGreenColorDisplayed(String activeUserName) {
+		logger.info("Starting of getGreenColorDisplayed method");
+
+		/*
+		 * String hex = ""; for (WebElement webElement : lblListOfSenderNames) { if
+		 * (webElement.getText().contains(activeUserName)) { String colorString =
+		 * webElement.getCssValue("background-color"); hex =
+		 * Color.fromString(colorString).asHex();
+		 * System.out.println("**********************************************" + hex);
+		 * break; } }
+		 */
+
+		String hex = " ";
+		WebElement webElement = null;
+		WebElement textWebElement = null;
+		Object[] webElementsArray = lblListOfSenderNames.toArray();
+		Object[] xPathArray = lblItemActiveDot.toArray();
+
+		for (int i = 0; i < lblListOfSenderNames.size(); i++) {
+			webElement = (WebElement) webElementsArray[i];
+			textWebElement = (WebElement) xPathArray[i];
+			if (textWebElement.getText().contains(activeUserName)) {
+				String colorString = textWebElement.getCssValue("background-color");
+				hex = Color.fromString(colorString).asHex();
+				System.out.println("**********************************************" + hex);
+				break;
+
+			}
+
+			logger.info("Starting of getGreenColorDisplayed method");
+		}
+		return hex;
+	}
+
+	public void clickOnDownloadButton() {
+		logger.info("Starting of clickOnDownloadButton method");
+
+		this.btnDownload.click();
+
+		logger.info("Ending of clickOnDownloadButton method");
+	}
+
+	public void switchToNewWindowAndClose() {
+		logger.info("Starting of switchToNewWindowAndClose method");
+
+		ArrayList<String> tab = new ArrayList<String>(driver.getWindowHandles());
+		driver.switchTo().window(tab.get(1));
+		driver.close();
+
+		logger.info("Ending of switchToNewWindowAndClose method");
+	}
+
+	public String getWeNeedParticipantsTxt() {
+		logger.info("Starting of getWeNeedParticipantsTxt method");
+		logger.info("Ending of getWeNeedParticipantsTxt method");
+
+		return lblWeNeedParticipantsTxt.getText();
+	}
 }

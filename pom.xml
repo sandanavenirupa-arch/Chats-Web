@@ -20,6 +20,7 @@
 		<log4j-version>2.14.1</log4j-version>
 		<extentreports-version>5.0.8</extentreports-version>
 		<maven-surefire-plugin-version>3.0.0-M3</maven-surefire-plugin-version>
+
 	</properties>
 
 	<dependencies>
@@ -65,7 +66,11 @@
 			<artifactId>log4j-core</artifactId>
 			<version>${log4j-version}</version>
 		</dependency>
-
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>2.3.1</version>
+		</dependency>
 		<dependency>
 			<groupId>io.github.bonigarcia</groupId>
 			<artifactId>webdrivermanager</artifactId>
@@ -117,6 +122,8 @@
 						<chat_org_code>${chat_org_code}</chat_org_code>
 						<chat_email_address>${chat_email_address}</chat_email_address>
 						<chat_tutor_mobile_number>${chat_tutor_mobile_number}</chat_tutor_mobile_number>
+						<chat_studentOne_mobile_number>${chat_studentOne_mobile_number}</chat_studentOne_mobile_number>
+						<chat_studentTwo_mobile_number>${chat_studentTwo_mobile_number}</chat_studentTwo_mobile_number>
 						<chat_facultyOne_mobile_number>${chat_facultyOne_mobile_number}</chat_facultyOne_mobile_number>
 						<chat_facultyTwo_mobile_number>${chat_facultyTwo_mobile_number}</chat_facultyTwo_mobile_number>
 						<chat_parent_mobile_number>${chat_parent_mobile_number}</chat_parent_mobile_number>

@@ -14,7 +14,6 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.MultipleBatchAnnouncementPage;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest;
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -27,49 +26,25 @@ import io.qameta.allure.Story;
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
-	
+
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multiBatchAnnouncementPage = null;
 	private ChatsPage chatsPage = null;
 
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
-
 	@BeforeClass
-	@Parameters({ "browser", "orgCode", "mobileNumber", "emailAddress" })
-	public void initClassplusSiteLogin(String browser, String orgCode, String mobileNumber, String emailAddress)
-			throws Exception {
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 
-		this.driver = super.loginClassPlusSite(browser, orgCode, mobileNumber, emailAddress,
+		this.driver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.multiBatchAnnouncementPage = new MultipleBatchAnnouncementPage(this.driver);
-		
+
 		logger.info("Ending of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
-	}
-
-	//@Test(priority = 1, description = "Verify Tutor can able to click Close Add Popup ")
-	@Description("Test Description:Verify Tutor can able to click Close Add Popup ")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to click Close Add Popup")
-	public void testCloseAddPopup() {
-		logger.info("Starting of testCloseAddPopup method");
-
-		try {
-			this.chatsPage.clickOnCloseAddPopup();
-
-			// Assertion for Chats Tab
-			String lblDshBoardText = chatsPage.getDashBoardText();
-			Assert.assertEquals(lblDshBoardText, expectedAssertionsProp.getProperty(LABEL_BATCHES));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Close Add Popup : " + e.getMessage());
-			logger.error("Error occured while testing Close Add Popup", e);
-		}
-
-		logger.info("Ending of testCloseAddPopup method");
 	}
 
 	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
@@ -80,7 +55,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testChatsTab method");
 
 		try {
-		super.testChatsTab(chatsPage);
+			super.testChatsTab(chatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -94,8 +69,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
 	@Story("Verify Multiple batch announcement in moreOptions")
-	public void testMultipleBatchAnnocument() {
-		logger.info("Starting of testMultipleBatchAnnocument method");
+	public void testMultipleBatchAnnocumentByTutor() {
+		logger.info("Starting of testMultipleBatchAnnocumentByTutor method");
 
 		try {
 			chatsPage.clickOnImgMoreOptions();
@@ -104,42 +79,93 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-			
+
 			// Assertion for MultipleBatchAnnouncement Title
 			String titleMultipleBatchAnnouncement = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(titleMultipleBatchAnnouncement,
-								expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
+					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Multiple batch announcement : " + e.getMessage());
 			logger.error("Error occured while testing  Multiple batch announcement", e);
 		}
 
-		logger.info("Ending of testMultipleBatchAnnocument method");
+		logger.info("Ending of testMultipleBatchAnnocumentByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Select Recipient in Multiple batch announcement")
+	@Test(priority = 3, description = "Verify Search with Invalid Queries")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Search with Invalid Queries")
+	@Story("Verify Search with Invalid Queries")
+	public void testSearchWithInvalidQuery() {
+		logger.info("Starting of testSearchWithInvalidQuery method");
+
+		try {
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			String lblErrorFetchingInConveration = chatsPage.getNoConversationFoundTxt();
+			Assert.assertEquals(lblErrorFetchingInConveration, expectedAssertionsProp.getProperty(NO_MATCHES_FOUND));
+
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+
+			String lblItsEmptyOUtHere = chatsPage.getNoConversationFoundTxt();
+			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(NO_MATCHES_FOUND));
+
+			chatsPage.clickOnClearQuery();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search With Invalid Query In Multi-batch-Announcement : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In Multi-batch-Announcement ", e);
+		}
+
+		logger.info("Ending of testSearchWithInvalidQuery method");
+	}
+
+	@Test(priority = 4, description = "Verify With No Filters In Multi-batch-Announcement")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Verify With No Filters In Multi-batch-Announcement")
+	@Story("Verify With No Filters In Multi-batch-Announcement")
+	public void testWithNoFilterOption() {
+		logger.info("Starting of testWithNoFilterOption method");
+
+		try {
+			if (chatsPage.getImgFilter() == true) {
+				assertTrue(chatsPage.getImgFilter());
+			} else {
+				Assert.assertFalse(chatsPage.getImgFilter());
+				logger.debug(chatsPage.getImgFilter());
+			}
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing With No Filters In Multi-batch-Announcement : " + e.getMessage());
+			logger.error("Error occured while testing With No Filters In Multi-batch-Announcement ", e);
+		}
+
+		logger.info("Ending of testWithNoFilterOption method");
+	}
+
+	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
-	public void testSelectRecipient() {
-		logger.info("Starting of testSearchRecipient method");
+	public void testSelectBatchRecipients() {
+		logger.info("Starting of testSelectBatchRecipients method");
 
-		try {
-			// Assertion for SenderName
-			assertTrue(chatsPage.getTxtSearchBar());
-			multiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),testDataProp.getProperty(SEARCH_FOR_BATCH2));
+		try { // Assertion for SenderName assertTrue(chatsPage.getTxtSearchBar());
+			multiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),
+					testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
-			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Recipient : " + e.getMessage());
 			logger.error("Error occured while testing Search Recipient", e);
 		}
 
-		logger.info("Ending of testSearchRecipient method");
+		logger.info("Ending of testSelectBatchRecipients method");
 	}
 
-	@Test(priority = 4, description = "Verify Add Document in Multiple batch announcement")
+	@Test(priority = 5, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -148,7 +174,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		try {
 			super.testAddDocumentFile(chatsPage);
-			
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
 			logger.error("Error occured while testing Add Document File", e);
@@ -157,7 +183,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 5, description = "Verify Add Image in Multiple batch announcement")
+	@Test(priority = 6, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -174,26 +200,24 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testAddImageFile method");
 	}
-	
-	@Test(priority = 6, description = "Verify Send SMS")
+
+	@Test(priority = 7, description = "Verify Send SMS")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Send SMS")
 	@Story("Verify Send SMS.")
 	public void testSendSMS() {
 		logger.info("Starting of testSendSMS method");
 
-		try {
-			// Assertion for MultipleBatchAnnouncement Title
+		try { // Assertion for MultipleBatchAnnouncement Title String lblSendSMS =
 			String lblSendSMS = multiBatchAnnouncementPage.getSendTxtSMS();
-			Assert.assertEquals(lblSendSMS,
-								expectedAssertionsProp.getProperty(LABEL_SEND_SMS));
-			
+			Assert.assertEquals(lblSendSMS, expectedAssertionsProp.getProperty(LABEL_SEND_SMS));
+
 			multiBatchAnnouncementPage.clickOnSendSMS();
 
 			// Assertion for MultipleBatchAnnouncement Title
 			String lblMultipleBatchAnnouncement = multiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,
-								expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
+					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send SMS : " + e.getMessage());
@@ -203,7 +227,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendSMS method");
 	}
 
-	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 8, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -211,9 +235,10 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testMakeAnnouncement method");
 
 		try {
-			super.testSendMessage(chatsPage);
-		
-			// Assertion for MultipleBatchAnnouncement Sent
+			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+			chatsPage.clickOnSendButton();
+
+			// Assertion for MultipleBatchAnnouncement Sent String
 			String LblMultiBatchAnnouncementSent = multiBatchAnnouncementPage.getLblMultiBatchAnnouncementSentText();
 			Assert.assertEquals(LblMultiBatchAnnouncementSent,
 					expectedAssertionsProp.getProperty(LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT));
@@ -229,7 +254,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
-		
+
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
@@ -240,7 +265,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
 		}
-		
+
 		logger.info("Ending of quitDriver method");
 	}
 }
