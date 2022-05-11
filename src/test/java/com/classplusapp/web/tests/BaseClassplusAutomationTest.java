@@ -210,13 +210,24 @@ public class BaseClassplusAutomationTest {
 
 			}
 		} else if (osPath.contains("Mac OS X")) {
-			browserDriverPath = "/usr/bin/safaridriver";
+			if (browser.equalsIgnoreCase("Chrome")) {
+				WebDriverManager.chromedriver().setup();
 
-			if (browserDriverPath.contains("safaridriver")) {
-				System.setProperty("webdriver.safari.driver", browserDriverPath);
-				driver = new SafariDriver();
+				ChromeOptions options = new ChromeOptions();
 
-				logger.debug("Safari driver path " + browserDriverPath);
+				options.addArguments("enable-automation");
+				options.addArguments("--no-sandbox");
+				options.addArguments("--disable-extensions");
+				options.addArguments("--dns-prefetch-disable");
+				options.addArguments("--disable-gpu");
+				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+
+				driver = new ChromeDriver(options);
+
+			} else if (browser.equalsIgnoreCase("Firefox")) {
+				WebDriverManager.firefoxdriver().setup();
+				driver = new FirefoxDriver();
+
 			}
 		} else {
 
