@@ -60,7 +60,13 @@ public class Constants {
 	public static final String LABEL_BATCHES = "label.batches";
 	/* Chats */
 	public static final String LABEL_CHATS = "label.chats.text";
+	public static final String LABEL_STUDENTS_ARE_WAITING_FOR_YOU = "label.students.are.waiting.for.you";
+	
+	public static final String LABEL_STARTING_LETTER_OF_A_NAME = "label.starting.letter.of.name";
+	
 	public static final String LABEL_MESSAGES = "label.message";
+	public static final String COLOR_FOR_ACTIVE = "label.color.for.active";
+	
 	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
 
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
@@ -154,10 +160,18 @@ public class Constants {
 	public static final String LABEL_CLEAR_CONVERSATION = "label.clear.conversation";
 	public static final String LABEL_REPORT_CONVERSATION = "label.report.conversation";
 	public static final String LABEL_BATCH_INFORMATION = "label.batch.information";
+	public static final String LABEL_GROUP_INFORMATION = "label.group.information";
+	public static final String LABEL_DELETE_GROUP = "label.delete.group";
+	public static final String LABEL_LEFT_GROUP = "label.left.group";
 	
 	public static final String ACTIVE_ITEM_GREEN_DOT = "background.color.display";
 	
 	public static final String LABEL_WE_NEED_PARTICIPANTS_TEXT = "label.we.need.participants.text";
+	
+	public static final String REMOVE_PARTICIPANT_HEADER_TXT = "remove.participant.header.txt";
+	public static final String REMOVE_PARTICIPANT_TXT = "remove.participant.txt";
+	public static final String REMOVE_BUTTON_TXT = "remove.button.txt";
+	
 	
 	
 

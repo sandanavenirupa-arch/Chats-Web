@@ -87,7 +87,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 	}
 
-	@Test(priority = 2, description = "Verify Student Created Group ", dataProvider = "StudentCreatedGroup")
+	// @Test(priority = 2, description = "Verify Student Created Group ",
+	// dataProvider = "StudentCreatedGroup")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student Created Group ")
 	@Story("Verify Student Created Group ")
@@ -115,6 +116,10 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			// Assertion for Student Groups tool tip
 			assertTrue(tutorChatsPage.getStudentGroupsToolTip());
 
+			// Assertion for Active
+			String activeColorTxt = this.tutorConversationPage.isActiveColorDisplayed();
+			Assert.assertEquals(activeColorTxt, expectedAssertionsProp.getProperty(COLOR_FOR_ACTIVE));
+
 			tutorConversationPage.clickOnStudentGroups();
 
 			assertTrue(tutorConversationPage.getStudentGroupsTxt());
@@ -141,7 +146,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testStudentGroups method");
 	}
 
-	@Test(priority = 4, description = "Verify Three dots Vertical Menu Options")
+	// @Test(priority = 4, description = "Verify Three dots Vertical Menu Options")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Three dots Vertical Menu Options")
 	@Story("Verify Three dots Vertical Menu Options")
@@ -167,8 +172,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Search for Student Created Group in Student Groups Page")
 	@Story("Verify Search for Student Created Group")
-	public void testSearchStudentGroup() {
-		logger.info("Starting of testSearchStudentGroup method");
+	public void testSearchStudentGroupByTutor() {
+		logger.info("Starting of testSearchStudentGroupByTutor method");
 
 		try {
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
@@ -192,200 +197,237 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Search Student Group", e);
 		}
 
-		logger.info("Ending of testSearchStudentGroup method");
+		logger.info("Ending of testSearchStudentGroupByTutor method");
 	}
 
-	// @Test(priority = 6, description = "Verify Three dots Vertical Menu Options")
+	@Test(priority = 6, description = "Verify Three dots Vertical Menu Options")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Three dots Vertical Menu Options")
 	@Story("Verify Three dots Vertical Menu Options")
-	public void testVerticalThreedotedMenu() {
-		logger.info("Starting of testVerticalThreedotedMenu method");
+	public void testVerticalThreedotedMenuByTutor() {
+		logger.info("Starting of testVerticalThreedotedMenuByTutor method");
 
 		try {
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			super.testSendMessage(studChatsPage);
+
 			tutorChatsPage.clickOnMenuVerticalIcon();
+
+			super.assertClearConversation(tutorChatsPage);
+			super.assertReportConversation(tutorChatsPage);
+			super.assertGroupInformation(tutorChatsPage);
+			super.assertMuteAndUnmuteConversation(tutorChatsPage);
+			super.assertDeleteGroup(tutorChatsPage);
+			super.assertLeftGroup(tutorChatsPage, tutorConversationPage);
+
+			this.loginPage.clickOutside();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing vertical three doted menu  : " + e.getMessage());
 			logger.error("Error occured while testing vertical three doted menu ", e);
 		}
 
-		logger.info("Ending of testVerticalThreedotedMenu method");
+		logger.info("Ending of testVerticalThreedotedMenuByTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2)
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
-	@Story("Verify Mute Conversation")
-	public void testMuteConversationByTutor() {
-		logger.info("Starting of testMuteConversationByTutor method");
-
-		// chat need to present in the body in order to pass report on conversation
-		studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-		studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-
-		super.testSendMessage(studChatsPage);
-
-		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
-				if (tutorChatsPage.isDisplayedImageMute()) {
-
-					tutorChatsPage.clickOnMuteConversation();
-
-					String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
-							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
-
-					// Validating the mute conversation
-					assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
-				}
-			} catch (Exception e) {
-
-				tutorChatsPage.clickOnUnmuteConversation();
-
-				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
-				Assert.assertEquals(unmuteConversationStudentEnd,
-						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-			}
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "
-					+ e.getMessage());
-			logger.error("Error occured while testing Mute and Unmute Conversation By Tutor for a Batch Group", e);
-		}
-
-		logger.info("Ending of testMuteConversationByTutor method");
-	}
-
-	@Test(priority = 8, description = "Verify Tutor can able to View Group Information in Student Created Group")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to View Group Information in Student Created Group")
-	@Story("Verify Group Information")
-	public void testTutorViewGroupInformation() {
-		logger.info("Starting of testTutorViewGroupInformation method");
-
-		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnGroupInformation();
-
-			Assert.assertEquals(this.tutorConversationPage.getParticipantsInfoTxt(),
-					this.tutorConversationPage.getListParticipantCountTxt());
-
-			tutorConversationPage.clickOnHeaderBackButton();
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Group Information : " + e.getMessage());
-			logger.error("Error occured while testing roup Information", e);
-		}
-
-		logger.info("Ending of testTutorViewGroupInformation method");
-	}
-
-	@Test(priority = 9, description = "Verify Report Conversation in Chat Page")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Report Conversation in  Chat Page")
-	@Story("Verify Report Conversation")
-	public void testReportConversationByTutorAndStudent() {
-		logger.info("Starting of testReportConversationByTutorAndStudent method");
-
-		try {
-			super.testReportConversation(tutorChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Report Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Repor Conversation By Tutor and Student", e);
-		}
-
-		logger.info("Ending of testReportConversationByTutorAndStudent method");
-	}
-
-	@Test(priority = 10, description = "Verify Clear Conversation in Chat Page")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Clear Conversation in Chat Page.")
-	@Story(" Verify Clear Conversation")
-	public void testClearConversationByTutorAndStudent() {
-		logger.info("Starting of testClearConversationByTutorAndStudent method");
-
-		try {
-			super.testClearConversation(tutorChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Clear Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Clear Conversation  By Tutor and Studen", e);
-		}
-
-		logger.info("Ending of testClearConversationByTutorAndStudent method");
-	}
-
-	@Test(priority = 11, description = "Verify Tutor can able to Leave Group from Student Created Group")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Leave Group from Student Created Group")
-	@Story("Verify Leave Group")
-	public void testLeaveGroupByTutor() {
-		logger.info("Starting of testLeaveGroupByTutor method");
-
-		try {
-			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_LEAVE_GROUP_NAME));
-			tutorConversationPage.clickOnLeaveStudentGroup(testDataProp.getProperty(STUDENT_CREATED_LEAVE_GROUP_NAME));
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorConversationPage.clickOnLeaveGroup();
-
-			String deleteConfirmationTxt = tutorConversationPage.getHeaderConfirmationTxt();
-			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
-
-			tutorConversationPage.clickOnLeaveButton();
-
-			String leaveGroup = tutorConversationPage.getLeftGroupTxt();
-			Assert.assertEquals(leaveGroup, expectedAssertionsProp.getProperty("toast.message.leave.group"));
-
-			// validation is in progress due to search results are not working
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Leave Group : " + e.getMessage());
-			logger.error("Error occured while testing Leave Group", e);
-		}
-
-		logger.info("Ending of testLeaveGroupByTutor method");
-	}
-
-	@Test(priority = 11, description = "Verify Tutor can able to Delete Student Created Group ")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Delete Student Created Group")
-	@Story("Verify Delete Group")
-	public void testDeleteGroupByTutor() {
-		logger.info("Starting of testDeleteGroupByTutor method");
-		try {
-			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			tutorConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorChatsPage.clickOnDeleteGroup();
-
-			String deleteConfirmationTxt = tutorChatsPage.getHeaderDeleteConfirmationTxt();
-			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(DELETE_CONFIRMATION_TXT));
-
-			tutorChatsPage.clickOnDeleteButton();
-
-			String deleteGroup = tutorChatsPage.getDeleteGroupTxt();
-			Assert.assertEquals(deleteGroup,
-					expectedAssertionsProp.getProperty("toast.message.delete.group.conversation"));
-
-			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-
-			// Not working in the site in progress of assertion
-
-			// Validating the Deleted Conversation
-			String lblNoConveration = tutorChatsPage.getNoConversationTxt();
-			Assert.assertEquals(lblNoConveration, expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
-			logger.error("Error occured while testing Delete Group", e);
-		}
-
-		logger.info("Ending of testDeleteGroupByTutor method");
-	}
-
+	/*
+	 * @Test(priority = 7, description =
+	 * "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page"
+	 * , invocationCount = 2)
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page"
+	 * )
+	 * 
+	 * @Story("Verify Mute Conversation") public void testMuteConversationByTutor()
+	 * { logger.info("Starting of testMuteConversationByTutor method");
+	 * 
+	 * // chat need to present in the body in order to pass report on conversation
+	 * studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME));
+	 * studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME));
+	 * 
+	 * super.testSendMessage(studChatsPage);
+	 * 
+	 * try { tutorChatsPage.clickOnMenuVerticalIcon(); try { if
+	 * (tutorChatsPage.isDisplayedImageMute()) {
+	 * 
+	 * tutorChatsPage.clickOnMuteConversation();
+	 * 
+	 * String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
+	 * Assert.assertEquals(muteConversationStudentEnd,
+	 * expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
+	 * 
+	 * // Validating the mute conversation
+	 * assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME))); } } catch (Exception e) {
+	 * 
+	 * tutorChatsPage.clickOnUnmuteConversation();
+	 * 
+	 * String unmuteConversationStudentEnd =
+	 * tutorChatsPage.getUnmuteConversationTxt();
+	 * Assert.assertEquals(unmuteConversationStudentEnd,
+	 * expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT)); }
+	 * 
+	 * } catch (Exception e) { Assert.
+	 * fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "
+	 * + e.getMessage()); logger.
+	 * error("Error occured while testing Mute and Unmute Conversation By Tutor for a Batch Group"
+	 * , e); }
+	 * 
+	 * logger.info("Ending of testMuteConversationByTutor method"); }
+	 * 
+	 * @Test(priority = 8, description =
+	 * "Verify Tutor can able to View Group Information in Student Created Group")
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description: Verify Tutor can able to View Group Information in Student Created Group"
+	 * )
+	 * 
+	 * @Story("Verify Group Information") public void
+	 * testTutorViewGroupInformation() {
+	 * logger.info("Starting of testTutorViewGroupInformation method");
+	 * 
+	 * try { tutorChatsPage.clickOnMenuVerticalIcon();
+	 * tutorChatsPage.clickOnGroupInformation();
+	 * 
+	 * Assert.assertEquals(this.tutorConversationPage.getParticipantsInfoTxt(),
+	 * this.tutorConversationPage.getListParticipantCountTxt());
+	 * 
+	 * tutorConversationPage.clickOnHeaderBackButton();
+	 * 
+	 * } catch (Exception e) {
+	 * Assert.fail("Exception occured while testing Group Information : " +
+	 * e.getMessage()); logger.error("Error occured while testing roup Information",
+	 * e); }
+	 * 
+	 * logger.info("Ending of testTutorViewGroupInformation method"); }
+	 * 
+	 * @Test(priority = 9, description = "Verify Report Conversation in Chat Page")
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description:Verify Report Conversation in  Chat Page")
+	 * 
+	 * @Story("Verify Report Conversation") public void
+	 * testReportConversationByTutorAndStudent() {
+	 * logger.info("Starting of testReportConversationByTutorAndStudent method");
+	 * 
+	 * try { super.testReportConversation(tutorChatsPage);
+	 * 
+	 * } catch (Exception e) { Assert.
+	 * fail("Exception occured while testing Report Conversation By Tutor and Student : "
+	 * + e.getMessage()); logger.
+	 * error("Error occured while testing Repor Conversation By Tutor and Student",
+	 * e); }
+	 * 
+	 * logger.info("Ending of testReportConversationByTutorAndStudent method"); }
+	 * 
+	 * @Test(priority = 10, description = "Verify Clear Conversation in Chat Page")
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description: Verify Clear Conversation in Chat Page.")
+	 * 
+	 * @Story(" Verify Clear Conversation") public void
+	 * testClearConversationByTutorAndStudent() {
+	 * logger.info("Starting of testClearConversationByTutorAndStudent method");
+	 * 
+	 * try { super.testClearConversation(tutorChatsPage);
+	 * 
+	 * } catch (Exception e) { Assert.
+	 * fail("Exception occured while testing Clear Conversation By Tutor and Student : "
+	 * + e.getMessage()); logger.
+	 * error("Error occured while testing Clear Conversation  By Tutor and Studen",
+	 * e); }
+	 * 
+	 * logger.info("Ending of testClearConversationByTutorAndStudent method"); }
+	 * 
+	 * @Test(priority = 11, description =
+	 * "Verify Tutor can able to Leave Group from Student Created Group")
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description: Verify Tutor can able to Leave Group from Student Created Group"
+	 * )
+	 * 
+	 * @Story("Verify Leave Group") public void testLeaveGroupByTutor() {
+	 * logger.info("Starting of testLeaveGroupByTutor method");
+	 * 
+	 * try { tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
+	 * STUDENT_CREATED_LEAVE_GROUP_NAME));
+	 * tutorConversationPage.clickOnLeaveStudentGroup(testDataProp.getProperty(
+	 * STUDENT_CREATED_LEAVE_GROUP_NAME)); tutorChatsPage.clickOnMenuVerticalIcon();
+	 * tutorConversationPage.clickOnLeaveGroup();
+	 * 
+	 * String deleteConfirmationTxt =
+	 * tutorConversationPage.getHeaderConfirmationTxt();
+	 * Assert.assertEquals(deleteConfirmationTxt,
+	 * expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
+	 * 
+	 * tutorConversationPage.clickOnLeaveButton();
+	 * 
+	 * String leaveGroup = tutorConversationPage.getLeftGroupTxt();
+	 * Assert.assertEquals(leaveGroup,
+	 * expectedAssertionsProp.getProperty("toast.message.leave.group"));
+	 * 
+	 * // validation is in progress due to search results are not working
+	 * 
+	 * } catch (Exception e) {
+	 * Assert.fail("Exception occured while testing Leave Group : " +
+	 * e.getMessage()); logger.error("Error occured while testing Leave Group", e);
+	 * }
+	 * 
+	 * logger.info("Ending of testLeaveGroupByTutor method"); }
+	 * 
+	 * @Test(priority = 11, description =
+	 * "Verify Tutor can able to Delete Student Created Group ")
+	 * 
+	 * @Severity(SeverityLevel.MINOR)
+	 * 
+	 * @Description("Test Description: Verify Tutor can able to Delete Student Created Group"
+	 * )
+	 * 
+	 * @Story("Verify Delete Group") public void testDeleteGroupByTutor() {
+	 * logger.info("Starting of testDeleteGroupByTutor method"); try {
+	 * tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME));
+	 * tutorConversationPage.clickOnStudentGroup(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME)); tutorChatsPage.clickOnMenuVerticalIcon();
+	 * tutorChatsPage.clickOnDeleteGroup();
+	 * 
+	 * String deleteConfirmationTxt =
+	 * tutorChatsPage.getHeaderDeleteConfirmationTxt();
+	 * Assert.assertEquals(deleteConfirmationTxt,
+	 * expectedAssertionsProp.getProperty(DELETE_CONFIRMATION_TXT));
+	 * 
+	 * tutorChatsPage.clickOnDeleteButton();
+	 * 
+	 * String deleteGroup = tutorChatsPage.getDeleteGroupTxt();
+	 * Assert.assertEquals(deleteGroup,
+	 * expectedAssertionsProp.getProperty("toast.message.delete.group.conversation")
+	 * );
+	 * 
+	 * tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
+	 * STUDENT_CREATED_GROUP_NAME));
+	 * 
+	 * // Not working in the site in progress of assertion
+	 * 
+	 * // Validating the Deleted Conversation String lblNoConveration =
+	 * tutorChatsPage.getNoConversationTxt(); Assert.assertEquals(lblNoConveration,
+	 * expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
+	 * 
+	 * } catch (Exception e) {
+	 * Assert.fail("Exception occured while testing Delete Group : " +
+	 * e.getMessage()); logger.error("Error occured while testing Delete Group", e);
+	 * }
+	 * 
+	 * logger.info("Ending of testDeleteGroupByTutor method"); }
+	 */
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

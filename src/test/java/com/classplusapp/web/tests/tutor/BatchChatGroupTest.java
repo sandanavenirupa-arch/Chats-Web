@@ -81,21 +81,21 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
 			// Student End
-			/*
-			 * super.testChatsTab(studChatsPage);
-			 * 
-			 * studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
-			 * SEARCH_FOR_BATCH));
-			 * 
-			 * studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH
-			 * ));
-			 * 
-			 * // Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
-			 * studChatsPage.getBatchGroupHeaderNameTxt();
-			 * Assert.assertEquals(LblStudentEndBatchGroupHeaderName,
-			 * expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
-			 */
-
+			
+			  super.testChatsTab(studChatsPage);
+			  
+			  studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
+			  SEARCH_FOR_BATCH));
+			  
+			  studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH ));
+			  
+			  // Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
+			
+			 String LblStudentEndBatchGroupHeaderName =  studChatsPage.getBatchGroupHeaderNameTxt();
+			 Assert.assertEquals(LblStudentEndBatchGroupHeaderName,
+			  expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+			  
+			 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search For Batch: " + e.getMessage());
 			logger.error("Error occured while testing Search For Batch", e);
@@ -134,8 +134,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message With Blank Space")
 	@Story("Verify Send Message With Blank Space")
-	public void testSendMessageWithBlankSpace() {
-		logger.info("Starting of testSendMessageWithBlankSpace method");
+	public void testSendMessageWithBlankSpaceByTutor() {
+		logger.info("Starting of testSendMessageWithBlankSpaceByTutor method");
 
 		try {
 			assertTrue(tutorChatsPage.getWriteSomethingHereTxt());
@@ -154,7 +154,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing test Send Message With Blank Space", e);
 		}
 
-		logger.info("Ending of testSendMessageWithBlankSpace method");
+		logger.info("Ending of testSendMessageWithBlankSpaceByTutor method");
 	}
 
 	@Test(priority = 3, description = "Verify Send Message using Enter Keyboard Button")

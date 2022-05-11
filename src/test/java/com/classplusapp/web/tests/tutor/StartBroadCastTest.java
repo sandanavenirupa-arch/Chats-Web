@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -14,6 +15,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -24,7 +26,7 @@ import io.qameta.allure.Story;
 
 @Epic("Broadcast Message")
 @Feature("Start a broadcast")
-public class StartBroadCastTest extends BaseClassplusAutomationTest {
+public class StartBroadCastTest extends CommonChatConversationTest {
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
@@ -93,8 +95,8 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQuery() {
-		logger.info("Starting of testSearchWithInvalidQuery method");
+	public void testSearchWithInvalidQueryByTutor() {
+		logger.info("Starting of testSearchWithInvalidQueryByTutor method");
 
 		try {
 			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
@@ -116,7 +118,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while testing Search With Invalid Query In Start a broadcast ", e);
 		}
 
-		logger.info("Ending of testSearchWithInvalidQuery method");
+		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
 	@Test(priority = 4, description = "Verify Filters in Start a broadcast Select Recipients")
@@ -165,7 +167,7 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSelectBatchesInFilters method");
 	}
-
+	
 	@Test(priority = 6, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
@@ -220,16 +222,20 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testAddImageFile method");
 
 		try {
-			chatsPage.clickOnImgAttachment();
-			chatsPage.cllickOnImageLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+			// Test with Single Select
+			super.testSelectImages(chatsPage, 'A');
 
-			// Assertion for BroadCast Message Title
-			String lblBroadCastMessage = startBroadCastPage.getLblBroadCastMessageText();
-			Assert.assertEquals(lblBroadCastMessage, expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));
+			// Test with Same Image multile times
+			for (int i = 0; i < 5; i++) {
+				super.testSelectImages(chatsPage, 'A');
+			}
+
+			// Test With Different Images
+			super.testSelectImages(chatsPage, 'E');
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
-			logger.error("Error occured while testing Add Image File ", e);
+			Assert.fail("Exception occured while testing Add Image File : " + e.getMessage());
+			logger.error("Error occured while testing Add Image File", e);
 		}
 
 		logger.info("Ending of testAddImageFile method");

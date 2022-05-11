@@ -14,6 +14,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -24,7 +25,7 @@ import io.qameta.allure.Story;
 
 @Epic("Start a broadcast - Faculty End")
 @Feature("Start a broadcast")
-public class StartBroadCastTest extends BaseClassplusAutomationTest {
+public class StartBroadCastTest extends CommonChatConversationTest {
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
@@ -168,9 +169,16 @@ public class StartBroadCastTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testAddImageFile method");
 
 		try {
-			chatsPage.clickOnImgAttachment();
-			chatsPage.cllickOnImageLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+			// Test with Single Select
+						super.testSelectImages(chatsPage, 'A');
 
+						// Test with Same Image multile times
+						for (int i = 0; i < 5; i++) {
+							super.testSelectImages(chatsPage, 'A');
+						}
+
+						// Test With Different Images
+						super.testSelectImages(chatsPage, 'E');
 			// Assertion for BroadCast Message Title
 			String lblBroadCastMessage = startBroadCastPage.getLblBroadCastMessageText();
 			Assert.assertEquals(lblBroadCastMessage, expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));

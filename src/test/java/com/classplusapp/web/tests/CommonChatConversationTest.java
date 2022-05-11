@@ -20,6 +20,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
+import com.vdurmont.emoji.EmojiParser;
 
 import ru.yandex.qatools.ashot.comparison.ImageDiff;
 import ru.yandex.qatools.ashot.comparison.ImageDiffer;
@@ -361,6 +362,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSendMessage method");
 	}
 	
+	
+
 	public void testSmoothScrollIng(ChatsPage chatsPage) {
 		logger.info("Starting of testSmoothScrollIng method");
 
@@ -368,13 +371,13 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		chatsPage.scrolldown();
 		logger.info("Ending of testSmoothScrollIng method");
 	}
-	
 
-	public void testValidateSendMessage(ChatsPage stuChatsPage) {
+	public void testValidateSendMessage(ChatsPage chatsPage) {
 		logger.info("Starting of testValidateSendMessage method");
 
-		String sentMessageTxt = stuChatsPage.getSendMessageTxt();
-		Assert.assertEquals(sentMessageTxt, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+		String sentMessageTxt = chatsPage.getSendMessageTxt();	
+		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+		Assert.assertEquals(sentMrssage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		logger.info("Ending of testValidateSendMessage method");
 	}
@@ -397,13 +400,34 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
+	public void testSelectImages(ChatsPage chatsPage, int noOfImages) {
+		
+		chatsPage.clickOnImgAttachment();
+		chatsPage.cllickOnImageLabel();
+		int i;
+
+		for ( i = 1; i <= noOfImages; i++) {
+			
+			System.out.println("i value " +i);
+			chatsPage.cllickOnSelectImages(
+					BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE) + i + ".png");
+			
+
+			// Assertion for label Chats in Home Page
+			int lblInfoStudentEnd = chatsPage.geAttachmentNumberTxt();
+			Assert.assertEquals(lblInfoStudentEnd, i);
+		}
+		chatsPage.clickOnSendAttachments();
+	}
+
 	public void testAddImageFile(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testAddImageFile method");
 
 		try {
 			tutorChatsPage.clickOnImgAttachment();
-			tutorChatsPage.cllickOnImageLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
-
+			tutorChatsPage
+					.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+			tutorChatsPage.clickOnSendAttachments();
 			// Assertion for uploaded img for tutor end
 			assertTrue(tutorChatsPage.getLblAddImage());
 
@@ -718,10 +742,25 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		String lblReportConversation = chatsPage.getReportConversationLabel();
 		Assert.assertEquals(lblReportConversation, expectedAssertionsProp.getProperty(LABEL_REPORT_CONVERSATION));
 	}
+	
+	public void assertDeleteGroup(ChatsPage chatsPage) {
+		String lblDeleteGroup = chatsPage.getDeleteGroupLabel();
+		Assert.assertEquals(lblDeleteGroup, expectedAssertionsProp.getProperty(LABEL_DELETE_GROUP));
+	}
 
+	public void assertLeftGroup(ChatsPage chatsPage ,TutorConversationPage tutoConversationPage) {
+		String lblLeftGroup = tutoConversationPage.getLeaveGroupLabel();
+		Assert.assertEquals(lblLeftGroup, expectedAssertionsProp.getProperty(LABEL_LEFT_GROUP));
+	}
+	
 	public void assertBatchInformation(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblBatchInformation = tutoConversationPage.getBatchInformationTxt();
 		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_BATCH_INFORMATION));
+	}
+	
+	public void assertGroupInformation(ChatsPage chatsPage) {
+		String lblBatchInformation = chatsPage.getGroupInformationTxt();
+		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_GROUP_INFORMATION));
 	}
 
 	public void assertTurnOnOffReplies(ChatsPage chatsPage) {
@@ -750,30 +789,27 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		}
 
 	}
-	
-	public void testSendHyperLinkURL(ChatsPage chatsPage) {
+
+	public void testSendMessageWithDifferentValues(ChatsPage chatsPage, String dataWithDifferentValues) {
 		logger.info("Starting of testSendHyperLinkURL method");
 
-			//Assertipon for chat box
-			assertTrue(chatsPage.getWriteSomethingHereTxt());
+		// Assertipon for chat box
+		assertTrue(chatsPage.getWriteSomethingHereTxt());
 
-			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_HYPERLINK_URL));
-			chatsPage.clickOnSendButton();
-
+		// chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_HYPERLINK_URL));
+		chatsPage.clickOnWriteSomeThingHereLabel(dataWithDifferentValues);
+		chatsPage.clickOnSendButton();
+		
 		logger.info("Ending of testSendHyperLinkURL method");
 	}
 	
-	public void testSendEmails(ChatsPage chatsPage) {
-		logger.info("Starting of testSendEmails method");
-
-			//Assertipon for chat box
-			assertTrue(chatsPage.getWriteSomethingHereTxt());
-
-			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_EMAIL));
-			chatsPage.clickOnSendButton();
-
-		logger.info("Ending of testSendEmails method");
+	public String getEmoji() {
+		String str = "An :grinning:awesome :smiley:string &#128516;with a few :wink:emojis!";
+		String result = EmojiParser.parseToUnicode(str);
+		System.out.println(result);
+		return result;
 	}
+	
 
 	/*
 	 * public void validateStudentDeleteConversation(ChatsPage chatsPage) {

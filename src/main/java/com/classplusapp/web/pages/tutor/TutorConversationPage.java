@@ -5,6 +5,7 @@ import java.util.List;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
@@ -49,7 +50,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Vijaya']")
 	private WebElement txtFacultySenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Kumar']")
 	private WebElement txtParentSenderName;
 
 	@FindBy(xpath = "//div[text()='Parent of: Rupa']")
@@ -179,9 +180,22 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//p[@class='empty-subheading']")
 	private WebElement lblEmptyHeading;
 
+	@FindBy(xpath = "//span[@class='Header_activeDot__1BFC5']")
+	private WebElement lblStudentGroupsActiveColor;
+
 	@FindBys({
 			@FindBy(xpath = "//div[contains(text(), 'Participants')]/following-sibling::div/div[@class='Item_item__1PDSu  item undefined ']") })
 	private List<WebElement> participantCount;
+
+	@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']")
+	private WebElement lblUnseenHeader;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div/child::span/child::span[@class='Item_img__2HaKx']/following-sibling::span") })
+	private List<WebElement> listOfWaitingStudents;
+	
+	
+	
+	//div[@class='Header_nameContainer__3MWIq']
 
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
@@ -280,6 +294,20 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.btnHeaderBack.click();
 
 		logger.info("Ending of clickOnHeaderBackButton method");
+	}
+
+	public String getBackgroundColor() {
+		logger.info("Starting of clickOnWaitingStudent method");
+		String data = null;
+		for(WebElement waitingstudent:listOfWaitingStudents) {
+			
+		 data= waitingstudent.getAttribute("style");
+			System.out.println(data);
+			
+		}
+		logger.info("Ending of clickOnWaitingStudent method");
+		
+		return data;
 	}
 
 	public int getParticipantsInfoTxt() {
@@ -476,7 +504,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public String getBatchInformationTxt() {
 		logger.info("Starting of getBatchInformationTxt method");
 		logger.info("Ending of getBatchInformationTxt method");
-		
+
 		return imgBatchInformation.getText();
 	}
 
@@ -672,5 +700,54 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getEmptyHeadingTxt method");
 
 		return lblEmptyHeading.getText();
+	}
+
+	public String getLeaveGroupLabel() {
+		logger.info("Starting of getDeleteGroupLabel method");
+		logger.info("Ending of getDeleteGroupLabel method");
+
+		return lblLeaveGroup.getText();
+	}
+
+	public String isActiveColorDisplayed() {
+		logger.info("Starting of isIncorrectColorDisplayed method");
+
+		String colorString = this.lblStudentGroupsActiveColor.getCssValue("background-color");
+
+		String hex = Color.fromString(colorString).asHex();
+
+		System.out.println("**********************************************" + hex);
+
+		logger.info("Starting of isIncorrectColorDisplayed method");
+		return hex;
+	}
+
+	public String getUnseenHeaderTxt() {
+		logger.info("Starting of getUnseenHeaderTxt method");
+		logger.info("Ending of getUnseenHeaderTxt method");
+
+		return lblUnseenHeader.getText();
+	}
+	
+	public void clickOnWaitingStudent() {
+		logger.info("Starting of clickOnWaitingStudent method");
+		
+		WebElement element = listOfWaitingStudents.get(0);
+		System.out.println(element);
+		try{
+			element.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(element);
+		}	
+		
+		logger.info("Ending of clickOnWaitingStudent method");
+	}
+	
+	public String getWaitingStudentStartingLetterTxt() {
+		logger.info("Starting of getWaitingStudentStartingLetterTxt method");
+		logger.info("Ending of getWaitingStudentStartingLetterTxt method");
+		
+		String element = listOfWaitingStudents.get(0).getText();
+		return element;
 	}
 }

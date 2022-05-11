@@ -160,6 +160,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchAndSelectRecipientByStudent method");
 
 		try {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+			
 			super.testSearchRecepientForTutor(studChatsPage);
 			super.testSelectTutorRecepient(studChatsPage);
 
@@ -192,8 +194,44 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendMessage method");
 	}
+	
+	@Parameters({ "browser" })
+	@Test(priority = 8, description = "Verify Student are waiting for you in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Student are waiting for you in Chat Page")
+	@Story("Verify Student are waiting for you in Chat Page")
+	public void testStudentsAreWaitingForYouAtTutorEnd(String browser) {
+		logger.info("Starting of testStudentsAreWaitingForYouAtTutorEnd method");
+		try {
+			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
+					WEB_DRIVER.TUTOR_DRIVER_TEST);
+			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+			this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
+			
+			super.testChatsTab(tutorChatsPage);
+			
+			// Assertion for Students are waiting for you header 
+			String lblUnseenHeader = tutorConversationPage.getUnseenHeaderTxt();
+			Assert.assertEquals(lblUnseenHeader, expectedAssertionsProp.getProperty(LABEL_STUDENTS_ARE_WAITING_FOR_YOU));
+		
+			// Assertion for Students are waiting for you header 
+			String lblStartingLetterText = tutorConversationPage.getWaitingStudentStartingLetterTxt();		
+			Assert.assertEquals(lblStartingLetterText, expectedAssertionsProp.getProperty(LABEL_STARTING_LETTER_OF_A_NAME));
+			
+			tutorConversationPage.clickOnWaitingStudent();
+			
+			super.testSendMessage(tutorChatsPage);
+			
+			super.testValidateSendMessage(tutorChatsPage);
+				
+		} catch (Exception e) {
+			logger.error("Error occured while testing Student are waiting for you in Chat Page ", e);
+		}
 
-	@Test(priority = 8, description = "Verify Add Document")
+		logger.info("Ending of testStudentsAreWaitingForYouAtTutorEnd method");
+	}
+
+/*	@Test(priority = 8, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -544,7 +582,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteConversationByTutor method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

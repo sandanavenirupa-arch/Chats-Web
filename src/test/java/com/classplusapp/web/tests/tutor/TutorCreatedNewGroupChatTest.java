@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -221,7 +222,27 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			// Asserting Change in Participant count
 			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
 					tutorChatsPage.getListOfParticipantsCountTxt());
+			
+			tutorChatsPage.clickOnThreeDottedMenu();
+			tutorChatsPage.clickOnRemoveParticipant();
+			
+			String removeParticipantTxt = tutorChatsPage.getRemoveConfirmationHeaderTxt();
+			Assert.assertEquals(removeParticipantTxt, expectedAssertionsProp.getProperty(REMOVE_PARTICIPANT_HEADER_TXT));
+			
+			String removeButtonTxt = tutorChatsPage.getRemoveButtonTxt();
+			Assert.assertEquals(removeButtonTxt, expectedAssertionsProp.getProperty(REMOVE_PARTICIPANT_HEADER_TXT));
+			
+			tutorChatsPage.clickOnRemoveButton();
+			
+			String msgRemoveParticipant = tutorChatsPage.getRemoveParticipantTxt();
+			Assert.assertEquals(msgRemoveParticipant, expectedAssertionsProp.getProperty(REMOVE_PARTICIPANT_TXT));		
 
+			assertFalse(tutorChatsPage.getistOfSenderNameTxt());		
+			
+			// Asserting Change in Participant count
+			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
+								tutorChatsPage.getListOfParticipantsCountTxt());
+			
 			// set the group name and able to create group and asserted it
 			assertTrue(this.tutorChatsPage.getGroupNameTxt());
 
@@ -247,7 +268,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testNewGroupChatByTutor method");
 	}
-
+/*
 	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
@@ -472,8 +493,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 	@Description("Test Description: Verify Group Information and Edit Group Name")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Group Information and Edit Group Name")
-	public void testViewAndEditGroupInformation() {
-		logger.info("Starting of testViewAndEditGroupInformation method");
+	public void testViewAndEditGroupInformationByTutor() {
+		logger.info("Starting of testViewAndEditGroupInformationByTutor method");
 
 		try {
 
@@ -503,7 +524,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing View and Edit Group Information:", e);
 		}
 
-		logger.info("Ending of testViewAndEditGroupInformation method");
+		logger.info("Ending of testViewAndEditGroupInformationByTutor method");
 	}
 
 	@Test(priority = 16, description = "Verify Tutor can able to Delete conversation in New group chat")
@@ -535,7 +556,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteGroup method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
