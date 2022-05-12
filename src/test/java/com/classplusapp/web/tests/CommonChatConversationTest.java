@@ -8,6 +8,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.sql.Time;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -20,8 +21,6 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
-import com.vdurmont.emoji.EmojiParser;
-
 import ru.yandex.qatools.ashot.comparison.ImageDiff;
 import ru.yandex.qatools.ashot.comparison.ImageDiffer;
 
@@ -102,7 +101,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	}
 
-	public String currentSystemDate() {
+	public String currentSystemTime() {
 		try {
 			Thread.sleep(3000);
 		} catch (InterruptedException e) {
@@ -116,6 +115,30 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.debug(systemTime);
 
 		return systemTime;
+	}
+	
+	public Long getConversationTimePeriod() {
+		  Date date = new Date();
+	      //This method returns the time in millis
+	      long timeMilli = date.getTime();
+	      System.out.println("Time in milliseconds using Date class: " + timeMilli);
+		return timeMilli;
+	}
+	
+	public String currentSystemDate() {
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		Date date = new Date();
+
+		SimpleDateFormat formatTime = new SimpleDateFormat("dd:mm:yyyy");
+		String systemDate = formatTime.format(date);
+		logger.debug(systemDate);
+
+		return systemDate;
 	}
 
 	public void testStartConversation(ChatsPage tutorChatsPage) {
@@ -361,8 +384,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSendMessage method");
 	}
-	
-	
 
 	public void testSmoothScrollIng(ChatsPage chatsPage) {
 		logger.info("Starting of testSmoothScrollIng method");
@@ -375,7 +396,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testValidateSendMessage(ChatsPage chatsPage) {
 		logger.info("Starting of testValidateSendMessage method");
 
-		String sentMessageTxt = chatsPage.getSendMessageTxt();	
+		String sentMessageTxt = chatsPage.getSendMessageTxt();
 		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
 		Assert.assertEquals(sentMrssage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
@@ -401,17 +422,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testSelectImages(ChatsPage chatsPage, int noOfImages) {
-		
+
 		chatsPage.clickOnImgAttachment();
 		chatsPage.cllickOnImageLabel();
 		int i;
 
-		for ( i = 1; i <= noOfImages; i++) {
-			
-			System.out.println("i value " +i);
+		for (i = 1; i <= noOfImages; i++) {
+
+			System.out.println("i value " + i);
 			chatsPage.cllickOnSelectImages(
 					BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE) + i + ".png");
-			
 
 			// Assertion for label Chats in Home Page
 			int lblInfoStudentEnd = chatsPage.geAttachmentNumberTxt();
@@ -742,22 +762,22 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		String lblReportConversation = chatsPage.getReportConversationLabel();
 		Assert.assertEquals(lblReportConversation, expectedAssertionsProp.getProperty(LABEL_REPORT_CONVERSATION));
 	}
-	
+
 	public void assertDeleteGroup(ChatsPage chatsPage) {
 		String lblDeleteGroup = chatsPage.getDeleteGroupLabel();
 		Assert.assertEquals(lblDeleteGroup, expectedAssertionsProp.getProperty(LABEL_DELETE_GROUP));
 	}
 
-	public void assertLeftGroup(ChatsPage chatsPage ,TutorConversationPage tutoConversationPage) {
+	public void assertLeftGroup(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblLeftGroup = tutoConversationPage.getLeaveGroupLabel();
 		Assert.assertEquals(lblLeftGroup, expectedAssertionsProp.getProperty(LABEL_LEFT_GROUP));
 	}
-	
+
 	public void assertBatchInformation(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblBatchInformation = tutoConversationPage.getBatchInformationTxt();
 		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_BATCH_INFORMATION));
 	}
-	
+
 	public void assertGroupInformation(ChatsPage chatsPage) {
 		String lblBatchInformation = chatsPage.getGroupInformationTxt();
 		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_GROUP_INFORMATION));
@@ -799,17 +819,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		// chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_HYPERLINK_URL));
 		chatsPage.clickOnWriteSomeThingHereLabel(dataWithDifferentValues);
 		chatsPage.clickOnSendButton();
-		
+
 		logger.info("Ending of testSendHyperLinkURL method");
 	}
-	
-	public String getEmoji() {
-		String str = "An :grinning:awesome :smiley:string &#128516;with a few :wink:emojis!";
-		String result = EmojiParser.parseToUnicode(str);
-		System.out.println(result);
-		return result;
+
+	public String testHowlongChatSaved(ChatsPage chatsPage) {
+		
+		String longChatDay=chatsPage.getLongChatDay();
+		return longChatDay;
+		
 	}
-	
 
 	/*
 	 * public void validateStudentDeleteConversation(ChatsPage chatsPage) {

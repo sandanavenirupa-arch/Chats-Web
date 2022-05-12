@@ -143,7 +143,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 			tutorChatsPage.clickOnEnterKeyUsingKeyBoard();
 
-			String systemTime = this.currentSystemDate();
+			String systemTime = this.currentSystemTime();
 			String msgTimeStamp = tutorChatsPage.getMeaasageTimeStampTxt();
 			logger.debug(msgTimeStamp);
 
@@ -187,7 +187,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			super.testValidateSendMessage(tutorChatsPage);
 
-			String systemTime = this.currentSystemDate();
+			String systemTime = this.currentSystemTime();
 			String msgTimeStamp = tutorChatsPage.getMeaasageTimeStampTxt();
 			logger.debug(msgTimeStamp);
 

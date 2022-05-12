@@ -9,6 +9,7 @@ public class Constants {
 	public static final String SEARCH_FOR_BATCH = "search.for.batch.text";
 	public static final String SEARCH_FOR_BATCH2 = "search.for.batch2.text";
 	public static final String SELECT_IMAGE_FILE = "select.img.file";
+	public static final String SELECT_EMOJI_FILE = "select.emoji.file";
 	public static final String SELECT_DOC_FILE = "select.doc.file";
 
 	public static final String SEND_MESSAGE = "send.message";
@@ -171,6 +172,9 @@ public class Constants {
 	public static final String REMOVE_PARTICIPANT_HEADER_TXT = "remove.participant.header.txt";
 	public static final String REMOVE_PARTICIPANT_TXT = "remove.participant.txt";
 	public static final String REMOVE_BUTTON_TXT = "remove.button.txt";
+	
+	public static final String LABEL_TODAY_TXT = "label.today.txt";
+	
 	
 	
 	
