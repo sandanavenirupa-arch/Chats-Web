@@ -403,11 +403,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBys({
 			@FindBy(xpath = "//div[@class='List_senderName__UvVhm']/child::span/following-sibling::span/child::div") })
 	private List<WebElement> lblLHSTimeStamp;
-	
-	@FindBys({
-		@FindBy(xpath = "//div[@class='DateTime_time__2LwRn undefined']") })
+
+	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn undefined']") })
 	private List<WebElement> lblDateAndDay;
-	
 
 	String getText;
 	WebElement lastElement;
@@ -1745,9 +1743,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of String lhsTimeStamp method");
 		return lhsTimeStamp;
 	}
-	
-	
-	
 
 	public BufferedImage getImgGreenColor() {
 		BufferedImage img = null;
@@ -1844,11 +1839,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getLongChatDay() {
 		logger.info("Starting of getLongChatDay method");
-		
-		String longChatDay=lblDateAndDay.get(0).getText();
-	
+
+		String longChatDay = lblDateAndDay.get(0).getText();
+
 		logger.info("Ending of getLongChatDay method");
-		
+
 		return longChatDay;
 	}
 

@@ -4,11 +4,8 @@ import static com.classplusapp.chat.util.Constants.*;
 import static org.testng.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-import java.sql.Time;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -116,15 +113,15 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		return systemTime;
 	}
-	
+
 	public Long getConversationTimePeriod() {
-		  Date date = new Date();
-	      //This method returns the time in millis
-	      long timeMilli = date.getTime();
-	      System.out.println("Time in milliseconds using Date class: " + timeMilli);
+		Date date = new Date();
+		// This method returns the time in millis
+		long timeMilli = date.getTime();
+		System.out.println("Time in milliseconds using Date class: " + timeMilli);
 		return timeMilli;
 	}
-	
+
 	public String currentSystemDate() {
 		try {
 			Thread.sleep(3000);
@@ -824,10 +821,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public String testHowlongChatSaved(ChatsPage chatsPage) {
-		
-		String longChatDay=chatsPage.getLongChatDay();
+
+		String longChatDay = chatsPage.getLongChatDay();
 		return longChatDay;
-		
+
 	}
 
 	/*
