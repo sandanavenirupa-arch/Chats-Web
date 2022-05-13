@@ -396,9 +396,6 @@ public class BaseClassplusAutomationTest {
 		try {
 			this.siteLogin(orgCode, mobileNumber, emailAddress, childDriver);
 
-			String lblLoginHeading = this.loginPage.getLoginHeadingText();
-			Assert.assertEquals(lblLoginHeading, expectedAssertionsProp.getProperty(LABEL_LOGIN_HEADING));
-
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing LoginTosite: " + e.getMessage());
 			logger.error("Error occured while testing the LoginTosite   ", e);
