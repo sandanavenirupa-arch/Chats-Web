@@ -53,8 +53,18 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='twelve wide computer column assignmentHeading ml-3 pl-0']")
 	private WebElement lblAssignmentHeading;	
 	
-	@FindBy(xpath = "//div[text()='Talk to tutor ']")
+	@FindBy(xpath = "//div[text()='Talk to tutor']")
 	private WebElement lblTalkToTutor;	
+	
+	@FindBy(xpath = "//div[@class='ui transparent left icon input']")  
+	private WebElement icnSearch;
+	
+	@FindBy(xpath = "//p[text()='Rupa Batch']")  
+	private WebElement lblSearchBatchName;
+	
+	@FindBy(xpath = "//input[@value='StudentCreatedGroup']")
+	private WebElement lblGroupName;
+	
 	
 	public StudentConversationPage(WebDriver driver) {
 		super(driver);
@@ -123,6 +133,17 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnStudentGroup method");
 	}
 
+	public void clickOnStudentCreatedGroupName(String userName) {
+		logger.info("Starting of clickOnStudentCreatedGroupName method");
+
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblStudentGroupName);
+		this.lblStudentGroupName.click();
+
+		logger.info("Ending of clickOnStudentCreatedGroupName method");
+	}
+	
 	public void clickOnAssignmentsTab() {
 		logger.info("Starting of clickOnAssignmentsTab method");
 
@@ -174,6 +195,29 @@ public class StudentConversationPage  extends BaseClassplusAutomationPage {
 		
 		return lblSenderName.isDisplayed();
 	}
-
 	
+	public boolean getIconSearch() {
+		logger.info("Starting of getIconSearch method");
+		logger.info("Ending of getIconSearch method");
+		
+		return icnSearch.isDisplayed();
+	}
+
+	public String getSearchBatchNameLabel() {
+		logger.info("Starting of getSearchBatchNameLabel method");
+		logger.info("Ending of getSearchBatchNameLabel method");
+		
+		return lblSearchBatchName.getText();
+	}	
+
+	public String getGroupNameInGroupInformation() {
+		logger.info("Starting of getGroupNameInGroupInformation method");
+		
+		this.explicitWait(lblGroupName);
+		System.out.println(lblGroupName.getText());
+		
+		logger.info("Ending of getGroupNameInGroupInformation method");
+
+		return lblGroupName.getAttribute("value");
+	}
 }
