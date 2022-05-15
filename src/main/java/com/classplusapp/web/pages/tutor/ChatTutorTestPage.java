@@ -19,6 +19,9 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 
 	private static final Logger logger = Logger.getLogger(ChatTutorTestPage.class.getName());
 
+	@FindBy(xpath = "//div[@class='profile-name-and-options']//div")
+	public WebElement userProfile;	
+	
 	@FindBy(xpath = "//div[contains(@class,'Dropdown_Btn')]")
 	private WebElement plusIconSelector;
 
@@ -59,7 +62,7 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//textarea[contains(@placeholder,'Write something here …')]")
 	public WebElement typeMessageSelector;
 	
-	@FindBy(xpath = "/html[1]/body[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/span[2]/input[1]")
+	@FindBy(xpath = "//div[@class='List_senderName__UvVhm']")
 	public WebElement selectBatchSelectorChatPage;
 	
 	@FindBy(xpath = "/html[1]/body[1]/div[1]/div[1]/div[1]/div[4]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/a[1]/div[2]")
@@ -75,16 +78,19 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 	public WebElement sendEmojiFirstElementSelector;
 	
 	//span[normalize-space()='MULTI Batch Announcement']
-	@FindBy(xpath = "//span[normalize-space()='MULTI Batch Announcement']")
+	@FindBy(xpath = "//h3[@class='anc-desc']")
 	public WebElement latestAnnouncementSelector;	
 	
 	@FindBy(xpath = "/html[1]/body[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[22]/div[1]/span[1]/div[1]/span[1]")
 	public WebElement latestMessageSelector;
 	
-	@FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']")
+	@FindBy(xpath = "(//div[contains(@class, 'List_senderName__UvVhm') and contains(.//span, 'DVRSCUPB')]//span)//div")
 	public WebElement getMessageTimeSelector;
 	
-	@FindBy(xpath = "//div[@class='Details_details__1XtbZ']//div[2]//div[1]//span[1]//div[1]//div[1]")
+	@FindBy(xpath = "(//div[contains(@class, 'List_senderName__UvVhm') and contains(.//span, 'Free Online test leads')]//span)//div")
+	public WebElement getMessageTimeSelectorForOldConversation;
+	
+	@FindBy(xpath = "(//div[contains(@class, 'Details_msgsContainer__nQ3R5')]//span//div)")
 	public WebElement getOldMessageSelector;
 	
 	@FindBy(xpath = "//span[@class='Header_verticalText__2JxzK']")
@@ -93,9 +99,24 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[1]//div[1]//div[1]//div[2]//ul[1]//li[6]")
 	public WebElement groupInformationSelector;
 	
-	@FindBy(xpath = "//div[1]//div[1]//div[1]//div[2]//ul[1]//li[6]")
+	@FindBy(xpath = "//span[@class='CreateGroup_adminLable__38zVL']")
 	public WebElement adminLabelSelector;
 	
+	@FindBy(xpath = "//span[normalize-space()='multiple users chat']")
+	public WebElement lastMessageSelectorForMultiUsersChat;
+	
+	@FindBy(xpath = "//span[normalize-space()='Verifying Send Message']")
+	public WebElement lastMessageSelectorForVerifySendMessage;
+	
+	@FindBy(xpath = "//span[normalize-space()='Verifying multiGroup Chat']")
+	public WebElement lastMessageSelectorForMultiGroupChat;	
+	
+	@FindBy(xpath = "//span[normalize-space()='testing empji - ❤']")
+	public WebElement lastMessageSelectorForEmoticons;	
+	
+	@FindBy(xpath = "//div[@class='List_senderName__UvVhm']//span")
+	public WebElement searchedConversationSelector;
+
 	public void selectBatch(WebElement selector) {
 		logger.info("Starting of sendMessage method");
 		
@@ -201,16 +222,16 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of openConversationForSelector method");
 	}
 	
-	public boolean verifyUserProfile() {
-		logger.info("Starting of verifyUserProfile method");
-
-		return this.userProfileSelector.equals(this.getProfileName);
+	public String verifyUserProfile() {
+		logger.info("Starting of verifyUserProfile method --------- ");
+		logger.info(this.userProfile.getText());
+		return this.userProfile.getText();
 	}
 	
-	public boolean verifyAnnouncement(String announcementMessage) {
+	public String verifyAnnouncement() {
 		logger.info("Starting of verifyUserProfile method");
 
-		return this.latestAnnouncementSelector.equals(announcementMessage);
+		return this.latestAnnouncementSelector.getText();
 	}
 	
 	public boolean verifySendMessage(String textMessage) {
@@ -219,10 +240,10 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 		return this.latestMessageSelector.equals(textMessage);
 	}
 	
-	public boolean verifyMessagetime() {
+	public boolean verifyMessagetime(WebElement selector) {
 		logger.info("Starting of verifyMessagetime method");
 
-		return getMessageTimeSelector.isDisplayed();
+		return selector.isDisplayed();
 	}	
 	
 	public boolean verifyOldMessages() {
@@ -239,10 +260,22 @@ public class ChatTutorTestPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of verifyMessagetime method");
 	}
 	
-	public boolean verifyAdmin() {
+	public String verifyAdmin() {
 		logger.info("Starting of verifyMessagetime method");
 
-		return this.adminLabelSelector.isDisplayed();
+		return this.adminLabelSelector.getText();
+	}
+	
+	public String verifySearchedConversation() {
+		logger.info("Starting of verifyMessagetime method");
+
+		return this.searchedConversationSelector.getText();
+	}
+	
+	public String verifyLatestMessage(WebElement selector) {
+		logger.info("Starting of verifyMessagetime method");
+
+		return selector.getText();
 	}
 	
 	

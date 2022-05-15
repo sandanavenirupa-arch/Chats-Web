@@ -61,8 +61,11 @@ public class AyushPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[4]")
 	private WebElement multiBatchSelector;
 
-	@FindBy(xpath = "//input[contains(@placeholder,'Search for Batches')]")
+	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
 	public WebElement searchBatchSelector;
+	
+	@FindBy(xpath = "//span[normalize-space()='Chat-Automation-Batch']")
+	public WebElement getSelectedBatchSelector;
 
 	@FindBy(xpath = "//div[contains(@class,'List_header')]//div[1]//div[1]//span[2]//input[1]")
 	public WebElement searchBatchSelectorForAnnouncement;
@@ -90,6 +93,9 @@ public class AyushPage extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//span[normalize-space()='हिंदी भाषा में परीक्षण']")
 	public WebElement lastMessageSelectorForDifferentLanguageText;
+	
+	@FindBy(xpath = "//div[@class='List_senderName__UvVhm']//span")
+	public WebElement searchedConversationSelector;
 	
 	public void openChatTab() {
 		logger.info("Starting of clickOnStudentGroup method");
@@ -176,9 +182,9 @@ public class AyushPage extends BaseClassplusAutomationPage {
 	}
 
 	public String getSelectedBatchName() {
-		logger.info("Starting of clickPlusIcon method");
+		logger.info("Starting of getSelectedBatchName method");
 
-		return searchBatchSelector.getText();
+		return getSelectedBatchSelector.getText();
 	}
 
 	public void selectBatch(WebElement selector) {
@@ -208,5 +214,12 @@ public class AyushPage extends BaseClassplusAutomationPage {
 		
 		return selector.getText();
 	}
+	
+	public String verifySearchedConversation() {
+		logger.info("Starting of getLastMessageForText method");
+		
+		return searchedConversationSelector.getText();
+	}
+
 
 }

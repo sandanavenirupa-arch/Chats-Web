@@ -63,75 +63,75 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 	}
 
-//	@Test(priority = 1, description = "Verify new group creation")
-//	@Severity(SeverityLevel.CRITICAL)
-//	@Description("Verify new group creation")
-//	@Story("Verify new group creation")
-//	public void createNewGroupNegativeTest() {
-//		logger.info("Starting of createNewGroup method");
-//		try {
-//			String groupName="AyushGroupChat";
-//			ayush_page.openChatTab();
-//			ayush_page.clickPlusIcon();
-//			ayush_page.selectCreateGroup();
-//			ayush_page.enterField(ayush_page.groupNameSelector, groupName);
-//			ayush_page.clickCreateGroup();
-//			
-//			Assert.assertEquals(ayush_page.verifyGroupCreationNegativeCase(),true);
-//			
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing : " + e.getMessage());
-//			logger.error("Error occured while testNavigateBatchProfileChat", e);
-//		}
-//		logger.info("Ending of createNewGroup method");
-//	}
+	@Test(priority = 1, description = "Verify new group creation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Verify new group creation")
+	@Story("Verify new group creation")
+	public void createNewGroupNegativeTest() {
+		logger.info("Starting of createNewGroup method");
+		try {
+			String groupName="AyushGroupChat";
+			ayush_page.openChatTab();
+			ayush_page.clickPlusIcon();
+			ayush_page.selectCreateGroup();
+			ayush_page.enterField(ayush_page.groupNameSelector, groupName);
+			ayush_page.clickCreateGroup();
+			
+			Assert.assertEquals(ayush_page.verifyGroupCreationNegativeCase(),true);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing : " + e.getMessage());
+			logger.error("Error occured while testNavigateBatchProfileChat", e);
+		}
+		logger.info("Ending of createNewGroup method");
+	}
 	
-//	@Test(priority = 2, description = "Verify new group creation")
-//	@Severity(SeverityLevel.CRITICAL)
-//	@Description("Verify new group creation")
-//	@Story("Verify new group creation")
-//	public void createNewGroupPositiveTest() {
-//		logger.info("Starting of createNewGroup method");
-//		try {
-//			String groupName="AyushGroupChat";
-//			ayush_page.openChatTab();
-//			ayush_page.clickPlusIcon();
-//			ayush_page.selectCreateGroup();
-//			ayush_page.enterField(ayush_page.groupNameSelector, groupName);
-//			ayush_page.selectGroupUsers();
-//			ayush_page.clickCreateGroup();
-//			
-//			Assert.assertEquals(ayush_page.verifyGroupCreationPositiveCase(),true);
-//			//div[contains(@class,'rrt-title')]
-//			
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing : " + e.getMessage());
-//			logger.error("Error occured while testNavigateBatchProfileChat", e);
-//		}
-//		logger.info("Ending of createNewGroup method");
-//	}
+	@Test(priority = 2, description = "Verify new group creation")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Verify new group creation")
+	@Story("Verify new group creation")
+	public void createNewGroupPositiveTest() {
+		logger.info("Starting of createNewGroup method");
+		try {
+			String groupName="AyushGroupChat";
+			ayush_page.openChatTab();
+			ayush_page.clickPlusIcon();
+			ayush_page.selectCreateGroup();
+			ayush_page.enterField(ayush_page.groupNameSelector, groupName);
+			ayush_page.selectGroupUsers();
+			ayush_page.clickCreateGroup();
+			
+			Assert.assertEquals(ayush_page.verifyGroupCreationPositiveCase(),true);
+			//div[contains(@class,'rrt-title')]
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing : " + e.getMessage());
+			logger.error("Error occured while testNavigateBatchProfileChat", e);
+		}
+		logger.info("Ending of createNewGroup method");
+	}
 	
-//	@Test(priority = 3, description = "Verify that user is able to send messages to other offline User.")
-//	@Severity(SeverityLevel.CRITICAL)
-//	@Description("Verify that user is able to send messages to other offline User.")
-//	@Story("Verify that user is able to send messages to other offline User.")
-//	public void sendMessagetoOtherOfflineUser() {
-//		logger.info("Starting of sendMessagetoOtherOfflineUser method");
-//		try {
-//			String studentMobileNumber="9711153079";
-//			String message = "Sending message to tutor when tutor is offline";
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,studentMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector ,message);
-//			
-//			
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing : " + e.getMessage());
-//			logger.error("Error occured while testNavigateBatchProfileChat", e);
-//		}
-//		logger.info("Ending of sendMessagetoOtherOfflineUser method");
-//	}
+	@Test(priority = 3, description = "Verify that user is able to send messages to other offline User.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Verify that user is able to send messages to other offline User.")
+	@Story("Verify that user is able to send messages to other offline User.")
+	public void sendMessagetoOtherOfflineUser() {
+		logger.info("Starting of sendMessagetoOtherOfflineUser method");
+		try {
+			String studentMobileNumber="9711153079";
+			String message = "Sending message to tutor when tutor is offline";
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,studentMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector ,message);
+			
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing : " + e.getMessage());
+			logger.error("Error occured while testNavigateBatchProfileChat", e);
+		}
+		logger.info("Ending of sendMessagetoOtherOfflineUser method");
+	}
 	
 	@Test(priority = 4, description = "Verify that user is able to see the time of chat if conversation happened on the same day in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
@@ -170,7 +170,7 @@ public class Ayush extends CommonChatConversationTest {
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
 			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
 			
-			Assert.assertEquals(ayush_page.verifyLatestMessage(), message);
+			Assert.assertEquals(ayush_page.verifyLatestMessage(ayush_page.lastMessageSelectorForSpecialCharaters), message);
 			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing : " + e.getMessage());
@@ -193,7 +193,7 @@ public class Ayush extends CommonChatConversationTest {
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
 			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
 			
-			Assert.assertEquals(ayush_page.verifyLatestMessage(), message);
+			Assert.assertEquals(ayush_page.verifyLatestMessage(ayush_page.lastMessageSelectorForAlphaNumbericText), message);
 			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing : " + e.getMessage());
@@ -202,7 +202,7 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of conversationDisplay method");
 	}
 	
-	@Test(priority = 6, description = "Verify that user is able to send only digits in Chat or not.")
+	@Test(priority = 7, description = "Verify that user is able to send only digits in Chat or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Verify that user is able to send only digits in Chat or not.")
 	@Story("Verify that user is able to send only digits in Chat or not.")
@@ -216,7 +216,7 @@ public class Ayush extends CommonChatConversationTest {
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
 			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
 			
-			Assert.assertEquals(ayush_page.verifyLatestMessage(), message);
+			Assert.assertEquals(ayush_page.verifyLatestMessage(ayush_page.lastMessageSelectorForDigitsText), message);
 			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing : " + e.getMessage());
@@ -225,7 +225,7 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of sendOnlyDigits method");
 	}
 	
-	@Test(priority = 7, description = "Verify that the user is able chat in any language to the users.")
+	@Test(priority = 8, description = "Verify that the user is able chat in any language to the users.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Verify that the user is able chat in any language to the users.")
 	@Story("Verify that the user is able chat in any language to the users.")
@@ -239,7 +239,7 @@ public class Ayush extends CommonChatConversationTest {
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
 			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
 			
-			Assert.assertEquals(ayush_page.verifyLatestMessage(), message);
+			Assert.assertEquals(ayush_page.verifyLatestMessage(ayush_page.lastMessageSelectorForDifferentLanguageText), message);
 			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing : " + e.getMessage());
@@ -248,19 +248,19 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of sendMultiLanguageText method");
 	}
 	
-	@Test(priority = 8, description = "Verify When tutor creates a group student are not able to see the group information")
+	@Test(priority = 9, description = "Verify When tutor creates a group student are not able to see the group information")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Vrify When tutor creates a group student are not able to see the group informationt")
 	@Story("Vrify When tutor creates a group student are not able to see the group information")
 	public void verifyGroupInformationIsHiddenAtStudentEnd() {
-		logger.info("Starting of verifyDownloadIcon method");
+		logger.info("Starting of verifyGroupInformationIsHiddenAtStudentEnd method");
 		try {
 			String groupName = "TutorGroup";
 			ayush_page.openChatTab();
 			ayush_page.enterField(ayush_page.searchBarSelector,groupName);
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
 			ayush_page.clickOnSelector(ayush_page.threeDotsSelector);
-			
+			Thread.sleep(1000);
 			
 			Assert.assertEquals(ayush_page.verifyGroupInfoDisplay(), false);
 			
@@ -271,7 +271,7 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of verifyDownloadIcon method");
 	}
 	
-	@Test(priority = 9, description = "Verify 'Talk to tutor' from Store module in a course")
+	@Test(priority = 10, description = "Verify 'Talk to tutor' from Store module in a course")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Verify 'Talk to tutor' from Store module in a course")
 	@Story("Verify 'Talk to tutor' from Store module in a course")
@@ -280,8 +280,9 @@ public class Ayush extends CommonChatConversationTest {
 		try {
 			ayush_page.openStoreTab();
 			ayush_page.clickOnSelector(ayush_page.openCourseSelector);
+			Thread.sleep(1000);
 			ayush_page.clickOnSelector(ayush_page.clickTalkToTutorSelector);
-			
+			Thread.sleep(1000);
 			
 			Assert.assertEquals(ayush_page.verifyChatPage(), true);
 			
@@ -292,7 +293,7 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of verifyTalkToTutor method");
 	}
 
-	@Test(priority = 10, description = "Verify back navigation when on chat screen when clicked on talk to tutor")
+	@Test(priority = 11, description = "Verify back navigation when on chat screen when clicked on talk to tutor")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Verify back navigation when on chat screen when clicked on talk to tutor")
 	@Story("Verify back navigation when on chat screen when clicked on talk to tutor")
@@ -301,7 +302,9 @@ public class Ayush extends CommonChatConversationTest {
 		try {
 			ayush_page.openStoreTab();
 			ayush_page.clickOnSelector(ayush_page.openCourseSelector);
+			Thread.sleep(1000);
 			ayush_page.clickOnSelector(ayush_page.clickTalkToTutorSelector);
+			Thread.sleep(1000);
 			this.studentDriver1.navigate().back();
 			
 			Assert.assertEquals(ayush_page.verifyStorePage(), true);
@@ -312,19 +315,40 @@ public class Ayush extends CommonChatConversationTest {
 		}
 		logger.info("Ending of verifyTalkToTutor method");
 	}
+
+	@Test(priority = 16, description = "Verify in chat search field by name or number but by putting space at the start")
+	@Description("Test Description: Verify in chat search field by name or number but by putting space at the start")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify in chat search field by name or number but by putting space at the start")
+	public void searchingWithSpaceAtBeginning() {
+		logger.info("Starting of searchingWithSpaceAtBeginning method");
+
+		try {
+			
+			String searchText = "      TutorGroup";
+			ayush_page.openStoreTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,searchText);
+			
+			Assert.assertNotEquals(ayush_page.verifySearchedConversation(),searchText);
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of searchingWithSpaceAtBeginning method");
+	}
 	
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (studentDriver1 != null && student2ChatsPage != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 				logger.info("Driver quit successfully");
-			}
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
 		}

@@ -60,8 +60,8 @@ public class AyushPage  extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[@class='Header_verticalText__2JxzK']")
 	public WebElement threeDotsSelector;
 	
-	@FindBy(xpath = "//div[1]//div[1]//div[1]//div[2]//ul[1]//li[6]")
-	public WebElement groupInformationSelector;
+	@FindBy(xpath = "//li[6]")
+	private WebElement groupInformationSelector;
 	
 	@FindBy(xpath = "//div[6]//div[1]//a[1]")
 	public WebElement openCourseSelector;
@@ -74,6 +74,24 @@ public class AyushPage  extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//p[normalize-space()='Talk to Tutor']")
 	public WebElement verifyStorePageSelector;
+	
+	@FindBy(xpath = "//span[normalize-space()='1232asdasd12323khnsd']")
+	public WebElement lastMessageSelectorForAlphaNumbericText;
+	
+	@FindBy(xpath = "//span[normalize-space()='1232334']")
+	public WebElement lastMessageSelectorForDigitsText;
+
+	@FindBy(xpath = "//span[normalize-space()='Double space']")
+	public WebElement lastMessageSelectorForDoubleSpacesText;
+	
+	@FindBy(xpath = "//span[normalize-space()='हिंदी भाषा में परीक्षण']")
+	public WebElement lastMessageSelectorForDifferentLanguageText;
+
+	@FindBy(xpath = "//span[normalize-space()='!!@#$%%^%^&^&*()']")
+	public WebElement lastMessageSelectorForSpecialCharaters;
+	
+	@FindBy(xpath = "//div[@class='List_senderName__UvVhm']//span")
+	public WebElement searchConversationSelector;
 	
 	public AyushPage(WebDriver driver) {
 		super(driver);
@@ -177,9 +195,9 @@ public class AyushPage  extends BaseClassplusAutomationPage {
 		return this.latestConversationSelector.getText();
 	}
 	
-	public String verifyLatestMessage() {
+	public String verifyLatestMessage(WebElement selector) {
 		logger.info("Starting of sendMessage method");
-		return this.latestMessageSelector.getText();
+		return selector.getText();
 	}
 
 	public String sendAttachment() {
@@ -197,8 +215,11 @@ public class AyushPage  extends BaseClassplusAutomationPage {
 	
 	public boolean verifyGroupInfoDisplay() {
 		logger.info("Starting of verifyMessagetime method");
-
-		return this.groupInformationSelector.isDisplayed();
+		try {
+			return this.groupInformationSelector.isDisplayed();
+		} catch (Exception error) {
+			return false;
+		}
 	}
 	
 	public boolean verifyChatPage() {
@@ -211,6 +232,12 @@ public class AyushPage  extends BaseClassplusAutomationPage {
 		logger.info("Starting of verifyChatPage method");
 
 		return this.verifyStorePageSelector.isDisplayed();
+	}
+	
+	public String verifySearchedConversation() {
+		logger.info("Starting of verifyChatPage method");
+
+		return this.searchConversationSelector.getText();
 	}
 	
 	private static final Logger logger = Logger.getLogger(StudentConversationPage.class.getName());

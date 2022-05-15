@@ -8,15 +8,14 @@
   <parameter name="otp" value="1234"/>
   <test thread-count="5" name="cms automation test Upload images(failed)">
     <classes>
-      <class name="com.classplusapp.web.tests.faculty.Ayush">
+      <class name="com.classplusapp.web.tests.tutor.CreateNewGroupChat">
         <methods>
-          <include name="verifySearchOnMultiBatchAnnouncement"/>
-          <include name="sendEmoticons"/>
-          <include name="initTestData"/>
           <include name="initClassplusSiteLogin"/>
+          <include name="initTestData"/>
           <include name="quitDriver"/>
+          <include name="searchingWithSpaceAtBeginning"/>
         </methods>
-      </class> <!-- com.classplusapp.web.tests.faculty.Ayush -->
+      </class> <!-- com.classplusapp.web.tests.tutor.CreateNewGroupChat -->
     </classes>
   </test> <!-- cms automation test Upload images(failed) -->
 </suite> <!-- Failed suite [automation-classplus-cms] -->

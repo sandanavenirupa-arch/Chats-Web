@@ -12,17 +12,17 @@
 	<test name="cms automation test Upload images">
 		<classes>
 			
-			<!-- 
+			
 			<class name="com.classplusapp.web.tests.tutor.CreateNewGroupChat" /> 
-			-->
+			
 			
 			<!-- 
 			<class name="com.classplusapp.web.tests.student.Ayush" />
 			-->
 			
- 
+ 			<!--
 			<class name="com.classplusapp.web.tests.faculty.Ayush" />
-
+			-->
 			
 		</classes>
 	</test>

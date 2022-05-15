@@ -50,78 +50,78 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-//	@Test(priority = 1, description = "Verify that user is able to send any emoticons or not.")
-//	@Description("Test Description: Verify that user is able to send any emoticons or not.")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that user is able to send any emoticons or not.")
-//	public void sendEmoticons() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			String tutorMobileNumber="9711153079";
-//			String message = "testing empji - " + '\u2764';;
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
+	@Test(priority = 1, description = "Verify that user is able to send any emoticons or not.")
+	@Description("Test Description: Verify that user is able to send any emoticons or not.")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that user is able to send any emoticons or not.")
+	public void sendEmoticons() {
+		logger.info("Starting of sendEmoticons method");
+
+		try {
+			String tutorMobileNumber="9711153079";
+			String message = "testing empji - " + '\u2764';;
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of sendEmoticons method");
+	}
 	
-//	@Test(priority = 2, description = "Verify that user is able to share hyperlinked documents or not.")
-//	@Description("Test Description: Verify that user is able to send any emoticons or not.")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that user is able to send any emoticons or not.")
-//	public void shareHyperLink() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			String tutorMobileNumber="9711153079";
-//			String message = "testing empji - " + '\u2764';;
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
+	@Test(priority = 2, description = "Verify that user is able to share hyperlinked documents or not.")
+	@Description("Test Description: Verify that user is able to send any emoticons or not.")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that user is able to send any emoticons or not.")
+	public void shareHyperLink() {
+		logger.info("Starting of sendEmoticons method");
+
+		try {
+			String tutorMobileNumber="9711153079";
+			String message = "testing empji - " + '\u2764';;
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of sendEmoticons method");
+	}
 	
-//	@Test(priority = 3, description = "Verify that faculty is not able to see filter option on broadcast")
-//	@Description("Test Description: Verify that faculty is not able to see filter option on broadcast")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that faculty is not able to see filter option on broadcast")
-//	public void verifyFilterOptionOnBroadcast() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			ayush_page.openChatTab();
-//			ayush_page.clickPlusIcon();
-//			ayush_page.clickBroadcastDropdown();
-//			Assert.assertEquals(ayush_page.verifyFilterDropDownSelector(),false);
-//
-//		} catch (Exception e) {
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
+	@Test(priority = 3, description = "Verify that faculty is not able to see filter option on broadcast")
+	@Description("Test Description: Verify that faculty is not able to see filter option on broadcast")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that faculty is not able to see filter option on broadcast")
+	public void verifyFilterOptionOnBroadcast() {
+		logger.info("Starting of sendEmoticons method");
+
+		try {
+			ayush_page.openChatTab();
+			ayush_page.clickPlusIcon();
+			ayush_page.clickBroadcastDropdown();
+			Assert.assertEquals(ayush_page.verifyFilterDropDownSelector(),false);
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of sendEmoticons method");
+	}
 	
 	@Test(priority = 4, description = "Verify \"Multiple Batch Announcement\" feature when search")
 	@Description("Test Description: Verify \"Multiple Batch Announcement\" feature when search")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify that user is able to send any emoticons or not.")
 	public void verifySearchOnMultiBatchAnnouncement() {
-		logger.info("Starting of sendEmoticons method");
+		logger.info("Starting of verifySearchOnMultiBatchAnnouncement method");
 
 		try {
 			String BatchName = "Chat-Automation-Batch";
@@ -138,65 +138,65 @@ public class Ayush extends CommonChatConversationTest {
 			logger.error("Error occured while testing Chats Tab", e);
 		}
 
+		logger.info("Ending of verifySearchOnMultiBatchAnnouncement method");
+	}
+	
+	@Test(priority = 5, description = "Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	@Description("Test Description: Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	public void verifyFilterOptionOnMultiBatchAnnouncement() {
+		logger.info("Starting of sendEmoticons method");
+
+		try {
+			
+			ayush_page.openChatTab();
+			ayush_page.clickPlusIcon();
+			ayush_page.clickMultiBatchAnnouncementDropdown();
+			
+			Assert.assertEquals(ayush_page.verifyFilterDropDownSelector(),false);
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
 		logger.info("Ending of sendEmoticons method");
 	}
 	
-//	@Test(priority = 5, description = "Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	@Description("Test Description: Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	public void verifyFilterOptionOnMultiBatchAnnouncement() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			
-//			ayush_page.openChatTab();
-//			ayush_page.clickPlusIcon();
-//			ayush_page.clickMultiBatchAnnouncementDropdown();
-//			
-//			Assert.assertEquals(ayush_page.verifyFilterDropDownSelector(),false);
-//
-//		} catch (Exception e) {
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
-	
-//	@Test(priority = 6, description = "Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	@Description("Test Description: Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
-//	public void verifyAnnouncement() {
-//		logger.info("Starting of verifyAnnouncement method");
-//
-//		try {
-//			
-//			String batchName = "Chat-Automation-Batch";
-//			String message = "Batch announcement Saturday - 1";
-//			ayush_page.openChatTab();
-//			ayush_page.clickPlusIcon();
-//			ayush_page.clickMultiBatchAnnouncementDropdown();
-//			ayush_page.enterField(ayush_page.searchBarSelector,batchName);
-//			ayush_page.selectBatch(ayush_page.searchBatchSelectorForAnnouncement);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//			Thread.sleep(1000);
-//			ayush_page.openBatchTab();
-//			Thread.sleep(1000);
-//			ayush_page.enterField(ayush_page.searchBatchSelector,batchName);
-//			ayush_page.selectBatch(ayush_page.selectBatchSelectorBatchPage);
-//			ayush_page.clickOnAnnouncements();
-//			Thread.sleep(5000);
-//			Assert.assertEquals(ayush_page.getLastAnnouncementText(), message);
-//			
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of verifyAnnouncement method");
-//	}
+	@Test(priority = 6, description = "Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	@Description("Test Description: Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify \"Multiple Batch Announcement\" feature doesn't have filter option")
+	public void verifyAnnouncement() {
+		logger.info("Starting of verifyAnnouncement method");
+
+		try {
+			
+			String batchName = "Chat-Automation-Batch";
+			String message = "Batch announcement Saturday - 1";
+			ayush_page.openChatTab();
+			ayush_page.clickPlusIcon();
+			ayush_page.clickMultiBatchAnnouncementDropdown();
+			ayush_page.enterField(ayush_page.searchBarSelector,batchName);
+			ayush_page.selectBatch(ayush_page.searchBatchSelectorForAnnouncement);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+			Thread.sleep(1000);
+			ayush_page.openBatchTab();
+			Thread.sleep(1000);
+			ayush_page.enterField(ayush_page.searchBatchSelector,batchName);
+			ayush_page.selectBatch(ayush_page.selectBatchSelectorBatchPage);
+			ayush_page.clickOnAnnouncements();
+			Thread.sleep(5000);
+			Assert.assertEquals(ayush_page.getLastAnnouncementText(), message);
+			
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of verifyAnnouncement method");
+	}
 	
 	@Test(priority = 7, description = "Verify that user is able to send Alphanumeric characters in Chat or not.")
 	@Description("Test Description: Verify that user is able to send Alphanumeric characters in Chat or not.")
@@ -212,9 +212,9 @@ public class Ayush extends CommonChatConversationTest {
 			ayush_page.openChatTab();
 			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
 			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
 			
-			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForAlphaNumbericText), message);
+//			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForAlphaNumbericText), message);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -224,83 +224,107 @@ public class Ayush extends CommonChatConversationTest {
 		logger.info("Ending of sendEmoticons method");
 	}
 	
-//	@Test(priority = 8, description = "Verify that user is able to send only digits in Chat or not.")
-//	@Description("Test Description: Verify that user is able to send only digits in Chat or not.")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that user is able to send only digits in Chat or not.")
-//	public void sendOnlyDigits() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			
-//			String tutorMobileNumber="9711153079";
-//			String message = "1232312432123";
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//			
-//			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDigitsText), message);
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
+	@Test(priority = 8, description = "Verify that user is able to send only digits in Chat or not.")
+	@Description("Test Description: Verify that user is able to send only digits in Chat or not.")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that user is able to send only digits in Chat or not.")
+	public void sendOnlyDigits() {
+		logger.info("Starting of sendOnlyDigits method");
+
+		try {
+			
+			String tutorMobileNumber="9711153079";
+			String message = "1232312432123";
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+			Thread.sleep(5000);
+			
+			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDigitsText), message);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of sendOnlyDigits method");
+	}
 	
-//	@Test(priority = 9, description = "Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
-//	@Description("Test Description: Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
-//	public void sendDoubleOrMoreSpaces() {
-//		logger.info("Starting of sendEmoticons method");
-//
-//		try {
-//			
-//			String tutorMobileNumber="9711153079";
-//			String message = "Double      space";
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//			
-//			Assert.assertNotEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDoubleSpacesText), message);
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of sendEmoticons method");
-//	}
+	@Test(priority = 9, description = "Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
+	@Description("Test Description: Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that user is able to send double/more spaces in between the characters/words in Chat or not.")
+	public void sendDoubleOrMoreSpaces() {
+		logger.info("Starting of sendEmoticons method");
+
+		try {
+			
+			String tutorMobileNumber="9711153079";
+			String message = "Double      space";
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+			
+			Assert.assertNotEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDoubleSpacesText), message);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of sendEmoticons method");
+	}
 	
-//	@Test(priority = 10, description = "Verify that the user is able chat in any language to the users")
-//	@Description("Test Description: Verify that the user is able chat in any language to the users")
-//	@Severity(SeverityLevel.MINOR)
-//	@Story("Verify that the user is able chat in any language to the users")
-//	public void chatInDifferenLanguage() {
-//		logger.info("Starting of chatInDifferenLanguage method");
-//
-//		try {
-//			
-//			String tutorMobileNumber="9711153079";
-//			String message = "हिंदी भाषा में परीक्षण";
-//			ayush_page.openChatTab();
-//			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
-//			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
-//			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
-//			
-//			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDifferentLanguageText), message);
-//
-//		} catch (Exception e) {
-//			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-//			logger.error("Error occured while testing Chats Tab", e);
-//		}
-//
-//		logger.info("Ending of chatInDifferenLanguage method");
-//	}
+	@Test(priority = 10, description = "Verify that the user is able chat in any language to the users")
+	@Description("Test Description: Verify that the user is able chat in any language to the users")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that the user is able chat in any language to the users")
+	public void chatInDifferenLanguage() {
+		logger.info("Starting of chatInDifferenLanguage method");
+
+		try {
+			
+			String tutorMobileNumber="9711153079";
+			String message = "हिंदी भाषा में परीक्षण";
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,tutorMobileNumber);
+			ayush_page.openConversationForSelector(ayush_page.firstElementFromSearchResultSelector);
+			ayush_page.sendMessage(ayush_page.typeMessageSelector,message);
+			
+			Assert.assertEquals(ayush_page.getLastMessageText(ayush_page.lastMessageSelectorForDifferentLanguageText), message);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of chatInDifferenLanguage method");
+	}
+	
+	@Test(priority = 11, description = "Verify that the user is able chat in any language to the users")
+	@Description("Test Description: Verify that the user is able chat in any language to the users")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify that the user is able chat in any language to the users")
+	public void searchingWithSpaceAtBeginning() {
+		logger.info("Starting of chatInDifferenLanguage method");
+
+		try {
+			
+			String searchText = "    Gunjan Gupta";
+			ayush_page.openChatTab();
+			ayush_page.enterField(ayush_page.searchBarSelector,searchText);
+			
+			Assert.assertNotEquals(ayush_page.verifySearchedConversation(),searchText);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Chats Tab", e);
+		}
+
+		logger.info("Ending of chatInDifferenLanguage method");
+	}
 
 	@AfterClass
 	public void quitDriver() {

@@ -1,0 +1,1 @@
+{"uuid":"e5685c87-782f-44f3-bd23-15fa2f96598f","name":"automation-classplus-cms","children":["245bdf56-6ee5-441e-af43-a2f73038c08f"],"befores":[{"name":"initTestData","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1652600582140,"stop":1652600582154}],"afters":[],"start":1652600582070,"stop":1652600622305}
