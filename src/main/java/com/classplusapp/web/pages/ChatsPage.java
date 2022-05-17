@@ -89,6 +89,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
 	private WebElement lblSenderName;
+	
+	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
+	private WebElement lblTutorCreatedGroup;
 
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
 	private List<WebElement> lblListOfSenderNames;
@@ -138,11 +141,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
 	private WebElement lblTutorName;
 
-	@FindBy(xpath = "//div[text()='Kumar']")
+	@FindBy(xpath = "//div[text()='Parent']")
 	private WebElement lblParentName;
 
 	@FindBy(xpath = "//div[text()='Rupa']")
 	private WebElement lblStudentName;
+	
+	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
+	private WebElement lblTutorCreatedGroupName;
 
 	@FindBy(xpath = "(//span[text()='Vijaya'])[2]")
 	private WebElement lblFacultyHeaderName;
@@ -255,7 +261,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//img[@src='/static/media/unmute.1911ac56.svg']")
 	private WebElement imgUnMuteConversation;
 
-	@FindBy(xpath = "//li[text()='Clear conversation']")
+	//@FindBy(xpath = "//li[text()='Clear conversation']")
+	@FindBy(xpath = "(//li[@class='Header_listItems__8Wkki'])[2]")
 	private WebElement lblClearConversation;
 
 	@FindBy(xpath = "//li[text()='Report Conversation']")
@@ -264,7 +271,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Delete']")
 	private WebElement lblDeleteConversation;
 
-	@FindBy(xpath = "//div[text()='Conversation cleared successfully']") // div[@class='rrt-title']
+	@FindBy(xpath = "//div[text()='Conversation cleared successfully']") 
 	private WebElement msgClearConversation;
 
 	@FindBy(xpath = "//span[text()='addDocument.pdf']")
@@ -305,6 +312,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
 	private WebElement txtTurnedOffReplies;
+	
+	@FindBy(xpath = "//div[text()='More than 20 files cannot be uploaded .']")
+	private WebElement lblCannotUpload;
 
 	@FindBy(xpath = "//div[text()='Replies turned  + Off']")
 	private WebElement msgTurnedOffReplies;
@@ -352,8 +362,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBys({ @FindBy(xpath = "//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']") })
 	private List<WebElement> lblDeletedMessage;
 
-	@FindBys({ @FindBy(xpath = "//li[text()='Copy message ']") })
-	private List<WebElement> lblCopyMessage;
+/*	@FindBys({ @FindBy(xpath = "//li[text()='Copy message ']") })
+	private List<WebElement> lblCopyMessage;*/
+	
+	@FindBy(xpath = "(//li[text()='Copy message '])[last()]")
+	private WebElement lblCopyMessage;
 
 	@FindBy(xpath = "//div[text()='Message copied successfully']")
 	private WebElement txtCopyMessage;
@@ -406,6 +419,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn undefined']") })
 	private List<WebElement> lblDateAndDay;
+	
+	@FindBy(xpath = "(//li[text()='Copy message '])[last()]")
+	private WebElement lblCopyMessageInParent;
+	
+	
+
+	public String getCopyMessageInParent() {
+		return lblCopyMessageInParent.getText();
+	}
 
 	String getText;
 	WebElement lastElement;
@@ -522,6 +544,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getRemoveParticipantTxt() {
 		logger.info("Starting of getRemoveParticipantTxt method");
+		
+		this.explicitWait(msgRemoveParticipant);
+		
 		logger.info("Starting of getRemoveParticipantTxt method");
 
 		return msgRemoveParticipant.getText();
@@ -540,7 +565,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		for (WebElement senderName : lblListOfSenderName) {
 
-			if (senderName.getText().equals("Vijaya"))
+			if (senderName.getText().equals("Kumar"))
 				return true;
 		}
 		return false;
@@ -681,6 +706,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Starting of clickOnRecipients method");
 	}
+	
+	
+	public void clickOnTutorCreatedGroup(String userName) {
+		logger.info("Starting of clickOnRecipients method");
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblTutorCreatedGroup);
+		this.lblTutorCreatedGroup.click();
+
+		logger.info("Starting of clickOnRecipients method");
+	}
+
 
 	public void setGroupName(String groupName) {
 		logger.info("Starting of setGroupName method");
@@ -689,6 +726,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.txtGroupName.sendKeys(groupName);
 
 		logger.info("Ending of setGroupName method");
+	}
+	
+	public void clearQueryInSettingGroupName() {
+		logger.info("Starting of clearQueryInSettingGroupName method");
+
+		this.txtGroupName.clear();
+	
+		logger.info("Ending of clearQueryInSettingGroupName method");
 	}
 
 	public void clickOnCreateGroupButton() {
@@ -939,6 +984,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getClearConversationLabel() {
 		logger.info("Starting of getClearConversationLabel method");
+		
+		this.implicitWait(Duration.ofMinutes(5L));
+		
 		logger.info("Ending of getClearConversationLabel method");
 
 		return lblClearConversation.getText();
@@ -1033,12 +1081,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnCopyMessage() {
 		logger.info("Starting of clickOnCopyMessage method");
 
-		/*
-		 * try { this.lblCopyMessage.click(); } catch (Exception e) {
-		 * this.clickOnWebElement(lblCopyMessage); }
-		 */
-
-		WebElement lastElement = lblCopyMessage.get(lblCopyMessage.size() - 1);
+		//WebElement lastElement = lblCopyMessage.get(lblCopyMessage.size() - 1);
 		try {
 			lastElement.click();
 		} catch (Exception e) {
@@ -1052,7 +1095,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnFacultyRecipient method");
 
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.lblFacultySenderName.click();
+		try {
+			this.lblFacultySenderName.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(lblFacultySenderName);
+		}
 
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
@@ -1200,6 +1247,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return lblStudentName.getText();
 	}
 
+	public String getTutorCreatedGroupName(String userName) {
+		logger.info("Starting of getTutorCreatedGroupName method");
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+
+		logger.info("Ending of getTutorCreatedGroupName method");
+
+		return lblTutorCreatedGroupName.getText();
+	}
+	
 	public String getFacultyHeaderNameTxt() {
 		logger.info("Starting of getFacultyHeaderNameTxt method");
 		logger.info("Ending of getFacultyHeaderNameTxt method");
@@ -1327,13 +1384,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getSendMessageTxt() {
 		logger.info("Starting of getLblSendMessage method");
 
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		// this.explicitWait(lblSendMessage);
+		this.implicitWait(Duration.ofMinutes(1L));
 
 		logger.info("Ending of getLblSendMessage method");
 
@@ -1377,6 +1428,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getTurnedOffRepliesInfoTxt method");
 
 		return txtTurnedOffReplies.getText();
+	}
+	
+	public String getCannotUploadMoreImagesTxt() {
+		logger.info("Starting of CannotUploadMoreImagesTxt method");
+		logger.info("Ending of CannotUploadMoreImagesTxt method");
+		
+		return lblCannotUpload.getText();
 	}
 
 	public String getTurnedOffRepliesTxt() {
@@ -1810,21 +1868,28 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnDownloadButton method");
 	}
 
-	public void switchToNewWindowAndClose() {
-		logger.info("Starting of switchToNewWindowAndClose method");
-
-		ArrayList<String> tab = new ArrayList<String>(driver.getWindowHandles());
-		driver.switchTo().window(tab.get(1));
-		driver.close();
-
-		logger.info("Ending of switchToNewWindowAndClose method");
-	}
-
 	public String getWeNeedParticipantsTxt() {
 		logger.info("Starting of getWeNeedParticipantsTxt method");
+		
+		this.explicitWait(lblWeNeedParticipantsTxt);
+		
 		logger.info("Ending of getWeNeedParticipantsTxt method");
 
 		return lblWeNeedParticipantsTxt.getText();
+	}
+	
+	public void closeTab() {
+		logger.info("Starting of closeTab method");
+
+		ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+
+		if (tabs.size() > 1) {
+			driver.switchTo().window(tabs.get(1));
+			driver.close();
+			driver.switchTo().window(tabs.get(0));
+		}
+
+		logger.info("Ending of closeTab method");
 	}
 
 	public int geAttachmentNumberTxt() {

@@ -1,12 +1,14 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -61,9 +63,14 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			// Tutor End
 			super.testChatsTab(tutorChatsPage);
+			super.testMoreOptionsImage(tutorChatsPage);
+			super.testSearchBarLabel(tutorChatsPage);
+			super.testMessageLabel(tutorChatsPage);
 
 			// Parent End
 			super.testChatsTab(parentChatsPage);
+			super.testSearchBarLabel(parentChatsPage);
+			super.testMessageLabel(parentChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
@@ -179,7 +186,85 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByParent method");
 	}
 
-	@Test(priority = 8, description = "Verify Add Document")
+	@Test(priority = 8, description = "Verify Send Message With Blank Space By Parent")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message With Blank Space By Parent")
+	@Story("Verify Send Message With Blank Space By Parent")
+	public void testSendMessageWithBlankSpaceByParentEnd() {
+		logger.info("Starting of testSendMessageWithBlankSpaceByParentEnd method");
+
+		try {
+			assertTrue(parentChatsPage.getWriteSomethingHereTxt());
+			parentChatsPage.clickOnClearQueryInWriteSomethingHere();
+			parentChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			parentChatsPage.clickOnEnterKeyUsingKeyBoard();
+
+			super.testBlankMessage(parentChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
+			logger.error("Error occured while testing test Send Message With Blank Space", e);
+		}
+
+		logger.info("Ending of testSendMessageWithBlankSpaceByParentEnd method");
+	}
+
+	@DataProvider(name = "testDataForChatBox")
+	public Object[] getDataFromDataprovider() {
+
+		return new Object[] { "Hai1234Everyone", "123456789",
+				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
+				"à¦¹à¦¾à¦‡ à¦•à§�à¦²à¦¾à¦¸à¦ªà§�à¦²à¦¾à¦¸à§‡ à¦¸à¦¬à¦¾à¦‡à¦•à§‡ à¦¸à§�à¦¬à¦¾à¦—à¦¤à¦®" };
+
+	}
+
+	@Test(priority = 9, description = "Verify Parent Can Send HyperLink URL Or Not", dataProvider = "testDataForChatBox")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Parent Can Send HyperLink URL Or Not")
+	@Story("Verify Parent Can Send HyperLink URL Or Not,  ")
+	public void testSendMessageWithDifferentDataInChatBoxByParent(String testDataForChatBox) {
+		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByParent method");
+
+		try {
+			super.testSendMessageWithDifferentValues(parentChatsPage, testDataForChatBox);
+
+			String sentMessageTxt = parentChatsPage.getSendMessageTxt();
+			String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+
+			Assert.assertEquals(sentMrssage, testDataForChatBox);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing with different data sent  By Parent : " + e.getMessage());
+			logger.error("Error occured while testing with different data sent By Parent", e);
+		}
+
+		logger.info("Ending of testSendMessageWithDifferentDataInChatBoxByParent method");
+	}
+
+	@Test(priority = 10, description = "Verify Send Message while clicking on enter key of keyboard")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message while clicking on enter key of keyboard")
+	@Story("Verify Send Message while clicking on enter key of keyboard")
+	public void testSendMessageWithEnterKey() {
+		logger.info("Starting of testSendMessageWithEnterKey method");
+
+		try {
+			assertTrue(parentChatsPage.getWriteSomethingHereTxt());
+			parentChatsPage.clickOnClearQueryInWriteSomethingHere();
+			parentChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			parentChatsPage.clickOnEnterKeyUsingKeyBoard();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message by clicking on enter key of keyboard \" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing test Send Message by clicking on enter key of keyboard ", e);
+		}
+
+		logger.info("Ending of testSendMessageWithEnterKey method");
+	}
+
+	@Test(priority = 11, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -198,7 +283,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFileByTutorAndParent method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Image")
+	@Test(priority = 12, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
 	@Story("Verify Add Image")
@@ -217,7 +302,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByTutorAndParent method");
 	}
 
-	@Test(priority = 10, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2)
+	@Test(priority = 13, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -254,7 +339,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 11, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 14, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")
@@ -291,7 +376,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByParent method");
 	}
 
-	@Test(priority = 12, description = "Verify Tutor can able to TurnOffOnReplies for a Parent Conversation", invocationCount = 2)
+	@Test(priority = 15, description = "Verify Tutor can able to TurnOffOnReplies for a Parent Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Parent Conversation")
 	@Story("Verify TurnOffOnReplies")
@@ -308,11 +393,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 					Assert.assertEquals(turnOffReplies,
 							expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
 
-					/*
-					 * String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
-					 * Assert.assertEquals(lblInfoTutorEnd,
-					 * expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_INFO_TXT));
-					 */
+					String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+					Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_INFO_TXT));
 
 					String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
 					Assert.assertEquals(lblInfoStudentEnd,
@@ -336,7 +418,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	@Test(priority = 13, description = "Verify Report Conversation in  Chat Page")
+	@Test(priority = 16, description = "Verify Report Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -355,7 +437,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndParent method");
 	}
 
-	@Test(priority = 14, description = "Verify Clear Conversation in  Chat Page")
+	@Test(priority = 17, description = "Verify Clear Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")

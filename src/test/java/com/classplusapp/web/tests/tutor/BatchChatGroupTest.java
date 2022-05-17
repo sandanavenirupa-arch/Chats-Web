@@ -81,21 +81,18 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
 			// Student End
-			
-			  super.testChatsTab(studChatsPage);
-			  
-			  studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(
-			  SEARCH_FOR_BATCH));
-			  
-			  studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH ));
-			  
-			  // Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
-			
-			 String LblStudentEndBatchGroupHeaderName =  studChatsPage.getBatchGroupHeaderNameTxt();
-			 Assert.assertEquals(LblStudentEndBatchGroupHeaderName,
-			  expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
-			  
-			 
+
+			super.testChatsTab(studChatsPage);
+
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
+
+			String LblStudentEndBatchGroupHeaderName = studChatsPage.getBatchGroupHeaderNameTxt();
+			Assert.assertEquals(LblStudentEndBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search For Batch: " + e.getMessage());
 			logger.error("Error occured while testing Search For Batch", e);

@@ -50,11 +50,17 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Vijaya']")
 	private WebElement txtFacultySenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Kumar']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")
 	private WebElement txtParentSenderName;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Parent']")
+	private WebElement txtParentTwoSenderName;
 
-	@FindBy(xpath = "//div[text()='Parent of: Rupa']")
+	@FindBy(xpath = "//div[text()='Parent']")
 	private WebElement lblParentSenderName;
+	
+	@FindBy(xpath = "//div[text()='Rajeshwari']")
+	private WebElement lblParentOneSenderName;
 
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
 	private List<WebElement> lblListOfSenderNames;
@@ -261,10 +267,13 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudentSenderName);
-		this.lblStudentSenderName.click();
+		try {
+			this.lblStudentSenderName.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(lblStudentSenderName);
+		}
+		//this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -272,12 +281,29 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnParentRecipient(String userName) {
 		logger.info("Starting of clickOnParentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblParentSenderName);
-		this.lblParentSenderName.click();
+		try {
+			this.lblParentSenderName.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(lblParentSenderName);
+		}
+	//	this.lblParentSenderName.click();
 
 		logger.info("Ending of clickOnParentRecipient method");
+	}
+
+	public void clickOnParentOneRecipient(String userName) {
+		logger.info("Starting of clickOnParentOneRecipient method");
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		try {
+			this.lblParentOneSenderName.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(lblParentOneSenderName);
+		}
+	//	this.lblParentSenderName.click();
+
+		logger.info("Ending of clickOnParentOneRecipient method");
 	}
 
 	public void clickOnStudentGroups() {
@@ -467,6 +493,13 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		return txtFacultySenderName.isDisplayed();
 	}
 
+	public boolean getParentTwoSenderNameTxt() {
+		logger.info("Starting of getParentTwoSenderNameTxt method");
+		logger.info("Ending of getParentTwoSenderNameTxt method");
+
+		return txtParentTwoSenderName.isDisplayed();
+	}
+	
 	public boolean getParentSenderNameTxt() {
 		logger.info("Starting of getParentSenderNameTxt method");
 		logger.info("Ending of getParentSenderNameTxt method");

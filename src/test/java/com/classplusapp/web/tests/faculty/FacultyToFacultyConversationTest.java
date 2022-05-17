@@ -360,7 +360,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		logger.info("Ending of testDeleteSingleMessageByFaculty_OneAndFaculty_Two method");
 	}
-
+/*
 	@Test(priority = 16, description = "Verify Faculty_One can able to Delete Conversation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Faculty_One can able to Delete Conversation")
@@ -379,7 +379,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		logger.info("Ending of testDeleteConversationByFaculty_One method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

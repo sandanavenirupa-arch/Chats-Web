@@ -304,10 +304,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendHyperLinkUrlAndEmailsTextInChatBoxByTutor method");
 	}
 
-	@Test(priority = 11, description = "Verify Send Message with Tinestamp")
+	@Test(priority = 11, description = "Verify Send Message with Timestamp")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Message with Tinestamp")
-	@Story("Verify Send Message with Tinestamp")
+	@Description("Test Description:Verify Send Message with Timestamp")
+	@Story("Verify Send Message with Timestamp")
 	public void testSentTimeStampWithLHSTimestampByTutor() {
 		logger.info("Starting of testSentTimeStampWithLHSTimestampByTutor method");
 
@@ -424,16 +424,6 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			// Test with Single Select
 			super.testSelectImages(tutorChatsPage, 1);
 
-			/*
-			 * ImageDiffer imgDiff = new ImageDiffer();
-			 * 
-			 * BufferedImage expectedImage = ImageIO .read(new
-			 * File(testDataProp.getProperty(SELECT_IMAGE_FILE) + 1 + ".png"));
-			 * 
-			 * ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getImagesTxt(),
-			 * expectedImage); Assert.assertFalse(diff.hasDiff(), "Images are Same");
-			 */
-
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Select Single Image: " + e.getMessage());
 			logger.error("Error occured while testing Select Single Image", e);
@@ -453,17 +443,6 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			// Test Select with Same Image multile times
 			for (int i = 0; i < 5; i++) {
 				super.testSelectImages(tutorChatsPage, 1);
-
-				/*
-				 * ImageDiffer imgDiff = new ImageDiffer();
-				 * 
-				 * BufferedImage expectedImage = ImageIO.read(new File(
-				 * System.getProperty("user.dir") + testDataProp.getProperty(SELECT_IMAGE_FILE)
-				 * + 1 + ".png"));
-				 * 
-				 * ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getImagesTxt(),
-				 * expectedImage); Assert.assertFalse(diff.hasDiff(), "Images are Same");
-				 */
 
 			}
 
@@ -485,20 +464,6 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			// Test Select With Different Images
 			super.testSelectImages(tutorChatsPage, 20);
-
-			for (int i = 0; i <= 20; i++) {
-
-				/*
-				 * ImageDiffer imgDiff = new ImageDiffer();
-				 * 
-				 * BufferedImage expectedImage = ImageIO.read(new File(
-				 * System.getProperty("user.dir") + testDataProp.getProperty(SELECT_IMAGE_FILE)
-				 * + i + ".png"));
-				 * 
-				 * ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getImagesTxt(),
-				 * expectedImage); Assert.assertFalse(diff.hasDiff(), "Images are Same");
-				 */
-			}
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Select With Twenty Different Images : " + e.getMessage());
@@ -536,7 +501,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnDownloadButton();
-			tutorChatsPage.switchToNewWindowAndClose();
+			tutorChatsPage.closeTab();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Download And View Document File : " + e.getMessage());
@@ -718,24 +683,28 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testDeleteSingleMessageByTutor method");
 	}
 
-	@Test(priority = 26, description = "Verify Tutor can able to Delete Conversation")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to Delete Conversation")
-	@Story("Verify Delete Conversation.")
-	public void testDeleteConversationByTutor() {
-		logger.info("Starting of testDeleteConversationByTutor method");
-
-		try {
-			super.testDeleteConversation(tutorChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Delete Conversation By Tutor : " + e.getMessage());
-			logger.error("Error occured while Delete Conversation By Tutor", e);
-		}
-
-		logger.info("Ending of testDeleteConversationByTutor method");
-	}
-
+	/*
+	 * @Test(priority = 20, description =
+	 * "Verify Tutor can able to Delete Conversation")
+	 * 
+	 * @Severity(SeverityLevel.CRITICAL)
+	 * 
+	 * @Description("Test Description: Verify Tutor can able to Delete Conversation"
+	 * )
+	 * 
+	 * @Story("Verify Delete Conversation.") public void
+	 * testDeleteConversationByTutor() {
+	 * logger.info("Starting of testDeleteConversationByTutor method");
+	 * 
+	 * try { super.testDeleteConversation(tutorChatsPage);
+	 * 
+	 * } catch (Exception e) {
+	 * Assert.fail("Exception occured while testing Delete Conversation By Tutor : "
+	 * + e.getMessage());
+	 * logger.error("Error occured while Delete Conversation By Tutor", e); }
+	 * 
+	 * logger.info("Ending of testDeleteConversationByTutor method"); }
+	 */
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

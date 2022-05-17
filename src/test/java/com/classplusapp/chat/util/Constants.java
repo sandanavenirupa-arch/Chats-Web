@@ -23,7 +23,9 @@ public class Constants {
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT = "facultyTwo.recepient.startConversation";
 
-	public static final String SEARCH_FOR_PARENT_RECEPIENT = "parent.recepient.startConversation";
+	public static final String SEARCH_FOR_PARENT_ONE_RECEPIENT = "parentOne.recepient.startConversation";
+	public static final String SEARCH_FOR_PARENT_TWO_RECEPIENT = "parentTwo.recepient.startConversation";
+	
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
 	public static final String STUDENT_TWO__RECEPIENT = "student.two.recepient";
@@ -32,7 +34,8 @@ public class Constants {
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
 	public static final String FACULTY_TWO_RECEPIENT = "facultyTwo.recepient";
 
-	public static final String PARENT_RECEPIENT = "parent.recepient";
+	public static final String PARENT_ONE_RECEPIENT = "parentOne.recepient";
+	public static final String PARENT_TWO_RECEPIENT = "parentTwo.recepient";
 
 	public static final String TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT = "turnOffReplies.in.batchChatGroup.InfoLabel";
 	public static final String TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT = "turnOffReplies.in.groupChat.InfoLabel";
@@ -120,6 +123,9 @@ public class Constants {
 	public static final String TOAST_FOR_INDIVIDUAL_TURNED_OFF_TXT = "toast.message.individual.turnedOff.replies";
 	public static final String TOAST_FOR_COPY_MESSAGE_TXT = "toast.message.copy.message";
 	public static final String TOAST_FOR_DELETE_MESSAGE_TXT = "toast.message.delete.message";
+	
+	public static final String DELETE_MESSAGE_TXT ="message.delete.message";
+	
 	public static final String TOAST_FOR_TURNED_ON_TXT = "toast.message.replies.turnedOn";
 	public static final String TOAST_FOR_MUTE_CONVERSATION_TXT = "toast.message.mute.conversation";
 	public static final String TOAST_FOR_UNMUTE_CONVERSATION_TXT = "toast.message.unmute.conversation";
@@ -175,7 +181,10 @@ public class Constants {
 	
 	public static final String LABEL_TODAY_TXT = "label.today.txt";
 	
-	
+	public static final String CANNOT_UPLOAD_MORE_THAN_TWENTY_IMAGES_TXT = "cannot.upload.more.than.twenty.images.txt";
+
+
+
 	
 	
 
