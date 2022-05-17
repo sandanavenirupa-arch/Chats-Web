@@ -10,10 +10,8 @@
 			class-name="com.classplusapp.chat.util.TestListener" />
 	</listeners>
 	<test name="Tutor side automation">
-		<classes>
+		<classes>		
 			<class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
-			<!-- <class
 				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
@@ -36,7 +34,7 @@
 			<class
 				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
 			<class
-				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" /> -->
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 		</classes>
 	</test>
 </suite>
