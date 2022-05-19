@@ -141,7 +141,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			String lblItsEmptyOUtHere = tutorChatsPage.getItsEmptyOutHereTxt();
 			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
-			tutorChatsPage.clickOnClearQuery();
+		tutorChatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Tutor To Faculty Conversation : "
@@ -277,7 +277,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you", "হাই ক্লাসপ্লাসে সবাইকে স্বাগতম" };
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you", "à¦¹à¦¾à¦‡ à¦•à§�à¦²à¦¾à¦¸à¦ªà§�à¦²à¦¾à¦¸à§‡ à¦¸à¦¬à¦¾à¦‡à¦•à§‡ à¦¸à§�à¦¬à¦¾à¦—à¦¤à¦®" };
 
 	}
 
@@ -318,7 +318,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
 
 			// Asserting status of day
-			String todayTxt = tutorChatsPage.getTodayTxt();
+			String todayTxt = tutorChatsPage.getDayTxt();
 			Assert.assertEquals(todayTxt, expectedAssertionsProp.getProperty(LABEL_TODAY_TXT));
 
 			super.testValidateSendMessage(tutorChatsPage);
@@ -330,7 +330,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			Assert.assertEquals(msgTimeStamp, systemTime);
 
 			// asserting the lhs time w.r.to rhs
-			String lhsTimeStamp = tutorChatsPage.getLHSTimestamp();
+			String lhsTimeStamp = tutorChatsPage.getLHSTimestamp("Vijaya");
 			Assert.assertEquals(msgTimeStamp, lhsTimeStamp);
 
 		} catch (Exception e) {

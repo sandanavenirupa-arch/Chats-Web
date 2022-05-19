@@ -1,4 +1,4 @@
-package com.classplusapp.web.tests.faculty;
+package com.classplusapp.web.pages.faculty;
 
 import org.openqa.selenium.WebDriver;
 

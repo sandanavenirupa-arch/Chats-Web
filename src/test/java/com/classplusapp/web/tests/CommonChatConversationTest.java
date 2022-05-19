@@ -8,10 +8,18 @@ import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Optional;
 
 import javax.imageio.ImageIO;
 
 import org.apache.log4j.Logger;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.devtools.v85.network.Network;
+import org.openqa.selenium.devtools.v85.network.model.ConnectionType;
 import org.testng.Assert;
 
 import com.classplusapp.chat.util.Constants;
@@ -165,7 +173,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		SimpleDateFormat formatTime = new SimpleDateFormat("hh:mm aa");
 		String systemTime = formatTime.format(time);
-		logger.debug(systemTime);
 
 		return systemTime;
 	}
@@ -512,7 +519,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			tutorChatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
 			// Assertion for uploaded doc for tutor end
-			assertTrue(tutorChatsPage.getLblAddDocument());
+			
+			Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(), expectedAssertionsProp.getProperty(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
@@ -944,7 +952,55 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		return longChatDay;
 
 	}
-
+	
+	
+	public  void testWithNoInternetConnection(WebDriver driver) {
+		  System.out.println("----in    offf internet ");
+		  
+			chromeDevTools=((ChromeDriver) driver).getDevTools();
+			
+		  chromeDevTools.createSession();
+		 // chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
+	  chromeDevTools.send(
+	       Network.emulateNetworkConditions(true,150,0,0,Optional.of(ConnectionType.CELLULAR3G)));
+		/*
+		 * long startTime = System.currentTimeMillis();
+		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
+		 * System.currentTimeMillis();
+		 */ 
+	  System.out.println("end offf internet ");
+	}
+	public  void emulateNetworkConditionSlowTest() {
+		  System.out.println("----in    Slow down internet ");
+		  
+		  chromeDevTools.createSession();
+		  //chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
+	chromeDevTools.send(
+	     Network.emulateNetworkConditions(false,150,25000,20000,Optional.of(ConnectionType.CELLULAR3G)));
+		/*
+		 * long startTime = System.currentTimeMillis();
+		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
+		 * System.currentTimeMillis();
+		 */ 
+	System.out.println("End slowdown internet ");
+	}
+	public  void emulateNetworkConditionFastTest() {
+		  System.out.println("----in    Fast internet ");
+		  
+		  chromeDevTools.createSession();
+		  //chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
+	chromeDevTools.send(
+	   Network.emulateNetworkConditions(false,0,2500000,2000000,Optional.of(ConnectionType.CELLULAR3G)));
+		/*
+		 * long startTime = System.currentTimeMillis();
+		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
+		 * System.currentTimeMillis();
+		 */ 
+	System.out.println("End Fast internet ");
+	}
+	
+	
+	
 	/*
 	 * public void validateStudentDeleteConversation(ChatsPage chatsPage) {
 	 * chatsPage.clickOnSearchRecipients(testDataProp.getProperty(

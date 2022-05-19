@@ -18,6 +18,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.devtools.DevTools;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -45,6 +46,7 @@ public class BaseClassplusAutomationTest {
 
 	protected static final String BASE_DIR = System.getProperty("user.dir");
 	protected static final String FILE_SEPARATOR = System.getProperty("file.separator");
+	protected DevTools chromeDevTools=null;
 	protected WebDriver childWebDriver = null;
 	protected static String browserDriverPath = null;
 	protected static WebDriver globalDriver = null;
@@ -179,6 +181,8 @@ public class BaseClassplusAutomationTest {
 			} else if (browser.equalsIgnoreCase("Chrome")) {
 				WebDriverManager.chromedriver().setup();
 
+		
+				
 				ChromeOptions options = new ChromeOptions();
 
 				options.addArguments("enable-automation");

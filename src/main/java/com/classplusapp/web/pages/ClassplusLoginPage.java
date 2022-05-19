@@ -74,7 +74,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[contains(text(),'Are you sure about logout?')]")
 	private WebElement msgLogoutConfirmation;
 
-	@FindBy(xpath = "//i[@class='dropdown icon']")
+	@FindBy(xpath = "(//i[@class='dropdown icon'])[last()]")
 	private WebElement lblUerProfile;
 
 	private static final Logger logger = Logger.getLogger(ClassplusLoginPage.class.getName());

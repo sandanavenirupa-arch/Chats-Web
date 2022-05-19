@@ -1,6 +1,14 @@
 package com.classplusapp.web.pages.tutor;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.List;
+
+import javax.imageio.ImageIO;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -52,13 +60,13 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")
 	private WebElement txtParentSenderName;
-	
+
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Parent']")
 	private WebElement txtParentTwoSenderName;
 
 	@FindBy(xpath = "//div[text()='Parent']")
 	private WebElement lblParentSenderName;
-	
+
 	@FindBy(xpath = "//div[text()='Rajeshwari']")
 	private WebElement lblParentOneSenderName;
 
@@ -196,23 +204,46 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']")
 	private WebElement lblUnseenHeader;
 
-	@FindBys({ @FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div/child::span/child::span[@class='Item_img__2HaKx']/following-sibling::span") })
+	@FindBys({
+			@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div/child::span/child::span[@class='Item_img__2HaKx']/following-sibling::span") })
 	private List<WebElement> listOfWaitingStudents;
-	
-	
-	
-	//div[@class='Header_nameContainer__3MWIq']
+
+	@FindBy(xpath = "(//div[@class='Header_nameContainer__3MWIq']//span)[2]")
+	private WebElement lblHeaderName;
+
+	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
+	private WebElement imgProfile;
 
 	public TutorConversationPage(WebDriver driver) {
 		super(driver);
-		logger.info("Starting of StartBroadCastPage method");
+		logger.info("Starting of TutorConversationPage method");
 
 		PageFactory.initElements(driver, this);
 
-		logger.info("Starting of StartBroadCastPage method");
+		logger.info("Starting of TutorConversationPage method");
 	}
 
 	private static final Logger logger = Logger.getLogger(TutorConversationPage.class.getName());
+
+	public BufferedImage getProfileImage() {
+		BufferedImage img = null;
+
+		URL url;
+		try {
+			url = new URL(imgProfile.getAttribute("src"));
+			System.out.println("src file "+url);
+			img = ImageIO.read(url);
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+
+		return img;
+	}
+
+	public boolean getProfileHeaderNameTxt() {
+		return lblHeaderName.isSelected();
+	}
 
 	public boolean getIconSearch() {
 
@@ -270,10 +301,10 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		try {
 			this.lblStudentSenderName.click();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			this.clickOnWebElement(lblStudentSenderName);
 		}
-		//this.lblStudentSenderName.click();
+		// this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -284,10 +315,10 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		try {
 			this.lblParentSenderName.click();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			this.clickOnWebElement(lblParentSenderName);
 		}
-	//	this.lblParentSenderName.click();
+		// this.lblParentSenderName.click();
 
 		logger.info("Ending of clickOnParentRecipient method");
 	}
@@ -298,10 +329,10 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		try {
 			this.lblParentOneSenderName.click();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			this.clickOnWebElement(lblParentOneSenderName);
 		}
-	//	this.lblParentSenderName.click();
+		// this.lblParentSenderName.click();
 
 		logger.info("Ending of clickOnParentOneRecipient method");
 	}
@@ -325,14 +356,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public String getBackgroundColor() {
 		logger.info("Starting of clickOnWaitingStudent method");
 		String data = null;
-		for(WebElement waitingstudent:listOfWaitingStudents) {
-			
-		 data= waitingstudent.getAttribute("style");
+		for (WebElement waitingstudent : listOfWaitingStudents) {
+
+			data = waitingstudent.getAttribute("style");
 			System.out.println(data);
-			
+
 		}
 		logger.info("Ending of clickOnWaitingStudent method");
-		
+
 		return data;
 	}
 
@@ -499,7 +530,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 		return txtParentTwoSenderName.isDisplayed();
 	}
-	
+
 	public boolean getParentSenderNameTxt() {
 		logger.info("Starting of getParentSenderNameTxt method");
 		logger.info("Ending of getParentSenderNameTxt method");
@@ -761,26 +792,27 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 		return lblUnseenHeader.getText();
 	}
-	
+
 	public void clickOnWaitingStudent() {
 		logger.info("Starting of clickOnWaitingStudent method");
-		
+
 		WebElement element = listOfWaitingStudents.get(0);
 		System.out.println(element);
-		try{
+		try {
 			element.click();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			this.clickOnWebElement(element);
-		}	
-		
+		}
+
 		logger.info("Ending of clickOnWaitingStudent method");
 	}
-	
+
 	public String getWaitingStudentStartingLetterTxt() {
 		logger.info("Starting of getWaitingStudentStartingLetterTxt method");
 		logger.info("Ending of getWaitingStudentStartingLetterTxt method");
-		
+
 		String element = listOfWaitingStudents.get(0).getText();
 		return element;
 	}
+
 }
