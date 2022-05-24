@@ -1,5 +1,7 @@
 package com.classplusapp.web.tests.faculty;
 
+import static com.classplusapp.chat.util.Constants.SEND_MESSAGE;
+
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -22,7 +24,7 @@ import io.qameta.allure.Story;
 @Feature("Faculty to Faculty Conversation")
 public class FacultyToFacultyConversationTest extends CommonChatConversationTest {
 
-	private WebDriver facultyOneDriver = null;
+	private WebDriver facultyOneDriver = null; 
 	private WebDriver facultyTwoDriver = null;
 	private ChatsPage facultyOneChatsPage = null;
 	private ChatsPage facultyTwoChatsPage = null;
@@ -115,7 +117,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(facultyOneChatsPage);
+			super.testSendMessage(facultyOneChatsPage,testDataProp.getProperty(SEND_MESSAGE));
+
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -154,7 +157,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(facultyTwoChatsPage);
+			super.testSendMessage(facultyTwoChatsPage,testDataProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail(

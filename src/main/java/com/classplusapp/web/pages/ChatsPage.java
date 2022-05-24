@@ -281,7 +281,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	private WebElement lblAddImage;
 
 	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y'])[last()]")
-	private WebElement lblSendMessage;
+	private WebElement lblSentMessage;
+
+	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_received__2LcB0'])[last()]")
+	private WebElement lblRecieveddMessage;
 
 	@FindBy(xpath = "//div[@class='Header_header__1V2oq']/following-sibling::img")
 	private WebElement imgHello;
@@ -427,6 +430,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "(//li[text()='Copy message '])[last()]")
 	private WebElement lblCopyMessageInParent;
+	
+	@FindBy(xpath = "(//i[@class='dropdown icon'])[last()]")
+	private WebElement lblUerProfile;
+
+	@FindBy(xpath = "//p[text()='Profile']")
+	private WebElement lblProfile;
+
+	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHcSURBVHgBtZVPTsJQEMa/KfgnUSMmJkY3lo1r0QPAAUzkBsJCjSvwBJQbsDPiAk5g8ATAAVTWbigbXaE1EhP593zTgqC02Er9raDvzff1debNEKZRqIfQVVKAiEFAlU/UwYoBQg19cYM+SjgL604SZPv0oq4iSAUpGoMrqIheP2tnpEzszTdSCNC9e3FGJMyYy3p6wvrbv6tGBkJomAUiDcfb2UkDfnOIHPxAiHOchnMjA/7mfEQgBH8w0BMRzomVg4CS8VEcplZAFgn4BNbb1+GRxM4SKo8f0Ftd501zYk2RdRSHR2KbiyhE11E+2IC6HHTe2EZaGtAhPJDZCyG6tYDs7SvUlSB21+edNxNFg7Led+ESFtf2V83f2p2ByPUTas32tBCVk+wquePiTOOt95v4l4Fn8WS1ieJDy02o2Sr0/xKXGFMNuBRnEOdLUFPkta46rY+XoGdxRrZzMnt+h17s1rneY5sLqD13UNLf4ZmeCFu9KK+XWQ++ImfEyXZSGTglwQ3KPwxzAGE4cHgSCZGFX7DWYLqN7gH3bz9MWGMwC5jJmcxjj+gv7dv4KW5vwHALV6BJoyO4gVBBV+bRZujT1EDLKG52XKspDk+ly0hd1nkV88ghGXYskE/Bh7Jkw6pdFAAAAABJRU5ErkJggg==']")
+	private WebElement btnEdit;
+
+	@FindBy(xpath = "//div[@class='menu-item']")
+	private WebElement lblUploadPhoto;
 
 	public String getCopyMessageInParent() {
 		return lblCopyMessageInParent.getText();
@@ -443,7 +458,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Starting of ChatsPage method");
 	}
-	
+
 	public void refresh() {
 		driver.navigate().refresh();
 	}
@@ -886,6 +901,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSendButton method");
 
 		this.btnSend.click();
+
+		this.implicitWait(Duration.ofMillis(10L));
 
 		logger.info("Ending of clickOnSendButton method");
 	}
@@ -1379,8 +1396,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	}
 
 	public String getAddDocumentTxt() {
-		logger.info("Starting of getLblAddDocument method");
-		logger.info("Ending of getLblAddDocument method");
+		logger.info("Starting of getAddDocumentTxt method");
+
+		System.out.println(lblAddDocument.getText());
+
+		logger.info("Ending of getAddDocumentTxt method");
 
 		return lblAddDocument.getText();
 	}
@@ -1395,11 +1415,17 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getSendMessageTxt() {
 		logger.info("Starting of getLblSendMessage method");
 
-		this.implicitWait(Duration.ofMinutes(1L));
-
+		this.implicitWait(Duration.ofMillis(10L));
 		logger.info("Ending of getLblSendMessage method");
 
-		return lblSendMessage.getText();
+		return lblSentMessage.getText();
+	}
+
+	public String getReceivedMessageTxt() {
+		logger.info("Starting of getReceivedMessageTxt method");
+		logger.info("Ending of getReceivedMessageTxt method");
+
+		return lblRecieveddMessage.getText();
 	}
 
 	public String getClearConversationTxt() {
@@ -1770,14 +1796,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnDeleteButton method");
 	}
 
-	public String getMeaasageTimeStampTxt() {
+	public String getMessageTimeStampTxt() {
 		logger.info("Starting of getLblMsgUpdatedTime method");
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+
+		this.implicitWait(Duration.ofMillis(5l));
 		System.out.println(lblMsgUpdatedTime.getText());
 		logger.info("Ending of getLblMsgUpdatedTime method");
 
@@ -1946,14 +1968,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnDownloadButton method");
 	}
-	
+
 	public boolean getDownloadButtonImage() {
 		logger.info("Starting of getDownloadButtonImage method");
 		logger.info("Ending of getDownloadButtonImage method");
-		
+
 		return btnDownload.isDisplayed();
 	}
-
 
 	public String getWeNeedParticipantsTxt() {
 		logger.info("Starting of getWeNeedParticipantsTxt method");
@@ -1998,5 +2019,35 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		return longChatDay;
 	}
+	
+	public void clickOnProfile() {
+		logger.info("Starting of clickOnProfile method");
+
+		this.clickOnWebElement(lblUerProfile);
+		this.lblProfile.click();
+
+		logger.info("Ending of clickOnProfile method");
+	}
+
+	public void clickOnEditButton() {
+		logger.info("Starting of clickOnEditButton method");
+
+		this.clickOnWebElement(btnEdit);
+		// this.btnEdit.click();
+
+		logger.info("Ending of clickOnEditButton method");
+	}
+
+	public void setProfilePhote(String filePath) {
+		logger.info("Starting of setProfilePhote method");
+
+		this.lblUploadPhoto.click();
+		this.etInputFile.sendKeys(filePath);
+		this.closeOSWindow();
+
+		logger.info("Starting of setProfilePhote method");
+
+	}
+
 
 }

@@ -316,10 +316,11 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		// Assertion for SenderName
 		assertTrue(chatsPage.getTxtSearchBar());
 
-		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));		
-		
+		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+
 		// Assertion for TutorCreated group label
-		String lblTutorCreatedGroupName = chatsPage.getTutorCreatedGroupName(expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+		String lblTutorCreatedGroupName = chatsPage
+				.getTutorCreatedGroupName(expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 		Assert.assertEquals(lblTutorCreatedGroupName, expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 
 		logger.info("Ending of testSearchRecepientForStudent method");
@@ -460,16 +461,36 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectTutorRecepient method");
 	}
 
-	public void testSendMessage(ChatsPage chatsPage) {
+	public void testSendMessage(ChatsPage chatsPage, String message) {
 		logger.info("Starting of testSendMessage method");
 
 		// Assertipon for chat box
 		assertTrue(chatsPage.getWriteSomethingHereTxt());
 
-		chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+		chatsPage.clickOnWriteSomeThingHereLabel(message);
 		chatsPage.clickOnSendButton();
+		
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 		logger.info("Ending of testSendMessage method");
+	}
+
+	public void testSendMessageWithDifferentValues(ChatsPage chatsPage, String dataWithDifferentValues) {
+		logger.info("Starting of testSendHyperLinkURL method");
+
+		// Assertipon for chat box
+		assertTrue(chatsPage.getWriteSomethingHereTxt());
+
+		// chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_HYPERLINK_URL));
+		chatsPage.clickOnWriteSomeThingHereLabel(dataWithDifferentValues);
+		chatsPage.clickOnSendButton();
+
+		logger.info("Ending of testSendHyperLinkURL method");
 	}
 
 	public void testSmoothScrollIng(ChatsPage chatsPage) {
@@ -480,16 +501,28 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSmoothScrollIng method");
 	}
 
-	public void testValidateSendMessage(ChatsPage chatsPage) {
+	public void testValidateSendMessage(ChatsPage chatsPage, String expectedValue) {
 		logger.info("Starting of testValidateSendMessage method");
 
 		String sentMessageTxt = chatsPage.getSendMessageTxt();
 		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
-		Assert.assertEquals(sentMrssage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+		// Assert.assertEquals(sentMrssage,
+		// expectedAssertionsProp.getProperty(SEND_MESSAGE));
+		Assert.assertEquals(sentMrssage, expectedValue);
 
 		logger.info("Ending of testValidateSendMessage method");
 	}
-	
+
+	public void testValidateReceivedMessage(ChatsPage chatsPage, String expectetdValue) {
+		logger.info("Starting of testValidateReceivedMessage method");
+
+		String sentMessageTxt = chatsPage.getReceivedMessageTxt();
+		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+		Assert.assertEquals(sentMrssage, expectetdValue);
+
+		logger.info("Ending of testValidateReceivedMessage method");
+	}
+
 	public void testValidateLongMessage(ChatsPage chatsPage) {
 		logger.info("Starting of testValidateLongMessage method");
 
@@ -499,7 +532,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testValidateSendMessage method");
 	}
-
 
 	public void testBlankMessage(ChatsPage chatsPage) {
 		logger.info("Starting of testBlankMessage method");
@@ -519,8 +551,9 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			tutorChatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
 			// Assertion for uploaded doc for tutor end
-			
-			Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(), expectedAssertionsProp.getProperty(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE)));
+
+			Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(),
+					expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
@@ -543,21 +576,21 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 					BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE) + i + ".png");
 
 			// Assertion for label Chats in Home Page
-			if(i>=21) {
-				int lblInfoStudentEnd = chatsPage.geAttachmentNumberTxt();
-				Assert.assertNotEquals(lblInfoStudentEnd, i);
-			}else {
+			if (i >= 21) {
+				int lblInfo = chatsPage.geAttachmentNumberTxt();
+				Assert.assertNotEquals(lblInfo, i);
+			} else {
 				int lblInfoStudentEnd = chatsPage.geAttachmentNumberTxt();
 				Assert.assertEquals(lblInfoStudentEnd, i);
 			}
-		
-			if(i>21) {
-				
+
+			if (i > 21) {
+
 				String LblCannotUpload = chatsPage.getCannotUploadMoreImagesTxt();
-				Assert.assertEquals(LblCannotUpload, expectedAssertionsProp.getProperty(CANNOT_UPLOAD_MORE_THAN_TWENTY_IMAGES_TXT));
+				Assert.assertEquals(LblCannotUpload,
+						expectedAssertionsProp.getProperty(CANNOT_UPLOAD_MORE_THAN_TWENTY_IMAGES_TXT));
 			}
-			
-			
+
 		}
 		chatsPage.clickOnSendAttachments();
 	}
@@ -874,7 +907,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void assertClearConversation(ChatsPage chatsPage) {
 		String lblClearConversation = chatsPage.getClearConversationLabel();
-		System.out.println("clear conversation text"+lblClearConversation);
+		System.out.println("clear conversation text" + lblClearConversation);
 		Assert.assertEquals(lblClearConversation, expectedAssertionsProp.getProperty(LABEL_CLEAR_CONVERSATION));
 	}
 
@@ -930,77 +963,65 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	}
 
-	public void testSendMessageWithDifferentValues(ChatsPage chatsPage, String dataWithDifferentValues) {
-		logger.info("Starting of testSendHyperLinkURL method");
-
-		// Assertipon for chat box
-		assertTrue(chatsPage.getWriteSomethingHereTxt());
-
-		// chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_HYPERLINK_URL));
-		chatsPage.clickOnWriteSomeThingHereLabel(dataWithDifferentValues);
-		chatsPage.clickOnSendButton();
-
-		logger.info("Ending of testSendHyperLinkURL method");
-	}
-
 	public String testHowlongChatSaved(ChatsPage chatsPage) {
 		logger.info("Starting of testSendHyperLinkURL method");
-		
+
 		String longChatDay = chatsPage.getLongChatDay();
-		
+
 		logger.info("Ending of testSendHyperLinkURL method");
 		return longChatDay;
 
 	}
-	
-	
-	public  void testWithNoInternetConnection(WebDriver driver) {
-		  System.out.println("----in    offf internet ");
-		  
-			chromeDevTools=((ChromeDriver) driver).getDevTools();
-			
-		  chromeDevTools.createSession();
-		 // chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
-	  chromeDevTools.send(
-	       Network.emulateNetworkConditions(true,150,0,0,Optional.of(ConnectionType.CELLULAR3G)));
+
+	public void testWithNoInternetConnection(WebDriver driver) {
+		System.out.println("----in    offf internet ");
+
+		chromeDevTools = ((ChromeDriver) driver).getDevTools();
+
+		chromeDevTools.createSession();
+		// chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0),
+		// Optional.of(0)));
+		chromeDevTools.send(Network.emulateNetworkConditions(true, 150, 0, 0, Optional.of(ConnectionType.CELLULAR3G)));
 		/*
 		 * long startTime = System.currentTimeMillis();
 		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
 		 * System.currentTimeMillis();
-		 */ 
-	  System.out.println("end offf internet ");
+		 */
+		System.out.println("end offf internet ");
 	}
-	public  void emulateNetworkConditionSlowTest() {
-		  System.out.println("----in    Slow down internet ");
-		  
-		  chromeDevTools.createSession();
-		  //chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
-	chromeDevTools.send(
-	     Network.emulateNetworkConditions(false,150,25000,20000,Optional.of(ConnectionType.CELLULAR3G)));
+
+	public void emulateNetworkConditionSlowTest() {
+		System.out.println("----in    Slow down internet ");
+
+		chromeDevTools.createSession();
+		// chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0),
+		// Optional.of(0)));
+		chromeDevTools.send(
+				Network.emulateNetworkConditions(false, 150, 25000, 20000, Optional.of(ConnectionType.CELLULAR3G)));
 		/*
 		 * long startTime = System.currentTimeMillis();
 		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
 		 * System.currentTimeMillis();
-		 */ 
-	System.out.println("End slowdown internet ");
+		 */
+		System.out.println("End slowdown internet ");
 	}
-	public  void emulateNetworkConditionFastTest() {
-		  System.out.println("----in    Fast internet ");
-		  
-		  chromeDevTools.createSession();
-		  //chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0), Optional.of(0)));
-	chromeDevTools.send(
-	   Network.emulateNetworkConditions(false,0,2500000,2000000,Optional.of(ConnectionType.CELLULAR3G)));
+
+	public void emulateNetworkConditionFastTest() {
+		System.out.println("----in    Fast internet ");
+
+		chromeDevTools.createSession();
+		// chromeDevTools.send(Network.enable(Optional.of(1000000), Optional.of(0),
+		// Optional.of(0)));
+		chromeDevTools.send(
+				Network.emulateNetworkConditions(false, 0, 2500000, 2000000, Optional.of(ConnectionType.CELLULAR3G)));
 		/*
 		 * long startTime = System.currentTimeMillis();
 		 * driver.navigate().to("https://www.swtestacademy.com"); long endTime =
 		 * System.currentTimeMillis();
-		 */ 
-	System.out.println("End Fast internet ");
+		 */
+		System.out.println("End Fast internet ");
 	}
-	
-	
-	
+
 	/*
 	 * public void validateStudentDeleteConversation(ChatsPage chatsPage) {
 	 * chatsPage.clickOnSearchRecipients(testDataProp.getProperty(

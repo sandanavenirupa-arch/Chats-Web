@@ -33,7 +33,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	private WebDriver studentDriver = null;
 	private ChatsPage tutorChatsPage = null;
 	private ChatsPage studChatsPage = null;
-	private TutorConversationPage tutorConversationPage = null;
+	private TutorConversationPage tutorConversationPage = null; 
 	private StudentConversationPage studentConversationPage = null;
 
 	private static final Logger logger = Logger.getLogger(StudentGroupsTest.class.getName());
@@ -210,7 +210,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			super.testSendMessage(studChatsPage);
+			super.testSendMessage(studChatsPage,testDataProp.getProperty(SEND_MESSAGE));
+
 
 			tutorChatsPage.clickOnMenuVerticalIcon();
 

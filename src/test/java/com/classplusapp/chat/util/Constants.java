@@ -1,7 +1,7 @@
 package com.classplusapp.chat.util;
 
 public class Constants {
-	/* TEST DATA PROPERTIES */
+	/* TEST DATA PROPERTIES */ 
 	/* Site Login */
 	public static final String LOGIN_OTP = "login.otp";
 	public static final String LOGIN_OTP_SUCCESS_MESSAGE = "otp.verified.successfully.text";
@@ -187,7 +187,11 @@ public class Constants {
 	
 	public static final String CANNOT_UPLOAD_MORE_THAN_TWENTY_IMAGES_TXT = "cannot.upload.more.than.twenty.images.txt";
 
-
+	public static final String LABEL_RECONNECTING_TXT = "label.reconnecting.txt";
+	
+	public static final String DOCUMENT_FILE_TXT = "document.file.txt";
+	
+	
 
 	
 	

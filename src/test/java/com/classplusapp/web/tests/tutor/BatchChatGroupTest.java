@@ -141,7 +141,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnEnterKeyUsingKeyBoard();
 
 			String systemTime = this.currentSystemTime();
-			String msgTimeStamp = tutorChatsPage.getMeaasageTimeStampTxt();
+			String msgTimeStamp = tutorChatsPage.getMessageTimeStampTxt();
 			logger.debug(msgTimeStamp);
 
 			Assert.assertNotEquals(msgTimeStamp, systemTime);
@@ -182,10 +182,10 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testValidateSendMessageWithTimeStamp method");
 
 		try {
-			super.testValidateSendMessage(tutorChatsPage);
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			String systemTime = this.currentSystemTime();
-			String msgTimeStamp = tutorChatsPage.getMeaasageTimeStampTxt();
+			String msgTimeStamp = tutorChatsPage.getMessageTimeStampTxt();
 			logger.debug(msgTimeStamp);
 
 			Assert.assertEquals(msgTimeStamp, systemTime);
@@ -287,7 +287,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 				String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
 				Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
 
-				super.testSendMessage(tutorChatsPage);
+				super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
 			}
 
 		} catch (Exception e) {
@@ -357,7 +358,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 
 				this.studChatsPage.refresh();
 
-				super.testSendMessage(studChatsPage);
+				super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
 			}
 
 		} catch (Exception e) {
@@ -473,8 +475,9 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByTutorInBatchGroup method");
 
 		try {
-			super.testSendMessage(tutorChatsPage);
-			super.testValidateSendMessage(studChatsPage);
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message in Batch Group  By Tutor", e);
@@ -491,8 +494,9 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentInBatchGroup method");
 
 		try {
-			super.testSendMessage(studChatsPage);
-			super.testValidateSendMessage(tutorChatsPage);
+			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message in Batch Group  By Student", e);

@@ -159,7 +159,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 				String turnOnReplies = student1ChatsPage.getTurnedOnRepliesTxt();
 				Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
 
-				super.testSendMessage(student2ChatsPage);
+				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
 			}
 
 		} catch (Exception e) {
@@ -231,7 +232,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 				this.student2ChatsPage.refresh();
 
-				super.testSendMessage(student2ChatsPage);
+				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
 			}
 
 		} catch (Exception e) {
@@ -349,8 +351,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentOne method");
 
 		try {
-			super.testSendMessage(student1ChatsPage);
-			super.testValidateSendMessage(student2ChatsPage);
+			super.testSendMessage(student1ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testValidateSendMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message in Group By StudentOne", e);
@@ -367,8 +370,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentTwo method");
 
 		try {
-			super.testSendMessage(student2ChatsPage);
-			super.testValidateSendMessage(student1ChatsPage);
+			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message in Group  By StudentTwo", e);

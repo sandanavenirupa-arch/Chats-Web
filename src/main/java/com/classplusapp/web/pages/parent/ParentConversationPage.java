@@ -1,29 +1,40 @@
 package com.classplusapp.web.pages.parent;
 
+import java.awt.image.BufferedImage;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+
+import javax.imageio.ImageIO;
+
 import org.apache.log4j.Logger;
+import org.apache.log4j.helpers.DateTimeDateFormat;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
 
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class ParentConversationPage extends BaseClassplusAutomationPage {
 
-	@FindBy(xpath = "(//i[@class='dropdown icon'])[last()]")
-	private WebElement lblUerProfile;
+	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
+	private WebElement lblHeaderAlertMsg;
 
-	@FindBy(xpath = "//p[text()='Profile']")
-	private WebElement lblProfile;
+	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
+	private List<WebElement> lblDateOrTimeTxt;
 
-	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHcSURBVHgBtZVPTsJQEMa/KfgnUSMmJkY3lo1r0QPAAUzkBsJCjSvwBJQbsDPiAk5g8ATAAVTWbigbXaE1EhP593zTgqC02Er9raDvzff1debNEKZRqIfQVVKAiEFAlU/UwYoBQg19cYM+SjgL604SZPv0oq4iSAUpGoMrqIheP2tnpEzszTdSCNC9e3FGJMyYy3p6wvrbv6tGBkJomAUiDcfb2UkDfnOIHPxAiHOchnMjA/7mfEQgBH8w0BMRzomVg4CS8VEcplZAFgn4BNbb1+GRxM4SKo8f0Ftd501zYk2RdRSHR2KbiyhE11E+2IC6HHTe2EZaGtAhPJDZCyG6tYDs7SvUlSB21+edNxNFg7Led+ESFtf2V83f2p2ByPUTas32tBCVk+wquePiTOOt95v4l4Fn8WS1ieJDy02o2Sr0/xKXGFMNuBRnEOdLUFPkta46rY+XoGdxRrZzMnt+h17s1rneY5sLqD13UNLf4ZmeCFu9KK+XWQ++ImfEyXZSGTglwQ3KPwxzAGE4cHgSCZGFX7DWYLqN7gH3bz9MWGMwC5jJmcxjj+gv7dv4KW5vwHALV6BJoyO4gVBBV+bRZujT1EDLKG52XKspDk+ly0hd1nkV88ghGXYskE/Bh7Jkw6pdFAAAAABJRU5ErkJggg==']")
-	private WebElement btnEdit;
-
-	@FindBy(xpath = "//div[@class='menu-item']")
-	private WebElement lblUploadPhoto;
-	
-	@FindBy(xpath = "//input[@type='file']")
-	private WebElement etInputFile;
+	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
+	private WebElement imgProfile;
 
 	public ParentConversationPage(WebDriver driver) {
 		super(driver);
@@ -36,32 +47,86 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 
 	private static final Logger logger = Logger.getLogger(ParentConversationPage.class.getName());
 
-	public void clickOnProfile() {
-		logger.info("Starting of clickOnProfile method");
+	public String getHeaderAlertMsg() {
+		logger.info("Starting of getHeaderAlertMsg method");
+		logger.info("Ending of getHeaderAlertMsg method");
 
-		this.clickOnWebElement(lblUerProfile);
-		this.lblProfile.click();
-
-		logger.info("Ending of clickOnProfile method");
+		return lblHeaderAlertMsg.getText();
 	}
 
-	public void clickOnEditButton() {
-		logger.info("Starting of clickOnProfile method");
+	public List getDescendingOrderOfLHSDayStatus() {
+		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");
 
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+		List<String> strListTimeam = new ArrayList<String>();
+		List<String> strListTimepm = new ArrayList<String>();
+		List<String> strListYesterday = new ArrayList<String>();
+		List<String> strListDate = new ArrayList<String>();
+
+		// Condition for Different set of status of day chats
+		for (WebElement str : lblDateOrTimeTxt) {
+			if (str.getText().endsWith("am"))
+				strListTimeam.add(str.getText());
+			else if (str.getText().endsWith("pm"))
+				strListTimepm.add(str.getText());
+			else if (str.getText().endsWith("DAY"))
+				strListYesterday.add(str.getText());
+			else {
+				strListDate.add(str.getText().replace("/", "-"));
+
+			}
+		}
+	
+		LocalDate[] date = new LocalDate[strListDate.size()];
+		Date[] dat=new Date[strListDate.size()];
+		for (int i = 0; i < strListDate.size(); i++) {
+			try {
+				date[i] = LocalDate.parse(strListDate.get(i));
+				dat[i] = Date.from(date[i].atStartOfDay(ZoneId.systemDefault()).toInstant());
+ 	   	       
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
 		
-		this.clickOnWebElement(btnEdit);
-	//	this.btnEdit.click();
-
-		logger.info("Ending of clickOnProfile method");
-	}
-
-	public void setProfilePhote(String filePath) {
-		logger.info("Starting of clickOnProfile method");
-
-		this.lblUploadPhoto.click();
-		this.etInputFile.sendKeys(filePath);
-		this.closeOSWindow();
-
+		Collections.sort(strListTimeam, Collections.reverseOrder());
+		Collections.sort(strListTimepm, Collections.reverseOrder());
+		Collections.sort(strListYesterday);
+		Arrays.sort(date, Collections.reverseOrder());
 		
+		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (String str : strListYesterday) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (Date str : dat) {
+			// System.out.println(str.getYear()+"/"+str.getMonthValue()+"/"+str.getDayOfMonth());
+			SimpleDateFormat dateTimeFormatter= new SimpleDateFormat("YYYY/MM/dd"); 
+			dateTimeFormatter.format(str);
+			logger.debug(dateTimeFormatter.format(str));
+			listOfLHSDayStatus.add(dateTimeFormatter.format(str));
+		}
+		logger.info("Ending of getDescendingOrderOfLHSDayStatus method");
+
+		return listOfLHSDayStatus;
+
 	}
+
+	public List getDescendingOrderDayStatusOfLHS() {
+		logger.info("Starting of getDescendingOrderDayStatusOfLHS method");
+
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+		for (WebElement str : lblDateOrTimeTxt) {
+			listOfLHSDayStatus.add(str.getText());
+
+		}
+
+		logger.info("Ending of getDescendingOrderDayStatusOfLHS method");
+
+		return listOfLHSDayStatus;
+	}
+
 }
