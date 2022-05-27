@@ -16,6 +16,7 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
 import com.classplusapp.web.tests.BaseClassplusAutomationTest;
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -54,12 +55,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testChatsTab method");
 
 		try {
-			this.chatsPage.clickOnChatsTab();
-
-			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsTxt();
-			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
+			super.testChatsTab(chatsPage);
+		
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
 			logger.error("Error occured while testing Chats Tab", e);
@@ -111,6 +108,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
 			chatsPage.clickOnClearQuery();
+			
+			Thread.sleep(5000);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
@@ -167,7 +166,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSelectBatchesInFilters method");
 	}
-	
+
 	@Test(priority = 6, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
@@ -191,7 +190,28 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Test(priority = 7, description = "Verify Add Document in Multiple batch announcement")
+	@Parameters({ "browser" })
+	@Test(priority = 7, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify selected list  green dot or not if online in Start a broadcast Pagee")
+	@Story("Verify selected list  green dot or not if online in Start a broadcast Page")
+	public void testGreenDotInStartBroadCastByTutor(String browser) {
+		logger.info("Starting of testGreenDotInStartBroadCastByTutor method");
+
+		try {
+			
+			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Tutor With Active Item Greed Dot By Parent: " + e.getMessage());
+			logger.error("Error occured while testing Tutor With Active Item Greed Dot By Parent", e);
+		}
+
+		logger.info("Ending of testGreenDotInStartBroadCastByTutor method");
+	}
+
+	@Test(priority = 8, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -214,7 +234,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 8, description = "Verify Add Image in Multiple batch announcement")
+	@Test(priority = 9, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -223,15 +243,15 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			// Test with Single Select
-			super.testSelectImages(chatsPage, 'A');
+			super.testSelectImages(chatsPage, 1);
 
 			// Test with Same Image multile times
 			for (int i = 0; i < 5; i++) {
-				super.testSelectImages(chatsPage, 'A');
+				super.testSelectImages(chatsPage, 1);
 			}
 
 			// Test With Different Images
-			super.testSelectImages(chatsPage, 'E');
+			super.testSelectImages(chatsPage, 20);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Image File : " + e.getMessage());
@@ -241,7 +261,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 9, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 10, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")

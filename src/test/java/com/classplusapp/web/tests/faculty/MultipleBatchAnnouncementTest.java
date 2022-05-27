@@ -41,7 +41,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);

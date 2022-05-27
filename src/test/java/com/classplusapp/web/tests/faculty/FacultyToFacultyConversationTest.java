@@ -36,7 +36,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
-		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
 

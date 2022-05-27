@@ -21,7 +21,7 @@ import org.openqa.selenium.support.PageFactory;
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class TutorConversationPage extends BaseClassplusAutomationPage {
-
+	
 	@FindBy(xpath = "//div[@class='ui transparent left icon input']")
 	private WebElement icnSearch;
 
@@ -208,9 +208,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 			@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div/child::span/child::span[@class='Item_img__2HaKx']/following-sibling::span") })
 	private List<WebElement> listOfWaitingStudents;
 
-	@FindBy(xpath = "(//div[@class='Header_nameContainer__3MWIq']//span)[2]")
-	private WebElement lblHeaderName;
-
 	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
 	private WebElement imgProfile;
 
@@ -239,10 +236,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		}
 
 		return img;
-	}
-
-	public boolean getProfileHeaderNameTxt() {
-		return lblHeaderName.isSelected();
 	}
 
 	public boolean getIconSearch() {

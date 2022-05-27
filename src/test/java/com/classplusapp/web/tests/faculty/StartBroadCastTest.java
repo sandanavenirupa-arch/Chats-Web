@@ -37,7 +37,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
@@ -138,7 +138,28 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Test(priority = 6, description = "Verify Add Document in Multiple batch announcement")
+	@Parameters({ "browser" })
+	@Test(priority = 6, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify selected list  green dot or not if online in Start a broadcast Pagee")
+	@Story("Verify selected list  green dot or not if online in Start a broadcast Page")
+	public void testGreenDotInStartBroadCastByFaculty(String browser) {
+		logger.info("Starting of testGreenDotInStartBroadCastByFaculty method");
+
+		try {
+
+			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing selected list With Active Item Greed Dot By Faculty: "
+					+ e.getMessage());
+			logger.error("Error occured while testing selected list With Active Item Greed Dot By Faculty", e);
+		}
+
+		logger.info("Ending of testGreenDotInStartBroadCastByFaculty method");
+	}
+
+	@Test(priority = 7, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -161,7 +182,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 7, description = "Verify Add Image in Multiple batch announcement")
+	@Test(priority = 8, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -170,18 +191,15 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			// Test with Single Select
-						super.testSelectImages(chatsPage, 'A');
+			super.testSelectImages(chatsPage,1);
 
-						// Test with Same Image multile times
-						for (int i = 0; i < 5; i++) {
-							super.testSelectImages(chatsPage, 'A');
-						}
+			// Test with Same Image multile times
+			for (int i = 0; i < 5; i++) {
+				super.testSelectImages(chatsPage, 1);
+			}
 
-						// Test With Different Images
-						super.testSelectImages(chatsPage, 'E');
-			// Assertion for BroadCast Message Title
-			String lblBroadCastMessage = startBroadCastPage.getLblBroadCastMessageText();
-			Assert.assertEquals(lblBroadCastMessage, expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));
+			// Test With Different Images
+			super.testSelectImages(chatsPage, 20);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
@@ -191,7 +209,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 8, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 9, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")

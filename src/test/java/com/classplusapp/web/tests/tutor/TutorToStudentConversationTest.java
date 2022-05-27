@@ -85,8 +85,33 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testChatsTabAtTutorAndStudentEnd method");
 	}
+	
+	@Test(priority = 2, description = "Verify that time/date for chats is in decending order on LHS")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
+	@Story("Verify that time/date for chats is in decending order on LHS")
+	public void testDayStatusInDescendingOrderOnLHSInTutorEnd() {
+		logger.info("Starting of testDayStatusInDescendingOrderOnLHSInTutorEnd method");
 
-	@Test(priority = 2, description = "Verify Start a conversation in moreOptions")
+		try {
+
+			logger.debug("UI" + tutorChatsPage.getDescendingOrderDayStatusOfLHS());
+
+			logger.debug("Expected" + tutorChatsPage.getDescendingOrder());
+			Assert.assertTrue(tutorChatsPage.getDescendingOrderDayStatusOfLHS()
+					.equals(tutorChatsPage.getDescendingOrder()));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that time/date for chats is in decending order on LHS", e);
+		}
+
+		logger.info("Ending of testDayStatusInDescendingOrderOnLHSInTutorEnd method");
+	}
+
+
+	@Test(priority = 3, description = "Verify Start a conversation in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a conversation in moreOptions")
 	@Story("Verify Start a conversation in moreOptions")
@@ -99,7 +124,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversation method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters for Students")
+	@Test(priority = 4, description = "Verify Filters for Students")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Students")
 	@Story("Verify Filters for Students")
@@ -119,7 +144,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersForStudents method");
 	}
 
-	@Test(priority = 4, description = "Verify Search and Select Recipient")
+	@Test(priority = 5, description = "Verify Search and Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search and Select Recipient")
 	@Story("Verify Search and Select Recipient")
@@ -139,7 +164,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByTutor method");
 	}
 
-	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
+	@Test(priority = 6, description = "Verify Tutor can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -161,7 +186,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutor method");
 	}
 
-	@Test(priority = 6, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	@Test(priority = 7, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
@@ -178,11 +203,11 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
 
 			logger.debug("expected Image" + expectedImage);
-			logger.debug("actual image" + studentConversationPage.getProfileImage());
+			logger.debug("actual image" + studChatsPage.getProfileImage());
 
 			ImageDiffer imgDiff = new ImageDiffer();
 
-			ImageDiff diff = imgDiff.makeDiff(studentConversationPage.getProfileImage(), expectedImage);
+			ImageDiff diff = imgDiff.makeDiff(studChatsPage.getProfileImage(), expectedImage);
 			Assert.assertFalse(diff.hasDiff(), "Images are Same");
 
 			super.testChatsTab(tutorChatsPage);
@@ -199,7 +224,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSetProfileByTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify Select Recipient")
+	@Test(priority = 8, description = "Verify Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient")
 	@Story("Verify Select Recipient")
@@ -218,7 +243,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByStudent method");
 	}
 
-	@Test(priority = 8, description = "Verify Student can able to send message in Chat Page")
+	@Test(priority = 9, description = "Verify Student can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
@@ -240,7 +265,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessage method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Document")
+	@Test(priority = 10, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -267,7 +292,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentAndFileExtensionSentByTutor method");
 	}
 
-	@Test(priority = 10, description = "Verify that how much time is it taking to send a message from Tutor to Student ")
+	@Test(priority = 11, description = "Verify that how much time is it taking to send a message from Tutor to Student ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from Tutor to Student")
 	@Story("Verify that how much time is it taking to send a message from Tutor to Student")
@@ -304,7 +329,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testConversationTimePeriodForTutorToStudent method");
 	}
 
-	@Test(priority = 11, description = "Verify how long a chat can be saved at parent end")
+	@Test(priority = 12, description = "Verify how long a chat can be saved at parent end")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify how long a chat can be saved at parent end")
 	@Story("Verify how long a chat can be saved at parent end")
@@ -324,7 +349,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 	}
 
-	@Test(priority = 12, description = "Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
+	@Test(priority = 13, description = "Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Story("Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
@@ -357,7 +382,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-	@Test(priority = 13, description = "Verify Student are waiting for you in Chat Page")
+	@Test(priority = 14, description = "Verify Student are waiting for you in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student are waiting for you in Chat Page")
 	@Story("Verify Student are waiting for you in Chat Page")

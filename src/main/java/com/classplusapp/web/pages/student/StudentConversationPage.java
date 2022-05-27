@@ -73,9 +73,6 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@value='StudentCreatedGroup']")
 	private WebElement lblGroupName;
 
-	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
-	private WebElement imgProfile;
-
 	public StudentConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of StudentConversationPage method");
@@ -231,19 +228,5 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		return lblGroupName.getAttribute("value");
 	}
 
-	public BufferedImage getProfileImage() {
-		BufferedImage img = null;
 
-		URL url;
-		try {
-			url = new URL(imgProfile.getAttribute("src"));
-			System.out.println("src file " + url);
-			img = ImageIO.read(url);
-		} catch (Exception e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-
-		return img;
-	}
 }

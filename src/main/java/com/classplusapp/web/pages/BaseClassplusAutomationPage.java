@@ -147,7 +147,7 @@ public class BaseClassplusAutomationPage {
 		logger.info("Ending of pickFromWebElemetList method");
 	}
 
-	public void uploadFile(String filepath) {
+	/*public void uploadFile(String filepath) {
 
 		Robot robot = null;
 		try {
@@ -174,7 +174,7 @@ public class BaseClassplusAutomationPage {
 			e2.printStackTrace();
 		}
 	}
-
+*/
 	public void scrollIntoView(WebElement element) {
 		logger.info("Starting of scrollIntoView method");
 

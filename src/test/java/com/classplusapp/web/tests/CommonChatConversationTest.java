@@ -505,10 +505,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testValidateSendMessage method");
 
 		String sentMessageTxt = chatsPage.getSendMessageTxt();
-		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+		//String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
 		// Assert.assertEquals(sentMrssage,
 		// expectedAssertionsProp.getProperty(SEND_MESSAGE));
-		Assert.assertEquals(sentMrssage, expectedValue);
+		Assert.assertEquals(sentMessageTxt, expectedValue);
 
 		logger.info("Ending of testValidateSendMessage method");
 	}
@@ -517,8 +517,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testValidateReceivedMessage method");
 
 		String sentMessageTxt = chatsPage.getReceivedMessageTxt();
-		String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
-		Assert.assertEquals(sentMrssage, expectetdValue);
+		//String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+		Assert.assertEquals(sentMessageTxt, expectetdValue);
 
 		logger.info("Ending of testValidateReceivedMessage method");
 	}

@@ -35,6 +35,18 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
 	private WebElement imgProfile;
+	
+	@FindBy(xpath = "//div[text()='Raghuna']")
+	private WebElement lblFacultyTwoSenderName;
+	
+	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
+	private List<WebElement> lblListOfSenderNames;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
+	private WebElement txtFacultyTwoSenderName;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish Villa']")
+	private WebElement txtFacultyThreeSenderName;
 
 	public ParentConversationPage(WebDriver driver) {
 		super(driver);
@@ -53,6 +65,35 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 
 		return lblHeaderAlertMsg.getText();
 	}
+	
+	public void clickOnFacultyTwoRecipient(String userName) {
+		logger.info("Starting of clickOnFacultyTwoRecipient method");
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		try {
+			this.lblFacultyTwoSenderName.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblFacultyTwoSenderName);
+		}
+		// this.lblStudentSenderName.click();
+
+		logger.info("Ending of clickOnFacultyTwoRecipient method");
+	}
+
+	public boolean getFacultyTwoSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyTwoSenderName.isDisplayed();
+	}
+	
+	public boolean getFacultyThreeSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyThreeSenderName.isDisplayed();
+	}
+
 
 	public List getDescendingOrderOfLHSDayStatus() {
 		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");

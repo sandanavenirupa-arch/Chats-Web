@@ -11,8 +11,14 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.security.Key;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
@@ -189,6 +195,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@type='file']")
 	private WebElement etInputFile;
 
+	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
+	private List<WebElement> lblDateOrTimeTxt;
+
 	@FindBy(xpath = "//span[@class='Attachment_attachmentNumb__32aOs']")
 	private WebElement lblAttachmentNumber;
 
@@ -280,10 +289,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='addImage.png']")
 	private WebElement lblAddImage;
 
-	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y'])[last()]")
+	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_sent__2L--y']/span[not(contains(@class,'MsgItem_timeStamp__2Wifz'))])[last()]")
 	private WebElement lblSentMessage;
 
-	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_received__2LcB0'])[last()]")
+	@FindBy(xpath = "(//div[@class='MsgItem_msg__3H9D2 MsgItem_received__2LcB0']/span[not(contains(@class,'MsgItem_timeStamp__2Wifz'))])[last()]")
 	private WebElement lblRecieveddMessage;
 
 	@FindBy(xpath = "//div[@class='Header_header__1V2oq']/following-sibling::img")
@@ -430,7 +439,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "(//li[text()='Copy message '])[last()]")
 	private WebElement lblCopyMessageInParent;
-	
+
 	@FindBy(xpath = "(//i[@class='dropdown icon'])[last()]")
 	private WebElement lblUerProfile;
 
@@ -443,9 +452,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='menu-item']")
 	private WebElement lblUploadPhoto;
 
-	public String getCopyMessageInParent() {
-		return lblCopyMessageInParent.getText();
-	}
+	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
+	private WebElement imgProfile;
 
 	String getText;
 	WebElement lastElement;
@@ -459,8 +467,26 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of ChatsPage method");
 	}
 
+	public boolean getProfileHeaderNameTxt() {
+		logger.info("Starting of getProfileHeaderNameTxt method");
+		logger.info("Ending of getProfileHeaderNameTxt method");
+
+		return lblHeaderName.isSelected();
+	}
+
+	public String getCopyMessageInParent() {
+		logger.info("Starting of getCopyMessageInParent method");
+		logger.info("Ending of getCopyMessageInParent method");
+
+		return lblCopyMessageInParent.getText();
+	}
+
 	public void refresh() {
+		logger.info("Starting of refresh method");
+
 		driver.navigate().refresh();
+
+		logger.info("Ending of refresh method");
 	}
 
 	public void clickOnCloseAddPopup() {
@@ -902,7 +928,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		this.btnSend.click();
 
-		this.implicitWait(Duration.ofMillis(10L));
+		this.implicitWait(Duration.ofSeconds(10L));
 
 		logger.info("Ending of clickOnSendButton method");
 	}
@@ -1204,6 +1230,22 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getLblStartConversationTxt method");
 
 		return lblStartConversation.isDisplayed();
+	}
+
+	public BufferedImage getProfileImage() {
+		BufferedImage img = null;
+
+		URL url;
+		try {
+			url = new URL(imgProfile.getAttribute("src"));
+			System.out.println("src file " + url);
+			img = ImageIO.read(url);
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+
+		return img;
 	}
 
 	public String getLblChatsTxt() {
@@ -1816,6 +1858,17 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return lblDay.getText();
 	}
 
+	public boolean getChatHistoryTxt() {
+		logger.info("Starting of getChatHistoryTxt method");
+
+		this.implicitWait(Duration.ofMinutes(10L));
+		logger.debug(lblDay.getText());
+
+		logger.info("Ending of getChatHistoryTxt method");
+
+		return lblDay.isDisplayed();
+	}
+
 	public void getYesterdayTxt() {
 		logger.info("Starting of String getYesterdayTxt method");
 
@@ -1961,6 +2014,24 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return false;
 	}
 
+	public boolean getNoGreenColorDisplayed() {
+		logger.info("Starting of getNoGreenColorDisplayed method");
+
+		this.implicitWait(Duration.ofMinutes(5L));
+		System.out.println("size" + lblActiveUserName.size());
+		for (int i = 0; i < (lblActiveUserName.size()); i++) {
+
+			if ((lblActiveUserName.get(i) + "/../..//span//span[@class='Item_activeDot__2lLDe']") != null) {
+
+				return false;
+			}
+		}
+
+		logger.info("Starting of getNoGreenColorDisplayed method");
+
+		return true;
+	}
+
 	public void clickOnDownloadButton() {
 		logger.info("Starting of clickOnDownloadButton method");
 
@@ -2019,7 +2090,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		return longChatDay;
 	}
-	
+
 	public void clickOnProfile() {
 		logger.info("Starting of clickOnProfile method");
 
@@ -2049,5 +2120,83 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	}
 
+	public List getDescendingOrder() {
+		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");
+
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+		List<String> strListTimeam = new ArrayList<String>();
+		List<String> strListTimepm = new ArrayList<String>();
+		List<String> strListYesterday = new ArrayList<String>();
+		List<String> strListDate = new ArrayList<String>();
+
+		// Condition for Different set of status of day chats
+
+		for (int i = 1; i < lblDateOrTimeTxt.size(); i++) {
+			if (lblDateOrTimeTxt.get(i).getText().endsWith("am"))
+				strListTimeam.add(lblDateOrTimeTxt.get(i).getText());
+			else if (lblDateOrTimeTxt.get(i).getText().endsWith("pm"))
+				strListTimepm.add(lblDateOrTimeTxt.get(i).getText());
+			else if (lblDateOrTimeTxt.get(i).getText().endsWith("DAY"))
+				strListYesterday.add(lblDateOrTimeTxt.get(i).getText());
+			else {
+				strListDate.add(lblDateOrTimeTxt.get(i).getText().replace("/", "-"));
+
+			}
+		}
+
+		// date formate which is in string
+		LocalDate[] date = new LocalDate[strListDate.size()];
+		Date[] dat = new Date[strListDate.size()];
+		for (int i = 0; i < strListDate.size(); i++) {
+			try {
+				date[i] = LocalDate.parse(strListDate.get(i));
+				dat[i] = Date.from(date[i].atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		// Descending order using sorting
+		Collections.sort(strListTimeam, Collections.reverseOrder());
+		Collections.sort(strListTimepm, Collections.reverseOrder());
+		Collections.sort(strListYesterday);
+		Arrays.sort(date, Collections.reverseOrder());
+
+		// Adding to the list foor asserting the value
+		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (String str : strListYesterday) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (Date str : dat) {
+			// System.out.println(str.getYear()+"/"+str.getMonthValue()+"/"+str.getDayOfMonth());
+			SimpleDateFormat dateTimeFormatter = new SimpleDateFormat("YYYY/MM/dd");
+			dateTimeFormatter.format(str);
+
+			listOfLHSDayStatus.add(dateTimeFormatter.format(str));
+		}
+		logger.info("Ending of getDescendingOrderOfLHSDayStatus method");
+
+		return listOfLHSDayStatus;
+
+	}
+
+	public List getDescendingOrderDayStatusOfLHS() {
+		logger.info("Starting of getDescendingOrderDayStatusOfLHS method");
+
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+
+		for (int i = 1; i < lblDateOrTimeTxt.size(); i++) {
+			listOfLHSDayStatus.add(lblDateOrTimeTxt.get(i).getText());
+		}
+
+		logger.info("Ending of getDescendingOrderDayStatusOfLHS method");
+
+		return listOfLHSDayStatus;
+	}
 
 }

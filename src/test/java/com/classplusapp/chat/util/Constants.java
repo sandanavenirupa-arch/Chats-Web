@@ -24,6 +24,7 @@ public class Constants {
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT = "facultyTwo.recepient.startConversation";
+	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyTHree.recepient.startConversation";
 
 	public static final String SEARCH_FOR_PARENT_ONE_RECEPIENT = "parentOne.recepient.startConversation";
 	public static final String SEARCH_FOR_PARENT_TWO_RECEPIENT = "parentTwo.recepient.startConversation";
@@ -35,6 +36,8 @@ public class Constants {
 	public static final String SELECT_STUDENT_TWO__RECEPIENT = "student.two.recepient";
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
 	public static final String FACULTY_TWO_RECEPIENT = "facultyTwo.recepient";
+	
+	public static final String FACULTY_THREE_RECEPIENT = "facultyThree.recepient";
 
 	public static final String PARENT_ONE_RECEPIENT = "parentOne.recepient";
 	public static final String PARENT_TWO_RECEPIENT = "parentTwo.recepient";
@@ -47,6 +50,7 @@ public class Constants {
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";
 
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
+	public static final String FACULTY_CREATED_GROUP_NAME = "faculty.create.groupName";
 	public static final String STUDENT_CREATED_GROUP_NAME = "student.create.groupName";
 	public static final String STUDENT_CREATED_LEAVE_GROUP_NAME = "student.create.leave.groupName";
 

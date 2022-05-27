@@ -38,7 +38,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 	private ChatsPage studChatsPage = null;
 	private ChatsPage parentChatsPage = null;
 	private TutorConversationPage tutorConversationPage = null;
-	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd, SystemTimeAtParentEnd;
+	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd, SystemTimeAtParentEnd,SystemTimeAtStudentEnd;
 
 	private static final Logger logger = Logger.getLogger(TutorCreatedNewGroupChatTest.class.getName());
 
@@ -508,7 +508,46 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testConversationTimePeriodForParentToTutorInGroup method");
 	}
 
-	@Test(priority = 14, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
+
+	@Test(priority = 13, description = "Verify that how much time is it taking to send a message from Tutor to Student in group ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that how much time is it taking to send a message from Tutor to Student in group")
+	@Story("Verify that how much time is it taking to send a message from Tutor to Student")
+	public void testConversationTimePeriodForTutorToStudentInGroup() {
+		logger.info("Starting of testConversationTimePeriodForTutorToStudentInGroup method");
+
+		try {
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
+
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			String systemTime = this.currentSystemTime();
+
+			String msgTimeStamp = studChatsPage.getMessageTimeStampTxt();
+			logger.debug(msgTimeStamp);
+			Assert.assertEquals(msgTimeStamp, systemTime);
+
+			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			SystemTimeAtStudentEnd = super.getConversationTimePeriod();
+
+			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtStudentEnd;
+			logger.debug("Time Taken To Send a Message" + TimeDifference);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing how much time is it taking to send a message from Tutor to Parent in group\" : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing Verify that how much time is it taking to send a message from Tutor to Parent in group",
+					e);
+		}
+
+		logger.info("Ending of testConversationTimePeriodForTutorToStudentInGroup method");
+	}
+
+/*	@Test(priority = 14, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
 	@Story("Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
@@ -958,9 +997,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty("toast.message.delete.group.conversation"));
 
 			/*
-			 * tutorChatsPage .clickOnSearchRecipients(testDataProp.getProperty(Constants.
-			 * TUTOR_CREATED_UPDATED_GROUP_NAME));
-			 */
+			  tutorChatsPage .clickOnSearchRecipients(testDataProp.getProperty(Constants.
+			  TUTOR_CREATED_UPDATED_GROUP_NAME));
+			 
 
 			// Not working in the site in progress of assertion
 
@@ -974,7 +1013,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteGroup method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
