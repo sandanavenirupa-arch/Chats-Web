@@ -97,8 +97,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQuery() {
-		logger.info("Starting of testSearchWithInvalidQuery method");
+	public void testSearchWithInvalidQueryByTutor() {
+		logger.info("Starting of testSearchWithInvalidQueryByTutor method");
 
 		try {
 			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
@@ -119,15 +119,15 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Search With Invalid Query In Multi-batch-Announcement ", e);
 		}
 
-		logger.info("Ending of testSearchWithInvalidQuery method");
+		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
 	@Test(priority = 4, description = "Verify With No Filters In Multi-batch-Announcement")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Verify With No Filters In Multi-batch-Announcement")
 	@Story("Verify With No Filters In Multi-batch-Announcement")
-	public void testWithNoFilterOption() {
-		logger.info("Starting of testWithNoFilterOption method");
+	public void testWithNoFilterOptionInMultiBatchAnnouncement() {
+		logger.info("Starting of testWithNoFilterOptionInMultiBatchAnnouncement method");
 
 		try {
 			if (chatsPage.getImgFilter() == true) {
@@ -143,7 +143,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing With No Filters In Multi-batch-Announcement ", e);
 		}
 
-		logger.info("Ending of testWithNoFilterOption method");
+		logger.info("Ending of testWithNoFilterOptionInMultiBatchAnnouncement method");
 	}
 
 	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement")

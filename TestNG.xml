@@ -1,29 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="automation-classplus-cms">
 	<parameter name="browser" value="Chrome" />
-
-	<!-- CMS Test Portal -->
-	<parameter name="testPortalSiteURL" value="http://tutor-web-cms.preprod.classplus.co" />
-
-	<!-- Peer Challenge -->
-	<parameter name="siteURL" value="https://webp-gcp.classplusapp.com" />
-	<parameter name="otp" value="1234" />
-	<parameter name="executionMode" value="headless" />
-	<test name="cms automation test Upload images">
-		<classes>
-			
-			
-			<class name="com.classplusapp.web.tests.tutor.CreateNewGroupChat" /> 
-			
-			
-			<!-- 
-			<class name="com.classplusapp.web.tests.student.Ayush" />
-			-->
-			
- 			<!--
-			<class name="com.classplusapp.web.tests.faculty.Ayush" />
-			-->
-			
+	<!--Chats-Web-Automation -->
+	<parameter name="siteURL"
+		value="//https://webp-gcp.classplusapp.com " />
+	<listeners>											
+		<listener
+			class-name="com.classplusapp.chat.util.TestListener" />
+	</listeners>
+	<test name="Tutor side automation">
+		<classes>		
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
+			<class
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+      
 		</classes>
 	</test>
 </suite>

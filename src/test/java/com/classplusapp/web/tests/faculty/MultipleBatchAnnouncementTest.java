@@ -41,7 +41,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
-		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.chatsPage = new ChatsPage(this.driver);
@@ -146,9 +146,17 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testAddImageFile method");
 
 		try {
-			chatsPage.clickOnImgAttachment();
-			chatsPage.cllickOnImageLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+			// Test with Single Select
+			super.testSelectImages(chatsPage, 'A');
 
+			// Test with Same Image multile times
+			for (int i = 0; i < 5; i++) {
+				super.testSelectImages(chatsPage, 'A');
+			}
+
+			// Test With Different Images
+			super.testSelectImages(chatsPage, 'E');
+			
 			// Assertion for MultipleBatchAnnouncement Title
 			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,

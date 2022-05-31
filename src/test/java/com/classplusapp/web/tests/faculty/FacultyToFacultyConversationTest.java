@@ -1,5 +1,7 @@
 package com.classplusapp.web.tests.faculty;
 
+import static com.classplusapp.chat.util.Constants.SEND_MESSAGE;
+
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -22,7 +24,7 @@ import io.qameta.allure.Story;
 @Feature("Faculty to Faculty Conversation")
 public class FacultyToFacultyConversationTest extends CommonChatConversationTest {
 
-	private WebDriver facultyOneDriver = null;
+	private WebDriver facultyOneDriver = null; 
 	private WebDriver facultyTwoDriver = null;
 	private ChatsPage facultyOneChatsPage = null;
 	private ChatsPage facultyTwoChatsPage = null;
@@ -34,7 +36,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
-		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
 
@@ -115,7 +117,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(facultyOneChatsPage);
+			super.testSendMessage(facultyOneChatsPage,testDataProp.getProperty(SEND_MESSAGE));
+
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -154,7 +157,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Tutor sent message to Faculty
-			super.testSendMessage(facultyTwoChatsPage);
+			super.testSendMessage(facultyTwoChatsPage,testDataProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -360,7 +363,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		logger.info("Ending of testDeleteSingleMessageByFaculty_OneAndFaculty_Two method");
 	}
-
+/*
 	@Test(priority = 16, description = "Verify Faculty_One can able to Delete Conversation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Faculty_One can able to Delete Conversation")
@@ -379,7 +382,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		logger.info("Ending of testDeleteConversationByFaculty_One method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

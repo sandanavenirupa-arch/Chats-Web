@@ -1,7 +1,7 @@
 package com.classplusapp.chat.util;
 
 public class Constants {
-	/* TEST DATA PROPERTIES */
+	/* TEST DATA PROPERTIES */ 
 	/* Site Login */
 	public static final String LOGIN_OTP = "login.otp";
 	public static final String LOGIN_OTP_SUCCESS_MESSAGE = "otp.verified.successfully.text";
@@ -9,6 +9,9 @@ public class Constants {
 	public static final String SEARCH_FOR_BATCH = "search.for.batch.text";
 	public static final String SEARCH_FOR_BATCH2 = "search.for.batch2.text";
 	public static final String SELECT_IMAGE_FILE = "select.img.file";
+	public static final String SELECT_IMAGE_FILE_PATH = "select.img.file.path";
+
+	public static final String SELECT_EMOJI_FILE = "select.emoji.file";
 	public static final String SELECT_DOC_FILE = "select.doc.file";
 
 	public static final String SEND_MESSAGE = "send.message";
@@ -21,8 +24,11 @@ public class Constants {
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT = "facultyTwo.recepient.startConversation";
+	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyTHree.recepient.startConversation";
 
-	public static final String SEARCH_FOR_PARENT_RECEPIENT = "parent.recepient.startConversation";
+	public static final String SEARCH_FOR_PARENT_ONE_RECEPIENT = "parentOne.recepient.startConversation";
+	public static final String SEARCH_FOR_PARENT_TWO_RECEPIENT = "parentTwo.recepient.startConversation";
+	
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
 	public static final String STUDENT_TWO__RECEPIENT = "student.two.recepient";
@@ -30,8 +36,11 @@ public class Constants {
 	public static final String SELECT_STUDENT_TWO__RECEPIENT = "student.two.recepient";
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
 	public static final String FACULTY_TWO_RECEPIENT = "facultyTwo.recepient";
+	
+	public static final String FACULTY_THREE_RECEPIENT = "facultyThree.recepient";
 
-	public static final String PARENT_RECEPIENT = "parent.recepient";
+	public static final String PARENT_ONE_RECEPIENT = "parentOne.recepient";
+	public static final String PARENT_TWO_RECEPIENT = "parentTwo.recepient";
 
 	public static final String TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT = "turnOffReplies.in.batchChatGroup.InfoLabel";
 	public static final String TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT = "turnOffReplies.in.groupChat.InfoLabel";
@@ -41,6 +50,7 @@ public class Constants {
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";
 
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
+	public static final String FACULTY_CREATED_GROUP_NAME = "faculty.create.groupName";
 	public static final String STUDENT_CREATED_GROUP_NAME = "student.create.groupName";
 	public static final String STUDENT_CREATED_LEAVE_GROUP_NAME = "student.create.leave.groupName";
 
@@ -60,7 +70,13 @@ public class Constants {
 	public static final String LABEL_BATCHES = "label.batches";
 	/* Chats */
 	public static final String LABEL_CHATS = "label.chats.text";
+	public static final String LABEL_STUDENTS_ARE_WAITING_FOR_YOU = "label.students.are.waiting.for.you";
+	
+	public static final String LABEL_STARTING_LETTER_OF_A_NAME = "label.starting.letter.of.name";
+	
 	public static final String LABEL_MESSAGES = "label.message";
+	public static final String COLOR_FOR_ACTIVE = "label.color.for.active";
+	
 	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
 
 	public static final String LABEL_STUDENTS_TXT = "label.students.txt";
@@ -113,6 +129,9 @@ public class Constants {
 	public static final String TOAST_FOR_INDIVIDUAL_TURNED_OFF_TXT = "toast.message.individual.turnedOff.replies";
 	public static final String TOAST_FOR_COPY_MESSAGE_TXT = "toast.message.copy.message";
 	public static final String TOAST_FOR_DELETE_MESSAGE_TXT = "toast.message.delete.message";
+	
+	public static final String DELETE_MESSAGE_TXT ="message.delete.message";
+	
 	public static final String TOAST_FOR_TURNED_ON_TXT = "toast.message.replies.turnedOn";
 	public static final String TOAST_FOR_MUTE_CONVERSATION_TXT = "toast.message.mute.conversation";
 	public static final String TOAST_FOR_UNMUTE_CONVERSATION_TXT = "toast.message.unmute.conversation";
@@ -154,10 +173,30 @@ public class Constants {
 	public static final String LABEL_CLEAR_CONVERSATION = "label.clear.conversation";
 	public static final String LABEL_REPORT_CONVERSATION = "label.report.conversation";
 	public static final String LABEL_BATCH_INFORMATION = "label.batch.information";
+	public static final String LABEL_GROUP_INFORMATION = "label.group.information";
+	public static final String LABEL_DELETE_GROUP = "label.delete.group";
+	public static final String LABEL_LEFT_GROUP = "label.left.group";
 	
 	public static final String ACTIVE_ITEM_GREEN_DOT = "background.color.display";
 	
 	public static final String LABEL_WE_NEED_PARTICIPANTS_TEXT = "label.we.need.participants.text";
+	
+	public static final String REMOVE_PARTICIPANT_HEADER_TXT = "remove.participant.header.txt";
+	public static final String REMOVE_PARTICIPANT_TXT = "remove.participant.txt";
+	public static final String REMOVE_BUTTON_TXT = "remove.button.txt";
+	
+	public static final String LABEL_TODAY_TXT = "label.today.txt";
+	public static final String LABEL_YESTERDAY_TXT = "label.yesterday.txt";
+	
+	
+	public static final String CANNOT_UPLOAD_MORE_THAN_TWENTY_IMAGES_TXT = "cannot.upload.more.than.twenty.images.txt";
+
+	public static final String LABEL_RECONNECTING_TXT = "label.reconnecting.txt";
+	
+	public static final String DOCUMENT_FILE_TXT = "document.file.txt";
+	
+	
+
 	
 	
 
