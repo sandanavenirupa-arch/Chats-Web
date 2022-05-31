@@ -328,7 +328,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendHyperLinkUrlAndEmailsTextInChatBoxByTutor method");
 
 		try {
-			super.testSendMessageWithDifferentValues(tutorChatsPage, testDataForChatBox);
+			super.testSendMessage(tutorChatsPage, testDataForChatBox);
 
 			String sentMessageTxt = tutorChatsPage.getSendMessageTxt();
 			String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
@@ -443,12 +443,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFacultyWithActiveItemGreedDot method");
 
 		try {
-			
-		//	Assert.assertTrue(facultyChatsPage.getGreenColorDisplayed());
 
-			String lblGreenColorDisplayed = tutorChatsPage
-					.getGreenColorDisplayed(testDataProp.getProperty(FACULTY_RECEPIENT));
-			Assert.assertEquals(lblGreenColorDisplayed, expectedAssertionsProp.getProperty(ACTIVE_ITEM_GREEN_DOT));
+			Assert.assertTrue(tutorChatsPage.getGreenColorDisplayed(testDataProp.getProperty(FACULTY_RECEPIENT)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
@@ -456,6 +452,26 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testFacultyWithActiveItemGreedDot method");
+	}
+
+	@Test(priority = 16, description = "Verify for Tutor Is With Active Green Color Displayed in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify for Tutor Is With Active Green Color Displayed in Chat Page")
+	@Story("Verify for Tutor Is With Active Green Color Displayed in Chat page")
+	public void testTutorWithActiveItemGreedDot() {
+		logger.info("Starting of testTutorWithActiveItemGreedDot method");
+
+		try {
+
+			Assert.assertTrue(
+					facultyChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
+			logger.error("Error occured while testing Send Message By Tutor to Faculty", e);
+		}
+
+		logger.info("Ending of testTutorWithActiveItemGreedDot method");
 	}
 
 	@Test(priority = 16, description = "Verify Selecting with Single Image")
@@ -725,7 +741,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	public Object[] getDataFromDataproviderByFaculty() {
 
 		return new Object[] { "https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com" };
+				"someone@gmail.com", "@#$%^&" };
 
 	}
 
@@ -737,7 +753,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByFaculty method");
 
 		try {
-			super.testSendMessageWithDifferentValues(facultyChatsPage, testDataForChat);
+			super.testSendMessage(facultyChatsPage, testDataForChat);
 
 			super.testValidateReceivedMessage(tutorChatsPage, testDataForChat);
 
@@ -984,6 +1000,100 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testDeleteConversationByTutor method");
+	}
+
+	@Test(priority = 37, description = "Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
+	@Story("Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
+	public void testStatusOfChatWithLHSDate() {
+		logger.info("Starting of testStatusOfChatWithLHSDate method");
+
+		try {
+			facultyChatsPage.getLHSDateTxt();
+
+			// Asserting status of day
+			logger.debug("Long Back Date in the chat list" + facultyChatsPage.getDayTxt());
+
+			if (facultyChatsPage.getDayTxt().matches("([0-9]{4})/([0-9]{2})/([0-9]{2})")) {
+				logger.debug("Long Back Date in the chat list" + facultyChatsPage.getDayTxt());
+			} else {
+
+				logger.debug("There are no long days back chat conversations");
+			}
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing that user is able to see the date if conversation happened long back in the chat list on LHS : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing that user is able to see the date if conversation happened long back in the chat list on LHS",
+					e);
+		}
+
+		logger.info("Ending of testStatusOfChatWithLHSDate method");
+	}
+
+	@Test(priority = 38, description = "Verify that time/date for chats is in decending order on LHS")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
+	@Story("Verify that time/date for chats is in decending order on LHS")
+	public void testDayStatusInDescendingOrderOnLHS() {
+		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
+
+		try {
+
+			logger.debug("UI" + facultyConversationPage.getDescendingOrderDayStatusOfLHS());
+
+			logger.debug("Expected" + facultyConversationPage.getDescendingOrderOfLHSDayStatus());
+			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHS()
+					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatus()));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that time/date for chats is in decending order on LHS", e);
+		}
+
+		logger.info("Ending of testDayStatusInDescendingOrderOnLHS method");
+	}
+
+	@Test(priority = 39, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	public void testSetProfileByFaculty() {
+		logger.info("Starting of testSetProfileByTutor method");
+
+		try {
+			facultyChatsPage.clickOnProfile();
+			facultyChatsPage.clickOnEditButton();
+			facultyChatsPage
+					.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+
+			BufferedImage expectedImage = ImageIO
+					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
+
+			logger.debug("expected Image" + expectedImage);
+			logger.debug("actual image" + tutorChatsPage.getProfileImage());
+
+			ImageDiffer imgDiff = new ImageDiffer();
+
+			ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getProfileImage(), expectedImage);
+			Assert.assertTrue(diff.hasDiff(), "Images are  Same");// check it once again
+
+			// super.testChatsTab(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing that user is able to set its profile pic from account profile, which is visible to other users or not. : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing that user is able to set its profile pic from account profile, which is visible to other users or not. ",
+					e);
+		}
+
+		logger.info("Ending of testSetProfileByTutor method");
 	}
 
 	@AfterClass

@@ -23,6 +23,12 @@ public class FacultyConversationPage extends ChatsPage {
 	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
 	private List<WebElement> lblDateOrTimeTxt;
 
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
+	private WebElement txtFacultyTwoSenderName;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish Villa']")
+	private WebElement txtFacultyThreeSenderName;
+	
 	public FacultyConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of FacultyConversationPage method");
@@ -108,5 +114,20 @@ public class FacultyConversationPage extends ChatsPage {
 		return listOfLHSDayStatus;
 
 	}
+
+	public boolean getFacultyTwoSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyTwoSenderName.isDisplayed();
+	}
+	
+	public boolean getFacultyThreeSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyThreeSenderName.isDisplayed();
+	}
+
 
 }

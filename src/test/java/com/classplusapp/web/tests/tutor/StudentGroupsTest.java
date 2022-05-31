@@ -215,12 +215,12 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 			tutorChatsPage.clickOnMenuVerticalIcon();
 
-			super.assertClearConversation(tutorChatsPage);
-			super.assertReportConversation(tutorChatsPage);
-			super.assertGroupInformation(tutorChatsPage);
-			super.assertMuteAndUnmuteConversation(tutorChatsPage);
-			super.assertDeleteGroup(tutorChatsPage);
-			super.assertLeftGroup(tutorChatsPage, tutorConversationPage);
+			super.testLabelClearConversation(tutorChatsPage);
+			super.testLabelReportConversation(tutorChatsPage);
+			super.testLabelGroupInformation(tutorChatsPage);
+			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
+			super.testLabelDeleteGroup(tutorChatsPage);
+			super.testLabelLeftGroup(tutorChatsPage, tutorConversationPage);
 
 			this.loginPage.clickOutside();
 

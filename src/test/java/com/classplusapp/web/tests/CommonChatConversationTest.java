@@ -5,7 +5,6 @@ import static org.testng.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Optional;
@@ -13,10 +12,7 @@ import java.util.Optional;
 import javax.imageio.ImageIO;
 
 import org.apache.log4j.Logger;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.devtools.v85.network.Network;
 import org.openqa.selenium.devtools.v85.network.model.ConnectionType;
@@ -26,58 +22,12 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
+
 import ru.yandex.qatools.ashot.comparison.ImageDiff;
 import ru.yandex.qatools.ashot.comparison.ImageDiffer;
 
 public class CommonChatConversationTest extends BaseClassplusAutomationTest {
-
 	private static final Logger logger = Logger.getLogger(CommonChatConversationTest.class.getName());
-	/*
-	 * public void testChatsTab(ChatsPage chatsPage) {
-	 * logger.info("Starting of testChatsTab method");
-	 * 
-	 * try {
-	 * 
-	 * checkActiveWithGreenDot(chatsPage);
-	 * 
-	 * // Assertion for Chats Tab String lblChatsTab = chatsPage.getChatsTabTxt();
-	 * Assert.assertEquals(lblChatsTab,
-	 * expectedAssertionsProp.getProperty(LABEL_CHATS));
-	 * 
-	 * chatsPage.clickOnChatsTab();
-	 * 
-	 * // Assertion for Chats Txt String lblChats = chatsPage.getLblChatsTxt();
-	 * Assert.assertEquals(lblChats,
-	 * expectedAssertionsProp.getProperty(LABEL_CHATS));
-	 * 
-	 * // Assertion for ImgMoreOption assertTrue(chatsPage.getImgMoreOptions());
-	 * 
-	 * // Assertion for SenderName assertTrue(chatsPage.getTxtSearchBar());
-	 * 
-	 * // Assertion for Label Messages String lblMessages =
-	 * chatsPage.getMessageTxt(); Assert.assertEquals(lblMessages,
-	 * expectedAssertionsProp.getProperty(LABEL_MESSAGES)); } catch (Exception e) {
-	 * 
-	 * // Assertion for Chats Tab String lblChatsTab = chatsPage.getChatsTabTxt();
-	 * Assert.assertEquals(lblChatsTab,
-	 * expectedAssertionsProp.getProperty(LABEL_CHATS));
-	 * 
-	 * chatsPage.clickOnChatsTab();
-	 * 
-	 * // Assertion for Chats Txt String lblChats = chatsPage.getLblChatsTxt();
-	 * Assert.assertEquals(lblChats,
-	 * expectedAssertionsProp.getProperty(LABEL_CHATS));
-	 * 
-	 * // Assertion for ImgMoreOption assertTrue(chatsPage.getImgMoreOptions());
-	 * 
-	 * // Assertion for SenderName assertTrue(chatsPage.getTxtSearchBar());
-	 * 
-	 * // Assertion for Label Messages String lblMessages =
-	 * chatsPage.getMessageTxt(); Assert.assertEquals(lblMessages,
-	 * expectedAssertionsProp.getProperty(LABEL_MESSAGES)); }
-	 * 
-	 * logger.info("Ending of testChatsTab method"); }
-	 */
 
 	public void testChatsTab(ChatsPage chatsPage) {
 		logger.info("Starting of testChatsTab method");
@@ -142,24 +92,22 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void checkActiveWithGreenDot(ChatsPage chatsPage) {
+		logger.info("Starting of checkActiveWithGreenDot method");
 
 		BufferedImage expectedImage = null;
-
 		try {
 			expectedImage = ImageIO
 					.read(new File(System.getProperty("user.dir") + "/src/main/resources/testdata/greenDot.png"));
-			System.out.println(expectedImage);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
+
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		System.out.println(chatsPage.getImgGreenColor());
 
 		ImageDiffer imgDiff = new ImageDiffer();
-
 		ImageDiff diff = imgDiff.makeDiff(chatsPage.getImgGreenColor(), expectedImage);
-		Assert.assertFalse(diff.hasDiff(), "Images are Same");
+		Assert.assertTrue(diff.hasDiff(), "Images are not Same");
 
+		logger.info("Ending  of checkActiveWithGreenDot method");
 	}
 
 	public String currentSystemTime() {
@@ -326,6 +274,22 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSearchRecepientForStudent method");
 	}
 
+	public void testSearchFacultyCreatedGroup(ChatsPage chatsPage) {
+		logger.info("Starting of testSearchFacultyCreatedGroup method");
+
+		// Assertion for SenderName
+		assertTrue(chatsPage.getTxtSearchBar());
+
+		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
+
+		// Assertion for TutorCreated group label
+		String lblTutorCreatedGroupName = chatsPage
+				.getTutorCreatedGroupName(expectedAssertionsProp.getProperty(FACULTY_CREATED_GROUP_NAME));
+		Assert.assertEquals(lblTutorCreatedGroupName, expectedAssertionsProp.getProperty(FACULTY_CREATED_GROUP_NAME));
+
+		logger.info("Ending of testSearchFacultyCreatedGroup method");
+	}
+
 	public void testSelectTutorCreatedGroup(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSelectTutorCreatedGroup method");
 
@@ -336,6 +300,18 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		Assert.assertEquals(LblTutorHeaderName, expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 
 		logger.info("Ending of testSelectTutorCreatedGroup method");
+	}
+
+	public void testSelectFacultyCreatedGroup(ChatsPage tutorChatsPage) {
+		logger.info("Starting of testSelectFacultyCreatedGroup method");
+
+		tutorChatsPage.clickOnFacultyCreatedGroup(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
+
+		// Assertion for Students label
+		String LblTutorHeaderName = tutorChatsPage.getHeaderName();
+		Assert.assertEquals(LblTutorHeaderName, expectedAssertionsProp.getProperty(FACULTY_CREATED_GROUP_NAME));
+
+		logger.info("Ending of testSelectFacultyCreatedGroup method");
 	}
 
 	public void testSearchRecepientForFaculty(ChatsPage tutorChatsPage) {
@@ -469,13 +445,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		chatsPage.clickOnWriteSomeThingHereLabel(message);
 		chatsPage.clickOnSendButton();
-		
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 
 		logger.info("Ending of testSendMessage method");
 	}
@@ -505,7 +474,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testValidateSendMessage method");
 
 		String sentMessageTxt = chatsPage.getSendMessageTxt();
-		//String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
+		// String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() -
+		// 9);
 		// Assert.assertEquals(sentMrssage,
 		// expectedAssertionsProp.getProperty(SEND_MESSAGE));
 		Assert.assertEquals(sentMessageTxt, expectedValue);
@@ -517,7 +487,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testValidateReceivedMessage method");
 
 		String sentMessageTxt = chatsPage.getReceivedMessageTxt();
-		//String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() - 9);
 		Assert.assertEquals(sentMessageTxt, expectetdValue);
 
 		logger.info("Ending of testValidateReceivedMessage method");
@@ -740,67 +709,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testDeleteConversationByTutor method");
 	}
 
-	public void testCreateNewGroupChat(ChatsPage chatsPage, TutorConversationPage tutorConversationPage) {
-		logger.info("Starting of testCreateNewGroupChat method");
-
-		try {
-			// Assertion for New Group Chat label
-			assertTrue(chatsPage.getNewGroupChatTxt());
-
-			chatsPage.clickOnNewGroupChat();
-
-			// Assertion for AddRecipients
-			String lblAddRecipients = chatsPage.getAddRecipientsTxt();
-			Assert.assertEquals(lblAddRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
-
-			// Add Participants and Asserted whether added the participants or not
-			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
-			tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
-
-			assertTrue(tutorConversationPage.getStudentSenderNameTxt());
-
-			chatsPage.clickOnClearQuery();
-
-			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
-			chatsPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_RECEPIENT));
-
-			assertTrue(tutorConversationPage.getFacultySenderNameTxt());
-
-			chatsPage.clickOnClearQuery();
-
-			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_PARENT_ONE_RECEPIENT));
-			tutorConversationPage.clickOnParentRecipient(testDataProp.getProperty(Constants.PARENT_ONE_RECEPIENT));
-
-			assertTrue(tutorConversationPage.getParentSenderNameTxt());
-
-			// set the group name and able to create group and asserted it
-			assertTrue(chatsPage.getGroupNameTxt());
-
-			chatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
-
-			assertTrue(chatsPage.getCreateGroupButton());
-
-			chatsPage.clickOnCreateGroupButton();
-
-			// Assertion for Group creation toast
-			String msgGroupCreated = chatsPage.getGroupCreatedTxt();
-			Assert.assertEquals(msgGroupCreated, expectedAssertionsProp.getProperty(GROUP_CREATED_TXT));
-
-			// Assertion for Updated group name
-			/*
-			 * String lblgroupName = tutorChatsPage.getGroupName();
-			 * Assert.assertEquals(lblgroupName,
-			 * expectedAssertionsProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
-			 */
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
-			logger.error("Error occured while testing New group chat", e);
-		}
-
-		logger.info("Ending of testCreateNewGroupChat method");
-	}
-
 	public void testCreateNewGroupChatByStudent(ChatsPage stuChatsPage, StudentConversationPage studentConversationPage,
 			String groupName) {
 		logger.info("Starting of testCreateNewGroupChatByStudent method");
@@ -871,72 +779,37 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testCreateNewGroupChatByStudent method");
 	}
 
-	public void testViewAndEditGroupInformation(ChatsPage chatsPage) {
-		logger.info("Starting of testViewAndEditGroupInformation method");
-
-		try {
-
-			chatsPage.clickOnMenuVerticalIcon();
-			chatsPage.clickOnGroupInformation();
-
-			assertTrue(chatsPage.getGroupNameTxt());
-
-			chatsPage.clickOnClearQueryInGroupInformation();
-
-			chatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
-
-			assertTrue(chatsPage.getCreateGroupButton());
-
-			chatsPage.clickOnCreateGroupButton();
-
-			String updateGroupName = chatsPage.getUpdatedGroupNameTxt();
-			Assert.assertEquals(updateGroupName,
-					expectedAssertionsProp.getProperty("toast.message.updated.group.name"));
-
-			// Assertion for Updated group name
-			String updatedGroupName = chatsPage.getGroupName();
-			Assert.assertEquals(updatedGroupName, expectedAssertionsProp.getProperty("updated.group.name"));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing View and Edit Group Information: " + e.getMessage());
-			logger.error("Error occured while testing View and Edit Group Information:", e);
-		}
-
-		logger.info("Ending of testViewAndEditGroupInformation method");
-	}
-
-	public void assertClearConversation(ChatsPage chatsPage) {
+	public void testLabelClearConversation(ChatsPage chatsPage) {
 		String lblClearConversation = chatsPage.getClearConversationLabel();
-		System.out.println("clear conversation text" + lblClearConversation);
 		Assert.assertEquals(lblClearConversation, expectedAssertionsProp.getProperty(LABEL_CLEAR_CONVERSATION));
 	}
 
-	public void assertReportConversation(ChatsPage chatsPage) {
+	public void testLabelReportConversation(ChatsPage chatsPage) {
 		String lblReportConversation = chatsPage.getReportConversationLabel();
 		Assert.assertEquals(lblReportConversation, expectedAssertionsProp.getProperty(LABEL_REPORT_CONVERSATION));
 	}
 
-	public void assertDeleteGroup(ChatsPage chatsPage) {
+	public void testLabelDeleteGroup(ChatsPage chatsPage) {
 		String lblDeleteGroup = chatsPage.getDeleteGroupLabel();
 		Assert.assertEquals(lblDeleteGroup, expectedAssertionsProp.getProperty(LABEL_DELETE_GROUP));
 	}
 
-	public void assertLeftGroup(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
+	public void testLabelLeftGroup(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblLeftGroup = tutoConversationPage.getLeaveGroupLabel();
 		Assert.assertEquals(lblLeftGroup, expectedAssertionsProp.getProperty(LABEL_LEFT_GROUP));
 	}
 
-	public void assertBatchInformation(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
+	public void testLabelBatchInformation(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblBatchInformation = tutoConversationPage.getBatchInformationTxt();
 		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_BATCH_INFORMATION));
 	}
 
-	public void assertGroupInformation(ChatsPage chatsPage) {
+	public void testLabelGroupInformation(ChatsPage chatsPage) {
 		String lblBatchInformation = chatsPage.getGroupInformationTxt();
 		Assert.assertEquals(lblBatchInformation, expectedAssertionsProp.getProperty(LABEL_GROUP_INFORMATION));
 	}
 
-	public void assertTurnOnOffReplies(ChatsPage chatsPage) {
+	public void testLabelTurnOnOffReplies(ChatsPage chatsPage) {
 		try {
 			if (chatsPage.isDisplayedImgTurnOffReplies()) {
 				String lblTurnOffReplies = chatsPage.getTurnOffRepliesLabel();
@@ -949,7 +822,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		}
 	}
 
-	public void assertMuteAndUnmuteConversation(ChatsPage chatsPage) {
+	public void testLabelMuteAndUnmuteConversation(ChatsPage chatsPage) {
 		try {
 			if (chatsPage.isDisplayedImageMute()) {
 				String lblMuteConversation = chatsPage.getMuteConversationLabel();

@@ -24,7 +24,7 @@ public class Constants {
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT = "facultyTwo.recepient.startConversation";
-	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyTHree.recepient.startConversation";
+	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyThree.recepient.startConversation";
 
 	public static final String SEARCH_FOR_PARENT_ONE_RECEPIENT = "parentOne.recepient.startConversation";
 	public static final String SEARCH_FOR_PARENT_TWO_RECEPIENT = "parentTwo.recepient.startConversation";

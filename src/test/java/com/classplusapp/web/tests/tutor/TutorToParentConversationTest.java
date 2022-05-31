@@ -280,7 +280,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByParent method");
 
 		try {
-			super.testSendMessageWithDifferentValues(parentChatsPage, testDataForChatBox);
+			super.testSendMessage(parentChatsPage, testDataForChatBox);
 
 			super.testValidateSendMessage(parentChatsPage, testDataForChatBox);
 
@@ -481,7 +481,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 
-			Assert.assertTrue(parentChatsPage.getGreenColorDisplayed());
+			Assert.assertTrue(parentChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 
@@ -565,33 +565,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testStatusOfChatWithLHSDate method");
-	}
-
-	// @Test(priority = 20, description = "Verify Send Message Without Internet
-	// Connectiot")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Message Without Internet Connection")
-	@Story("Verify Send Message Without Internet Connection")
-	public void testSendMessageWithoutInternetConnection() {
-		logger.info("Starting of testSendMessageWithoutInternetConnection method");
-
-		try {
-
-			super.testWithNoInternetConnection(parentDriver);
-
-			String lblReConnectingTxt = parentConversationPage.getHeaderAlertMsg();
-			Assert.assertEquals(lblReConnectingTxt, expectedAssertionsProp.getProperty(LABEL_RECONNECTING_TXT));
-
-			Thread.sleep(100000);
-			parentChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
-			parentChatsPage.clickOnSendButton();
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while Send Message Without Internet Connection : " + e.getMessage());
-			logger.error("Error occured while Send Message Without Internet Connection", e);
-		}
-
-		logger.info("Ending of testSendMessageWithoutInternetConnection method");
 	}
 
 //	@Test(priority = 21, description = "Verify Add Document")

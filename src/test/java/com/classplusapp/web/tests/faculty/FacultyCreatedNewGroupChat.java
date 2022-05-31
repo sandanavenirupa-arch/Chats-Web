@@ -7,12 +7,15 @@ import static org.testng.Assert.assertTrue;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
+import com.classplusapp.web.pages.faculty.FacultyConversationPage;
 import com.classplusapp.web.pages.parent.ParentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
@@ -26,13 +29,12 @@ import io.qameta.allure.Story;
 
 public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
-	private WebDriver tutorDriver = null;
-	private WebDriver studentDriver = null;
-	private WebDriver parentDriver = null;
+	private WebDriver facultyTwoDriver = null;
+	private WebDriver facultyOneDriver = null;
 	private ChatsPage facultyOneChatsPage = null;
 	private ChatsPage facultyTwoChatsPage = null;
 	private ChatsPage parentChatsPage = null;
-	private ParentConversationPage parentConversationPage = null;
+	private FacultyConversationPage facultyConversationPage = null;
 	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd, SystemTimeAtParentEnd, SystemTimeAtStudentEnd;
 
 	private static final Logger logger = Logger.getLogger(FacultyCreatedNewGroupChat.class.getName());
@@ -42,13 +44,15 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
-		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-		this.facultyOneChatsPage = new ChatsPage(this.tutorDriver);
+		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
 
-		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_TWO_RECEPIENT, EMAIL_ADDRESS,
+		this.facultyConversationPage = new FacultyConversationPage(this.facultyOneDriver);
+
+		this.facultyTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_TWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
-		this.facultyTwoChatsPage = new ChatsPage(this.studentDriver);
+		this.facultyTwoChatsPage = new ChatsPage(this.facultyTwoDriver);
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
@@ -73,7 +77,7 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 			// student End
 			super.testChatsTab(facultyTwoChatsPage);
-			assertTrue(facultyOneChatsPage.getStudentGroupsToolTip());
+			assertTrue(facultyTwoChatsPage.getStudentGroupsToolTip());
 			super.testMoreOptionsImage(facultyTwoChatsPage);
 			super.testSearchBarLabel(facultyTwoChatsPage);
 			super.testMessageLabel(facultyTwoChatsPage);
@@ -86,12 +90,12 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTab method");
 	}
 
-	@Test(priority = 3, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
+	@Test(priority = 2, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Whether New Group Can Be Created Without Any Participants Or Not")
 	@Story("Verify Whether New Group Can Be Created Without Any Participants Or Not")
-	public void testCreateGroupWithoutParticipantsByTutor() {
-		logger.info("Starting of testCreateGroupWithoutParticipantsByTutor method");
+	public void testCreateGroupWithoutParticipantsByFaculty() {
+		logger.info("Starting of testCreateGroupWithoutParticipantsByFaculty method");
 
 		try {
 			facultyOneChatsPage.clickOnImgMoreOptions();
@@ -99,9 +103,9 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 			assertTrue(this.facultyOneChatsPage.getNewGroupChatTxt());
 
 			facultyOneChatsPage.clickOnNewGroupChat();
-			
+
 			assertTrue(this.facultyOneChatsPage.getGroupNameTxt());
-			facultyOneChatsPage.setGroupName(testDataProp.getProperty(Constants.FACULTY_CREATED_GROUP_NAME));
+			facultyOneChatsPage.setGroupName(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
 
 			assertTrue(this.facultyOneChatsPage.getCreateGroupButton());
 
@@ -116,15 +120,34 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 			logger.error("Error occured while testing create group without participants", e);
 		}
 
-		logger.info("Ending of testCreateGroupWithoutParticipantsByTutor method");
+		logger.info("Ending of testCreateGroupWithoutParticipantsByFaculty method");
+	}
+
+	@Test(priority = 3, description = "Verify With No Filters")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Verify With No Filters")
+	@Story("Verify With No Filters")
+	public void testWithNoFilterOption() {
+		logger.info("Starting of testWithNoFilterOption method");
+
+		try {
+
+			Assert.assertFalse(facultyOneChatsPage.getImgFilter());
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing With No Filters : " + e.getMessage());
+			logger.error("Error occured while testing With No Filters ", e);
+		}
+
+		logger.info("Ending of testWithNoFilterOption method");
 	}
 
 	@Test(priority = 4, description = "Verify Create NewGroupChat By Tutor")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Create NewGroupChat By Tutors")
-	@Story("Verify Create NewGroupChat By Tutor")
-	public void testCreateNewGroupChatByTutor() {
-		logger.info("Starting of testCreateNewGroupChatByTutor method");
+	@Description("Test Description:Verify Create NewGroupChat By Faculty")
+	@Story("Verify Create NewGroupChat By Faculty")
+	public void testCreateNewGroupChatByFaculty() {
+		logger.info("Starting of testCreateNewGroupChatByFaculty method");
 
 		try {
 
@@ -133,10 +156,23 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 			Assert.assertEquals(lblAddRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
 
 			// Add Participants and Asserted whether added the participants or not
-			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_TWO_RECEPIENT));
-			parentConversationPage.clickOnFacultyTwoRecipient(testDataProp.getProperty(Constants.FACULTY_TWO_RECEPIENT));
+			facultyOneChatsPage
+					.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_TWO_RECEPIENT));
+			facultyOneChatsPage.clickOnFacultyTwoRecipient(testDataProp.getProperty(Constants.FACULTY_TWO_RECEPIENT));
 
-			assertTrue(this.parentConversationPage.getFacultyTwoSenderNameTxt());
+			assertTrue(this.facultyConversationPage.getFacultyTwoSenderNameTxt());
+
+			// Asserting Change in Participant count
+			Assert.assertEquals(facultyOneChatsPage.getParticipantCountTxt(),
+					facultyOneChatsPage.getListOfParticipantsCountTxt());
+
+			facultyOneChatsPage.clickOnClearQuery();
+
+			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_FACULTY_THREE_RECEPIENT));
+			facultyOneChatsPage
+					.clickOnFacultyThreeRecipient(testDataProp.getProperty(Constants.FACULTY_THREE_RECEPIENT));
+
+			assertTrue(this.facultyConversationPage.getFacultyThreeSenderNameTxt());
 
 			// Asserting Change in Participant count
 			Assert.assertEquals(facultyOneChatsPage.getParticipantCountTxt(),
@@ -144,18 +180,6 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 			facultyOneChatsPage.clickOnClearQuery();
 
-			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_THREE_RECEPIENT));
-			facultyOneChatsPage.clickOnFacultyRecipient(testDataProp.getProperty(Constants.FACULTY_THREE_RECEPIENT));
-
-			assertTrue(this.parentConversationPage.getFacultyThreeSenderNameTxt());
-
-			// Asserting Change in Participant count
-			Assert.assertEquals(facultyOneChatsPage.getParticipantCountTxt(),
-					facultyOneChatsPage.getListOfParticipantsCountTxt());
-
-			facultyOneChatsPage.clickOnClearQuery();
-			
-		
 			assertTrue(this.facultyOneChatsPage.getCreateGroupButton());
 
 			facultyOneChatsPage.clickOnCreateGroupButton();
@@ -174,6 +198,90 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 			logger.error("Error occured while testing New group chat", e);
 		}
 
-		logger.info("Ending of testNewGroupChatByTutor method");
+		logger.info("Ending of testCreateNewGroupChatByFaculty method");
+	}
+
+	@Test(priority = 5, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
+	@Story("Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
+	public void testMultipleUsersConversation() {
+		logger.info("Starting of testMultipleUsersConversation method");
+
+		try {
+			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testSearchFacultyCreatedGroup(facultyTwoChatsPage);
+			super.testSelectFacultyCreatedGroup(facultyTwoChatsPage);
+
+			super.testValidateReceivedMessage(facultyTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			super.testSendMessage(facultyTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testValidateReceivedMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Multiple Users Conversation\" : " + e.getMessage());
+			logger.error("Error occured while testing Multiple Users Conversation", e);
+		}
+
+		logger.info("Ending of testMultipleUsersConversation method");
+	}
+
+	@Test(priority = 6, description = "Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo in group ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo in group")
+	@Story("Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo")
+	public void testConversationTimePeriodForFacultyOnetoFacultyTwoInGroup() {
+		logger.info("Starting of testConversationTimePeriodForFacultyOnetoFacultyTwoInGroup method");
+
+		try {
+			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
+
+			super.testValidateSendMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			String systemTime = this.currentSystemTime();
+
+			String msgTimeStamp = facultyTwoChatsPage.getMessageTimeStampTxt();
+			logger.debug(msgTimeStamp);
+			Assert.assertEquals(msgTimeStamp, systemTime);
+
+			super.testValidateReceivedMessage(facultyTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			SystemTimeAtParentEnd = super.getConversationTimePeriod();
+
+			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtParentEnd;
+			logger.debug("Time Taken To Send a Message" + TimeDifference);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing how much time is it taking to send a message from FacultyOne to FacultyTwo in group\" : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo in group",
+					e);
+		}
+
+		logger.info("Ending of testConversationTimePeriodForFacultyOnetoFacultyTwoInGroup method");
+	}
+
+	@AfterClass
+	public void quitDriver() {
+		logger.info("Starting of quitDriver method");
+
+		try {
+			if (facultyOneDriver != null && facultyTwoDriver != null) {
+				Thread.sleep(5000);
+				this.loginPage.clickOnLogOut();
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
+
+				logger.info("Driver quit successfully");
+			}
+		} catch (Exception ex) {
+			logger.error(ex.getMessage());
+		}
+
+		logger.info("Ending of quitDriver method");
 	}
 }

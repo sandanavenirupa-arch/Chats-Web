@@ -111,11 +111,11 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 
-			super.assertClearConversation(tutorChatsPage);
-			super.assertReportConversation(tutorChatsPage);
-			super.assertBatchInformation(tutorChatsPage, tutorConversationPage);
-			super.assertTurnOnOffReplies(tutorChatsPage);
-			super.assertMuteAndUnmuteConversation(tutorChatsPage);
+			super.testClearConversation(tutorChatsPage);
+			super.testLabelReportConversation(tutorChatsPage);
+			super.testLabelBatchInformation(tutorChatsPage, tutorConversationPage);
+			super.testLabelTurnOnOffReplies(tutorChatsPage);
+			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 
 			this.loginPage.clickOutside();
 

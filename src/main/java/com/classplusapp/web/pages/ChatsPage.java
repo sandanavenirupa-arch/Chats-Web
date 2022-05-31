@@ -98,6 +98,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
 	private WebElement lblTutorCreatedGroup;
+	
+	@FindBy(xpath = "//span[text()='FacultyCreatedGroup']")
+	private WebElement lblFacultyCreatedGroup;
 
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
 	private List<WebElement> lblListOfSenderNames;
@@ -137,6 +140,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[contains(text(),'Raghuna')]")
 	private WebElement lblFacultyTwoSenderName;
+	
+	@FindBy(xpath = "//div[contains(text(),'Sathish Villa')]")
+	private WebElement lblFacultyThreeSenderName;
 
 	@FindBy(xpath = "//div[text()='Vijaya']")
 	private WebElement lblFacultyName;
@@ -153,7 +159,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Rupa']")
 	private WebElement lblStudentName;
 
-	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
+	@FindBy(xpath = "//span[text()='FacultyCreatedGroup']")
 	private WebElement lblTutorCreatedGroupName;
 
 	@FindBy(xpath = "(//span[text()='Vijaya'])[2]")
@@ -236,6 +242,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABySURBVHgBlZHRDYAgDERPXYARHI1NdAUnQifQDZjDLzwIKAFD6DUv/blLmxZIclBkIYakOolGJYeZ2MxYlg2eLNAy5yE1xZE/YyspciPu2VtmCE2gEUL5wC7wXz5wCAJbeljfWV+JH/cFdXFmQ9awRdQDI96DZkVQ9CYAAAAASUVORK5CYII=']")
 	private WebElement imgGreenColor;
+	
+	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
+	private WebElement lblHeaderAlertMsg;
 
 	@FindBys({ @FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']") })
 	private List<WebElement> lblItemActiveDot;
@@ -687,18 +696,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public boolean getImgFilter() {
 		logger.info("Starting of getImgFilter method");
+		logger.info("Ending of getImgFilter method");
 
-		Object result = ((JavascriptExecutor) driver).executeScript("return arguments[0].complete && "
-				+ "typeof arguments[0].naturalWidth != \"undefined\" && " + "arguments[0].naturalWidth > 0",
-				imgFilters);
-
-		boolean loaded = false;
-		if (result instanceof Boolean) {
-			loaded = (Boolean) result;
-			System.out.println(loaded);
-		}
-		return loaded;
+		 try {	      
+			 return imgFilters.isDisplayed();
+		    } catch (org.openqa.selenium.NoSuchElementException e) {
+		    	return false;
+		    }
 	}
+	
 
 	public void clickOnStudentRecipient() {
 		logger.info("Starting of clickOnStudentRecipient method");
@@ -761,6 +767,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.explicitWait(lblTutorCreatedGroup);
 		this.lblTutorCreatedGroup.click();
+
+		logger.info("Starting of clickOnRecipients method");
+	}
+	
+	public void clickOnFacultyCreatedGroup(String userName) {
+		logger.info("Starting of clickOnRecipients method");
+
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblFacultyCreatedGroup);
+		this.lblFacultyCreatedGroup.click();
 
 		logger.info("Starting of clickOnRecipients method");
 	}
@@ -833,11 +849,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	}
 
 	public void clickOnClearQuery() {
-		logger.info("Starting of clickOnSearchRecipients method");
+		logger.info("Starting of clickOnClearQuery method");
 
 		this.txtSearchBar.clear();
 
-		logger.info("Starting of clickOnSearchRecipients method");
+		logger.info("Starting of clickOnClearQuery method");
 	}
 
 	public void clickOnImgAttachment() {
@@ -1174,6 +1190,17 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.explicitWait(lblFacultyTwoSenderName);
 		this.lblFacultyTwoSenderName.click();
+
+		logger.info("Ending of clickOnFacultyRecipient method");
+	}
+	
+	public void clickOnFacultyThreeRecipient(String userName) {
+		logger.info("Starting of clickOnFacultyRecipient method");
+
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblFacultyThreeSenderName);
+		this.lblFacultyThreeSenderName.click();
 
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
@@ -1947,6 +1974,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return img;
 	}
 
+
+	public String getHeaderAlertMsg() {
+		logger.info("Starting of getHeaderAlertMsg method");
+		logger.info("Ending of getHeaderAlertMsg method");
+
+		return lblHeaderAlertMsg.getText();
+	}
+	
 	public boolean getActiveChatColor() {
 		logger.info("Starting of getActiveChatColor method");
 		logger.info("Ending of getActiveChatColor method");
@@ -1954,7 +1989,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return imgGreenColor.isDisplayed();
 	}
 
-	public String getGreenColorDisplayed(String activeUserName) {
+/*	public String getGreenColorDisplayed(String activeUserName) {
 		logger.info("Starting of getGreenColorDisplayed method");
 
 		/*
@@ -1964,7 +1999,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		 * Color.fromString(colorString).asHex();
 		 * System.out.println("**********************************************" + hex);
 		 * break; } }
-		 */
+		 *
 
 		String hex = " ";
 		WebElement webElement = null;
@@ -1987,8 +2022,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 		return hex;
 	}
-
-	public boolean getGreenColorDisplayed() {
+*/
+	public boolean getGreenColorDisplayed(String activeUserName) {
 		logger.info("Starting of getGreenColorDisplayed method");
 
 		this.implicitWait(Duration.ofMinutes(5L));
@@ -1996,7 +2031,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		for (int i = 0; i < (lblActiveUserName.size()); i++) {
 
 			System.out.println(lblActiveUserName.get(i).getText());
-			if (lblActiveUserName.get(i).getText().contains("Gunjan Gupta")) {
+			if (lblActiveUserName.get(i).getText().contains(activeUserName)) {
 
 				System.out.println("in if------------" + lblActiveUserName.get(i).getText());
 				logger.debug("in if------------" + lblActiveUserName.get(i).getText());

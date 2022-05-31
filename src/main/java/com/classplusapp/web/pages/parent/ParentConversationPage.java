@@ -27,9 +27,6 @@ import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class ParentConversationPage extends BaseClassplusAutomationPage {
 
-	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
-	private WebElement lblHeaderAlertMsg;
-
 	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
 	private List<WebElement> lblDateOrTimeTxt;
 
@@ -41,12 +38,6 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 	
 	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
 	private List<WebElement> lblListOfSenderNames;
-	
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
-	private WebElement txtFacultyTwoSenderName;
-	
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish Villa']")
-	private WebElement txtFacultyThreeSenderName;
 
 	public ParentConversationPage(WebDriver driver) {
 		super(driver);
@@ -58,13 +49,6 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 	}
 
 	private static final Logger logger = Logger.getLogger(ParentConversationPage.class.getName());
-
-	public String getHeaderAlertMsg() {
-		logger.info("Starting of getHeaderAlertMsg method");
-		logger.info("Ending of getHeaderAlertMsg method");
-
-		return lblHeaderAlertMsg.getText();
-	}
 	
 	public void clickOnFacultyTwoRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyTwoRecipient method");
@@ -79,21 +63,6 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnFacultyTwoRecipient method");
 	}
-
-	public boolean getFacultyTwoSenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
-
-		return txtFacultyTwoSenderName.isDisplayed();
-	}
-	
-	public boolean getFacultyThreeSenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
-
-		return txtFacultyThreeSenderName.isDisplayed();
-	}
-
 
 	public List getDescendingOrderOfLHSDayStatus() {
 		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");

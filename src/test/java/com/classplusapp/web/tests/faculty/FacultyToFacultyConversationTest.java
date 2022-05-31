@@ -40,7 +40,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
 
-		this.facultyTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTYTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.facultyTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_TWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
 		this.facultyTwoChatsPage = new ChatsPage(this.facultyTwoDriver);
 
