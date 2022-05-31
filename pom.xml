@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.classplus</groupId>
@@ -18,26 +20,10 @@
 		<log4j-version>2.14.1</log4j-version>
 		<extentreports-version>5.0.8</extentreports-version>
 		<maven-surefire-plugin-version>3.0.0-M3</maven-surefire-plugin-version>
-		<chat_org_code>Learn</chat_org_code>
-		<chat_email_address>avinashbansal@classplus.co</chat_email_address>
-		<chat_tutor_mobile_number>9711153079</chat_tutor_mobile_number>
-		<chat_studentOne_mobile_number>9885672410</chat_studentOne_mobile_number>
-		<chat_studentTwo_mobile_number>9705696404</chat_studentTwo_mobile_number>
-		<chat_facultyOne_mobile_number>9885672409</chat_facultyOne_mobile_number>
-		<chat_facultyTwo_mobile_number>9885672403</chat_facultyTwo_mobile_number>
-		<chat_parent_mobile_number>9705696401</chat_parent_mobile_number>
 
 	</properties>
 
 	<dependencies>
-	
-		<dependency>
-  			<groupId>org.aspectj</groupId>
-  			<artifactId>aspectjweaver</artifactId>
-  			<version>1.9.6 </version>
-  			<scope>runtime</scope>
-		</dependency>
-	
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
