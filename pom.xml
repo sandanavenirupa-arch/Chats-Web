@@ -13,7 +13,7 @@
 	<properties>
 		<!-- <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> -->
 		<aspectj.version>1.9.6</aspectj.version>
-		<selenium-version>4.0.0-beta-3</selenium-version>
+		<selenium-version>4.1.2-beta-3</selenium-version>
 		<testng-version>7.4.0</testng-version>
 		<ashot-version>1.5.4</ashot-version>
 		<allure-testng-version>2.17.2</allure-testng-version>
@@ -27,7 +27,7 @@
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
-			<version>${selenium-version}</version>
+			<version>4.1.2</version>
 		</dependency>
 
 		<dependency>
