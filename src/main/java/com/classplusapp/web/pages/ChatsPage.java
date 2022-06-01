@@ -98,7 +98,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
 	private WebElement lblTutorCreatedGroup;
-	
+
 	@FindBy(xpath = "//span[text()='FacultyCreatedGroup']")
 	private WebElement lblFacultyCreatedGroup;
 
@@ -140,7 +140,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[contains(text(),'Raghuna')]")
 	private WebElement lblFacultyTwoSenderName;
-	
+
 	@FindBy(xpath = "//div[contains(text(),'Sathish Villa')]")
 	private WebElement lblFacultyThreeSenderName;
 
@@ -242,7 +242,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABySURBVHgBlZHRDYAgDERPXYARHI1NdAUnQifQDZjDLzwIKAFD6DUv/blLmxZIclBkIYakOolGJYeZ2MxYlg2eLNAy5yE1xZE/YyspciPu2VtmCE2gEUL5wC7wXz5wCAJbeljfWV+JH/cFdXFmQ9awRdQDI96DZkVQ9CYAAAAASUVORK5CYII=']")
 	private WebElement imgGreenColor;
-	
+
 	@FindBy(xpath = "//div[@class='Header_alertMsg__1XXpq']")
 	private WebElement lblHeaderAlertMsg;
 
@@ -698,13 +698,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getImgFilter method");
 		logger.info("Ending of getImgFilter method");
 
-		 try {	      
-			 return imgFilters.isDisplayed();
-		    } catch (org.openqa.selenium.NoSuchElementException e) {
-		    	return false;
-		    }
+		try {
+			return imgFilters.isDisplayed();
+		} catch (org.openqa.selenium.NoSuchElementException e) {
+			return false;
+		}
 	}
-	
 
 	public void clickOnStudentRecipient() {
 		logger.info("Starting of clickOnStudentRecipient method");
@@ -770,7 +769,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Starting of clickOnRecipients method");
 	}
-	
+
 	public void clickOnFacultyCreatedGroup(String userName) {
 		logger.info("Starting of clickOnRecipients method");
 
@@ -943,8 +942,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSendButton method");
 
 		this.btnSend.click();
-
-		this.implicitWait(Duration.ofSeconds(10L));
 
 		logger.info("Ending of clickOnSendButton method");
 	}
@@ -1193,7 +1190,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
-	
+
 	public void clickOnFacultyThreeRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyRecipient method");
 
@@ -1493,6 +1490,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getReceivedMessageTxt() {
 		logger.info("Starting of getReceivedMessageTxt method");
 		logger.info("Ending of getReceivedMessageTxt method");
+		
+		this.fluentWait(lblRecieveddMessage);
 
 		return lblRecieveddMessage.getText();
 	}
@@ -1974,14 +1973,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return img;
 	}
 
-
 	public String getHeaderAlertMsg() {
 		logger.info("Starting of getHeaderAlertMsg method");
 		logger.info("Ending of getHeaderAlertMsg method");
 
 		return lblHeaderAlertMsg.getText();
 	}
-	
+
 	public boolean getActiveChatColor() {
 		logger.info("Starting of getActiveChatColor method");
 		logger.info("Ending of getActiveChatColor method");
@@ -1989,40 +1987,34 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return imgGreenColor.isDisplayed();
 	}
 
-/*	public String getGreenColorDisplayed(String activeUserName) {
-		logger.info("Starting of getGreenColorDisplayed method");
-
-		/*
-		 * String hex = ""; for (WebElement webElement : lblListOfSenderNames) { if
-		 * (webElement.getText().contains(activeUserName)) { String colorString =
-		 * webElement.getCssValue("background-color"); hex =
-		 * Color.fromString(colorString).asHex();
-		 * System.out.println("**********************************************" + hex);
-		 * break; } }
-		 *
-
-		String hex = " ";
-		WebElement webElement = null;
-		WebElement textWebElement = null;
-		Object[] webElementsArray = lblListOfSenderNames.toArray();
-		Object[] xPathArray = lblItemActiveDot.toArray();
-
-		for (int i = 0; i < lblListOfSenderNames.size(); i++) {
-			webElement = (WebElement) webElementsArray[i];
-			textWebElement = (WebElement) xPathArray[i];
-			if (textWebElement.getText().contains(activeUserName)) {
-				String colorString = textWebElement.getCssValue("background-color");
-				hex = Color.fromString(colorString).asHex();
-				System.out.println("**********************************************" + hex);
-				break;
-
-			}
-
-			logger.info("Starting of getGreenColorDisplayed method");
-		}
-		return hex;
-	}
-*/
+	/*
+	 * public String getGreenColorDisplayed(String activeUserName) {
+	 * logger.info("Starting of getGreenColorDisplayed method");
+	 * 
+	 * /* String hex = ""; for (WebElement webElement : lblListOfSenderNames) { if
+	 * (webElement.getText().contains(activeUserName)) { String colorString =
+	 * webElement.getCssValue("background-color"); hex =
+	 * Color.fromString(colorString).asHex();
+	 * System.out.println("**********************************************" + hex);
+	 * break; } }
+	 *
+	 * 
+	 * String hex = " "; WebElement webElement = null; WebElement textWebElement =
+	 * null; Object[] webElementsArray = lblListOfSenderNames.toArray(); Object[]
+	 * xPathArray = lblItemActiveDot.toArray();
+	 * 
+	 * for (int i = 0; i < lblListOfSenderNames.size(); i++) { webElement =
+	 * (WebElement) webElementsArray[i]; textWebElement = (WebElement)
+	 * xPathArray[i]; if (textWebElement.getText().contains(activeUserName)) {
+	 * String colorString = textWebElement.getCssValue("background-color"); hex =
+	 * Color.fromString(colorString).asHex();
+	 * System.out.println("**********************************************" + hex);
+	 * break;
+	 * 
+	 * }
+	 * 
+	 * logger.info("Starting of getGreenColorDisplayed method"); } return hex; }
+	 */
 	public boolean getGreenColorDisplayed(String activeUserName) {
 		logger.info("Starting of getGreenColorDisplayed method");
 

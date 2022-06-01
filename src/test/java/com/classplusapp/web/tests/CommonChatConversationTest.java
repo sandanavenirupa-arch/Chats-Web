@@ -445,6 +445,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		chatsPage.clickOnWriteSomeThingHereLabel(message);
 		chatsPage.clickOnSendButton();
+		
+		
 
 		logger.info("Ending of testSendMessage method");
 	}
@@ -474,10 +476,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testValidateSendMessage method");
 
 		String sentMessageTxt = chatsPage.getSendMessageTxt();
-		// String sentMrssage = sentMessageTxt.substring(0, sentMessageTxt.length() -
-		// 9);
-		// Assert.assertEquals(sentMrssage,
-		// expectedAssertionsProp.getProperty(SEND_MESSAGE));
 		Assert.assertEquals(sentMessageTxt, expectedValue);
 
 		logger.info("Ending of testValidateSendMessage method");
