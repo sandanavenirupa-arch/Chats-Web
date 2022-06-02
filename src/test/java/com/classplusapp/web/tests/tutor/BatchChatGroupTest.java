@@ -153,13 +153,37 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendMessageWithBlankSpaceByTutor method");
 	}
+	
+	@Test(priority = 3, description = "Verify Send Message With Blank Space")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message With Blank Space")
+	@Story("Verify Send Message With Blank Space")
+	public void testSendMessageWithBlankSpaceByStudent() {
+		logger.info("Starting of testSendMessageWithBlankSpaceByStudent method");
 
-	@Test(priority = 3, description = "Verify Send Message using Enter Keyboard Button")
+		try {
+			assertTrue(studChatsPage.getWriteSomethingHereTxt());
+			
+			studChatsPage.clickOnClearQueryInWriteSomethingHere();
+			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			studChatsPage.clickOnEnterKeyUsingKeyBoard();
+
+			Assert.assertNotEquals(studChatsPage.getMessageTimeStampTxt(),  this.currentSystemTime());
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
+			logger.error("Error occured while testing test Send Message With Blank Space", e);
+		}
+
+		logger.info("Ending of testSendMessageWithBlankSpaceByTutor method");
+	}
+
+	@Test(priority = 4, description = "Verify Send Message using Enter Keyboard Button")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message using Enter Keyboard Button")
 	@Story("Verify Send Message using Enter Keyboard Button")
-	public void testSendMessageWithEnterKey() {
-		logger.info("Starting of testSendMessageWithEnterKey method");
+	public void testSendMessageWithEnterKeyByTutor() {
+		logger.info("Starting of testSendMessageWithEnterKeyByTutor method");
 
 		try {
 			assertTrue(tutorChatsPage.getWriteSomethingHereTxt());
@@ -171,10 +195,10 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			logger.error("Error occured while Send Message With Enter Key", e);
 		}
 
-		logger.info("Ending of testSendMessageWithEnterKey method");
+		logger.info("Ending of testSendMessageWithEnterKeyByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Send Message with Tinestamp")
+	@Test(priority = 5, description = "Verify Send Message with Tinestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Tinestamp")
 	@Story("Verify Send Message with Tinestamp")
@@ -198,7 +222,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testValidateSendMessageWithTimeStamp method");
 	}
 
-	@Test(priority = 5, description = "Verify User is in Online or Active")
+	@Test(priority = 6, description = "Verify User is in Online or Active")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify User is in Online or Active")
 	@Story("Verify User is in Online or Active")
@@ -223,12 +247,12 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatTabWithGreenDot method");
 	}
 
-	@Test(priority = 6, description = "Verify Send Short And Long Message")
+	@Test(priority = 7, description = "Verify Send Short And Long Message")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Short And Long Message")
 	@Story("Verify Send Short And Long Message")
-	public void testSendShortAndLongMessage() {
-		logger.info("Starting of testChatTabWithGreenDot method");
+	public void testSendShortAndLongMessageByStudent() {
+		logger.info("Starting of testSendShortAndLongMessageByStudent method");
 
 		try {
 			assertTrue(studChatsPage.getWriteSomethingHereTxt());
@@ -246,10 +270,10 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing  Send Short And Long Message", e);
 		}
 
-		logger.info("Ending of testChatTabWithGreenDot method");
+		logger.info("Ending of testSendShortAndLongMessageByStudent method");
 	}
 
-	@Test(priority = 7, description = "Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup", invocationCount = 2)
+	@Test(priority = 8, description = "Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup", invocationCount = 2)
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup")
 	@Story("Verify TurnOffOnReplies for Batch-Chat-Group")
@@ -299,7 +323,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	@Test(priority = 8, description = "Verify Tutor can able to View Batch Information")
+	@Test(priority = 9, description = "Verify Tutor can able to View Batch Information")
 	@Description("Test Description:Verify Tutor can able to View Batch Information")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to View Batch Information")
@@ -328,7 +352,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testBatchInformation method");
 	}
 
-	@Test(priority = 9, description = "Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information", invocationCount = 2)
+	@Test(priority = 10, description = "Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information", invocationCount = 2)
 	@Description("Test Description:Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information")
@@ -371,7 +395,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testIndividualTurnOnOffRepliesInBatchGroup method");
 	}
 
-	@Test(priority = 10, description = "Verify Back Navigation From BatchInformation")
+	@Test(priority = 11, description = "Verify Back Navigation From BatchInformation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Back Navigation From BatchInformation")
 	@Story("Verify Back Navigation From BatchInformation")
@@ -389,7 +413,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testBackNavigationFromBatchInformation method");
 	}
 
-	@Test(priority = 11, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
+	@Test(priority = 12, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")
@@ -429,7 +453,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 12, description = "Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
+	@Test(priority = 13, description = "Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
@@ -467,7 +491,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
-	@Test(priority = 13, description = "Verify Tutor can able to send message in Batch Group Chat Page")
+	@Test(priority = 14, description = "Verify Tutor can able to send message in Batch Group Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Tutor in Batch Group")
@@ -486,7 +510,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutorInBatchGroup method");
 	}
 
-	@Test(priority = 14, description = "Verify Student can able to send message in Batch Group Chat Page")
+	@Test(priority = 15, description = "Verify Student can able to send message in Batch Group Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Student in Batch Group")
@@ -505,7 +529,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByStudentInBatchGroup method");
 	}
 
-	@Test(priority = 15, description = "Verify Report Conversation in Batch Group")
+	@Test(priority = 16, description = "Verify Report Conversation in Batch Group")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in Batch Group")
 	@Story("Verify Report Conversation")
@@ -524,7 +548,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndStudent method");
 	}
 
-	@Test(priority = 16, description = "Verify Clear Conversation in Chat Page")
+	@Test(priority = 17, description = "Verify Clear Conversation in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -543,7 +567,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByTutorAndStudent method");
 	}
 
-	@Test(priority = 17, description = "Verify Add Document")
+	@Test(priority = 18, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -562,7 +586,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	@Test(priority = 18, description = "Verify Add Image in Batch Group")
+	@Test(priority = 19, description = "Verify Add Image in Batch Group")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Batch Group")
 	@Story("Verify Add Image")
@@ -581,7 +605,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByTutor method");
 	}
 
-	@Test(priority = 19, description = "Verify Tutor a can able to copy a message in a batch chat group ")
+	@Test(priority = 20, description = "Verify Tutor a can able to copy a message in a batch chat group ")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a batch chat group ")
 	@Story("Verify Copy Message in Batch Chat Group")
@@ -600,7 +624,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByTutor method");
 	}
 
-	@Test(priority = 20, description = "Verify Tutor can able to delete single message in a batch chat group")
+	@Test(priority = 21, description = "Verify Tutor can able to delete single message in a batch chat group")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a batch chat group")
 	@Story("Verify Delete Single Message in Batch Chat Group")

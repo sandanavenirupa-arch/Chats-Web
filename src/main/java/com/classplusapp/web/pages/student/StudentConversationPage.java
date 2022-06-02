@@ -36,6 +36,9 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Mallesh'] ")
 	private WebElement lblStudent2SenderName;
+	
+	@FindBy(xpath = "//div[text()='Raghava'] ")
+	private WebElement lblStudent3SenderName;
 
 	/*
 	 * @FindBy(xpath =
@@ -48,6 +51,9 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Mallesh']")
 	private WebElement txtStudent2SenderName;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghava']")
+	private WebElement txtStudent3SenderName;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
 	private List<WebElement> lblListStudentGroupContainer;
@@ -127,6 +133,17 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
+	
+	public void clickOnStudent3Recipient(String userName) {
+		logger.info("Starting of clickOnStudentRecipient method");
+
+		this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.explicitWait(lblStudent3SenderName);
+		this.lblStudent3SenderName.click();
+
+		logger.info("Ending of clickOnStudentRecipient method");
+	}
 
 	public void clickOnStudentGroup(String groupName) {
 		logger.info("Starting of clickOnStudentGroup method");
@@ -194,6 +211,14 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getStudentSenderNameTxt method");
 
 		return txtStudent2SenderName.getText();
+	}
+	
+
+	public String getStudent3SenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtStudent3SenderName.getText();
 	}
 
 	public boolean getSenderNameTxt() {

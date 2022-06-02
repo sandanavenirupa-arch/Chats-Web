@@ -75,7 +75,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			// Tutor End
 			super.testChatsTab(tutorChatsPage);
-
 			// Student End
 			super.testChatsTab(studChatsPage);
 
@@ -248,17 +247,21 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
-	public void testSendMessageByStudent() {
-		logger.info("Starting of testSendMessage method");
-		try {
+	public void testSendMessageUsingKeyEnterByStudent() {
+		logger.info("Starting of testSendMessageUsingKeyEnterByStudent method");
 
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+		try {
+			assertTrue(studChatsPage.getWriteSomethingHereTxt());
+			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			studChatsPage.clickOnEnterKeyUsingKeyBoard();
+
+			super.testSmoothScrollIng(studChatsPage);
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message By Tutor", e);
 		}
 
-		logger.info("Ending of testSendMessage method");
+		logger.info("Ending of testSendMessageUsingKeyEnterByStudent method");
 	}
 
 	@Test(priority = 10, description = "Verify Add Document")
@@ -363,7 +366,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			} else {
 				logger.debug("There are no Yesterday Conversations");
 			}
-			
+
 			// Tutor Search and select the Student Recepient
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
@@ -379,7 +382,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testStatusOfChatWithYesterdayAtTutorEnd method");
 	}
-	
+
 	@Test(priority = 14, description = "Verify that how many number of words or characters can be send at a time.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify that how many number of words or characters can be send at a time.")
@@ -430,7 +433,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			} else {
 				logger.debug("There are no Yesterday Conversations");
 			}
-			
+
 			super.testSearchRecepientForTutor(studChatsPage);
 			super.testSelectTutorRecepient(studChatsPage);
 
@@ -487,21 +490,20 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 	}
 
-	@Test(priority = 17, description = "Verify Student Can Send HyperLink URL Or Not", dataProvider = "testDataForChatBox")
+	@Test(priority = 17, description = "Verify Send Message With Different Data In Chat Box By Student", dataProvider = "testDataForChatBox")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Student Can Send HyperLink URL Or Not")
-	@Story("Verify Student Can Send HyperLink URL Or Not,  ")
+	@Description("Test Description:Verify Send Message With Different Data In Chat Box By Student")
+	@Story("Verify Send Message With Different Data In Chat Box By Student")
 	public void testSendMessageWithDifferentDataInChatBoxByStudent(String testDataForChatBox) {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByStudent method");
 
 		try {
 			super.testSendMessage(studChatsPage, testDataForChatBox);
-
 			super.testValidateReceivedMessage(tutorChatsPage, testDataForChatBox);
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing with different data sent  By Parent : " + e.getMessage());
-			logger.error("Error occured while testing with different data sent By Parent", e);
+			Assert.fail("Exception occured while testing with different data sent  By Student : " + e.getMessage());
+			logger.error("Error occured while testing with different data sent By Student", e);
 		}
 
 		logger.info("Ending of testSendMessageWithDifferentDataInChatBoxByStudent method");
@@ -529,10 +531,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			ImageDiff diff = imgDiff.makeDiff(tutorConversationPage.getProfileImage(), expectedImage);
 			System.out.println(diff.hasDiff());
-			Assert.assertFalse(diff.hasDiff(), "Images are Same");
+			Assert.assertFalse(diff.hasDiff());
 
 			super.testChatsTab(studChatsPage);
-			
+
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 
 		} catch (Exception e) {
@@ -584,8 +586,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testStudentsAreWaitingForYouAtTutorEnd method");
 	}
-
-
 
 	// @Test(pri
 

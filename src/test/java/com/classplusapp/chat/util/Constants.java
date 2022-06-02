@@ -32,6 +32,7 @@ public class Constants {
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
 	public static final String STUDENT_TWO__RECEPIENT = "student.two.recepient";
+	public static final String STUDENT_THREE__RECEPIENT = "student.three.recepient";
 	public static final String SELECT_STUDENT_ONE__RECEPIENT = "select.student.one.recepient";
 	public static final String SELECT_STUDENT_TWO__RECEPIENT = "student.two.recepient";
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
@@ -88,6 +89,9 @@ public class Constants {
 	public static final String LABEL_STUDENT1_NAME_TXT = "label.student1Name.txt";
 	public static final String LABEL_STUDENT2_NAME_TXT = "label.student2Name.txt";
 	public static final String LABEL_STUDENT3_NAME_TXT = "label.student3Name.txt";
+	public static final String LABEL_STUDENT4_NAME_TXT = "label.student4Name.txt";
+	
+
 	public static final String LABEL_FACULTY_NAME_TXT = "label.facultyName.txt";
 
 	public static final String LABEL_PARENT_NAME_TXT = "label.parentName.txt";

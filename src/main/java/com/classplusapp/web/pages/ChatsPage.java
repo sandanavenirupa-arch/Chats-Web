@@ -1474,7 +1474,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean getLblAddImage() {
 		logger.info("Starting of getLblAddImage method");
 		logger.info("Ending of getLblAddImage method");
-
+		
 		return lblAddImage.isDisplayed();
 	}
 

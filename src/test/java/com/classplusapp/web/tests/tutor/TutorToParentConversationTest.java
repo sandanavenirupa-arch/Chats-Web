@@ -52,14 +52,12 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
-		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
-
 		this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
 				WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+		
+		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.parentChatsPage = new ChatsPage(this.parentDriver);
-
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
-
 		this.parentConversationPage = new ParentConversationPage(this.parentDriver);
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
@@ -92,27 +90,28 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndParentEnd method");
 	}
 
-	// @Test(priority = 2, description = "Verify Start a conversation in
-	// moreOptions")
+	@Test(priority = 2, description = "Verify Start a conversation in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a conversation in moreOptions")
 	@Story("Verify Start a conversation in moreOptions")
 	public void testStartConversationByTutor() {
 		logger.info("Starting of testStartConversation method");
 
-		// Tutor initiated Conversation super.testStartConversation(tutorChatsPage);
+		// Tutor initiated Conversation
+		super.testStartConversation(tutorChatsPage);
 
 		logger.info("Ending of testStartConversation method");
 	}
 
-//	@Test(priority = 3, description = "Verify Filters for Parent")
+	@Test(priority = 3, description = "Verify Filters for Parent")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Parent")
 	@Story("Verify Filters for Parent")
 	public void testFiltersForParent() {
 		logger.info("Starting of testFiltersForParent method");
 
-		try { // Filter and select the parent list super.testFilters(tutorChatsPage);
+		try { // Filter and select the parent list 
+			super.testFilters(tutorChatsPage);
 			super.testSelectParentInFilters(tutorChatsPage);
 
 		} catch (Exception e) {
@@ -123,14 +122,15 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersForParent method");
 	}
 
-	// @Test(priority = 4, description = "Verify Search and Select Recipient")
+	@Test(priority = 4, description = "Verify Search and Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search and Select Recipient")
 	@Story("Verify Search and Select Recipient")
 	public void testSearchAndSelectRecipientByTutor() {
 		logger.info("Starting of testSearchAndSelectRecipientByTutor method");
 
-		try { // Tutor Search and select the Parent Recepient
+		try {
+			// Tutor Search and select the Parent Recepient
 			super.testSearchRecepientForParent(tutorChatsPage);
 			super.testSelectParentRecepient(tutorChatsPage, tutorConversationPage);
 
@@ -142,7 +142,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByTutor method");
 	}
 
-///	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
+	@Test(priority = 5, description = "Verify Tutor can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -159,8 +159,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutor method");
 	}
 
-	// @Test(priority = 6, description = "Verify that user is able to set its
-	// profile pic from account profile, which is visible to other users or not.")
+	@Test(priority = 6, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
@@ -180,9 +179,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			logger.debug("actual image" + tutorConversationPage.getProfileImage());
 
 			ImageDiffer imgDiff = new ImageDiffer();
-
 			ImageDiff diff = imgDiff.makeDiff(tutorConversationPage.getProfileImage(), expectedImage);
-			Assert.assertFalse(diff.hasDiff(), "Images are not Same");
+			Assert.assertFalse(diff.hasDiff());
 
 			super.testChatsTab(parentChatsPage);
 
@@ -198,7 +196,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtParentEnd method");
 	}
 
-	// @Test(priority = 7, description = "Verify Select Recipient")
+	 @Test(priority = 7, description = "Verify Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient")
 	@Story("Verify Select Recipient")
@@ -267,7 +265,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
 				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
-				"Ã Â¦Â¹Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â¦ÂªÃ Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â§â€¡ Ã Â¦Â¸Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦Â¸Ã Â§ï¿½Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€”Ã Â¦Â¤Ã Â¦Â®" };
+				"ÃƒÂ Ã‚Â¦Ã‚Â¹ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Â¡ ÃƒÂ Ã‚Â¦Ã¢â‚¬Â¢ÃƒÂ Ã‚Â§Ã¯Â¿Â½ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â¦Ã‚ÂªÃƒÂ Ã‚Â§Ã¯Â¿Â½ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â§Ã¢â‚¬Â¡ ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Â¡ÃƒÂ Ã‚Â¦Ã¢â‚¬Â¢ÃƒÂ Ã‚Â§Ã¢â‚¬Â¡ ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â§Ã¯Â¿Â½ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬â€�ÃƒÂ Ã‚Â¦Ã‚Â¤ÃƒÂ Ã‚Â¦Ã‚Â®" };
 
 	}
 
@@ -324,8 +322,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 
-			parentChatsPage.setEmoticons("😄");
-			super.testValidateSendMessage(parentChatsPage, "😄");
+			parentChatsPage.setEmoticons("ðŸ˜„");
+			super.testValidateSendMessage(parentChatsPage, "ðŸ˜„");
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "

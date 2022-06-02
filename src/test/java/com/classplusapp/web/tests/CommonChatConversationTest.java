@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
@@ -105,7 +106,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		ImageDiffer imgDiff = new ImageDiffer();
 		ImageDiff diff = imgDiff.makeDiff(chatsPage.getImgGreenColor(), expectedImage);
-		Assert.assertTrue(diff.hasDiff(), "Images are not Same");
+		Assert.assertFalse(diff.hasDiff());
 
 		logger.info("Ending  of checkActiveWithGreenDot method");
 	}
@@ -445,8 +446,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		chatsPage.clickOnWriteSomeThingHereLabel(message);
 		chatsPage.clickOnSendButton();
-		
-		
 
 		logger.info("Ending of testSendMessage method");
 	}
@@ -712,20 +711,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testCreateNewGroupChatByStudent method");
 
 		try {
-			// Assertion for ImgMoreOption
-			assertTrue(stuChatsPage.getImgMoreOptions());
-
-			stuChatsPage.clickOnImgMoreOptions();
-
-			// Assertion for New Group Chat label
-			assertTrue(stuChatsPage.getNewGroupChatTxt());
-
-			stuChatsPage.clickOnNewGroupChat();
-
-			// Assertion for AddRecipients
-			String lblAddRecipients = stuChatsPage.getAddRecipientsTxt();
-			Assert.assertEquals(lblAddRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
-
 			// Add Participants and Asserted whether added the participants or not
 			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
 			studentConversationPage
@@ -734,6 +719,9 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			// Assertion for AddRecipientsS
 			String studentSenderName = studentConversationPage.getStudent1SenderNameTxt();
 			Assert.assertEquals(studentSenderName, expectedAssertionsProp.getProperty(LABEL_STUDENT2_NAME_TXT));
+
+			// Asserting Change in Participant count
+			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
 
 			stuChatsPage.clickOnClearQuery();
 
@@ -745,12 +733,41 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			String student2SenderName = studentConversationPage.getStudent2SenderNameTxt();
 			Assert.assertEquals(student2SenderName, expectedAssertionsProp.getProperty(LABEL_STUDENT3_NAME_TXT));
 
+			// Asserting Change in Participant count
+			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
+
 			stuChatsPage.clickOnClearQuery();
 
-			// set the group name and able to create group and asserted it
-			assertTrue(stuChatsPage.getGroupNameTxt());
+			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_THREE__RECEPIENT));
+			studentConversationPage
+					.clickOnStudent3Recipient(testDataProp.getProperty(Constants.STUDENT_THREE__RECEPIENT));
 
-			stuChatsPage.setGroupName(groupName);
+			// Assertion for AddRecipients
+			String student3SenderName = studentConversationPage.getStudent3SenderNameTxt();
+			Assert.assertEquals(student3SenderName, expectedAssertionsProp.getProperty(LABEL_STUDENT4_NAME_TXT));
+
+			// Asserting Change in Participant count
+			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
+
+			stuChatsPage.clickOnClearQuery();
+
+			stuChatsPage.clickOnThreeDottedMenu();
+			stuChatsPage.clickOnRemoveParticipant();
+
+			String removeParticipantTxt = stuChatsPage.getRemoveConfirmationHeaderTxt();
+			Assert.assertEquals(removeParticipantTxt,
+					expectedAssertionsProp.getProperty(REMOVE_PARTICIPANT_HEADER_TXT));
+
+			String removeButtonTxt = stuChatsPage.getRemoveButtonTxt();
+			Assert.assertEquals(removeButtonTxt, expectedAssertionsProp.getProperty(REMOVE_BUTTON_TXT));
+
+			stuChatsPage.clickOnRemoveButton();
+
+			String msgRemoveParticipant = stuChatsPage.getRemoveParticipantTxt();
+			Assert.assertEquals(msgRemoveParticipant, expectedAssertionsProp.getProperty(REMOVE_PARTICIPANT_TXT));
+
+			// Asserting Change in Participant count
+			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
 
 			assertTrue(stuChatsPage.getCreateGroupButton());
 
@@ -759,15 +776,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			// Assertion for Group creation toast
 			String msgGroupCreated = stuChatsPage.getGroupCreatedTxt();
 			Assert.assertEquals(msgGroupCreated, expectedAssertionsProp.getProperty(GROUP_CREATED_TXT));
-
-			Thread.sleep(5000);
-
-			// Assertion for Updated group name
-			/*
-			 * String lblgroupName = student1ChatsPage.getGroupName();
-			 * Assert.assertEquals(lblgroupName,
-			 * expectedAssertionsProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
-			 */
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());

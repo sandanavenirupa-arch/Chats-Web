@@ -78,23 +78,99 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testChatsTab method");
 	}
+	
 
-	@DataProvider(name = "StudentCreatedGroup")
-	public Object[] getDataFromDataprovider() {
+	@Test(priority = 2, description = "Verify Search with Invalid Queries")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Search with Invalid Queries")
+	@Story("Verify Search with Invalid Queries")
+	public void testSearchWithInvalidQuery() {
+		logger.info("Starting of testSearchWithInvalidQuery method");
 
-		return new Object[] { "StudentCreatedGroup" };
+		try {
+			student1ChatsPage.clickOnImgMoreOptions();
 
+			assertTrue(this.student1ChatsPage.getNewGroupChatTxt());
+
+			student1ChatsPage.clickOnNewGroupChat();
+
+			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			String lblErrorFetchingInConveration = student1ChatsPage.getErrorFetchingConversationTxt();
+			Assert.assertEquals(lblErrorFetchingInConveration,
+					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
+
+			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+
+			String lblItsEmptyOUtHere = student1ChatsPage.getItsEmptyOutHereTxt();
+			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+
+			student1ChatsPage.clickOnClearQuery();
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Search With Invalid Query In New group chat : " + e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In New group chat ", e);
+		}
+
+		logger.info("Ending of testSearchWithInvalidQuery method");
+	}
+	
+	@Test(priority = 3, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Whether New Group Can Be Created Without Any Participants Or Not")
+	@Story("Verify Whether New Group Can Be Created Without Any Participants Or Not")
+	public void testCreateGroupWithoutParticipantsByStudent() {
+		logger.info("Starting of testCreateGroupWithoutParticipantsByStudent method");
+
+		try {
+			assertTrue(this.student1ChatsPage.getGroupNameTxt());
+			student1ChatsPage.setGroupName(testDataProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
+
+			assertTrue(this.student1ChatsPage.getCreateGroupButton());
+
+			student1ChatsPage.clickOnCreateGroupButton();
+
+			String lblWeNeedParticipantsTxt = student1ChatsPage.getWeNeedParticipantsTxt();
+			Assert.assertEquals(lblWeNeedParticipantsTxt,
+					expectedAssertionsProp.getProperty(LABEL_WE_NEED_PARTICIPANTS_TEXT));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing create group without participants : " + e.getMessage());
+			logger.error("Error occured while testing create group without participants", e);
+		}
+
+		logger.info("Ending of testCreateGroupWithoutParticipantsByStudent method");
 	}
 
-	@Test(priority = 2, description = "Verify Create NewGroupChat By StudentOne", dataProvider = "StudentCreatedGroup")
+	@Test(priority = 4, description = "Verify With No Filters")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Verify With No Filters")
+	@Story("Verify With No Filters")
+	public void testWithNoFilterOption() {
+		logger.info("Starting of testWithNoFilterOption method");
+
+		try {
+
+			Assert.assertFalse(student1ChatsPage.getImgFilter());
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing With No Filters : " + e.getMessage());
+			logger.error("Error occured while testing With No Filters ", e);
+		}
+
+		logger.info("Ending of testWithNoFilterOption method");
+	}
+	
+	@Test(priority = 5, description = "Verify Create NewGroupChat By StudentOne")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Create NewGroupChat By StudentOne")
 	@Story("Verify Create NewGroupChat By StudentOne")
-	public void testCreateNewGroupChatByStudentOne(String groupName) {
+	public void testCreateNewGroupChatByStudentOne() {
 		logger.info("Starting of testCreateNewGroupChatByStudentOne method");
 
 		try {
-			super.testCreateNewGroupChatByStudent(student1ChatsPage, studentConversationPage, groupName);
+			super.testCreateNewGroupChatByStudent(student1ChatsPage, studentConversationPage, "StudentCreatedGroup");
 
 			student2ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentTwoConversationPage
@@ -108,11 +184,11 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateNewGroupChatByStudentOne method");
 	}
 
-	@Test(priority = 3, description = "Verify Select Group Name By StudentTwo", dataProvider = "StudentCreatedGroup")
+	@Test(priority = 6, description = "Verify Select Group Name By StudentTwo")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Group Name By StudentTwo")
 	@Story("Verify Select Group Name By StudentTwo")
-	public void testSelectGroupNameByStudentTwo(String groupName) {
+	public void testSelectGroupNameByStudentTwo() {
 		logger.info("Starting of testSelectGroupNameByStudentTwo method");
 
 		try {
@@ -128,7 +204,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectGroupNameByStudentTwo method");
 	}
 
-	@Test(priority = 4, description = "Verify Student_One can able to TurnOffOnReplies for a Student created group", invocationCount = 2)
+	/*@Test(priority = 4, description = "Verify Student_One can able to TurnOffOnReplies for a Student created group", invocationCount = 2)
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student_One can able to TurnOffOnReplies for a Student created group")
 	@Story("Verify Student_One can able to TurnOffOnReplies for a Student created group")
@@ -530,7 +606,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteGroupByTutor method");
 	}
-
+*/
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
