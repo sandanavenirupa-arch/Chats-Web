@@ -1,7 +1,7 @@
 package com.classplusapp.web.tests.faculty;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertFalse;
+
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -11,16 +11,12 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.faculty.FacultyConversationPage;
-import com.classplusapp.web.pages.parent.ParentConversationPage;
-import com.classplusapp.web.pages.tutor.TutorConversationPage;
+
 import com.classplusapp.web.tests.CommonChatConversationTest;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
-import com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Severity;
@@ -33,7 +29,7 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 	private WebDriver facultyOneDriver = null;
 	private ChatsPage facultyOneChatsPage = null;
 	private ChatsPage facultyTwoChatsPage = null;
-	private ChatsPage parentChatsPage = null;
+
 	private FacultyConversationPage facultyConversationPage = null;
 	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd, SystemTimeAtParentEnd, SystemTimeAtStudentEnd;
 
@@ -42,23 +38,22 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 	@BeforeClass
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
-		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
+		logger.info("Starting of initClassplusSiteLogin method in FacultyCreatedNewGroupChat");
 
 		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
-
-		this.facultyConversationPage = new FacultyConversationPage(this.facultyOneDriver);
-
 		this.facultyTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_TWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
+
+		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
+		this.facultyConversationPage = new FacultyConversationPage(this.facultyOneDriver);
 		this.facultyTwoChatsPage = new ChatsPage(this.facultyTwoDriver);
 
-		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
+		logger.info("Ending of initClassplusSiteLogin method in FacultyCreatedNewGroupChat");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
-	@Description("Test Description:Verify Tutor can able to click Chats Tab")
+	@Test(priority = 1, description = "Verify Faculty can able to click Chats Tab ")
+	@Description("Test Description:Verify Faculty can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to click Chats Tab")
 	public void testChatsTab() {
@@ -66,7 +61,6 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 		try {
 			// Tutor End
-
 			super.testChatsTab(facultyOneChatsPage);
 
 			// Assertion for Student Groups tool tip,more options
@@ -77,6 +71,7 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 			// student End
 			super.testChatsTab(facultyTwoChatsPage);
+
 			assertTrue(facultyTwoChatsPage.getStudentGroupsToolTip());
 			super.testMoreOptionsImage(facultyTwoChatsPage);
 			super.testSearchBarLabel(facultyTwoChatsPage);
@@ -105,6 +100,7 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 			facultyOneChatsPage.clickOnNewGroupChat();
 
 			assertTrue(this.facultyOneChatsPage.getGroupNameTxt());
+
 			facultyOneChatsPage.setGroupName(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
 
 			assertTrue(this.facultyOneChatsPage.getCreateGroupButton());
@@ -131,7 +127,6 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 		logger.info("Starting of testWithNoFilterOption method");
 
 		try {
-
 			Assert.assertFalse(facultyOneChatsPage.getImgFilter());
 
 		} catch (Exception e) {
@@ -167,7 +162,6 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 					facultyOneChatsPage.getListOfParticipantsCountTxt());
 
 			facultyOneChatsPage.clickOnClearQuery();
-
 			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_FACULTY_THREE_RECEPIENT));
 			facultyOneChatsPage
 					.clickOnFacultyThreeRecipient(testDataProp.getProperty(Constants.FACULTY_THREE_RECEPIENT));
@@ -210,13 +204,14 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
+			super.testSearchBar(facultyTwoChatsPage);
 			super.testSearchFacultyCreatedGroup(facultyTwoChatsPage);
 			super.testSelectFacultyCreatedGroup(facultyTwoChatsPage);
 
 			super.testValidateReceivedMessage(facultyTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			super.testSendMessage(facultyTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
 			super.testValidateReceivedMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
@@ -236,21 +231,17 @@ public class FacultyCreatedNewGroupChat extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
 
 			super.testValidateSendMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
-			String systemTime = this.currentSystemTime();
-
-			String msgTimeStamp = facultyTwoChatsPage.getMessageTimeStampTxt();
-			logger.debug(msgTimeStamp);
-			Assert.assertEquals(msgTimeStamp, systemTime);
+			Assert.assertEquals(facultyTwoChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
 
 			super.testValidateReceivedMessage(facultyTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-			SystemTimeAtParentEnd = super.getConversationTimePeriod();
 
+			SystemTimeAtParentEnd = super.getConversationTimePeriod();
 			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtParentEnd;
+
 			logger.debug("Time Taken To Send a Message" + TimeDifference);
 
 		} catch (Exception e) {

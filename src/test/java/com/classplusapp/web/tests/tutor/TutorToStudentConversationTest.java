@@ -117,11 +117,17 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	public void testStartConversationByTutor() {
 		logger.info("Starting of testStartConversation method");
 
-		// Tutor initiated Conversation
-		super.testMoreOptionsImage(tutorChatsPage);
-		super.testSearchBarLabel(tutorChatsPage);
-		super.testMessageLabel(tutorChatsPage);
-		super.testStartConversation(tutorChatsPage);
+		try {
+			// Tutor initiated Conversation
+			super.testMoreOptionsImage(tutorChatsPage);
+			super.testSearchBarLabel(tutorChatsPage);
+			super.testMessageLabel(tutorChatsPage);
+			super.testStartConversation(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Start a conversation in moreOptions\": " + e.getMessage());
+			logger.error("Error occured while testing Start a conversation in moreOptions\"", e);
+		}
 
 		logger.info("Ending of testStartConversation method");
 	}
@@ -137,6 +143,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			// Filter and select the students list
 			super.testFilters(tutorChatsPage);
 			super.testSelectStudentInFilters(tutorChatsPage);
+			super.testApplyButtonInFilters(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -155,6 +162,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Tutor Search and select the Student Recepient
+			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 
@@ -209,6 +217,9 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			super.testChatsTab(tutorChatsPage);
 			// Tutor Search and select the Student Recepient
+
+			super.testSearchBar(tutorChatsPage);
+
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 
@@ -368,6 +379,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			}
 
 			// Tutor Search and select the Student Recepient
+			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 
@@ -587,6 +599,91 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStudentsAreWaitingForYouAtTutorEnd method");
 	}
 
+	@Test(priority = 20, description = "Verify Download And View Document")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Download And View Document")
+	@Story("Verify Download And View Document")
+	public void testDownloadAndViewDocumentByStudent() {
+		logger.info("Starting of testDownloadAndViewDocumentByTutor method");
+
+		try {
+			super.testAddDocumentFile(tutorChatsPage);
+
+			// faculty end testcase
+			Assert.assertTrue(studChatsPage.getDownloadButtonImage());
+
+			studChatsPage.clickOnDownloadButton();
+			studChatsPage.closeTab();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Download And View Document File : " + e.getMessage());
+			logger.error("Error occured while testing Download And View Document File", e);
+		}
+
+		logger.info("Ending of testDownloadAndViewDocumentByTutor method");
+	}
+
+	@Test(priority = 21, description = "Verify Select With Twenty Different Images")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Select With Twenty Different Images")
+	@Story("Verify Select With Twenty Different Images")
+	public void testSelectWithTwentyDifferentImagesByStudent() {
+		logger.info("Starting of testSelectWithTwentyDifferentImagesByStudent method");
+
+		try {
+			// Test Select With Different Images
+			super.testSelectImages(studChatsPage, 20);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Select With Twenty Different Images : " + e.getMessage());
+			logger.error("Error occured while testing Select With Twenty Different Images", e);
+		}
+
+		logger.info("Ending of testSelectWithTwentyDifferentImagesByStudent method");
+	}
+
+	@Test(priority = 22, description = "Verify Selecting with Single Image")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Selecting with Single Image")
+	@Story("Verify Selecting with Single Image")
+	public void testSelectSingleImageByStudent() {
+		logger.info("Starting of testSelectSingleImageByParent method");
+
+		try {
+			// Test with Single Select
+			super.testSelectImages(studChatsPage, 1);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Select Single Image: " + e.getMessage());
+			logger.error("Error occured while testing Select Single Image", e);
+		}
+
+		logger.info("Ending of testSelectSingleImageByParent method");
+	}
+
+	@Test(priority = 23, description = "Verify Selecting with Same Image Multiple Times")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Selecting with Same Image Multiple Times")
+	@Story("Verify Selecting with Same Image Multiple Times")
+	public void testSelectWithSameImageMultipleTimesByParent() {
+		logger.info("Starting of testSelectWithSameImageMultipleTimesByParent method");
+
+		try { // Test Select with Same Image multile times
+			for (int i = 0; i < 5; i++) {
+				super.testSelectImages(studChatsPage, 1);
+
+			}
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Select With Same Image Multiple Times : " + e.getMessage());
+			logger.error("Error occured while testing Select With Same Image Multiple Times", e);
+		}
+
+		logger.info("Ending of testSelectWithSameImageMultipleTimesByParent method");
+	}
+	
+
+	
 	// @Test(pri
 
 	/*

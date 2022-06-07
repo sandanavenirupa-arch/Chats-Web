@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -26,6 +26,7 @@ import io.qameta.allure.Story;
 @Epic("Start a broadcast - Faculty End")
 @Feature("Start a broadcast")
 public class StartBroadCastTest extends CommonChatConversationTest {
+
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
@@ -46,10 +47,10 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
-	@Description("Test Description:Verify Tutor can able to click Chats Tab")
+	@Test(priority = 1, description = "Verify Faculty can able to click Chats Tab ")
+	@Description("Test Description:Verify Faculty can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to click Chats Tab")
+	@Story("Verify Faculty can able to click Chats Tab")
 	public void testChatsTab() {
 		logger.info("Starting of testChatsTab method");
 
@@ -124,7 +125,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			startBroadCastPage.clickOnSelectLabel();
-			Thread.sleep(2000);
 
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
@@ -147,7 +147,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInStartBroadCastByFaculty method");
 
 		try {
-
 			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
 
 		} catch (Exception e) {
@@ -191,7 +190,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			// Test with Single Select
-			super.testSelectImages(chatsPage,1);
+			super.testSelectImages(chatsPage, 1);
 
 			// Test with Same Image multile times
 			for (int i = 0; i < 5; i++) {
@@ -219,7 +218,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
-			Thread.sleep(3000);
 
 			// Assertion for Send BroadCast Message Sent
 			String lblBroadCastMessageSent = startBroadCastPage.getLblSendBroadCastMessageSentText();

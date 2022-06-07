@@ -1,11 +1,6 @@
 package com.classplusapp.web.tests.faculty;
 
-import static com.classplusapp.chat.util.Constants.LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT;
-import static com.classplusapp.chat.util.Constants.LABEL_SELECT_RECIPIENT;
-import static com.classplusapp.chat.util.Constants.SEARCH_FOR_BATCH2;
-import static com.classplusapp.chat.util.Constants.SELECT_DOC_FILE;
-import static com.classplusapp.chat.util.Constants.SELECT_IMAGE_FILE;
-import static com.classplusapp.chat.util.Constants.TITLE_MULTIPLE_BATCH_ANNOUNCEMENT;
+import static com.classplusapp.chat.util.Constants.*;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -30,6 +25,7 @@ import io.qameta.allure.Story;
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
+
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multipleBatchAnnouncementPage = null;
 	private ChatsPage chatsPage = null;
@@ -156,7 +152,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 			// Test With Different Images
 			super.testSelectImages(chatsPage, 'E');
-			
+
 			// Assertion for MultipleBatchAnnouncement Title
 			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,

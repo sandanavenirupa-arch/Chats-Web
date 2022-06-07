@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -14,9 +13,8 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest;
+
 import com.classplusapp.web.tests.CommonChatConversationTest;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -28,6 +26,7 @@ import io.qameta.allure.Story;
 @Epic("Broadcast Message")
 @Feature("Start a broadcast")
 public class StartBroadCastTest extends CommonChatConversationTest {
+
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
@@ -56,7 +55,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			super.testChatsTab(chatsPage);
-		
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
 			logger.error("Error occured while testing Chats Tab", e);
@@ -108,8 +107,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
 			chatsPage.clickOnClearQuery();
-			
-			Thread.sleep(5000);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
@@ -150,7 +147,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testSelectBatchesInFilters method");
 
 		try {
-
 			startBroadCastPage.clickOnViewMore();
 			startBroadCastPage.clickOnSearchRecipientsInFilters(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			startBroadCastPage.clickOnApplyFiltersButton();
@@ -176,7 +172,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		try {
 			startBroadCastPage.clickOnSelectLabel();
-			Thread.sleep(2000);
 
 			// Assertion for SelectRecipients
 			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
@@ -199,7 +194,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInStartBroadCastByTutor method");
 
 		try {
-			
 			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
 
 		} catch (Exception e) {
@@ -271,7 +265,6 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
-			Thread.sleep(3000);
 
 			// Assertion for Send BroadCast Message Sent
 			String lblBroadCastMessageSent = startBroadCastPage.getLblSendBroadCastMessageSentText();

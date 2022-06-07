@@ -54,7 +54,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 		this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
 				WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
-		
+
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.parentChatsPage = new ChatsPage(this.parentDriver);
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
@@ -97,8 +97,17 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 	public void testStartConversationByTutor() {
 		logger.info("Starting of testStartConversation method");
 
-		// Tutor initiated Conversation
-		super.testStartConversation(tutorChatsPage);
+		try {
+			// Tutor initiated Conversation
+			super.testMoreOptionsImage(tutorChatsPage);
+			super.testSearchBarLabel(tutorChatsPage);
+			super.testMessageLabel(tutorChatsPage);
+			super.testStartConversation(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Start a conversation in moreOptions\": " + e.getMessage());
+			logger.error("Error occured while testing Start a conversation in moreOptions\"", e);
+		}
 
 		logger.info("Ending of testStartConversation method");
 	}
@@ -110,9 +119,10 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 	public void testFiltersForParent() {
 		logger.info("Starting of testFiltersForParent method");
 
-		try { // Filter and select the parent list 
+		try { // Filter and select the parent list
 			super.testFilters(tutorChatsPage);
 			super.testSelectParentInFilters(tutorChatsPage);
+			super.testApplyButtonInFilters(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -196,7 +206,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtParentEnd method");
 	}
 
-	 @Test(priority = 7, description = "Verify Select Recipient")
+	@Test(priority = 7, description = "Verify Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient")
 	@Story("Verify Select Recipient")
@@ -215,8 +225,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByParent method");
 	}
 
-	// @Test(priority = 8, description = "Verify Parent can able to send message in
-	// Chat Page")
+	@Test(priority = 8, description = "Verify Parent can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Parent can able to send message in Chat Page")
 	@Story("Verify Send Message By Parent")
@@ -235,8 +244,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithScrollingByParent method");
 	}
 
-	// @Test(priority = 9, description = "Verify Send Message With Blank Space By
-	// Parent")
+	@Test(priority = 9, description = "Verify Send Message With Blank Space By Parent")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message With Blank Space By Parent")
 	@Story("Verify Send Message With Blank Space By Parent")
@@ -269,8 +277,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 	}
 
-	// @Test(priority = 10, description = "Verify Parent Can Send HyperLink URL Or
-	// Not", dataProvider = "testDataForChatBox")
+	@Test(priority = 10, description = "Verify Parent Can Send HyperLink URL Or Not", dataProvider = "testDataForChatBox")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Parent Can Send HyperLink URL Or Not")
 	@Story("Verify Parent Can Send HyperLink URL Or Not,  ")
@@ -279,7 +286,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(parentChatsPage, testDataForChatBox);
-
 			super.testValidateSendMessage(parentChatsPage, testDataForChatBox);
 
 		} catch (Exception e) {
@@ -290,7 +296,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithDifferentDataInChatBoxByParent method");
 	}
 
-//	@Test(priority = 11, description = "Verify Send Message while clicking on enter key of keyboard")
+	@Test(priority = 11, description = "Verify Send Message while clicking on enter key of keyboard")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message while clicking on enter key of keyboard")
 	@Story("Verify Send Message while clicking on enter key of keyboard")
@@ -312,8 +318,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithEnterKey method");
 	}
 
-	// @Test(priority = 12, description = "Verify that user is able to send any
-	// emoticons or not.")
+	@Test(priority = 12, description = "Verify that user is able to send any emoticons or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to send any emoticons or not.")
 	@Story("Verify that user is able to send any emoticons or not.")
@@ -322,8 +327,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 
-			parentChatsPage.setEmoticons("ðŸ˜„");
-			super.testValidateSendMessage(parentChatsPage, "ðŸ˜„");
+			parentChatsPage.setEmoticons("😄");
+			super.testValidateSendMessage(parentChatsPage, "😄");
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
@@ -334,7 +339,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendEmoticonsByParent method");
 	}
 
-	// @Test(priority = 13, description = "Verify Send Message with Timestamp")
+	@Test(priority = 13, description = "Verify Send Message with Timestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Timestamp")
 	@Story("Verify Send Message with Timestamp")
@@ -344,9 +349,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSendMessage(parentChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
+			
 			// Asserting status of day
-			String todayTxt = parentChatsPage.getDayTxt();
-			Assert.assertEquals(todayTxt, expectedAssertionsProp.getProperty(LABEL_TODAY_TXT));
+						Assert.assertTrue(parentChatsPage.getChatHistoryTxt());
 
 			super.testValidateSendMessage(parentChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
@@ -370,7 +375,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSentTimeStampWithLHSTimestampByParent method");
 	}
 
-//	@Test(priority = 14, description = "Verify that how much time is it taking to send a message from Parent to Tutor ")
+	@Test(priority = 14, description = "Verify that how much time is it taking to send a message from Parent to Tutor ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from Parent to Tutor")
 	@Story("Verify that how much time is it taking to send a message from Parent to Tutor")
@@ -407,9 +412,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testConversationTimePeriodForParentToTutor method");
 	}
 
-	// @Parameters({ "browser" })
-	// @Test(priority = 15, description = "Verify Chat History When Application Is
-	// Closed By Parent")
+	@Parameters({ "browser" })
+	@Test(priority = 15, description = "Verify Chat History When Application Is Closed By Parent")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Chat History When Application Is Closed By Parent")
 	@Story("Verify Chat History When Application Is Closed By Parent")
@@ -419,8 +423,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 
 			// Asserting status of day
-			String todayTxt = parentChatsPage.getDayTxt();
-			Assert.assertEquals(todayTxt, expectedAssertionsProp.getProperty(LABEL_TODAY_TXT));
+			
+						Assert.assertTrue(parentChatsPage.getChatHistoryTxt());
+
 
 			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
 
@@ -446,8 +451,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSentTimeStampWithLHSTimestampByParent method");
 	}
 
-	// @Test(priority = 16, description = "Verify clicking on profile name should
-	// not navigate to profile screen ")
+	@Test(priority = 16, description = "Verify clicking on profile name should not navigate to profile screen ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify clicking on  profile name should not navigate to profile screen ")
 	@Story("Verify clicking on  profile name should not navigate to profile screen ")
@@ -468,9 +472,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtParentEnd method");
 	}
 
-	// @Parameters({ "browser" })
-	// @Test(priority = 17, description = "Verify for Tutor Is With Active Green
-	// Color Displayed in Chat Page")
+	@Parameters({ "browser" })
+	@Test(priority = 17, description = "Verify for Tutor Is With Active GreenColor Displayed in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify for Tutor Is With Active Green Color Displayed in Chat Page")
 	@Story("Verify for Tutor Is With Active Green Color Displayed in Chat page")
@@ -479,7 +482,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 
-			Assert.assertTrue(parentChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+			Assert.assertTrue(
+					parentChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 
@@ -487,7 +491,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 			// Assert.assertFalse(parentChatsPage.getGreenColorDisplayed());
 
-			this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
+			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 
@@ -500,8 +504,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testTutorWithActiveItemGreedDotByParent method");
 	}
 
-	// @Test(priority = 18, description = "Verify that user is able to see YESTERDAY
-	// if conversation happened on the previous day in the chat list on LHS")
+	@Test(priority = 18, description = "Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Story("Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
@@ -518,7 +521,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			} else {
 				logger.debug("There are no Yesterday Conversations");
 			}
-			
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -532,8 +534,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStatusOfChatWithYesterday method");
 	}
 
-	// @Test(priority = 19, description = "Verify that user is able to see the date
-	// if conversation happened long back in the chat list on LHS")
+	@Test(priority = 19, description = "Verify that user is able to see the dateif conversation happened long back in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
 	@Story("Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
@@ -565,7 +566,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStatusOfChatWithLHSDate method");
 	}
 
-//	@Test(priority = 21, description = "Verify Add Document")
+	@Test(priority = 20, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -592,7 +593,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentAndFileExtensionSentByParent method");
 	}
 
-	// @Test(priority = 22, description = "Verify Add Image")
+	@Test(priority = 21, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
 	@Story("Verify Add Image")
@@ -611,8 +612,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByTutorAndParent method");
 	}
 
-	// @Test(priority = 23, description = "Verify Tutor can able to Mute and UnMute
-	// Conversation for a Parent Conversation", invocationCount = 2)
+	@Test(priority = 22, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -649,8 +649,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	// @Test(priority = 24, description = "Verify Parent can able to Mute
-	// Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 23, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")
@@ -687,8 +686,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByParent method");
 	}
 
-	// @Test(priority = 25, description = "Verify Tutor can able to TurnOffOnReplies
-	// for a Parent Conversation", invocationCount = 2)
+	@Test(priority = 24, description = "Verify Tutor can able to TurnOffOnReplies for a Parent Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Parent Conversation")
 	@Story("Verify TurnOffOnReplies")
@@ -731,7 +729,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	// @Test(priority = 26, description = "Verify Report Conversation in Chat Page")
+	@Test(priority = 25, description = "Verify Report Conversation in Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -750,7 +748,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndParent method");
 	}
 
-//	@Test(priority = 27, description = "Verify Clear Conversation in  Chat Page")
+	@Test(priority = 26, description = "Verify Clear Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -769,7 +767,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByTutorAndParent method");
 	}
 
-	@Test(priority = 28, description = "Verify that time/date for chats is in decending order on LHS")
+	@Test(priority = 27, description = "Verify that time/date for chats is in decending order on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
 	@Story("Verify that time/date for chats is in decending order on LHS")

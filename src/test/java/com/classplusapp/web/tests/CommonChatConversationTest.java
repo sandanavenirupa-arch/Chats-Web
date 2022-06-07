@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
@@ -69,6 +68,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		// Assertion for ImgMoreOption
 		assertTrue(chatsPage.getImgMoreOptions());
+		
+		chatsPage.clickOnImgMoreOptions();
 
 		logger.info("Ending of testMoreOptionsImage method");
 	}
@@ -112,57 +113,51 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public String currentSystemTime() {
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		Date time = new Date();
+		logger.info("Starting of currentSystemTime method");
 
+		Date time = new Date();
 		SimpleDateFormat formatTime = new SimpleDateFormat("hh:mm aa");
 		String systemTime = formatTime.format(time);
+
+		logger.info("Ending of currentSystemTime method");
 
 		return systemTime;
 	}
 
 	public Long getConversationTimePeriod() {
+		logger.info("Starting of getConversationTimePeriod method");
+
 		Date date = new Date();
 		// This method returns the time in millis
 		long timeMilli = date.getTime();
-		System.out.println("Time in milliseconds using Date class: " + timeMilli);
+		logger.debug("Time in milliseconds using Date class:" + timeMilli);
+
+		logger.info("Ending of getConversationTimePeriod method");
+
 		return timeMilli;
 	}
 
 	public String currentSystemDate() {
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		Date date = new Date();
+		logger.info("Starting of currentSystemDate method");
 
+		Date date = new Date();
 		SimpleDateFormat formatTime = new SimpleDateFormat("dd:mm:yyyy");
 		String systemDate = formatTime.format(date);
-		logger.debug(systemDate);
+
+		logger.info("Ending of currentSystemDate method");
 
 		return systemDate;
 	}
 
-	public void testStartConversation(ChatsPage tutorChatsPage) {
+	public void testStartConversation(ChatsPage dhatsPage) {
 		logger.info("Starting of testStartConversation method");
 
-		// Assertion for ImgMoreOption
-		assertTrue(tutorChatsPage.getImgMoreOptions());
-		tutorChatsPage.clickOnImgMoreOptions();
-
 		// Assertion for Start a convdersation label
-		assertTrue(tutorChatsPage.getStartConversationTxt());
-		tutorChatsPage.clickOnStartConversation();
+		assertTrue(dhatsPage.getStartConversationTxt());
+		dhatsPage.clickOnStartConversation();
 
 		// Assertion for SelectRecipients
-		String lblSelectRecipients = tutorChatsPage.getLblSelectRecipientsTxt();
+		String lblSelectRecipients = dhatsPage.getLblSelectRecipientsTxt();
 		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		logger.info("Ending of testStartConversation method");
@@ -192,14 +187,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		studentChatsPage.clickOnStudentRecipient();
 
-		// Assertion for Button presence
-		assertTrue(studentChatsPage.getBtnApply());
-		studentChatsPage.clickOnApplyButton();
-
-		// Assertion for SelectRecipients
-		String lblSelectRecipients = studentChatsPage.getLblSelectRecipientsTxt();
-		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
 		logger.info("Ending of testSelectStudentInFilters method");
 	}
 
@@ -212,12 +199,18 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		facultyChatsPage.clickOnFacultyRecipient();
 
+		logger.info("Ending of testSelectFacultyInFilters method");
+	}
+
+	public void testApplyButtonInFilters(ChatsPage chatsPage) {
+		logger.info("Starting of testApplyButtonInFilters method");
+
 		// Assertion for Button presence
-		assertTrue(facultyChatsPage.getBtnApply());
-		facultyChatsPage.clickOnApplyButton();
+		assertTrue(chatsPage.getBtnApply());
+		chatsPage.clickOnApplyButton();
 
 		// Assertion for SelectRecipients
-		String lblSelectRecipients = facultyChatsPage.getLblSelectRecipientsTxt();
+		String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
 		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		logger.info("Ending of testSelectFacultyInFilters method");
@@ -232,22 +225,20 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		parChatsPage.clickOnParentRecipient();
 
-		// Assertion for Button presence
-		assertTrue(parChatsPage.getBtnApply());
-		parChatsPage.clickOnApplyButton();
-
-		// Assertion for SelectRecipients
-		String lblSelectRecipients = parChatsPage.getLblSelectRecipientsTxt();
-		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
-
 		logger.info("Ending of testSelectFacultyInFilters method");
+	}
+
+	public void testSearchBar(ChatsPage chatsPage) {
+		logger.info("Starting of testSearchBar method");
+
+		// Assertion for SenderName
+		assertTrue(chatsPage.getTxtSearchBar());
+
+		logger.info("Ending of testSearchBar method");
 	}
 
 	public void testSearchRecepientForStudent(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForStudent method");
-
-		// Assertion for SenderName
-		assertTrue(tutorChatsPage.getTxtSearchBar());
 
 		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_STUDENT_RECEPIENT));
 
@@ -260,10 +251,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testSearchTutorCreatedGroup(ChatsPage chatsPage) {
-		logger.info("Starting of testSearchRecepientForStudent method");
-
-		// Assertion for SenderName
-		assertTrue(chatsPage.getTxtSearchBar());
+		logger.info("Starting of testSearchTutorCreatedGroup method");
 
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 
@@ -272,14 +260,11 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 				.getTutorCreatedGroupName(expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 		Assert.assertEquals(lblTutorCreatedGroupName, expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 
-		logger.info("Ending of testSearchRecepientForStudent method");
+		logger.info("Ending of testSearchTutorCreatedGroup method");
 	}
 
 	public void testSearchFacultyCreatedGroup(ChatsPage chatsPage) {
 		logger.info("Starting of testSearchFacultyCreatedGroup method");
-
-		// Assertion for SenderName
-		assertTrue(chatsPage.getTxtSearchBar());
 
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
 
@@ -318,9 +303,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testSearchRecepientForFaculty(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForFaculty method");
 
-		// Assertion for SenderName
-		assertTrue(tutorChatsPage.getTxtSearchBar());
-
 		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_FACULTY_RECEPIENT));
 
 		// Assertion for Students label
@@ -332,9 +314,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testSearchRecepientForFacultyTwo(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForFaculty method");
-
-		// Assertion for SenderName
-		assertTrue(tutorChatsPage.getTxtSearchBar());
 
 		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_FACULTY_TWO_RECEPIENT));
 
@@ -351,9 +330,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testSearchRecepientForTutor(ChatsPage chatsPage) {
 		logger.info("Starting of testSearchRecepientForTutor method");
 
-		// Assertion for SenderName
-		assertTrue(chatsPage.getTxtSearchBar());
-
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		// Assertion for Students label
@@ -365,9 +341,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testSearchRecepientForParent(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForTutor method");
-
-		// Assertion for SenderName
-		assertTrue(tutorChatsPage.getTxtSearchBar());
 
 		tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_PARENT_TWO_RECEPIENT));
 
@@ -512,32 +485,22 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testAddDocumentFile(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testAddDocumentFile method");
 
-		try {
-			tutorChatsPage.clickOnImgAttachment();
-			tutorChatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
+		tutorChatsPage.clickOnImgAttachment();
+		tutorChatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
-			// Assertion for uploaded doc for tutor end
+		// Assertion for uploaded doc for tutor end
 
-			Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(),
-					expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
-			logger.error("Error occured while testing Add Document File", e);
-		}
-
-		logger.info("Ending of testAddDocumentFile method");
+		Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(), expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT));
 	}
 
 	public void testSelectImages(ChatsPage chatsPage, int noOfImages) {
+		logger.info("Starting of testSelectImages method");
 
 		chatsPage.clickOnImgAttachment();
 		chatsPage.cllickOnImageLabel();
 		int i;
 
 		for (i = 1; i <= noOfImages; i++) {
-
-			System.out.println("i value " + i);
 			chatsPage.cllickOnSelectImages(
 					BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE) + i + ".png");
 
@@ -559,23 +522,19 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		}
 		chatsPage.clickOnSendAttachments();
+
+		logger.info("Starting of testSelectImages method");
 	}
 
 	public void testAddImageFile(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testAddImageFile method");
 
-		try {
-			tutorChatsPage.clickOnImgAttachment();
-			tutorChatsPage
-					.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
-			tutorChatsPage.clickOnSendAttachments();
-			// Assertion for uploaded img for tutor end
-			assertTrue(tutorChatsPage.getLblAddImage());
+		tutorChatsPage.clickOnImgAttachment();
+		tutorChatsPage.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+		tutorChatsPage.clickOnSendAttachments();
 
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
-			logger.error("Error occured while testing Add Image File ", e);
-		}
+		// Assertion for uploaded img for tutor end
+		assertTrue(tutorChatsPage.getLblAddImage());
 
 		logger.info("Ending of testAddImageFile method");
 	}

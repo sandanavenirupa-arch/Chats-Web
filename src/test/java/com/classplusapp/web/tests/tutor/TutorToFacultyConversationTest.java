@@ -90,6 +90,9 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Tutor Initiated Chat With Faculty
+			super.testMoreOptionsImage(tutorChatsPage);
+			super.testSearchBarLabel(tutorChatsPage);
+			super.testMessageLabel(tutorChatsPage);
 			super.testStartConversation(tutorChatsPage);
 
 		} catch (Exception e) {
@@ -111,6 +114,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			// Filter and Select the Faculty list
 			super.testFilters(tutorChatsPage);
 			super.testSelectFacultyInFilters(tutorChatsPage);
+			super.testApplyButtonInFilters(facultyChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -160,6 +164,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Search and select the faculty recepient
+			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForFaculty(tutorChatsPage);
 			super.testSelectFacultyRecepient(tutorChatsPage);
 			// Tutor sent message to Faculty

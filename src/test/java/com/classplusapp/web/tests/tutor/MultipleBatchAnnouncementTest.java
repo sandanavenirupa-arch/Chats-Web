@@ -153,7 +153,10 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 	public void testSelectBatchRecipients() {
 		logger.info("Starting of testSelectBatchRecipients method");
 
-		try { // Assertion for SenderName assertTrue(chatsPage.getTxtSearchBar());
+		try {
+			// Assertion for SenderName
+			assertTrue(chatsPage.getTxtSearchBar());
+
 			multiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),
 					testDataProp.getProperty(SEARCH_FOR_BATCH2));
 

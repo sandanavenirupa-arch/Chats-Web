@@ -108,6 +108,10 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 			listOfLHSDayStatus.add(str);
 		}
 
+		for (String str : strListTimepm) {
+			listOfLHSDayStatus.add(str);
+		}
+		
 		for (String str : strListYesterday) {
 			listOfLHSDayStatus.add(str);
 		}
