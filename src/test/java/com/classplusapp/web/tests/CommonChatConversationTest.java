@@ -504,7 +504,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			chatsPage.cllickOnSelectImages(
 					BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE) + i + ".png");
 
-			// Assertion for label Chats in Home Page
 			if (i >= 21) {
 				int lblInfo = chatsPage.geAttachmentNumberTxt();
 				Assert.assertNotEquals(lblInfo, i);
@@ -761,6 +760,11 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testLabelLeftGroup(ChatsPage chatsPage, TutorConversationPage tutoConversationPage) {
 		String lblLeftGroup = tutoConversationPage.getLeaveGroupLabel();
+		Assert.assertEquals(lblLeftGroup, expectedAssertionsProp.getProperty(LABEL_LEFT_GROUP));
+	}
+	
+	public void testLabelLeftGroup(ChatsPage chatsPage, StudentConversationPage studentConversationPage) {
+		String lblLeftGroup = studentConversationPage.getLeaveGroupLabel();
 		Assert.assertEquals(lblLeftGroup, expectedAssertionsProp.getProperty(LABEL_LEFT_GROUP));
 	}
 

@@ -34,8 +34,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	private WebDriver studentDriver2 = null;
 	private ChatsPage student1ChatsPage = null;
 	private ChatsPage student2ChatsPage = null;
-	private StudentConversationPage studentConversationPage = null;
+	private StudentConversationPage studentOneConversationPage = null;
 	private StudentConversationPage studentTwoConversationPage = null;
+
+	private Long SystemTimeAtStudentOneEnd, SystemTimeAtStudentTwoEnd;
 
 	private static final Logger logger = Logger.getLogger(StudentCreatedNewGroupChatTest.class.getName());
 
@@ -52,7 +54,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
 
-		this.studentConversationPage = new StudentConversationPage(this.studentDriver1);
+		this.studentOneConversationPage = new StudentConversationPage(this.studentDriver1);
 		this.studentTwoConversationPage = new StudentConversationPage(this.studentDriver2);
 
 		logger.info("Ending of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
@@ -162,8 +164,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in  New group chat Pagee")
 	@Story("Verify selected list  green dot or not if online in New group chat Page")
-	public void testGreenDotInStartBroadCastByTutor(String browser) {
-		logger.info("Starting of testGreenDotInStartBroadCastByTutor method");
+	public void testGreenDotInGroupChatByStudentOne(String browser) {
+		logger.info("Starting of testGreenDotInGroupChatByStudentOne method");
 
 		try {
 			Assert.assertFalse(student1ChatsPage.getNoGreenColorDisplayed());
@@ -174,7 +176,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Tutor With Active Item Greed Dot By Parent", e);
 		}
 
-		logger.info("Ending of testGreenDotInStartBroadCastByTutor method");
+		logger.info("Ending of testGreenDotInGroupChatByStudentOne method");
 	}
 
 	@Test(priority = 6, description = "Verify Create NewGroupChat By StudentOne")
@@ -185,10 +187,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateNewGroupChatByStudentOne method");
 
 		try {
-			super.testCreateNewGroupChatByStudent(student1ChatsPage, studentConversationPage, "StudentCreatedGroup");
+			super.testCreateNewGroupChatByStudent(student1ChatsPage, studentOneConversationPage, "StudentCreatedGroup");
 
-			student2ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			studentTwoConversationPage
+			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentOneConversationPage
 					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
@@ -233,7 +235,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			super.testValidateReceivedMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateReceivedMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Multiple Users Conversation\" : " + e.getMessage());
@@ -241,6 +243,92 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testMultipleUsersConversation method");
+	}
+
+	@Test(priority = 15, description = "Verify Three dots Vertical Menu Options")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Three dots Vertical Menu Options.")
+	@Story("Verify Three dots Vertical Menu Options")
+	public void testVerticalThreedotedMenuByStudentOne() {
+		logger.info("Starting of testVerticalThreedotedMenuByStudentOne method");
+
+		try {
+			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			student1ChatsPage.clickOnMenuVerticalIcon();
+
+			super.testLabelClearConversation(student1ChatsPage);
+			super.testLabelReportConversation(student1ChatsPage);
+			super.testLabelGroupInformation(student1ChatsPage);
+			super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
+			super.testLabelDeleteGroup(student1ChatsPage);
+			super.testLabelTurnOnOffReplies(student1ChatsPage);
+
+			this.loginPage.clickOutside();
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Vertical Three doted Menu By StudentOne \" : " + e.getMessage());
+			logger.error("Error occured while testing Vertical Three doted Menu By StudentOne", e);
+		}
+
+		logger.info("Ending of testVerticalThreedotedMenuByStudentOne method");
+	}
+
+	@Test(priority = 16, description = "Verify that how much time is it taking to send a message from StudentOne to StudentTwo")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that how much time is it taking to send a message from StudentOne to StudentTwor")
+	@Story("Verify that how much time is it taking to send a message from StudentOne to StudentTwo")
+	public void testConversationTimePeriodForStudentOneToStudentTwo() {
+		logger.info("Starting of testConversationTimePeriodForStudentOneToStudentTwo method");
+
+		try {
+			super.testSendMessage(student1ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			SystemTimeAtStudentOneEnd = super.getConversationTimePeriod();
+
+			super.testValidateReceivedMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			String systemTime = this.currentSystemTime();
+
+			String msgTimeStamp = student1ChatsPage.getMessageTimeStampTxt();
+			logger.debug(msgTimeStamp);
+			Assert.assertEquals(msgTimeStamp, systemTime);
+
+			SystemTimeAtStudentTwoEnd = super.getConversationTimePeriod();
+
+			Long TimeDifference = SystemTimeAtStudentOneEnd - SystemTimeAtStudentTwoEnd;
+			logger.debug(TimeDifference);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing how much time is it taking to send a message from StudentOne to StudentTwo\\\" : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing Verify that how much time is it taking to send a message from StudentOne to StudentTwo",
+					e);
+		}
+
+		logger.info("Ending of testConversationTimePeriodForStudentOneToStudentTwo method");
+	}
+	
+	@Test(priority = 17, description = "Verify how long a chat can be saved")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify how long a chat can be saved")
+	@Story("Verify how long a chat can be saved")
+	public void testHowLongChatSavedAtStudentOneEnd() {
+		logger.info("Starting of testHowLongChatSavedAtStudentOneEnd method");
+
+		try {
+			super.testHowlongChatSaved(student1ChatsPage);
+			logger.debug("Last chat was on :" + testHowlongChatSaved(student1ChatsPage) + "Done");
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing how long a chat saved\" : " + e.getMessage());
+			logger.error("Error occured while testing how long a chat saved", e);
+		}
+
+		logger.info("Ending of testHowLongChatSavedAtStudentOneEnd method");
 	}
 
 	/*

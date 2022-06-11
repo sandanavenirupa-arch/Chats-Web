@@ -21,6 +21,7 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -191,7 +192,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	/*@Test(priority = 7, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
@@ -665,8 +666,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Selecting with Same Image Multiple Times")
 	@Story("Verify Selecting with Same Image Multiple Times")
-	public void testSelectWithSameImageMultipleTimesByParent() {
-		logger.info("Starting of testSelectWithSameImageMultipleTimesByParent method");
+	public void testSelectWithSameImageMultipleTimesByStudent() {
+		logger.info("Starting of testSelectWithSameImageMultipleTimesByStudent method");
 
 		try { // Test Select with Same Image multile times
 			for (int i = 0; i < 5; i++) {
@@ -679,11 +680,170 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Select With Same Image Multiple Times", e);
 		}
 
-		logger.info("Ending of testSelectWithSameImageMultipleTimesByParent method");
+		logger.info("Ending of testSelectWithSameImageMultipleTimesByStudent method");
+	}
+
+	@Test(priority = 24, description = "Verify Add Document and File extension")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Add Document  and File extension")
+	@Story("Verify Add Document  and File extension")
+	public void testAddDocumentAndFileExtensionSentByStudent() {
+		logger.info("Starting of testAddDocumentAndFileExtensionSentByStudent method");
+
+		try {
+			super.testAddDocumentFile(studChatsPage);
+
+			String expectedFileName = expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT);
+			String expectedResult = expectedFileName.substring(expectedFileName.length() - 3,
+					expectedFileName.length());
+
+			String actualFileName = studChatsPage.getAddDocumentTxt();
+			String actualResult = actualFileName.substring(actualFileName.length() - 3, actualFileName.length());
+
+			Assert.assertEquals(actualResult, expectedResult);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
+			logger.error("Error occured while testing Add Document File", e);
+		}
+
+		logger.info("Ending of testAddDocumentAndFileExtensionSentByStudent method");
+	}
+
+	@Test(priority = 25, description = "Verify that user is able to send any emoticons or not.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that user is able to send any emoticons or not.")
+	@Story("Verify that user is able to send any emoticons or not.")
+	public void testSendEmoticonsByStudent() {
+		logger.info("Starting of testSendEmoticonsByStudent method");
+
+		try {
+			studChatsPage.setEmoticons("😄");
+			super.testValidateSendMessage(studChatsPage, "😄");
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that user is able to send any emoticons or not. ", e);
+		}
+
+		logger.info("Ending of testSendEmoticonsByStudent method");
+	}
+*/
+	@Parameters({ "browser" })
+	@Test(priority = 26, description = "Verify for Tutor Is With Active GreenColor Displayed in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify for Tutor Is With Active Green Color Displayed in Chat Page")
+	@Story("Verify for Tutor Is With Active Green Color Displayed in Chat page")
+	public void testTutorWithActiveItemGreedDotByStudent(String browser) {
+		logger.info("Starting of testTutorWithActiveItemGreedDotByStudent method");
+
+		try {
+
+			Assert.assertTrue(
+					studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+
+			// every time tutor need to log out then only these case will be passed
+
+			Assert.assertFalse(studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+
+			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
+					WEB_DRIVER.TUTOR_DRIVER_TEST);
+			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Tutor With Active Item Greed Dot By Student: " + e.getMessage());
+			logger.error("Error occured while testing Tutor With Active Item Greed Dot By Student", e);
+		}
+
+		logger.info("Ending of testTutorWithActiveItemGreedDotByStudent method");
+	}
+
+	@Test(priority = 27, description = "Verify that how much time is it taking to send a message from Student to Tutor ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that how much time is it taking to send a message from Student to Tutor")
+	@Story("Verify that how much time is it taking to send a message from Student to Tutor")
+	public void testConversationTimePeriodForStudentToTutor() {
+		logger.info("Starting of testConversationTimePeriodForStudentToTutor method");
+
+		try {
+			super.testSelectTutorRecepient(studChatsPage);
+			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
+
+			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			String systemTime = this.currentSystemTime();
+
+			String msgTimeStamp = studChatsPage.getMessageTimeStampTxt();
+			logger.debug(msgTimeStamp);
+			Assert.assertEquals(msgTimeStamp, systemTime);
+
+			SystemTimeAtStudentEnd = super.getConversationTimePeriod();
+
+			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtStudentEnd;
+			logger.debug(TimeDifference);
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing how much time is it taking to send a message from Student to Tutor\" : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing Verify that how much time is it taking to send a message from Student to Tutor",
+					e);
+		}
+
+		logger.info("Ending of testConversationTimePeriodForStudentToTutor method");
+	}
+
+	@Test(priority = 28, description = "Verify how long a chat can be saved at student end")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify how long a chat can be saved at student end")
+	@Story("Verify how long a chat can be saved at student end")
+	public void testHowLongChatSavedAtStudentEnd() {
+		logger.info("Starting of testHowLongChatSavedAtStudentEnd method");
+
+		try {
+			super.testHowlongChatSaved(studChatsPage);
+			logger.debug("Last chat was on :" + testHowlongChatSaved(studChatsPage) + "Done");
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing how long a chat saved\" : " + e.getMessage());
+			logger.error("Error occured while testing how long a chat saved", e);
+		}
+
+		logger.info("Ending of testHowLongChatSavedAtStudentEnd method");
 	}
 	
 
-	
+	@Test(priority = 29, description = "Verify that time/date for chats is in decending order on LHS")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
+	@Story("Verify that time/date for chats is in decending order on LHS")
+	public void testDayStatusInDescendingOrderOnLHS() {
+		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
+
+		try {
+			logger.debug("UI" + studentConversationPage.getDescendingOrderDayStatusOfLHS());
+
+			logger.debug("Expected" + studentConversationPage.getDescendingOrderOfLHSDayStatus());
+			Assert.assertTrue(studentConversationPage.getDescendingOrderDayStatusOfLHS()
+					.equals(studentConversationPage.getDescendingOrderOfLHSDayStatus()));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that time/date for chats is in decending order on LHS", e);
+		}
+
+		logger.info("Ending of testDayStatusInDescendingOrderOnLHS method");
+	}
+
+
 	// @Test(pri
 
 	/*

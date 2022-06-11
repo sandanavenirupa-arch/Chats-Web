@@ -461,8 +461,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='menu-item']")
 	private WebElement lblUploadPhoto;
 
-	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
+	@FindBy(xpath = "(//img[@class=' sb-avatar__image'])[1]")
 	private WebElement imgProfile;
+	
+	@FindBy(xpath = "/../..//span//span[@class='Item_activeDot__2lLDe']")
+	private WebElement greenColor;
+	
+	
 
 	String getText;
 	WebElement lastElement;
@@ -2199,6 +2204,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		// Adding to the list foor asserting the value
 		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}
+		
+		for (String str : strListTimepm) {
 			listOfLHSDayStatus.add(str);
 		}
 
