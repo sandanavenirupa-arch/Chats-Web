@@ -11,7 +11,6 @@ import javax.imageio.ImageIO;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Parameters;
@@ -21,7 +20,6 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -123,6 +121,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testMoreOptionsImage(tutorChatsPage);
 			super.testSearchBarLabel(tutorChatsPage);
 			super.testMessageLabel(tutorChatsPage);
+			super.testMoreOptions(tutorChatsPage);
 			super.testStartConversation(tutorChatsPage);
 
 		} catch (Exception e) {
@@ -192,7 +191,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutor method");
 	}
 
-	/*@Test(priority = 7, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	@Test(priority = 7, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
@@ -255,7 +254,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByStudent method");
 	}
 
-	@Test(priority = 9, description = "Verify Student can able to send message in Chat Page")
+/*	@Test(priority = 9, description = "Verify Student can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
@@ -729,7 +728,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendEmoticonsByStudent method");
 	}
-*/
+
 	@Parameters({ "browser" })
 	@Test(priority = 26, description = "Verify for Tutor Is With Active GreenColor Displayed in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
@@ -747,7 +746,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			// every time tutor need to log out then only these case will be passed
 
-			Assert.assertFalse(studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+			Assert.assertFalse(
+					studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
@@ -818,7 +818,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testHowLongChatSavedAtStudentEnd method");
 	}
-	
 
 	@Test(priority = 29, description = "Verify that time/date for chats is in decending order on LHS")
 	@Severity(SeverityLevel.CRITICAL)
@@ -842,8 +841,130 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDayStatusInDescendingOrderOnLHS method");
 	}
+*/
+	@Test(priority = 30, description = "Verify clicking on profile name should not navigate to profile screen ")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify clicking on  profile name should not navigate to profile screen ")
+	@Story("Verify clicking on  profile name should not navigate to profile screen ")
+	public void testProfileNameAtStudentEnd() {
+		logger.info("Starting of testProfileNameAtStudentEnd method");
 
+		try {
+			Assert.assertFalse(studChatsPage.getProfileHeaderNameTxt());
 
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing clicking on  profile name should not navigate to profile screen  : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing clicking on  profile name should not navigate to profile screen  ", e);
+		}
+
+		logger.info("Ending of testProfileNameAtStudentEnd method");
+	}
+
+	@Test(priority = 31, description = "Verify Send Message with Timestamp")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message with Timestamp")
+	@Story("Verify Send Message with Timestamp")
+	public void testSentTimeStampWithLHSTimestampByStudent() {
+		logger.info("Starting of testSentTimeStampWithLHSTimestampByStudent method");
+
+		try {
+			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			// Asserting status of day
+			Assert.assertTrue(studChatsPage.getChatHistoryTxt());
+
+			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			// asserting rhs time with system time
+			String systemTime = this.currentSystemTime();
+			String msgTimeStamp = studChatsPage.getMessageTimeStampTxt();
+			logger.debug(systemTime);
+			logger.debug(msgTimeStamp);
+			Assert.assertEquals(msgTimeStamp, systemTime);
+
+			// asserting the lhs time w.r.to rhs
+			String lhsTimeStamp = studChatsPage.getLHSTimestamp("Gunjan Preprod");
+			logger.debug(lhsTimeStamp);
+			Assert.assertEquals(msgTimeStamp, lhsTimeStamp);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
+			logger.error("Error occured while testing Validate Send Message With Time Stamp", e);
+		}
+
+		logger.info("Ending of testSentTimeStampWithLHSTimestampByStudent method");
+	}
+	
+	@Parameters({ "browser" })
+	@Test(priority = 32, description = "Verify Chat History When Application Is Closed By Student")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Chat History When Application Is Closed By Student")
+	@Story("Verify Chat History When Application Is Closed By Parent")
+	public void testChatHistoryWhenApplicationIsClosedByStudent(String browser) {
+		logger.info("Starting of testChatHistoryWhenApplicationIsClosedByStudent method");
+
+		try {
+			Assert.assertTrue(studChatsPage.getChatHistoryTxt());
+
+			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+
+			this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+					WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+			this.studChatsPage = new ChatsPage(this.studentDriver);
+			this.studentConversationPage = new StudentConversationPage(this.studentDriver);
+
+			super.testChatsTab(studChatsPage);
+
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
+
+			// Asserting status of day
+			logger.debug(studChatsPage.getDayTxt());
+			
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
+			logger.error("Error occured while testing Validate Send Message With Time Stamp", e);
+		}
+
+		logger.info("Ending of testChatHistoryWhenApplicationIsClosedByStudent method");
+	}
+
+	@Test(priority = 33, description = "Verify Student Talk to Tutor from Store Tab")
+	@Description("Test Description:Verify Student Talk to Tutor from Store Tab")
+	@Severity(SeverityLevel.NORMAL)
+	@Story("Verify Student Talk to Tutor from Store Tab")
+	public void testTalkToTutorFromStoreAndBackNavigationByStudent() {
+		logger.info("Starting of testTalkToTutorFromStoreAndBackNavigationByStudent method");
+
+		try {
+			studentConversationPage.clickOnStoreButton();
+			studentConversationPage.setSearchInStore(testDataProp.getProperty(STUDENT_SEARCH_COURSE));
+			studentConversationPage.clickOnCourse();
+			
+			Assert.assertEquals(studentConversationPage.getOverviewTxt(), expectedAssertionsProp.getProperty(LABEL_OVERVIEW));
+			Assert.assertEquals(studentConversationPage.getContentTxt(), expectedAssertionsProp.getProperty(LABEL_CONTENT));
+			Assert.assertEquals(studentConversationPage.getTalkToTutorTxt(), expectedAssertionsProp.getProperty(LABEL_TALK_TO_TUTOR));
+			
+			studentConversationPage.clickOnTalkToTutorButton();
+
+			// Assertion for Chats Txt  and chat recepient
+			Assert.assertEquals(studChatsPage.getChatsTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
+			Assert.assertEquals(studChatsPage.getHeaderName(), expectedAssertionsProp.getProperty(CHAT_RECEPIENT));
+
+			studentConversationPage.clickOnBackNavigationToStore();
+			
+			Assert.assertEquals(studentConversationPage.getCoureTxt(), expectedAssertionsProp.getProperty(LABEL_COURSE_NAME));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing  Student Talk to Tutor from store module: " + e.getMessage());
+			logger.error("Error occured while testing Student Talk to Tutor from store module", e);
+		}
+
+		logger.info("Ending of testTalkToTutorFromStoreAndBackNavigationByStudent method");
+	}
 	// @Test(pri
 
 	/*

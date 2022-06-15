@@ -93,6 +93,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			super.testMoreOptionsImage(tutorChatsPage);
 			super.testSearchBarLabel(tutorChatsPage);
 			super.testMessageLabel(tutorChatsPage);
+			super.testMoreOptions(tutorChatsPage);
 			super.testStartConversation(tutorChatsPage);
 
 		} catch (Exception e) {
@@ -271,7 +272,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
 				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
-				"à¦¹à¦¾à¦‡ à¦•à§�à¦²à¦¾à¦¸à¦ªà§�à¦²à¦¾à¦¸à§‡ à¦¸à¦¬à¦¾à¦‡à¦•à§‡ à¦¸à§�à¦¬à¦¾à¦—à¦¤à¦®" };
+				"Ã Â¦Â¹Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â¦ÂªÃ Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â§â€¡ Ã Â¦Â¸Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦Â¸Ã Â§ï¿½Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€”Ã Â¦Â¤Ã Â¦Â®" };
 
 	}
 
@@ -472,6 +473,26 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testSelectWithTwentyDifferentImages method");
+	}
+	
+	@Test(priority = 16, description = "Verify that user is able to send any emoticons or not.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that user is able to send any emoticons or not.")
+	@Story("Verify that user is able to send any emoticons or not.")
+	public void testSendEmoticonsByTutor() {
+		logger.info("Starting of testSendEmoticonsByTutor method");
+
+		try {
+			tutorChatsPage.setEmoticons("😄");
+			super.testValidateSendMessage(tutorChatsPage, "😄");
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that user is able to send any emoticons or not. ", e);
+		}
+
+		logger.info("Ending of testSendEmoticonsByTutor method");
 	}
 
 	@Test(priority = 18, description = "Verify Add Document and File Extension")
@@ -681,8 +702,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	@DataProvider(name = "testDataForChat")
 	public Object[] getDataFromDataproviderByFaculty() {
 
-		return new Object[] { "https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@#$%^&" };
+		return new Object[] { "Hai1234Everyone", "123456789",
+				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
+				"Ã Â¦Â¹Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â¦ÂªÃ Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â§â€¡ Ã Â¦Â¸Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦Â¸Ã Â§ï¿½Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€”Ã Â¦Â¤Ã Â¦Â®" };
 
 	}
 
@@ -704,6 +727,27 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testSendMessageWithDifferentDataInChatBoxByFaculty method");
+	}
+	
+	@Test(priority = 17, description = "Verify that user is able to send any emoticons or not.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify that user is able to send any emoticons or not.")
+	@Story("Verify that user is able to send any emoticons or not.")
+	public void testSendEmoticonsByFaculty() {
+		logger.info("Starting of testSendEmoticonsByFaculty method");
+
+		try {
+
+			facultyChatsPage.setEmoticons("😄");
+			super.testValidateSendMessage(facultyChatsPage, "😄");
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing that user is able to send any emoticons or not. ", e);
+		}
+
+		logger.info("Ending of testSendEmoticonsByFaculty method");
 	}
 
 	@Test(priority = 27, description = "Verify Send Message with Timestamp")
@@ -805,8 +849,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
-	public void testMuteOrUnmuteConversationByStudent() {
-		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
+	public void testMuteOrUnmuteConversationByFaculty() {
+		logger.info("Starting of testMuteOrUnmuteConversationByFaculty method");
 
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
@@ -819,7 +863,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 
 					// Validating the mute conversation //
-					assertTrue(facultyChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_RECEPIENT)));
+					assertTrue(facultyChatsPage.getImgMuteIcon(testDataProp.getProperty(FACULTY_RECEPIENT)));
 				}
 			} catch (Exception e) {
 
@@ -836,7 +880,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Mute Or UnMute Conversation at Student End", e);
 		}
 
-		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
+		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
 	}
 
 	@Test(priority = 31, description = "Verify Report Conversation in  Chat Page")
@@ -925,7 +969,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testStatusOfChatWithLHSDate method");
 
 		try {
-			facultyChatsPage.getLHSDateTxt();
+			facultyChatsPage.clickOnRecepientLHSDateTxt();
 			// Asserting status of day
 			logger.debug("Long Back Date in the chat list" + facultyChatsPage.getDayTxt());
 			// Logging the date conversation
@@ -1002,7 +1046,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to Delete Conversation")
 	@Story("Verify Delete Conversation.")
-	public void testDeleteConversationByTutor() {
+	public void testDeleteConversationByFaculty() {
 		logger.info("Starting of testDeleteConversationByTutor method");
 
 		try {

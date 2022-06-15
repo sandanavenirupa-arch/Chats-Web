@@ -36,8 +36,11 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Multibatch announcement sent']")
 	private WebElement lblMultiBatchAnnouncementSent;
+	
+	@FindBy(xpath = "(//span[text()='Testdata for sending message'])[1]")
+	private WebElement lblReceivedAnnouncement;
 
-	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementPage.class.getName());
+	static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementPage.class.getName());
 
 	public MultipleBatchAnnouncementPage(WebDriver driver) {
 		super(driver);
@@ -126,4 +129,18 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 		return lblMultiBatchAnnouncementSent.getText();
 	}
+	
+
+	public String getReceivedAnnouncement() {
+		logger.info("Starting of getReceivedAnnouncement method");
+		
+		this.explicitWait(lblMultiBatchAnnouncementSent);
+		
+		logger.info("Ending of getReceivedAnnouncement method");
+		
+
+		return lblReceivedAnnouncement.getText();
+	}
+	
+	
 }

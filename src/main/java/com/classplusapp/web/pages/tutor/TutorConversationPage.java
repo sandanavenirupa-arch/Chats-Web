@@ -21,7 +21,7 @@ import org.openqa.selenium.support.PageFactory;
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
 
 public class TutorConversationPage extends BaseClassplusAutomationPage {
-	
+
 	@FindBy(xpath = "//div[@class='ui transparent left icon input']")
 	private WebElement icnSearch;
 
@@ -66,6 +66,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Parent']")
 	private WebElement lblParentSenderName;
+	
+	@FindBy(xpath = "//span[text()='Parent']")
+	private WebElement lblParent;
 
 	@FindBy(xpath = "//div[text()='Rajeshwari']")
 	private WebElement lblParentOneSenderName;
@@ -75,15 +78,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
 	private List<WebElement> lblListStudentGroupContainer;
-
-	@FindBy(xpath = "//div[text()='Successfully left the group']")
-	private WebElement msgLeftGroup;
-
-	@FindBy(xpath = "//li[text()='Leave Group']")
-	private WebElement lblLeaveGroup;
-
-	@FindBy(xpath = "//div[@class='Header_deleteConfirmation__2zeIV']")
-	private WebElement lblHeaderConfirmationTxt;
 
 	@FindBy(xpath = "//div[@class='CreateGroup_participants__23gXR']")
 	private WebElement lblParticipantsInfo;
@@ -114,9 +108,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='List_studentviewingWarning__ulCGX']")
 	private WebElement lblStudentGroupsInfo;
-
-	@FindBy(xpath = "//button[text()='Leave']")
-	private WebElement btnLeave;
 
 	@FindBy(xpath = "//input[@placeholder='Search for Batches']")
 	private WebElement txtSearchBar;
@@ -193,6 +184,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//p[@class='empty-subheading']")
 	private WebElement lblEmptyHeading;
+	
+	@FindBy(xpath = "//li[text()='Leave Group']")
+	private WebElement lblLeaveGroup;
 
 	@FindBy(xpath = "//span[@class='Header_activeDot__1BFC5']")
 	private WebElement lblStudentGroupsActiveColor;
@@ -228,7 +222,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		URL url;
 		try {
 			url = new URL(imgProfile.getAttribute("src"));
-			System.out.println("src file "+url);
+			System.out.println("src file " + url);
 			img = ImageIO.read(url);
 		} catch (Exception e1) {
 			// TODO Auto-generated catch block
@@ -307,9 +301,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		try {
-			this.lblParentSenderName.click();
+			this.lblParent.click();
 		} catch (Exception e) {
-			this.clickOnWebElement(lblParentSenderName);
+			this.clickOnWebElement(lblParent);
 		}
 		// this.lblParentSenderName.click();
 
@@ -393,28 +387,12 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		return lblStudentGroupsInfo.getText();
 	}
 
-	public void clickOnLeaveGroup() {
-		logger.info("Starting of clickOnLeaveGroup method");
-
-		this.lblLeaveGroup.click();
-
-		logger.info("Ending of clickOnLeaveGroup method");
-	}
-
 	public void clickOnVertionIconInGroupInformation() {
 		logger.info("Starting of clickOnVertionIconInGroupInformation method");
 
 		this.mnuVerticalIconInGroupInformation.click();
 
 		logger.info("Ending of clickOnVertionIconInGroupInformation method");
-	}
-
-	public void clickOnLeaveButton() {
-		logger.info("Starting of clickOnLeaveButton method");
-
-		this.btnLeave.click();
-
-		logger.info("Ending of clickOnLeaveButton method");
 	}
 
 	public void clickOnStudentGroup(String groupName) {
@@ -529,25 +507,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getParentSenderNameTxt method");
 
 		return txtParentSenderName.isDisplayed();
-	}
-
-	public String getHeaderConfirmationTxt() {
-		logger.info("Starting of getHeaderConfirmationTxt method");
-
-		this.explicitWait(lblHeaderConfirmationTxt);
-		logger.info("Ending of getHeaderConfirmationTxt method");
-
-		return lblHeaderConfirmationTxt.getText();
-	}
-
-	public String getLeftGroupTxt() {
-		logger.info("Starting of getLeftGroupTxt method");
-
-		this.explicitWait(msgLeftGroup);
-
-		logger.info("Ending of getLeftGroupTxt method");
-
-		return msgLeftGroup.getText();
 	}
 
 	public void clickOnBatchInformation() {

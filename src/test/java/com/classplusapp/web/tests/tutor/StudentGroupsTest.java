@@ -344,14 +344,14 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_LEAVE_GROUP_NAME));
 			tutorConversationPage.clickOnLeaveStudentGroup(testDataProp.getProperty(STUDENT_CREATED_LEAVE_GROUP_NAME));
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorConversationPage.clickOnLeaveGroup();
+			tutorChatsPage.clickOnLeaveGroup();
 
-			String deleteConfirmationTxt = tutorConversationPage.getHeaderConfirmationTxt();
+			String deleteConfirmationTxt = tutorChatsPage.getHeaderConfirmationTxt();
 			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
 
-			tutorConversationPage.clickOnLeaveButton();
+			tutorChatsPage.clickOnLeaveButton();
 
-			String leaveGroup = tutorConversationPage.getLeftGroupTxt();
+			String leaveGroup = tutorChatsPage.getLeftGroupTxt();
 			Assert.assertEquals(leaveGroup, expectedAssertionsProp.getProperty("toast.message.leave.group"));
 
 			// validation is in progress due to search results are not working

@@ -1,6 +1,7 @@
 package com.classplusapp.web.tests.faculty;
 
 import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -58,7 +59,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			this.chatsPage.clickOnChatsTab();
 
 			// Assertion for Chats Tab
-			String lblChats = chatsPage.getLblChatsTxt();
+			String lblChats = chatsPage.getChatsTxt();
 			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		} catch (Exception e) {
@@ -91,6 +92,57 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testStartBroadCastByFaculty method");
 	}
+	
+	@Test(priority = 3, description = "Verify Search with Invalid Queries")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Search with Invalid Queries")
+	@Story("Verify Search with Invalid Queries")
+	public void testSearchWithInvalidQueryByFaculty() {
+		logger.info("Starting of testSearchWithInvalidQueryByFaculty method");
+
+		try {
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			String lblErrorFetchingInConveration = chatsPage.getErrorFetchingConversationTxt();
+			Assert.assertEquals(lblErrorFetchingInConveration,
+					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
+
+			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+
+			String lblItsEmptyOUtHere = chatsPage.getItsEmptyOutHereTxt();
+			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+
+			chatsPage.clickOnClearQuery();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In Start a broadcast ", e);
+		}
+
+		logger.info("Ending of testSearchWithInvalidQueryByFaculty method");
+	}
+
+	@Test(priority = 3, description = "Verify With No Filters In Start a broadcasst")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Verify With No Filters In Start a broadcasst")
+	@Story("Verify With No Filters In Start a broadcasst")
+	public void testWithNoFilterOptionInStartBroadCast() {
+		logger.info("Starting of testWithNoFilterOptionInStartBroadCast method");
+
+		try {
+			super.testWithNoFilters(chatsPage);
+			
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing With No Filters In Start a broadcasst : " + e.getMessage());
+			logger.error("Error occured while testing With No Filters In Start a broadcasst ", e);
+		}
+
+		logger.info("Ending of testWithNoFilterOptionInStartBroadCast method");
+	}
+
+
 
 	@Test(priority = 4, description = "Verify Select Recipient in Start a broadcast")
 	@Severity(SeverityLevel.MINOR)

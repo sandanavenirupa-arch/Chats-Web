@@ -131,8 +131,28 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSearchWithInvalidQuery method");
 	}
+	
+	@Parameters({ "browser" })
+	@Test(priority = 3, description = "Verify selected list  green dot or not if online in New group chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify selected list  green dot or not if online in  New group chat Pagee")
+	@Story("Verify selected list  green dot or not if online in New group chat Page")
+	public void testGreenDotInGroupChatByTutor(String browser) {
+		logger.info("Starting of testGreenDotInGroupChatByStudentOne method");
 
-	@Test(priority = 3, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
+		try {
+			Assert.assertFalse(tutorChatsPage.getNoGreenColorDisplayed());
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing verify selected list  green dot or not if online in New group chat Page: " + e.getMessage());
+			logger.error("Error occured while testing verify selected list  green dot or not if online in New group chat Page", e);
+		}
+
+		logger.info("Ending of testGreenDotInGroupChatByStudentOne method");
+	}
+
+	@Test(priority = 4, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Whether New Group Can Be Created Without Any Participants Or Not")
 	@Story("Verify Whether New Group Can Be Created Without Any Participants Or Not")
@@ -159,7 +179,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateGroupWithoutParticipantsByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Create NewGroupChat By Tutor")
+	@Test(priority = 5, description = "Verify Create NewGroupChat By Tutor")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Create NewGroupChat By Tutors")
 	@Story("Verify Create NewGroupChat By Tutor")
@@ -295,7 +315,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testNewGroupChatByTutor method");
 	}
 
-	@Test(priority = 5, description = "Verify Tutor can able to send message in  Chat Page")
+	@Test(priority = 6, description = "Verify Tutor can able to send message in  Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -312,7 +332,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutorInGroup method");
 	}
 
-	@Test(priority = 6, description = "Verify Select Recipient")
+	@Test(priority = 7, description = "Verify Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient")
 	@Story("Verify Select Recipient")
@@ -332,7 +352,29 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByStudent method");
 	}
 
-	@Test(priority = 7, description = "Verify Student can able to send message in Chat Page")
+	@Test(priority = 8, description = "Verify when Tutor creates group, students are not able to check the group information")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify when Tutor creates group, students are not able to check the group information")
+	@Story("Verify when Tutor creates group, students are not able to check the group information")
+	public void testStudentCannotViewGroupInformation() {
+		logger.info("Starting of testStudentCannotViewGroupInformation method");
+
+		try {
+			studChatsPage.clickOnMenuVerticalIcon();
+
+			Assert.assertFalse(studChatsPage.getGroupInformationText());
+			
+			this.studChatsPage.clickOutside();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Group Information : " + e.getMessage());
+			logger.error("Error occured while testing roup Information", e);
+		}
+
+		logger.info("Ending of testStudentCannotViewGroupInformation method");
+	}
+
+	/*@Test(priority = 8, description = "Verify Student can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Chat Page")
 	@Story("Verify Send Message By Student")
@@ -350,7 +392,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByStudentInGroup method");
 	}
 
-	@Test(priority = 8, description = "Verify Select Recipient By Parent")
+	@Test(priority = 9, description = "Verify Select Recipient By Parent")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient By Parent")
 	@Story("Verify Select Recipient By Parent")
@@ -370,7 +412,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByParent method");
 	}
 
-	@Test(priority = 9, description = "Verify Parent can able to send message in Chat Page")
+	@Test(priority = 10, description = "Verify Parent can able to send message in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Parent can able to send message in Chat Page")
 	@Story("Verify Send Message By Parent")
@@ -386,7 +428,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByParentInGroup method");
 	}
 
-	@Test(priority = 10, description = "Verify Send Message With Blank Space By Parent")
+	@Test(priority = 11, description = "Verify Send Message With Blank Space By Parent")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message With Blank Space By Parent")
 	@Story("Verify Send Message With Blank Space By Parent")
@@ -409,7 +451,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByParentInGroup method");
 	}
 
-	@Test(priority = 11, description = "Verify Send Message with Tinestamp")
+	@Test(priority = 12, description = "Verify Send Message with Tinestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Tinestamp")
 	@Story("Verify Send Message with Tinestamp")
@@ -438,7 +480,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSentMessageWithTimeStampByParentEnd method");
 	}
 
-	@Test(priority = 12, description = "Verify Send Short And Long Message")
+	@Test(priority = 13, description = "Verify Send Short And Long Message")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Short And Long Message")
 	@Story("Verify Send Short And Long Message")
@@ -467,7 +509,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendShortAndLongMessageByParent method");
 	}
 
-	@Test(priority = 13, description = "Verify that how much time is it taking to send a message from Parent to Tutor in group ")
+	@Test(priority = 14, description = "Verify that how much time is it taking to send a message from Parent to Tutor in group ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from Parent to Tutor in group")
 	@Story("Verify that how much time is it taking to send a message from Parent to Tutor")
@@ -505,7 +547,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testConversationTimePeriodForParentToTutorInGroup method");
 	}
 
-	@Test(priority = 13, description = "Verify that how much time is it taking to send a message from Tutor to Student in group ")
+	@Test(priority = 15, description = "Verify that how much time is it taking to send a message from Tutor to Student in group ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from Tutor to Student in group")
 	@Story("Verify that how much time is it taking to send a message from Tutor to Student")
@@ -541,7 +583,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testConversationTimePeriodForTutorToStudentInGroup method");
-	}
+	}*/
 
 	/*
 	 * @Test(priority = 14, description =
