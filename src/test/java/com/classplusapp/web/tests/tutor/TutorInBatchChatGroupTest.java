@@ -23,10 +23,9 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
-@Epic("Batch-Chat-Group")
+@Epic("Tutor Conversation in Batch-Chat-Group")
 @Feature("Batch Group Convewrsation")
-public class BatchChatGroupTest extends CommonChatConversationTest {
-
+public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
 	private ChatsPage tutorChatsPage = null;
@@ -34,7 +33,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 	private ClassplusLoginPage loginPage = null;
 	private TutorConversationPage tutorConversationPage = null;
 
-	private static final Logger logger = Logger.getLogger(BatchChatGroupTest.class.getName());
+	private static final Logger logger = Logger.getLogger(TutorInBatchChatGroupTest.class.getName());
 
 	@BeforeClass
 	@Parameters({ "browser" })
@@ -43,67 +42,75 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
-		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
-
 		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
-		this.studChatsPage = new ChatsPage(this.studentDriver);
 
+		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+		this.studChatsPage = new ChatsPage(this.studentDriver);
 		this.loginPage = new ClassplusLoginPage(tutorDriver);
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to Search a Batch and Start a Conversation in it ")
-	@Description("Test Description:Verify Tutor can able to Search a Batch and Start a Conversation in it ")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Search For Tutor Created Specify Batch")
-	public void testSearchAndSelectForBatch() {
-		logger.info("Starting of testSearchAndSelectForBatch method");
+	//@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	public void testUIOfCreatedBatchGroupByTutor() {
+		logger.info("Starting of testUIOfAlreadyCreatedBatchGroupByFaculty method");
 
 		try {
-			// Tutor End
+			// Student End
 			super.testChatsTab(tutorChatsPage);
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
-			// Assertion for Batch label
-			String LblBatchGroupHeaderName = tutorChatsPage.getBatchGroupHeaderNameTxt();
-			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
-
-			// Student End
-			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
-			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
-
 			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
-			String LblStudentEndBatchGroupHeaderName = studChatsPage.getBatchGroupHeaderNameTxt();
-			Assert.assertEquals(LblStudentEndBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+			Assert.assertEquals(tutorChatsPage.getBatchGroupHeaderNameTxt(),
+					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+
+			// Assertion for Student Groups tool tip
+			assertTrue(tutorChatsPage.getStudentGroupsToolTip());
+
+			// Assert for more option
+			super.testMoreOptionsImage(tutorChatsPage);
+			// Search Bar
+			super.testSearchBarLabel(tutorChatsPage);
+
+			// Assertion for Label Users
+			Assert.assertEquals(tutorChatsPage.getMessageTxt(), expectedAssertionsProp.getProperty(LABEL_MESSAGES));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Search For Batch: " + e.getMessage());
-			logger.error("Error occured while testing Search For Batch", e);
+			Assert.fail(
+					"Exception occured while testing UI of the already created batches groups and the groups in which added when land on chat screen. : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing UI of the already created batches groups and the groups in which added when land on chat screen.",
+					e);
 		}
 
-		logger.info("Ending of testSearchAndSelectForBatch method");
+		logger.info("Ending of testUIOfAlreadyCreatedBatchGroupByFaculty method");
 	}
 
-	@Test(priority = 2, description = "Verify Three dots Vertical Menu Options")
+	@Test(priority = 2, description = "Verify Three dots Vertical Menu Options in Batch Group")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Three dots Vertical Menu Options")
-	@Story("Verify Three dots Vertical Menu Options")
+	@Description("Test Description:Verify Three dots Vertical Menu Options in Batch Group")
+	@Story("Verify Three dots Vertical Menu Options in Batch Group")
 	public void testVerticalThreedotedMenu() {
 		logger.info("Starting of testVerticalThreedotedMenu method");
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			super.testClearConversation(tutorChatsPage);
+
+			// Asserting for all the labels of Menu Options
+			super.testLabelClearConversation(tutorChatsPage);
 			super.testLabelReportConversation(tutorChatsPage);
-			super.testLabelBatchInformation(tutorChatsPage, tutorConversationPage);
+			super.testLabelBatchInformation(tutorChatsPage);
 			super.testLabelTurnOnOffReplies(tutorChatsPage);
 			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
-			this.loginPage.clickOutside();
+
+			// this.loginPage.clickOutside();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing vertical three doted menu  : " + e.getMessage());
@@ -113,19 +120,15 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testVerticalThreedotedMenu method");
 	}
 
-	@Test(priority = 3, description = "Verify Send Message With Blank Space")
+	@Test(priority = 3, description = "Verify Send Message With Blank Space By Tutor")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Message With Blank Space")
-	@Story("Verify Send Message With Blank Space")
+	@Description("Test Description:Verify Send Message With Blank Space By Tutor")
+	@Story("Verify Send Message With Blank Space By Tutor")
 	public void testSendMessageWithBlankSpaceByTutor() {
 		logger.info("Starting of testSendMessageWithBlankSpaceByTutor method");
 
 		try {
-			assertTrue(tutorChatsPage.getWriteSomethingHereTxt());
-
-			tutorChatsPage.clickOnClearQueryInWriteSomethingHere();
-			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
-			tutorChatsPage.clickOnEnterKeyUsingKeyBoard();
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			Assert.assertNotEquals(tutorChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
 
@@ -137,31 +140,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Send Message With Blank Space")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Message With Blank Space")
-	@Story("Verify Send Message With Blank Space")
-	public void testSendMessageWithBlankSpaceByStudent() {
-		logger.info("Starting of testSendMessageWithBlankSpaceByStudent method");
-
-		try {
-			assertTrue(studChatsPage.getWriteSomethingHereTxt());
-
-			studChatsPage.clickOnClearQueryInWriteSomethingHere();
-			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
-			studChatsPage.clickOnEnterKeyUsingKeyBoard();
-
-			Assert.assertNotEquals(studChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
-			logger.error("Error occured while testing test Send Message With Blank Space", e);
-		}
-
-		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
-	}
-
-	@Test(priority = 5, description = "Verify Send Message using Enter Keyboard Button")
+	@Test(priority = 4, description = "Verify Send Message using Enter Keyboard Button")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message using Enter Keyboard Button")
 	@Story("Verify Send Message using Enter Keyboard Button")
@@ -169,8 +148,6 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithEnterKeyByTutor method");
 
 		try {
-			assertTrue(tutorChatsPage.getWriteSomethingHereTxt());
-
 			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			tutorChatsPage.clickOnEnterKeyUsingKeyBoard();
 
@@ -182,7 +159,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithEnterKeyByTutor method");
 	}
 
-	@Test(priority = 6, description = "Verify Send Message with Tinestamp")
+	@Test(priority = 5, description = "Verify Send Message with Tinestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Tinestamp")
 	@Story("Verify Send Message with Tinestamp")
@@ -190,9 +167,9 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testValidateSendMessageWithTimeStamp method");
 
 		try {
-			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-
 			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
+
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -202,7 +179,183 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testValidateSendMessageWithTimeStamp method");
 	}
 
-	@Test(priority = 7, description = "Verify User is in Online or Active")
+	@Test(priority = 6, description = "Verify Send Short And Long Message")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Short And Long Message")
+	@Story("Verify Send Short And Long Message")
+	public void testSendShortAndLongMessageByTutor() {
+		logger.info("Starting of testSendShortAndLongMessageByTutor method");
+
+		try {
+			// sending long message
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			// Assert for text
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			// sending long message
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_LONG_MESSAGE));
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_LONG_MESSAGE));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Short And Long Message\" : " + e.getMessage());
+			logger.error("Error occured while testing  Send Short And Long Message", e);
+		}
+
+		logger.info("Ending of testSendShortAndLongMessageByTutor method");
+	}
+
+	@Test(priority = 7, description = "Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup", invocationCount = 2)
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup")
+	@Story("Verify TurnOffOnReplies for Batch-Chat-Group")
+	public void testTurnOffOnRepliesByTutor() {
+		logger.info("Starting of testTurnOffOnRepliesByTutor method");
+
+		try {
+			tutorChatsPage.clickOnMenuVerticalIcon();
+			try {
+				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
+					tutorChatsPage.clickOnTurnOffReplies();
+
+					Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesTxt(),
+							expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
+
+					Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesInfoTxt(),
+							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
+
+					super.testChatsTab(studChatsPage);
+					studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+					studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+					Assert.assertEquals(studChatsPage.getTurnedOffRepliesInfoTxt(),
+							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
+				}
+			} catch (Exception e) {
+				tutorChatsPage.clickOnTurnOnReplies();
+
+				Assert.assertEquals(tutorChatsPage.getTurnedOnRepliesTxt(),
+						expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
+
+				super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+				super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			}
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor : " + e.getMessage());
+			logger.error("Error occured while testing TurnOffOnReplies By Tutor ", e);
+		}
+
+		logger.info("Ending of testTurnOffOnRepliesByTutor method");
+	}
+
+	@Test(priority = 8, description = "Verify Tutor can able to View Batch Information")
+	@Description("Test Description:Verify Tutor can able to View Batch Information")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify Tutor can able to View Batch Information")
+	public void testBatchInformation() {
+		logger.info("Starting of testBatchInformation method");
+
+		try {
+			tutorChatsPage.clickOnMenuVerticalIcon();
+			tutorConversationPage.clickOnBatchInformation();
+
+			// Assertion for Batch label
+			Assert.assertEquals(tutorConversationPage.getGroupNameInBatchInformation(),
+					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+
+			// Assertion for Participant count label
+			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
+					tutorChatsPage.getListOfParticipantsCountTxt());
+
+			tutorChatsPage.clickOnBackInGroupInformation();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing View Batch Group Info: " + e.getMessage());
+			logger.error("Error occured while testing View Batch Group Info", e);
+		}
+
+		logger.info("Ending of testBatchInformation method");
+	}
+
+	@Test(priority = 9, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup")
+	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")
+	public void testMuteOrUnmuteConversationByTutor() {
+		logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
+
+		try {
+			tutorChatsPage.clickOnMenuVerticalIcon();
+
+			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(STUDENT_RECEPIENT));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Mute and Unmute Conversation By Tutor for a Batch Group", e);
+		}
+
+		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
+	}
+
+	@Test(priority = 10, description = "Verify Tutor can able to send message in Batch Group Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Tutor can able to send message in Batch Group Chat Page")
+	@Story("Verify Send Message By Tutor in Batch Group")
+	public void testSendMessageByTutorInBatchGroup() {
+		logger.info("Starting of testSendMessageByTutorInBatchGroup method");
+
+		try {
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Send Message in Batch Group  By Tutor", e);
+		}
+
+		logger.info("Ending of testSendMessageByTutorInBatchGroup method");
+	}
+
+	@Test(priority = 11, description = "Verify Report Conversation in Batch Group")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Report Conversation in Batch Group")
+	@Story("Verify Report Conversation")
+	public void testReportConversationByTutor() {
+		logger.info("Starting of testReportConversationByTutor method");
+
+		try {
+			super.testReportConversation(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Report Conversation By Tutor : " + e.getMessage());
+			logger.error("Error occured while testing Repor Conversation By Tutor", e);
+		}
+
+		logger.info("Ending of testReportConversationByTutor method");
+	}
+
+	@Test(priority = 12, description = "Verify Clear Conversation in Chat Page")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Clear Conversation in Chat Page.")
+	@Story(" Verify Clear Conversation")
+	public void testClearConversationByTutor() {
+		logger.info("Starting of testClearConversationByTutorAndStudent method");
+
+		try {
+			super.testClearConversation(tutorChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Clear Conversation By Tutor and Student : " + e.getMessage());
+			logger.error("Error occured while testing Clear Conversation  By Tutor and Studen", e);
+		}
+
+		logger.info("Ending of testClearConversationByTutorAndStudent method");
+	}
+
+	// @Test(priority = 7, description = "Verify User is in Online or Active")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify User is in Online or Active")
 	@Story("Verify User is in Online or Active")
@@ -212,8 +365,6 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnBatchsTab();
 			// Student sends messages to make active status of tutor
-			assertTrue(studChatsPage.getWriteSomethingHereTxt());
-
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			studChatsPage.clickOnSendButton();
 
@@ -231,115 +382,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatTabWithGreenDot method");
 	}
 
-	@Test(priority = 8, description = "Verify Send Short And Long Message")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Short And Long Message")
-	@Story("Verify Send Short And Long Message")
-	public void testSendShortAndLongMessageByStudent() {
-		logger.info("Starting of testSendShortAndLongMessageByStudent method");
-
-		try {
-			assertTrue(studChatsPage.getWriteSomethingHereTxt());
-
-			// sending long message
-			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
-			studChatsPage.clickOnSendButton();
-
-			// Assert for text
-			Assert.assertEquals(studChatsPage.getSendMessageTxt(), testDataProp.getProperty(SEND_MESSAGE));
-
-			// sending long message
-			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_LONG_MESSAGE));
-			studChatsPage.clickOnSendButton();
-
-			// Assert for text
-			Assert.assertEquals(studChatsPage.getSendMessageTxt(), testDataProp.getProperty(SEND_LONG_MESSAGE));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Send Short And Long Message\" : " + e.getMessage());
-			logger.error("Error occured while testing  Send Short And Long Message", e);
-		}
-
-		logger.info("Ending of testSendShortAndLongMessageByStudent method");
-	}
-
-	@Test(priority = 9, description = "Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup", invocationCount = 2)
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a BatchChatGroup")
-	@Story("Verify TurnOffOnReplies for Batch-Chat-Group")
-	public void testTurnOffOnRepliesByTutor() {
-		logger.info("Starting of testTurnOffOnRepliesByTutor method");
-
-		try {
-			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
-			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
-
-			// Assertion for Batch label
-			String LblBatchGroupHeaderName = tutorChatsPage.getBatchGroupHeaderNameTxt();
-			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
-
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
-				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
-					tutorChatsPage.clickOnTurnOffReplies();
-
-					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
-					Assert.assertEquals(turnOffReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
-
-					String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoTutorEnd,
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
-
-					String lblInfoStudentEnd = studChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoStudentEnd,
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
-				}
-			} catch (Exception e) {
-				tutorChatsPage.clickOnTurnOnReplies();
-
-				String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
-				Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
-
-				super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			}
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor : " + e.getMessage());
-			logger.error("Error occured while testing TurnOffOnReplies By Tutor ", e);
-		}
-
-		logger.info("Ending of testTurnOffOnRepliesByTutor method");
-	}
-
-	@Test(priority = 10, description = "Verify Tutor can able to View Batch Information")
-	@Description("Test Description:Verify Tutor can able to View Batch Information")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to View Batch Information")
-	public void testBatchInformation() {
-		logger.info("Starting of testBatchInformation method");
-
-		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
-			tutorConversationPage.clickOnBatchInformation();
-
-			// Assertion for Batch label
-			String LblBatchGroupHeaderName = tutorConversationPage.getGroupNameInBatchInformation();
-			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
-
-			// Assertion for Batch label
-			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
-					tutorChatsPage.getListOfParticipantsCountTxt());
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing View and Edit Batch Group Name: " + e.getMessage());
-			logger.error("Error occured while testing View and Edit Batch Group Name", e);
-		}
-
-		logger.info("Ending of testBatchInformation method");
-	}
-
-	@Test(priority = 11, description = "Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information", invocationCount = 2)
+	// @Test(priority = 11, description = "Verify Tutor can able to TurnOnOffReplies
+	// for a participant in Batch Information", invocationCount = 2)
 	@Description("Test Description:Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to TurnOnOffReplies for a participant in Batch Information")
@@ -382,7 +426,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testIndividualTurnOnOffRepliesInBatchGroup method");
 	}
 
-	@Test(priority = 12, description = "Verify Back Navigation From BatchInformation")
+	// @Test(priority = 12, description = "Verify Back Navigation From
+	// BatchInformation")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Back Navigation From BatchInformation")
 	@Story("Verify Back Navigation From BatchInformation")
@@ -400,47 +445,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testBackNavigationFromBatchInformation method");
 	}
 
-	@Test(priority = 13, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup")
-	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")
-	public void testMuteOrUnmuteConversationByTutor() {
-		logger.info("Starting of testMuteOrUnmuteConversationByTutor method");
-
-		try {
-			tutorChatsPage.clickOnMenuVerticalIcon();
-
-			try {
-				if (tutorChatsPage.isDisplayedImageMute()) {
-
-					tutorChatsPage.clickOnMuteConversation();
-
-					String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
-							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
-
-					// Validating the mute conversation
-					assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_RECEPIENT)));
-				}
-			} catch (Exception e) {
-
-				tutorChatsPage.clickOnUnmuteConversation();
-
-				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
-				Assert.assertEquals(unmuteConversationStudentEnd,
-						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-			}
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "
-					+ e.getMessage());
-			logger.error("Error occured while testing Mute and Unmute Conversation By Tutor for a Batch Group", e);
-		}
-
-		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
-	}
-
-	@Test(priority = 14, description = "Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
+	// @Test(priority = 11, description = "Verify Student can able to Mute and
+	// UnMute Conversation for a BatchChatGroup", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
@@ -478,83 +484,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
-	@Test(priority = 15, description = "Verify Tutor can able to send message in Batch Group Chat Page")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to send message in Batch Group Chat Page")
-	@Story("Verify Send Message By Tutor in Batch Group")
-	public void testSendMessageByTutorInBatchGroup() {
-		logger.info("Starting of testSendMessageByTutorInBatchGroup method");
-
-		try {
-			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-
-		} catch (Exception e) {
-			logger.error("Error occured while testing Send Message in Batch Group  By Tutor", e);
-		}
-
-		logger.info("Ending of testSendMessageByTutorInBatchGroup method");
-	}
-
-	@Test(priority = 16, description = "Verify Student can able to send message in Batch Group Chat Page")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
-	@Story("Verify Send Message By Student in Batch Group")
-	public void testSendMessageByStudentInBatchGroup() {
-		logger.info("Starting of testSendMessageByStudentInBatchGroup method");
-
-		try {
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-
-		} catch (Exception e) {
-			logger.error("Error occured while testing Send Message in Batch Group  By Student", e);
-		}
-
-		logger.info("Ending of testSendMessageByStudentInBatchGroup method");
-	}
-
-	@Test(priority = 17, description = "Verify Report Conversation in Batch Group")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Report Conversation in Batch Group")
-	@Story("Verify Report Conversation")
-	public void testReportConversationByTutorAndStudent() {
-		logger.info("Starting of testReportConversationByTutorAndStudent method");
-
-		try {
-			super.testReportConversation(tutorChatsPage);
-			super.testReportConversation(studChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Report Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Repor Conversation By Tutor and Student", e);
-		}
-
-		logger.info("Ending of testReportConversationByTutorAndStudent method");
-	}
-
-	@Test(priority = 18, description = "Verify Clear Conversation in Chat Page")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Clear Conversation in Chat Page.")
-	@Story(" Verify Clear Conversation")
-	public void testClearConversationByTutorAndStudent() {
-		logger.info("Starting of testClearConversationByTutorAndStudent method");
-
-		try {
-			super.testClearConversation(tutorChatsPage);
-			super.testClearConversation(studChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Clear Conversation By Tutor and Student : " + e.getMessage());
-			logger.error("Error occured while testing Clear Conversation  By Tutor and Studen", e);
-		}
-
-		logger.info("Ending of testClearConversationByTutorAndStudent method");
-	}
-
-	@Test(priority = 19, description = "Verify Add Document")
+	// @Test(priority = 19, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -573,7 +503,7 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	@Test(priority = 20, description = "Verify Add Image in Batch Group")
+	// @Test(priority = 20, description = "Verify Add Image in Batch Group")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Batch Group")
 	@Story("Verify Add Image")
@@ -592,7 +522,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByTutor method");
 	}
 
-	@Test(priority = 21, description = "Verify Tutor a can able to copy a message in a batch chat group ")
+	// @Test(priority = 21, description = "Verify Tutor a can able to copy a message
+	// in a batch chat group ")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a batch chat group ")
 	@Story("Verify Copy Message in Batch Chat Group")
@@ -611,7 +542,8 @@ public class BatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByTutor method");
 	}
 
-	@Test(priority = 22, description = "Verify Tutor can able to delete single message in a batch chat group")
+	// @Test(priority = 22, description = "Verify Tutor can able to delete single
+	// message in a batch chat group")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a batch chat group")
 	@Story("Verify Delete Single Message in Batch Chat Group")

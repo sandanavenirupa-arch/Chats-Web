@@ -1,12 +1,18 @@
 package com.classplusapp.web.tests.faculty;
 
+import static com.classplusapp.chat.util.Constants.ERROR_IN_FETCHING_ONVERSATION_TXT;
+import static com.classplusapp.chat.util.Constants.ITS_EMPTY_OUT_HERE_TXT;
 import static com.classplusapp.chat.util.Constants.SEND_MESSAGE;
+import static com.classplusapp.chat.util.Constants.SEND_MESSAGE_WITH_BLANK_SPACE;
+import static com.classplusapp.chat.util.Constants.SEND_MESSAGE_WITH_INVALID_QUERY;
+import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -78,6 +84,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 		try {
 			// Faculty_One Initiated Chat With Faculty_Two
+			super.testMoreOptions(facultyOneChatsPage);
 			super.testStartConversation(facultyOneChatsPage);
 
 		} catch (Exception e) {
@@ -86,6 +93,36 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		}
 
 		logger.info("Ending of testStartConversationByFacultyOneToFacultyTwo method");
+	}
+
+	@Test(priority = 3, description = "Verify Search with Invalid Queries")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Search with Invalid Queries")
+	@Story("Verify Search with Invalid Queries")
+	public void testSearchWithInvalidQuery() {
+		logger.info("Starting of testSearchWithInvalidQuery method");
+
+		try {
+			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			String lblErrorFetchingInConveration = facultyOneChatsPage.getErrorFetchingConversationTxt();
+			Assert.assertEquals(lblErrorFetchingInConveration,
+					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
+
+			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+
+			String lblItsEmptyOUtHere = facultyOneChatsPage.getItsEmptyOutHereTxt();
+			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+
+			facultyOneChatsPage.clickOnClearQuery();// insert step into search method
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Search With Invalid Query In New group chat : " + e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In New group chat ", e);
+		}
+
+		logger.info("Ending of testSearchWithInvalidQuery method");
 	}
 
 	@Test(priority = 4, description = "Verify Search and Select Faculty Recipient")
@@ -109,7 +146,70 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testSearchAndSelectRecipientByFacultyOne method");
 	}
 
-	@Test(priority = 5, description = "Verify Faculty_One can able to send message to Faculty_Two in Chat Page")
+	@Test(priority = 5, description = "Verify Parent can able to send message in Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Parent can able to send message in Chat Page")
+	@Story("Verify Send Message By Parent")
+	public void testSendMessageWithScrollingByFacultyOne() {
+		logger.info("Starting of testSendMessageWithScrollingByFacultyOne method");
+		try {
+
+			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSmoothScrollIng(facultyOneChatsPage);
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Send Message By Tutor", e);
+		}
+
+		logger.info("Ending of testSendMessageWithScrollingByFacultyOne method");
+	}
+
+	@Test(priority = 6, description = "Verify Send Message With Blank Space By Parent")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message With Blank Space By Parent")
+	@Story("Verify Send Message With Blank Space By Parent")
+	public void testSendMessageWithBlankSpaceByFacultyOne() {
+		logger.info("Starting of testSendMessageWithBlankSpaceByFacultyOne method");
+
+		try {
+			assertTrue(facultyOneChatsPage.getWriteSomethingHereTxt());
+			facultyOneChatsPage.clickOnClearQueryInWriteSomethingHere();
+			facultyOneChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			facultyOneChatsPage.clickOnSendButton();
+
+			super.testBlankMessage(facultyOneChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
+			logger.error("Error occured while testing test Send Message With Blank Space", e);
+		}
+
+		logger.info("Ending of testSendMessageWithBlankSpaceByFacultyOne method");
+	}
+
+	@Test(priority = 7, description = "Verify Send Message while clicking on enter key of keyboard")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message while clicking on enter key of keyboard")
+	@Story("Verify Send Message while clicking on enter key of keyboard")
+	public void testSendMessageWithEnterKey() {
+		logger.info("Starting of testSendMessageWithEnterKey method");
+
+		try {
+			assertTrue(facultyOneChatsPage.getWriteSomethingHereTxt());
+			facultyOneChatsPage.clickOnClearQueryInWriteSomethingHere();
+			facultyOneChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			facultyOneChatsPage.clickOnEnterKeyUsingKeyBoard();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message by clicking on enter key of keyboard \" : "
+					+ e.getMessage());
+			logger.error("Error occured while testing test Send Message by clicking on enter key of keyboard ", e);
+		}
+
+		logger.info("Ending of testSendMessageWithEnterKey method");
+	}
+
+	@Test(priority = 8, description = "Verify Faculty_One can able to send message to Faculty_Two in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Faculty_One can able to send message to Faculty_Two in Chat Page")
 	@Story("Verify Send Message By Faculty_One to Faculty_Two")
@@ -129,7 +229,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testSendMessageByFacultyOneToFacultyTwo method");
 	}
 
-	@Test(priority = 6, description = "Verify Select Recipient")
+	@Test(priority = 9, description = "Verify Select Recipient")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient")
 	@Story("Verify Select Recipient")
@@ -149,7 +249,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testSearchAndSelectRecipientByFacultyTwo method");
 	}
 
-	@Test(priority = 7, description = "Verify Faculty_Two can able to send message to Faculty_One in Chat Page")
+	@Test(priority = 10, description = "Verify Faculty_Two can able to send message to Faculty_One in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Faculty_Two can able to send message to Faculty_One in Chat Page")
 	@Story("Verify Send Message By Faculty_Two to Faculty_One")
@@ -169,7 +269,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testSendMessageByFacultyTwoToFacultyOne method");
 	}
 
-	@Test(priority = 8, description = "Verify Add Document")
+	@Test(priority = 11, description = "Verify Add Document")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document")
 	@Story("Verify Add Document")
@@ -188,7 +288,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testAddDocumentFileByFaculty_OneAndFaculty_Two method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Image")
+	@Test(priority = 12, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
 	@Story("Verify Add Image")
@@ -207,7 +307,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testAddImageFileByFaculty_OneAndFaculty_Two method");
 	}
 
-	@Test(priority = 10, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2)
+	@Test(priority = 13, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_One End")
@@ -246,7 +346,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty_One method");
 	}
 
-	@Test(priority = 11, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2)
+	@Test(priority = 14, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_Two End")
@@ -285,7 +385,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty_Two method");
 	}
 
-	@Test(priority = 12, description = "Verify Report Conversation in  Chat Page")
+	@Test(priority = 15, description = "Verify Report Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -305,7 +405,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testReportConversationByFaculty_OneAndFaculty_Two method");
 	}
 
-	@Test(priority = 13, description = "Verify Clear Conversation in  Chat Page")
+	@Test(priority = 16, description = "Verify Clear Conversation in  Chat Page")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -325,7 +425,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testClearConversationByTutorAndFaculty method");
 	}
 
-	@Test(priority = 14, description = "Verify Faculty_One and Faculty_Two can able to copy a message in a chat body")
+	@Test(priority = 17, description = "Verify Faculty_One and Faculty_Two can able to copy a message in a chat body")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_One and Faculty_Two can able to copy a message in a chat body")
 	@Story("Verify Copy Message")
@@ -345,7 +445,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testCopyMessageByTutor method");
 	}
 
-	@Test(priority = 15, description = "Verify Faculty_One And Faculty_Two can able to delete single message in a chat body")
+	@Test(priority = 18, description = "Verify Faculty_One And Faculty_Two can able to delete single message in a chat body")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_One And Faculty_Two can able to delete single message in a chat body")
 	@Story("Verify Delete Single Message")

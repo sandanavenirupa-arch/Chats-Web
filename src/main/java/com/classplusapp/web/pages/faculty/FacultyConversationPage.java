@@ -12,6 +12,7 @@ import java.util.List;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
@@ -26,8 +27,11 @@ public class FacultyConversationPage extends ChatsPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
 	private WebElement txtFacultyTwoSenderName;
 	
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish Villa']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish']")
 	private WebElement txtFacultyThreeSenderName;
+	
+	@FindBy(xpath = "//span[@class='CreateGroup_adminLable__38zVL']")
+	private WebElement lblAdminTag;
 	
 	public FacultyConversationPage(WebDriver driver) {
 		super(driver);
@@ -115,6 +119,26 @@ public class FacultyConversationPage extends ChatsPage {
 
 	}
 
+	public String getAdminTag() {
+		logger.info("Starting of getAdminTag method");
+		logger.info("Starting of getAdminTag method");
+
+		return lblAdminTag.getText();
+	}
+	
+	public String isGreenColorDisplayed() {
+		logger.info("Starting of isGreenColorDisplayed method");
+
+		String colorString = this.lblAdminTag.getCssValue("background-color");
+
+		String hex = Color.fromString(colorString).asHex();
+
+		System.out.println("**********************************************" + hex);
+
+		logger.info("Starting of isGreenColorDisplayed method");
+		return hex;
+	}
+	
 	public boolean getFacultyTwoSenderNameTxt() {
 		logger.info("Starting of getStudentSenderNameTxt method");
 		logger.info("Ending of getStudentSenderNameTxt method");
@@ -128,6 +152,8 @@ public class FacultyConversationPage extends ChatsPage {
 
 		return txtFacultyThreeSenderName.isDisplayed();
 	}
+	
+	
 
 
 }

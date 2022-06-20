@@ -81,6 +81,7 @@ public class Constants {
 	public static final String LABEL_STARTING_LETTER_OF_A_NAME = "label.starting.letter.of.name";
 	
 	public static final String LABEL_MESSAGES = "label.message";
+	public static final String LABEL_USERS = "label.users";
 	public static final String COLOR_FOR_ACTIVE = "label.color.for.active";
 	public static final String COLOR_FOR_ADMIN_TAG = "label.color.for.adminTag";
 	

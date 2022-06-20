@@ -60,7 +60,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor and Faculty can able to click Chats Tab ")
+	//@Test(priority = 1, description = "Verify Tutor and Faculty can able to click Chats Tab ")
 	@Description("Test Description:Verify Tutor and Faculty can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor and Faculty can able to click Chats Tab")
@@ -81,7 +81,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndFacultyEnd method");
 	}
 
-	@Test(priority = 2, description = "Verify Start a conversation in moreOptions")
+	//@Test(priority = 2, description = "Verify Start a conversation in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a conversation in moreOptions")
 	@Story("Verify Start a conversation in moreOptions")
@@ -104,7 +104,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversationByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters for Faculty")
+	//@Test(priority = 3, description = "Verify Filters for Faculty")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Faculty")
 	@Story("Verify Filters for Faculty")
@@ -125,7 +125,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersForFaculty method");
 	}
 
-	@Test(priority = 4, description = "Verify Search With Invalid Query")
+	//@Test(priority = 4, description = "Verify Search With Invalid Query")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search With Invalid Query")
 	@Story("Verify Search With Invalid Query")
@@ -155,7 +155,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
-	@Parameters({ "browser" })
+	//@Parameters({ "browser" })
 	@Test(priority = 5, description = "Verify Tutor can able to send message to Faculty in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
@@ -185,7 +185,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutorToFaculty method");
 	}
 
-	@Test(priority = 6, description = "Verify Tutor can able to send message to Faculty in Chat Page")
+/*	@Test(priority = 6, description = "Verify Tutor can able to send message to Faculty in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
 	@Story("Verify Send Message By Tutor to Faculty")
@@ -272,7 +272,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
 				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
-				"Ã Â¦Â¹Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â¦ÂªÃ Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â§â€¡ Ã Â¦Â¸Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦Â¸Ã Â§ï¿½Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€”Ã Â¦Â¤Ã Â¦Â®" };
+				"ग्लासप्लसला पूर" };
 
 	}
 
@@ -698,14 +698,14 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testConversationTimePeriodForFacultyToTutor method");
 	}
-
+*/
 	@DataProvider(name = "testDataForChat")
 	public Object[] getDataFromDataproviderByFaculty() {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you",
-				"Ã Â¦Â¹Ã Â¦Â¾Ã Â¦â€¡ Ã Â¦â€¢Ã Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â¦ÂªÃ Â§ï¿½Ã Â¦Â²Ã Â¦Â¾Ã Â¦Â¸Ã Â§â€¡ Ã Â¦Â¸Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€¡Ã Â¦â€¢Ã Â§â€¡ Ã Â¦Â¸Ã Â§ï¿½Ã Â¦Â¬Ã Â¦Â¾Ã Â¦â€”Ã Â¦Â¤Ã Â¦Â®" };
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see                you",
+				 "ग्लासप्लसला पूर" };
 
 	}
 
@@ -739,6 +739,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 
 			facultyChatsPage.setEmoticons("😄");
+			facultyChatsPage.clickOnSendButton();
 			super.testValidateSendMessage(facultyChatsPage, "😄");
 
 		} catch (Exception e) {

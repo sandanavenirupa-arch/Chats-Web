@@ -1,0 +1,187 @@
+package com.classplusapp.web.tests.student;
+
+import static com.classplusapp.chat.util.Constants.*;
+import static org.testng.Assert.assertTrue;
+
+import org.apache.log4j.Logger;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+
+import com.classplusapp.web.pages.ChatsPage;
+import com.classplusapp.web.pages.ClassplusLoginPage;
+
+import com.classplusapp.web.tests.CommonChatConversationTest;
+
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+
+@Epic("Student Conversation in Batch-Chat-Group")
+@Feature("Batch Group Convewrsation")
+public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
+	private WebDriver tutorDriver = null;
+	private WebDriver studentDriver = null;
+	private ChatsPage tutorChatsPage = null;
+	private ChatsPage studChatsPage = null;
+	private ClassplusLoginPage loginPage = null;
+
+	private static final Logger logger = Logger.getLogger(StudentInBatchChatGroupTest.class.getName());
+
+	@BeforeClass
+	@Parameters({ "browser" })
+	public void initClassplusSiteLogin(String browser) throws Exception {
+		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
+
+		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
+				WEB_DRIVER.TUTOR_DRIVER_TEST);
+		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+
+		this.loginPage = new ClassplusLoginPage(tutorDriver);
+		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+		this.studChatsPage = new ChatsPage(this.studentDriver);
+
+		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
+	}
+
+	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	public void testUIOfCreatedBatchGroupByStudent() {
+		logger.info("Starting of testUIOfCreatedBatchGroupByStudent method");
+
+		try {
+			// Student End
+			super.testChatsTab(studChatsPage);
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
+			Assert.assertEquals(studChatsPage.getBatchGroupHeaderNameTxt(),
+					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+
+			// Assert for more option
+			super.testMoreOptionsImage(studChatsPage);
+			// Search Bar
+			super.testSearchBarLabel(studChatsPage);
+
+			// Assertion for Label Users
+			Assert.assertEquals(studChatsPage.getMessageTxt(), expectedAssertionsProp.getProperty(LABEL_MESSAGES));
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing UI of the already created batches groups and the groups in which added when land on chat screen. : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing UI of the already created batches groups and the groups in which added when land on chat screen.",
+					e);
+		}
+
+		logger.info("Ending of testUIOfCreatedBatchGroupByStudent method");
+	}
+
+	@Test(priority = 2, description = "Verify Send Message With Blank Space By Student")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Message With Blank Space By Student")
+	@Story("Verify Send Message With Blank Space")
+	public void testSendMessageWithBlankSpaceByStudent() {
+		logger.info("Starting of testSendMessageWithBlankSpaceByStudent method");
+
+		try {
+			// Student End
+			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			studChatsPage.clickOnSendButton();
+
+			Assert.assertNotEquals(studChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
+			logger.error("Error occured while testing test Send Message With Blank Space", e);
+		}
+
+		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
+	}
+
+	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
+	@Story("Verify Send Message By Student in Batch Group")
+	public void testSendMessageAndTimeStampByStudentInBatchGroup() {
+		logger.info("Starting of testSendMessageAndTimeStampByStudentInBatchGroup method");
+
+		try {
+			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
+
+			// Student End
+			super.testChatsTab(studChatsPage);
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+		} catch (Exception e) {
+			logger.error("Error occured while testing Send Message in Batch Group  By Student", e);
+		}
+
+		logger.info("Ending of testSendMessageAndTimeStampByStudentInBatchGroup method");
+	}
+
+	@Test(priority = 4, description = "Verify Send Short And Long Message")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Send Short And Long Message")
+	@Story("Verify Send Short And Long Message")
+	public void testSendShortAndLongMessageByStudent() {
+		logger.info("Starting of testSendShortAndLongMessageByStudent method");
+
+		try {
+			// sending long message
+			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			studChatsPage.clickOnSendButton();
+
+			// Assert for text
+			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+
+			// sending long message
+			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_LONG_MESSAGE));
+			studChatsPage.clickOnSendButton();
+
+			// Assert for text
+			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_LONG_MESSAGE));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Short And Long Message\" : " + e.getMessage());
+			logger.error("Error occured while testing  Send Short And Long Message", e);
+		}
+
+		logger.info("Ending of testSendShortAndLongMessageByStudent method");
+	}
+
+	@AfterClass
+	public void quitDriver() {
+		logger.info("Starting of quitDriver method");
+
+		try {
+			if (tutorDriver != null && studentDriver != null) {
+				Thread.sleep(5000);
+				this.loginPage.clickOnLogOut();
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+
+				logger.info("Driver quit successfully");
+			}
+		} catch (Exception ex) {
+			logger.error(ex.getMessage());
+		}
+
+		logger.info("Ending of quitDriver method");
+	}
+}

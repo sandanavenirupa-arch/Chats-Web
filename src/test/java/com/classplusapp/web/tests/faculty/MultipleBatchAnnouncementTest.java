@@ -97,19 +97,18 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			expectedAssertionsProp.getProperty(NO_MATCHES_FOUND)} };
 
 	}
-
 	
 	@Test(priority = 3, description = "Verify Search with Invalid Queries", dataProvider = "testDataForSearchQuery")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQueryByFaculty(String testDataForSearchQuery ) {
+	public void testSearchWithInvalidQueryByFaculty(String invalidQuries,String noMatchesFound ) {
 		logger.info("Starting of testSearchWithInvalidQueryByFaculty method");
 
 		try {
-			chatsPage.clickOnSearchRecipients(testDataForSearchQuery);
+			chatsPage.clickOnSearchRecipients(invalidQuries);
 			
-			Assert.assertEquals(chatsPage.getNoMatchesFoundTxt(),testDataForSearchQuery);
+			Assert.assertEquals(chatsPage.getNoMatchesFoundTxt(),noMatchesFound);
 			
 			chatsPage.clickOnClearQuery();
 

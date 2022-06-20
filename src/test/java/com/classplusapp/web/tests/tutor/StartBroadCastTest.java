@@ -46,25 +46,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab ")
-	@Description("Test Description:Verify Tutor can able to click Chats Tab")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Tutor can able to click Chats Tab")
-	public void testChatsTab() {
-		logger.info("Starting of testChatsTab method");
-
-		try {
-			super.testChatsTab(chatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-			logger.error("Error occured while testing Chats Tab", e);
-		}
-
-		logger.info("Ending of testChatsTab method");
-	}
-
-	@Test(priority = 2, description = "Verify Start a broadcast in moreOptions")
+	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
@@ -72,6 +54,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testStartBroadCastByTutor method");
 
 		try {
+			super.testChatsTab(chatsPage);
 			chatsPage.clickOnImgMoreOptions();
 			startBroadCastPage.clickOnStartBroadCast();
 
@@ -87,7 +70,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartBroadCastByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Search with Invalid Queries")
+	@Test(priority = 2, description = "Verify Search with Invalid Queries")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
@@ -117,7 +100,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Filters in Start a broadcast Select Recipients")
+	@Test(priority = 3, description = "Verify Filters in Start a broadcast Select Recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters in Start a broadcast Select Recipients")
 	@Story("Verify Filters in Start a broadcast Select Recipients")
@@ -139,7 +122,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersByTutor method");
 	}
 
-	@Test(priority = 5, description = "Verify Select Batches in Filter recipients")
+	@Test(priority = 4, description = "Verify Select Batches in Filter recipients")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Batches in Filter recipients")
 	@Story("Verify Select Batches in Filter recipients")
@@ -163,7 +146,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectBatchesInFilters method");
 	}
 
-	@Test(priority = 6, description = "Verify Select Recipients in Start a broadcast")
+	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -186,7 +169,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-	@Test(priority = 7, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
+	@Test(priority = 6, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in Start a broadcast Pagee")
 	@Story("Verify selected list  green dot or not if online in Start a broadcast Page")
@@ -205,7 +188,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testGreenDotInStartBroadCastByTutor method");
 	}
 
-	@Test(priority = 8, description = "Verify Add Document in Multiple batch announcement")
+	//@Test(priority = 8, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -228,7 +211,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	@Test(priority = 9, description = "Verify Add Image in Multiple batch announcement")
+	//@Test(priority = 9, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -255,7 +238,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 10, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")

@@ -517,13 +517,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnBatchInformation method");
 	}
 
-	public String getBatchInformationTxt() {
-		logger.info("Starting of getBatchInformationTxt method");
-		logger.info("Ending of getBatchInformationTxt method");
-
-		return imgBatchInformation.getText();
-	}
-
 	public String getGroupNameInBatchInformation() {
 		logger.info("Starting of getGroupNameInBatchInformation method");
 
