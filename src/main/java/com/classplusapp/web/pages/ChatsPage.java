@@ -286,8 +286,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Turn' and contains(., 'On') and contains(., 'replies')]")
 	private WebElement lblTurnOnReplies;
 
-	@FindBy(xpath = "//li[text()='Turn' and contains(., 'Off') and contains(., 'replies')]")
+	@FindBy(xpath = "//li[text()='Turn' ]")
 	private WebElement lblTurnOfReplies;
+	
+	//li[text()='Turn' and contains(., 'Off') and contains(., 'replies')]
 
 	@FindBy(xpath = "//img[@src='/newApp/static/media/turnOffReplies.954f5a78.svg']")
 	private WebElement imgTurnOfReplies;
@@ -369,13 +371,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='More than 20 files cannot be uploaded .']")
 	private WebElement lblCannotUpload;
 
-	@FindBy(xpath = "//div[text()='Replies turned  + Off']")
+	@FindBy(xpath = "//div[text()='Replies turned  Off']")
 	private WebElement msgTurnedOffReplies;
 
 	@FindBy(xpath = "//div[text()='success']")
 	private WebElement msgTurnedOffRepliesInBatchGroup;
 
-	@FindBy(xpath = "//div[text()='Replies turned  + On']")
+	@FindBy(xpath = "//div[text()='Replies turned On']")
 	private WebElement msgTurnedOnReplies;
 
 	@FindBy(xpath = "//div[text()='Conversation unmuted']")
@@ -1669,10 +1671,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getTurnedOffRepliesTxt() {
 		logger.info("Starting of getTurnedOffRepliesTxt method");
-
-		this.explicitWait(msgTurnedOffReplies);
-
 		logger.info("Ending of getTurnedOffRepliesTxt method");
+		
+		this.explicitWait(msgTurnedOffReplies);
 
 		return msgTurnedOffReplies.getText();
 	}
@@ -1691,8 +1692,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getTurnedOnRepliesTxt method");
 		logger.info("Ending of getTurnedOnRepliesTxt method");
 
-		this.explicitWait(msgTurnedOnReplies);
-
+		this.explicitWait(msgTurnedOnReplies);  
+		
 		return msgTurnedOnReplies.getText();
 	}
 
@@ -1931,7 +1932,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getListOfParticipantsCount method");
 		logger.info("Ending of getListOfParticipantsCount method");
 
-		return this.lblListOfParticipantst.size() - 1;
+		return this.lblListOfParticipantst.size();
 	}
 
 	public String getVideoAddedInBatchesTxt() {

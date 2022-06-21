@@ -29,15 +29,12 @@ import io.qameta.allure.Story;
 @Epic("New group chat")
 @Feature("Student Created New group chat")
 public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
-
 	private WebDriver studentDriver1 = null;
 	private WebDriver studentDriver2 = null;
 	private ChatsPage student1ChatsPage = null;
 	private ChatsPage student2ChatsPage = null;
 	private StudentConversationPage studentOneConversationPage = null;
 	private StudentConversationPage studentTwoConversationPage = null;
-
-	private Long SystemTimeAtStudentOneEnd, SystemTimeAtStudentTwoEnd;
 
 	private static final Logger logger = Logger.getLogger(StudentCreatedNewGroupChatTest.class.getName());
 
@@ -49,11 +46,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		this.studentDriver1 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.student1ChatsPage = new ChatsPage(this.studentDriver1);
-
 		this.studentDriver2 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
+	
 		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
-
 		this.studentOneConversationPage = new StudentConversationPage(this.studentDriver1);
 		this.studentTwoConversationPage = new StudentConversationPage(this.studentDriver2);
 
@@ -87,6 +83,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQuery method");
 
 		try {
+			super.testChatsTab(student1ChatsPage);
 			student1ChatsPage.clickOnImgMoreOptions();
 
 			assertTrue(this.student1ChatsPage.getNewGroupChatTxt());// validate with list size

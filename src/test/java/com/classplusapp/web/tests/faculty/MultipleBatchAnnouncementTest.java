@@ -48,24 +48,6 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Faculty can able to click Chats Tab ")
-	@Description("Test Description:Verify Faculty can able to click Chats Tab")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Faculty can able to click Chats Tab")
-	public void testChatsTab() {
-		logger.info("Starting of testChatsTab method");
-
-		try {
-			super.testChatsTab(chatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-			logger.error("Error occured while testing Chats Tab", e);
-		}
-
-		logger.info("Ending of testChatsTab method");
-	}
-
 	@Test(priority = 2, description = "Verify Multiple batch announcement in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
@@ -74,6 +56,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleBatchAnnocument method");
 
 		try {
+			super.testChatsTab(chatsPage);
 			chatsPage.clickOnImgMoreOptions();
 			multipleBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
@@ -88,28 +71,30 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testMultipleBatchAnnocument method");
 	}
-	
+
 	@DataProvider(name = "testDataForSearchQuery")
 	public Object[][] getDataFromDataprovider() {
 
-		return new Object[][] { {testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE),
-			expectedAssertionsProp.	getProperty(NO_MATCHES_FOUND)},{testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY),
-			expectedAssertionsProp.getProperty(NO_MATCHES_FOUND)} };
+		return new Object[][] {
+				{ testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE),
+						expectedAssertionsProp.getProperty(NO_MATCHES_FOUND) },
+				{ testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY),
+						expectedAssertionsProp.getProperty(NO_MATCHES_FOUND) } };
 
 	}
-	
-	@Test(priority = 3, description = "Verify Search with Invalid Queries", dataProvider = "testDataForSearchQuery")
+
+	@Test(priority = 2, description = "Verify Search with Invalid Queries", dataProvider = "testDataForSearchQuery")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQueryByFaculty(String invalidQuries,String noMatchesFound ) {
+	public void testSearchWithInvalidQueryByFaculty(String invalidQuries, String noMatchesFound) {
 		logger.info("Starting of testSearchWithInvalidQueryByFaculty method");
 
 		try {
 			chatsPage.clickOnSearchRecipients(invalidQuries);
-			
-			Assert.assertEquals(chatsPage.getNoMatchesFoundTxt(),noMatchesFound);
-			
+
+			Assert.assertEquals(chatsPage.getNoMatchesFoundTxt(), noMatchesFound);
+
 			chatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
@@ -120,8 +105,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSearchWithInvalidQueryByFaculty method");
 	}
-	
-	@Test(priority = 4, description = "Verify With No Filters In Multi-batch-Announcement")
+
+	@Test(priority = 3, description = "Verify With No Filters In Multi-batch-Announcement")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Verify With No Filters In Multi-batch-Announcement")
 	@Story("Verify With No Filters In Multi-batch-Announcement")
@@ -130,7 +115,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		try {
 			super.testWithNoFilters(chatsPage);
-		
+
 		} catch (Exception e) {
 			Assert.fail(
 					"Exception occured while testing With No Filters In Multi-batch-Announcement : " + e.getMessage());
@@ -140,8 +125,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInMultiBatchAnnouncement method");
 	}
 
-
-	@Test(priority = 5, description = "Verify Select Recipient in Multiple batch announcement")
+	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
@@ -164,7 +148,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByFaculty method");
 	}
 
-	//@Test(priority = 4, description = "Verify Add Document in Multiple batch announcement")
+	// @Test(priority = 4, description = "Verify Add Document in Multiple batch
+	// announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -220,30 +205,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-//	@Test(priority = 6, description = "Verify Send SMS")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Send SMS")
-	@Story("Verify Send SMS.")
-	public void testSendSMS() {
-		logger.info("Starting of testSendSMS method");
-
-		try {
-			multipleBatchAnnouncementPage.clickOnSendSMS();
-
-			// Assertion for MultipleBatchAnnouncement Title
-			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
-			Assert.assertEquals(lblMultipleBatchAnnouncement,
-					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Send SMS : " + e.getMessage());
-			logger.error("Error occured while testing Send SMS", e);
-		}
-
-		logger.info("Ending of testSendSMS method");
-	}
-
-	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -252,6 +214,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		try {
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
+			multipleBatchAnnouncementPage.clickOnSendSMS();
 			chatsPage.clickOnSendButton();
 
 			// Assertion for MultipleBatchAnnouncement Sent
@@ -266,8 +229,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testMakeAnnouncementByFaculty method");
 	}
-	
-	//@Test(priority = 9, description = "whether announcement which is made is displayed in the Announcement tab or not")
+
+	@Test(priority = 6, description = "whether announcement which is made is displayed in the Announcement tab or not")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("whether announcement which is made is displayed in the Announcement tab or not")
@@ -279,14 +242,17 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			chatsPage.setSearchBar(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			chatsPage.clickOnBatch();
 			chatsPage.clickOnAnnouncementTab();
-			
+
 			String announcementInBatch = multipleBatchAnnouncementPage.getReceivedAnnouncement();
-			Assert.assertEquals(announcementInBatch,
-					expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			Assert.assertEquals(announcementInBatch, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing  announcement which is made is displayed in the Announcement tab or not : " + e.getMessage());
-			logger.error("Error occured while testing  announcement which is made is displayed in the Announcement tab or not", e);
+			Assert.fail(
+					"Exception occured while testing  announcement which is made is displayed in the Announcement tab or not : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing  announcement which is made is displayed in the Announcement tab or not",
+					e);
 		}
 
 		logger.info("Ending of testAnnouncementInBatchGroupAtFacultyEnd method");

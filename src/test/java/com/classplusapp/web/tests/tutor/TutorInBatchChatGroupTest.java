@@ -53,7 +53,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}
 
-	//@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
@@ -102,7 +102,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-
+			
 			// Asserting for all the labels of Menu Options
 			super.testLabelClearConversation(tutorChatsPage);
 			super.testLabelReportConversation(tutorChatsPage);
@@ -110,7 +110,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 			super.testLabelTurnOnOffReplies(tutorChatsPage);
 			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 
-			// this.loginPage.clickOutside();
+		//	this.loginPage.clickOutside();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing vertical three doted menu  : " + e.getMessage());
@@ -214,24 +214,22 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
-				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
-					tutorChatsPage.clickOnTurnOffReplies();
+			if((expectedAssertionsProp.getProperty(LABEL_TURN_OFF_REPLIES)).equals(tutorChatsPage.getTurnOffRepliesLabel())){
+				tutorChatsPage.clickOnTurnOffReplies();
+				
+				Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesTxt(),
+						expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
 
-					Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesTxt(),
-							expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
+				Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesInfoTxt(),
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
 
-					Assert.assertEquals(tutorChatsPage.getTurnedOffRepliesInfoTxt(),
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
+				super.testChatsTab(studChatsPage);
+				studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+				studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
-					super.testChatsTab(studChatsPage);
-					studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
-					studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
-
-					Assert.assertEquals(studChatsPage.getTurnedOffRepliesInfoTxt(),
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
-				}
-			} catch (Exception e) {
+				Assert.assertEquals(studChatsPage.getTurnedOffRepliesInfoTxt(),
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
+			}else {
 				tutorChatsPage.clickOnTurnOnReplies();
 
 				Assert.assertEquals(tutorChatsPage.getTurnedOnRepliesTxt(),
@@ -241,7 +239,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 				super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			}
-
+			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor : " + e.getMessage());
 			logger.error("Error occured while testing TurnOffOnReplies By Tutor ", e);
@@ -424,64 +422,6 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testIndividualTurnOnOffRepliesInBatchGroup method");
-	}
-
-	// @Test(priority = 12, description = "Verify Back Navigation From
-	// BatchInformation")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Back Navigation From BatchInformation")
-	@Story("Verify Back Navigation From BatchInformation")
-	public void testBackNavigationFromBatchInformation() {
-		logger.info("Starting of testBackNavigationFromBatchInformation method");
-
-		try {
-			tutorChatsPage.clickOnBackInGroupInformation();
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Back Navigation from BatchInformation : " + e.getMessage());
-			logger.error("Error occured while testing  Back Navigation from BatchInformation", e);
-		}
-
-		logger.info("Ending of testBackNavigationFromBatchInformation method");
-	}
-
-	// @Test(priority = 11, description = "Verify Student can able to Mute and
-	// UnMute Conversation for a BatchChatGroup", invocationCount = 2)
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
-	@Story("Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
-	public void testMuteOrUnmuteConversationByStudent() {
-		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
-
-		try {
-			studChatsPage.clickOnMenuVerticalIcon();
-			try {
-				if (studChatsPage.isDisplayedImageMute()) {
-					studChatsPage.clickOnMuteConversation();
-
-					String muteConversationStudentEnd = studChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
-							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
-
-					// Validating the mute conversation
-					assertTrue(studChatsPage.getImgMuteIcon(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
-				}
-			} catch (Exception e) {
-
-				studChatsPage.clickOnUnmuteConversation();
-
-				String unmuteConversationStudentEnd = studChatsPage.getUnmuteConversationTxt();
-				Assert.assertEquals(unmuteConversationStudentEnd,
-						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-
-			}
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
-			logger.error("Error occured while testing Mute and Unmute Conversation By Student", e);
-		}
-
-		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
 	// @Test(priority = 19, description = "Verify Add Document")

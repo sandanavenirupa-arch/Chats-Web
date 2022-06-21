@@ -12,7 +12,6 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.classplusapp.web.pages.ChatsPage;
-import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
@@ -22,13 +21,11 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
 public class VerifyStoriesTest extends CommonChatConversationTest {
-
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
 	private ChatsPage tutorChatsPage = null;
 	private ChatsPage studChatsPage = null;
 	private TutorConversationPage tutorConversationPage = null;
-	private StudentConversationPage studentConversationPage = null;
 
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
@@ -39,14 +36,12 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
-		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
-
 		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
-		this.studChatsPage = new ChatsPage(this.studentDriver);
 
+		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+		this.studChatsPage = new ChatsPage(this.studentDriver);
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
-		this.studentConversationPage = new StudentConversationPage(this.studentDriver);
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
@@ -64,49 +59,47 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			assertTrue(tutorConversationPage.getIconSearch());
 			tutorChatsPage.setSearchBar(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
-			String lblSearchBatchName = tutorConversationPage.getSearchBatchNameLabel();
-			Assert.assertEquals(lblSearchBatchName, expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
+			Assert.assertEquals(tutorConversationPage.getSearchBatchNameLabel(),
+					expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
 
 			tutorChatsPage.clickOnBatch();
 
-			String lblVideoTab = tutorConversationPage.getVideosTabTxt();
-			Assert.assertEquals(lblVideoTab, expectedAssertionsProp.getProperty(VIDEO_TAB_TXT));
+			Assert.assertEquals(tutorConversationPage.getVideosTabTxt(),
+					expectedAssertionsProp.getProperty(VIDEO_TAB_TXT));
 
 			tutorConversationPage.clickOnVideosTab();
 
-			String lblVideos = tutorConversationPage.getVideosTxt();
-			Assert.assertEquals(lblVideos, expectedAssertionsProp.getProperty(VIDEOS_TXT));
+			Assert.assertEquals(tutorConversationPage.getVideosTxt(), expectedAssertionsProp.getProperty(VIDEOS_TXT));
 
-			String lblChatLabel = tutorConversationPage.getAddButtonTxt();
-			Assert.assertEquals(lblChatLabel, expectedAssertionsProp.getProperty(BUTTON_ADD_VIDEO_TXT));
+			Assert.assertEquals(tutorConversationPage.getAddButtonTxt(),
+					expectedAssertionsProp.getProperty(BUTTON_ADD_VIDEO_TXT));
 
 			tutorConversationPage.clickOnAddButton();
 
-			String lblNewVideoTxt = tutorConversationPage.getNewVideoTxt();
-			Assert.assertEquals(lblNewVideoTxt, expectedAssertionsProp.getProperty(NEW_VIDEO_TXT));
+			Assert.assertEquals(tutorConversationPage.getNewVideoTxt(),
+					expectedAssertionsProp.getProperty(NEW_VIDEO_TXT));
 
 			tutorConversationPage.clickOnNewVideo();
 
-			String headerAddVideoTxt = tutorConversationPage.getHeaderAddVideoTxt();
-			Assert.assertEquals(headerAddVideoTxt, expectedAssertionsProp.getProperty(HEADER_ADD_VIDEO_TXT));
+			Assert.assertEquals(tutorConversationPage.getHeaderAddVideoTxt(),
+					expectedAssertionsProp.getProperty(HEADER_ADD_VIDEO_TXT));
 
-			String pasteLinkTxt = tutorConversationPage.getPasteLinkTxt();
-			Assert.assertEquals(pasteLinkTxt, expectedAssertionsProp.getProperty(PASTE_LINK__TXT));
+			Assert.assertEquals(tutorConversationPage.getPasteLinkTxt(),
+					expectedAssertionsProp.getProperty(PASTE_LINK__TXT));
 
 			tutorConversationPage.clickOnPasteLink();
 
-			String checkVideoButtonTxt = tutorConversationPage.getCheckVideoButtonTxt();
-			Assert.assertEquals(checkVideoButtonTxt, expectedAssertionsProp.getProperty(CHECK_VIDEO_BUTTON_TXT));
+			Assert.assertEquals(tutorConversationPage.getCheckVideoButtonTxt(),
+					expectedAssertionsProp.getProperty(CHECK_VIDEO_BUTTON_TXT));
 
 			tutorConversationPage.clickOnCheckVideo();
 
-			String headerYouTubeLinkTxt = tutorConversationPage.getHeaderYoutubeLinkTxt();
-			Assert.assertEquals(headerYouTubeLinkTxt, expectedAssertionsProp.getProperty(LABEL_HEADER_YOUTUBE_LINK));
+			Assert.assertEquals(tutorConversationPage.getHeaderYoutubeLinkTxt(),
+					expectedAssertionsProp.getProperty(LABEL_HEADER_YOUTUBE_LINK));
 
 			tutorConversationPage.clickOnCheckVideo();
 
-			String successTxt = tutorConversationPage.getSuccessTxt();
-			Assert.assertEquals(successTxt, expectedAssertionsProp.getProperty(SUCCESS_TXT));
+			Assert.assertEquals(tutorConversationPage.getSuccessTxt(), expectedAssertionsProp.getProperty(SUCCESS_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Video\" : " + e.getMessage());
@@ -130,11 +123,11 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label
-			String LblBatchGroupHeaderName = tutorChatsPage.getBatchGroupHeaderNameTxt();
-			Assert.assertEquals(LblBatchGroupHeaderName, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+			Assert.assertEquals(tutorChatsPage.getBatchGroupHeaderNameTxt(),
+					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
-			String lblVideoAddedTxt = tutorChatsPage.getVideoAddedInBatchesTxt();
-			Assert.assertEquals(lblVideoAddedTxt, expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
+			Assert.assertEquals(tutorChatsPage.getVideoAddedInBatchesTxt(),
+					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 			// studentEnd
 			super.testChatsTab(studChatsPage);
@@ -142,11 +135,11 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label
-			String LblBatchGroupHeaderNameStudentEnd = studChatsPage.getBatchGroupHeaderNameTxt();
-			Assert.assertEquals(LblBatchGroupHeaderNameStudentEnd, expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
+			Assert.assertEquals(studChatsPage.getBatchGroupHeaderNameTxt(),
+					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
-			String lblVideoAddedTxtAtStudentEnd = studChatsPage.getVideoAddedInBatchesTxt();
-			Assert.assertEquals(lblVideoAddedTxtAtStudentEnd, expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
+			Assert.assertEquals(studChatsPage.getVideoAddedInBatchesTxt(),
+					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Video Added In Batch\" : " + e.getMessage());
@@ -164,50 +157,47 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 		logger.info("Starting of testDeleteVideo method");
 
 		try {
-
 			tutorChatsPage.clickOnBatchsTab();
 
 			assertTrue(tutorConversationPage.getIconSearch());
 
 			tutorChatsPage.setSearchBar(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
-			String lblSearchBatchName = tutorConversationPage.getSearchBatchNameLabel();
-			Assert.assertEquals(lblSearchBatchName, expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
+			Assert.assertEquals(tutorConversationPage.getSearchBatchNameLabel(),
+					expectedAssertionsProp.getProperty(SEARCH_BATCH_NAME));
 
 			tutorChatsPage.clickOnBatch();
 
-			String lblVideoTab = tutorConversationPage.getVideosTabTxt();
-			Assert.assertEquals(lblVideoTab, expectedAssertionsProp.getProperty(VIDEO_TAB_TXT));
+			Assert.assertEquals(tutorConversationPage.getVideosTabTxt(),
+					expectedAssertionsProp.getProperty(VIDEO_TAB_TXT));
 
 			tutorConversationPage.clickOnVideosTab();
 
-			String folderNameTxt = tutorConversationPage.getFolderNameTxt();
-			Assert.assertEquals(folderNameTxt, expectedAssertionsProp.getProperty(LABEL_VIDEO_FOLDER_NAME));
+			Assert.assertEquals(tutorConversationPage.getFolderNameTxt(),
+					expectedAssertionsProp.getProperty(LABEL_VIDEO_FOLDER_NAME));
 
 			tutorConversationPage.clickOnThreeDottedVerticalIcon();
 
-			String deleteVideoTxt = tutorConversationPage.getDeleteVideoTxt();
-			Assert.assertEquals(deleteVideoTxt, expectedAssertionsProp.getProperty(LABEL_DELETE_VIDEO));
+			Assert.assertEquals(tutorConversationPage.getDeleteVideoTxt(),
+					expectedAssertionsProp.getProperty(LABEL_DELETE_VIDEO));
 
 			tutorConversationPage.clickOnDeleteVideo();
 
-			String deleteInfoTxt = tutorConversationPage.getDeleteInfoTxt();
-			Assert.assertEquals(deleteInfoTxt, expectedAssertionsProp.getProperty(LABEL_DELETE_INFO));
+			Assert.assertEquals(tutorConversationPage.getDeleteInfoTxt(),
+					expectedAssertionsProp.getProperty(LABEL_DELETE_INFO));
 
-			String deleteVideoButtonTxt = tutorConversationPage.getDeleteVideoButtonTxt();
-			Assert.assertEquals(deleteVideoButtonTxt, expectedAssertionsProp.getProperty(LABEL_DELETE_VIDOE_BUTTON));
+			Assert.assertEquals(tutorConversationPage.getDeleteVideoButtonTxt(),
+					expectedAssertionsProp.getProperty(LABEL_DELETE_VIDOE_BUTTON));
 
 			tutorConversationPage.clickOnDeleteVideoButton();
 
-			String successTxt = tutorConversationPage.getSuccessTxt();
-			Assert.assertEquals(successTxt, expectedAssertionsProp.getProperty(SUCCESS_TXT));
+			Assert.assertEquals(tutorConversationPage.getSuccessTxt(), expectedAssertionsProp.getProperty(SUCCESS_TXT));
 
 			// validating whether batch deleted or not
-
 			tutorConversationPage.clickOnSearchVideos();
 
-			String emptyHeadingTxt = tutorConversationPage.getEmptyHeadingTxt();
-			Assert.assertEquals(emptyHeadingTxt, expectedAssertionsProp.getProperty(EMPTY_HEADING_TXT));
+			Assert.assertEquals(tutorConversationPage.getEmptyHeadingTxt(),
+					expectedAssertionsProp.getProperty(EMPTY_HEADING_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Delete Video\" : " + e.getMessage());

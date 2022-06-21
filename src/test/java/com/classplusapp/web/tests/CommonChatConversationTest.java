@@ -672,7 +672,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testSearchRecepient(ChatsPage chatsPage) {
-		logger.info("Starting of testDeleteConversationByTutor method");
+		logger.info("Starting of testSearchRecepient method");
 
 		try {
 			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_RECEPIENT));
@@ -682,7 +682,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			logger.error("Error occured while Delete Conversation By Tutor", e);
 		}
 
-		logger.info("Ending of testDeleteConversationByTutor method");
+		logger.info("Ending of testSearchRecepient method");
 	}
 
 	public void testCreateNewGroupChatByStudent(ChatsPage stuChatsPage, StudentConversationPage studentConversationPage,
@@ -822,15 +822,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testLabelTurnOnOffReplies(ChatsPage chatsPage) {
-		try {
-			if (chatsPage.isDisplayedImgTurnOffReplies()) {
-				String lblTurnOffReplies = chatsPage.getTurnOffRepliesLabel();
-				Assert.assertEquals(lblTurnOffReplies, expectedAssertionsProp.getProperty(LABEL_TURN_OFF_REPLIES));
-			}
-
-		} catch (Exception e) {
-			String lblTurnOnReplies = chatsPage.getTurnOnRepliesLabel();
-			Assert.assertEquals(lblTurnOnReplies, expectedAssertionsProp.getProperty(LABEL_TURN_ON_REPLIES));
+		if((expectedAssertionsProp.getProperty(LABEL_TURN_OFF_REPLIES)).equals(chatsPage.getTurnOffRepliesLabel())){
+			Assert.assertEquals(chatsPage.getTurnOffRepliesLabel(), expectedAssertionsProp.getProperty(LABEL_TURN_OFF_REPLIES));
+		}else {
+			Assert.assertEquals(chatsPage.getTurnOnRepliesLabel(), expectedAssertionsProp.getProperty(LABEL_TURN_ON_REPLIES));
 		}
 	}
 
