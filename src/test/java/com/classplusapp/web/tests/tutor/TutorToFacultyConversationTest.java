@@ -266,7 +266,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you", "ग्लासप्लसला पूर" };
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you" };
 
 	}
 
@@ -700,7 +700,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see                you", "ग्लासप्लसला पूर" };
+				"someone@gmail.com", "@$%$##&*", "   Good  to  see                you" };
 
 	}
 
