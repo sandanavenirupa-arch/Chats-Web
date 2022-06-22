@@ -31,33 +31,24 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testChatsTab(ChatsPage chatsPage) {
 		logger.info("Starting of testChatsTab method");
-
+		
 		try {
 			// Checking for whether user has any Unread messages with active green dot
 			checkActiveWithGreenDot(chatsPage);
-
 			// Assertion for Chats Tab
-			String lblChatsTab = chatsPage.getChatsTabTxt();
-			Assert.assertEquals(lblChatsTab, expectedAssertionsProp.getProperty(LABEL_CHATS));
+			Assert.assertEquals(chatsPage.getChatsTabTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 			chatsPage.clickOnChatsTab();
-
 			// Assertion for Chats Txt
-			String lblChats = chatsPage.getChatsTxt();
-			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
+			Assert.assertEquals( chatsPage.getChatsTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 		} catch (Exception e) {
-
 			// Assertion for Chats Tab
-			String lblChatsTab = chatsPage.getChatsTabTxt();
-			Assert.assertEquals(lblChatsTab, expectedAssertionsProp.getProperty(LABEL_CHATS));
+			Assert.assertEquals(chatsPage.getChatsTabTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
 
 			chatsPage.clickOnChatsTab();
-
 			// Assertion for Chats Txt
-			String lblChats = chatsPage.getChatsTxt();
-			Assert.assertEquals(lblChats, expectedAssertionsProp.getProperty(LABEL_CHATS));
-
+			Assert.assertEquals(chatsPage.getChatsTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
 		}
 
 		logger.info("Ending of testChatsTab method");
@@ -65,7 +56,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testMoreOptionsImage(ChatsPage chatsPage) {
 		logger.info("Starting of testMoreOptionsImage method");
-
 		// Assertion for ImgMoreOption
 		assertTrue(chatsPage.getImgMoreOptions());
 
@@ -73,17 +63,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testMoreOptions(ChatsPage chatsPage) {
-		logger.info("Starting of testMoreOptionsImage method");
+		logger.info("Starting of testMoreOptions method");
 
 		chatsPage.clickOnImgMoreOptions();
 
-		logger.info("Ending of testMoreOptionsImage method");
+		logger.info("Ending of testMoreOptions method");
 	}
 
 	public void testSearchBarLabel(ChatsPage chatsPage) {
 		logger.info("Starting of testSearchBar method");
 
-		// Assertion for Search Bar
 		assertTrue(chatsPage.getTxtSearchBar());
 
 		logger.info("Ending of testSearchBar method");
@@ -92,9 +81,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testMessageLabel(ChatsPage chatsPage) {
 		logger.info("Starting of testMessageLabel method");
 
-		// Assertion for Label Messages
-		String lblMessages = chatsPage.getMessageTxt();
-		Assert.assertEquals(lblMessages, expectedAssertionsProp.getProperty(LABEL_MESSAGES));
+		Assert.assertEquals(chatsPage.getMessageTxt(), expectedAssertionsProp.getProperty(LABEL_MESSAGES));
 
 		logger.info("Ending of testMessageLabel method");
 	}
@@ -110,7 +97,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-
 		ImageDiffer imgDiff = new ImageDiffer();
 		ImageDiff diff = imgDiff.makeDiff(chatsPage.getImgGreenColor(), expectedImage);
 		Assert.assertFalse(diff.hasDiff());
@@ -155,31 +141,28 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		return systemDate;
 	}
 
-	public void testStartConversation(ChatsPage dhatsPage) {
+	public void testStartConversation(ChatsPage chatsPage) {
 		logger.info("Starting of testStartConversation method");
-
 		// Assertion for Start a convdersation label
-		assertTrue(dhatsPage.getStartConversationTxt());
-		dhatsPage.clickOnStartConversation();
+		assertTrue(chatsPage.getStartConversationTxt());
+	
+		chatsPage.clickOnStartConversation();
 
 		// Assertion for SelectRecipients
-		String lblSelectRecipients = dhatsPage.getLblSelectRecipientsTxt();
-		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+		Assert.assertEquals(chatsPage.getLblSelectRecipientsTxt(), expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		logger.info("Ending of testStartConversation method");
 	}
 
 	public void testFilters(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testFilters method");
-
 		// Assertion for ImgFilter
 		assertTrue(tutorChatsPage.getImgFilters());
 
 		tutorChatsPage.clickOnFilters();
 
 		// Assertion for Filters label
-		String LblFilters = tutorChatsPage.getLblFiltersTxt();
-		Assert.assertEquals(LblFilters, expectedAssertionsProp.getProperty(LABEL_FILTERS));
+		Assert.assertEquals(tutorChatsPage.getLblFiltersTxt(), expectedAssertionsProp.getProperty(LABEL_FILTERS));
 
 		logger.info("Ending of testFilters method");
 	}
@@ -188,8 +171,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectStudentInFilters method");
 
 		// Assertion for Students label
-		String LblStudents = studentChatsPage.getLblStudentsTxt();
-		Assert.assertEquals(LblStudents, expectedAssertionsProp.getProperty(LABEL_STUDENTS_TXT));
+		Assert.assertEquals(studentChatsPage.getLblStudentsTxt(), expectedAssertionsProp.getProperty(LABEL_STUDENTS_TXT));
 
 		studentChatsPage.clickOnStudentRecipient();
 
@@ -200,8 +182,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSelectFacultyInFilters method");
 
 		// Assertion for Students label
-		String LblFacultyTxt = facultyChatsPage.getLblFacultyTxt();
-		Assert.assertEquals(LblFacultyTxt, expectedAssertionsProp.getProperty(LABEL_FACULTY_TXT));
+		Assert.assertEquals(facultyChatsPage.getLblFacultyTxt(), expectedAssertionsProp.getProperty(LABEL_FACULTY_TXT));
 
 		facultyChatsPage.clickOnFacultyRecipient();
 
@@ -216,18 +197,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		chatsPage.clickOnApplyButton();
 
 		// Assertion for SelectRecipients
-		String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
-		Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+		Assert.assertEquals( chatsPage.getLblSelectRecipientsTxt(), expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
-		logger.info("Ending of testSelectFacultyInFilters method");
+		logger.info("Ending of testApplyButtonInFilters method");
 	}
 
 	public void testSelectParentInFilters(ChatsPage parChatsPage) {
 		logger.info("Starting of testSelectFacultyInFilters method");
 
 		// Assertion for Students label
-		String LblParentTxt = parChatsPage.getLblParentTxt();
-		Assert.assertEquals(LblParentTxt, expectedAssertionsProp.getProperty(LABEL_PARENTS_TXT));
+		Assert.assertEquals(parChatsPage.getLblParentTxt(), expectedAssertionsProp.getProperty(LABEL_PARENTS_TXT));
 
 		parChatsPage.clickOnParentRecipient();
 
