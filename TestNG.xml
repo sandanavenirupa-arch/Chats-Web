@@ -12,8 +12,27 @@
 
 	<test name="Tutor side automation">
 		<classes>
-			<class
+		
+				<class
+				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
+				<class
+				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
+				<class
+				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
+				<class
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
+				<class
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+				
+			
+	<!-- 	<class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+				<class
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
 			<class
@@ -43,7 +62,7 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
 			<class
-				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" /> -->
 		</classes>
 	</test>
 </suite>
