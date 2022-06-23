@@ -1691,8 +1691,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getTurnedOnRepliesTxt() {
 		logger.info("Starting of getTurnedOnRepliesTxt method");
 		logger.info("Ending of getTurnedOnRepliesTxt method");
-
-		this.explicitWait(msgTurnedOnReplies);  
 		
 		return msgTurnedOnReplies.getText();
 	}
