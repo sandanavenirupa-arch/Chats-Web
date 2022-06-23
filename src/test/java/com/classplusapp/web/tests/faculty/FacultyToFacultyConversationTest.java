@@ -465,30 +465,6 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testDeleteSingleMessageByFaculty_OneAndFaculty_Two method");
 	}
 
-	/*
-	 * @Test(priority = 16, description =
-	 * "Verify Faculty_One can able to Delete Conversation")
-	 * 
-	 * @Severity(SeverityLevel.CRITICAL)
-	 * 
-	 * @Description("Test Description: Verify Faculty_One can able to Delete Conversation"
-	 * )
-	 * 
-	 * @Story("Verify Delete Conversation.") public void
-	 * testDeleteConversationByFaculty_One() {
-	 * logger.info("Starting of testDeleteConversationByFaculty_One method");
-	 * 
-	 * try {
-	 * 
-	 * super.testDeleteConversation(facultyOneChatsPage);
-	 * 
-	 * } catch (Exception e) { Assert.
-	 * fail("Exception occured while testing Delete Conversation By Faculty_One : "
-	 * + e.getMessage());
-	 * logger.error("Error occured while Delete Conversation By Faculty_One", e); }
-	 * 
-	 * logger.info("Ending of testDeleteConversationByFaculty_One method"); }
-	 */
 	@AfterClass
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

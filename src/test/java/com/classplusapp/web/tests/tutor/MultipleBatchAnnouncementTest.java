@@ -54,7 +54,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 	}
 	
-	@Test(priority = 2, description = "Verify Multiple batch announcement in moreOptions")
+	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
 	@Story("Verify Multiple batch announcement in moreOptions")
