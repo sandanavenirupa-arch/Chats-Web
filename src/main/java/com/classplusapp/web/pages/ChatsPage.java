@@ -792,7 +792,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		try {
 			return imgFilters.isDisplayed();
-		} catch (org.openqa.selenium.NoSuchElementException e) {
+		} catch (NoSuchElementException e) {
 			return false;
 		}
 	}
@@ -1930,7 +1930,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getListOfParticipantsCount method");
 		logger.info("Ending of getListOfParticipantsCount method");
 
-		return this.lblListOfParticipantst.size();
+		return this.lblListOfParticipantst.size()-1;
 	}
 
 	public String getVideoAddedInBatchesTxt() {
