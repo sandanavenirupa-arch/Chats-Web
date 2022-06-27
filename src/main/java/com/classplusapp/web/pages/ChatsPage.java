@@ -377,7 +377,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='success']")
 	private WebElement msgTurnedOffRepliesInBatchGroup;
 
-	@FindBy(xpath = "//div[text()='Replies turned On']")
+	@FindBy(xpath = "//div[text()='Replies turned  On']")
 	private WebElement msgTurnedOnReplies;
 
 	@FindBy(xpath = "//div[text()='Conversation unmuted']")
@@ -2196,13 +2196,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 			if ((lblActiveUserName.get(i) + greenColor) != null) {
 
-				return false;
+				return true;
 			}
 		}
 
 		logger.info("Starting of getNoGreenColorDisplayed method");
 
-		return true;
+		return false;
 	}
 
 	public void clickOnDownloadButton() {

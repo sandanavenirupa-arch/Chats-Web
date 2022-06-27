@@ -49,6 +49,7 @@ public class Constants {
 	public static final String TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_AT_STUDENT_END_TXT = "turnOffReplies.in.groupChat.InfoLabel.studentEnd";
 
 	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";
+	public static final String TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT = "turnOffReplies.parentEnd.InfoLabe";
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";
 
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
