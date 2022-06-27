@@ -97,11 +97,11 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	public void setOrgCode(String strOrgCode) {
 		logger.info("Starting of setOrgCode method");
-
+        this.waitForElementVisibilty(txtOrgCode);
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
 
-		logger.info("Ending of strOrgCode method");
+		logger.info("Ending of setOrgCode method");
 	}
 
 	public void setMobileNumber(String strMobileNumber) {
