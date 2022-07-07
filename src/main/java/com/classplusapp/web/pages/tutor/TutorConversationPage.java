@@ -73,7 +73,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Rajeshwari']")
 	private WebElement lblParentOneSenderName;
 
-	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
+	@FindBys({@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']")})
 	private List<WebElement> lblListOfSenderNames;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
@@ -286,11 +286,11 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnStudentRecipient method");
 
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		try {
+	/*	try {
 			this.lblStudentSenderName.click();
 		} catch (Exception e) {
 			this.clickOnWebElement(lblStudentSenderName);
-		}
+		}*/
 		// this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
@@ -742,7 +742,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnWaitingStudent method");
 
 		WebElement element = listOfWaitingStudents.get(0);
-		System.out.println(element);
+
 		try {
 			element.click();
 		} catch (Exception e) {

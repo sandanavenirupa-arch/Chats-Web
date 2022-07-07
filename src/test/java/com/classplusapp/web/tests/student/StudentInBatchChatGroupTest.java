@@ -34,7 +34,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(StudentInBatchChatGroupTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
@@ -51,7 +51,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}
 
-	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
@@ -100,7 +100,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 			studChatsPage.clickOnSendButton();
 
-			Assert.assertNotEquals(studChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
+			Assert.assertNotEquals(studChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
@@ -110,7 +110,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
 	}
 
-	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page")
+	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Student in Batch Group")
@@ -119,7 +119,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), this.currentSystemTime());
+			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
 			// Student End
 			super.testChatsTab(studChatsPage);
@@ -165,7 +165,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendShortAndLongMessageByStudent method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

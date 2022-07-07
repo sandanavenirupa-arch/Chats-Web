@@ -33,7 +33,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(FacultyInBatchChatGroupTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
@@ -50,7 +50,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}
 
-	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
+	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
@@ -110,7 +110,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testVerticalThreedotedMenu method");
 	}
 
-	@Test(priority = 3, description = "Verify Faculty can able to send message in Batch Group Chat Page")
+	@Test(priority = 3, description = "Verify Faculty can able to send message in Batch Group Chat Page",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Faculty can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Faculty in Batch Group")
@@ -134,7 +134,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByFacultyInBatchGroup method");
 	}
 
-	@Test(priority = 4, description = "Verify Report Conversation By Faculty in Batch Group")
+	@Test(priority = 4, description = "Verify Report Conversation By Faculty in Batch Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation By Faculty in Batch Group")
 	@Story("Verify Report Conversation By Faculty in Batch Group")
@@ -152,7 +152,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByFacultyInBatchGroup method");
 	}
 
-	@Test(priority = 5, description = "Verify Clear Conversation By Faculty in Batch Group")
+	@Test(priority = 5, description = "Verify Clear Conversation By Faculty in Batch Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation By Faculty in Batch Group")
 	@Story("Verify Clear Conversation By Faculty in Batch Group")
@@ -170,7 +170,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByFacultyInBatchGroup method");
 	}
 
-	@Test(priority = 6, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2)
+	@Test(priority = 6, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
@@ -179,7 +179,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(facultyChatsPage, testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			super.testMuteUnmuteConversation(facultyChatsPage, testDataProp.getProperty(BATCH_NAME_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Faculty for a Batch Group : "
@@ -190,7 +190,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

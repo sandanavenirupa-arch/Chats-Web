@@ -39,7 +39,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(StudentGroupsTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
@@ -60,29 +60,6 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-//	@Test(priority = 1, description = "Verify Tutor and Student can able to click Chats Tab ")
-	@Description("Test Description:Verify Tutor and Student can able to click Chats Tab")
-	@Severity(SeverityLevel.MINOR)
-	@Story("Verify Chats Tab")
-	public void testChatsTabAtTutorAndStudentAndFacultyEnd() {
-		logger.info("Starting of testChatsTabAtTutorAndStudentAndFacultyEnd method");
-
-		try {
-			// Tutor End
-			super.testChatsTab(tutorChatsPage);
-			// Student End
-			super.testChatsTab(studChatsPage);
-			// Faculty End
-			super.testChatsTab(facChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Chats Tab: " + e.getMessage());
-			logger.error("Error occured while testing Chats Tab", e);
-		}
-
-		logger.info("Ending of testChatsTabAtTutorAndStudentAndFacultyEnd method");
-	}
-
 	@DataProvider(name = "StudentCreatedGroup")
 	public Object[] getDataFromDataprovider() {
 
@@ -90,13 +67,16 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 	}
 
-	//@Test(priority = 2, description = "Verify Student Created Group ", dataProvider = "StudentCreatedGroup")
+	@Test(priority = 1, description = "Verify Student Created Group ", dataProvider = "StudentCreatedGroup" ,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student Created Group ")
 	@Story("Verify Student Created Group ")
 	public void testCreateGrsoupByStudent(String groupName) {
 		logger.info("Starting of testCreateGroup method");
 		try {
+			studChatsPage.clickOnChatsTab();
+			studChatsPage.clickOnImgMoreOptions();
+			studChatsPage.clickOnNewGroupChat();
 			super.testCreateNewGroupChatByStudent(studChatsPage, studentConversationPage, groupName);
 
 		} catch (Exception e) {
@@ -107,7 +87,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateGroup method");
 	}
 	
-	//@Test(priority = 3, description = "Verify Student Groups as a link in Chats Page")
+	@Test(priority = 2, description = "Verify Student Groups as a link in Chats Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student Groups as a link in Chats Page")
 	@Story("Verify Student Groups")
@@ -115,6 +95,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testStudentGroups method");
 
 		try {
+			super.testChatsTab(tutorChatsPage);
 			// Assertion for Student Groups tool tip
 			assertTrue(tutorChatsPage.getStudentGroupsToolTip());
 
@@ -148,7 +129,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testStudentGroups method");
 	}
 	
-	@Test(priority = 4, description = "Verify Search Ounctionality On Student Groups Screen")
+	@Test(priority = 3, description = "Verify Search Ounctionality On Student Groups Screen")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search Ounctionality On Student Groups Screen")
 	@Story("Verify Search Ounctionality On Student Groups Screen")
@@ -156,6 +137,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQueryInStudentvGroupsByFaculty method");
 
 		try {
+			studChatsPage.clickOnChatsTab();
 			facChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			String lblNoConveration = facChatsPage.getNoConversationTxt();
@@ -170,7 +152,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryInStudentvGroupsByFaculty method");
 	}
 
-	@Test(priority = 5, description = "Verify Three dots Vertical Menu Options")
+	@Test(priority = 4, description = "Verify Three dots Vertical Menu Options")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Three dots Vertical Menu Options")
 	@Story("Verify Three dots Vertical Menu Options")
@@ -192,7 +174,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryInStudentGroups method");
 	}
 
-	@Test(priority = 6, description = "Verify Search for Student Created Group Student Groups Page")
+	@Test(priority = 5, description = "Verify Search for Student Created Group Student Groups Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Search for Student Created Group in Student Groups Page")
 	@Story("Verify Search for Student Created Group")
@@ -224,7 +206,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchStudentGroupByTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify Three dots Vertical Menu Options")
+	@Test(priority = 6, description = "Verify Three dots Vertical Menu Options")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Three dots Vertical Menu Options")
 	@Story("Verify Three dots Vertical Menu Options")
@@ -255,7 +237,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testVerticalThreedotedMenuByTutor method");
 	}
 
-	@Test(priority = 8, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2)
+	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
 	@Story("Verify Mute Conversation")
@@ -300,7 +282,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteConversationByTutor method");
 	}
 
-	@Test(priority = 9, description = "Verify Tutor can able to View Group Information in Student Created Group")
+	@Test(priority = 8, description = "Verify Tutor can able to View Group Information in Student Created Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to View Group Information in Student Created Group")
 	@Story("Verify Group Information")
@@ -324,12 +306,12 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testTutorViewGroupInformation method");
 	}
 
-	@Test(priority = 10, description = "Verify Report Conversation in Chat Page")
+	@Test(priority = 9, description = "Verify Report Conversation in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
-	public void testReportConversationByTutorAndStudent() {
-		logger.info("Starting of testReportConversationByTutorAndStudent method");
+	public void testReportConversationByTutor() {
+		logger.info("Starting of testReportConversationByTutor method");
 
 		try {
 			super.testReportConversation(tutorChatsPage);
@@ -339,15 +321,15 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Repor Conversation By Tutor and Student", e);
 		}
 
-		logger.info("Ending of testReportConversationByTutorAndStudent method");
+		logger.info("Ending of testReportConversationByTutor method");
 	}
 
-	@Test(priority = 11, description = "Verify Clear Conversation in Chat Page")
+	@Test(priority = 10, description = "Verify Clear Conversation in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
-	public void testClearConversationByTutorAndStudent() {
-		logger.info("Starting of testClearConversationByTutorAndStudent method");
+	public void testClearConversationByTutor() {
+		logger.info("Starting of testClearConversationByTutor method");
 
 		try {
 			super.testClearConversation(tutorChatsPage);
@@ -357,10 +339,10 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Clear Conversation  By Tutor and Studen", e);
 		}
 
-		logger.info("Ending of testClearConversationByTutorAndStudent method");
+		logger.info("Ending of testClearConversationByTutor method");
 	}
 
-	@Test(priority = 12, description = "Verify Tutor can able to Leave Group from Student Created Group")
+	@Test(priority = 11, description = "Verify Tutor can able to Leave Group from Student Created Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Leave Group from Student Created Group")
 	@Story("Verify Leave Group")
@@ -391,7 +373,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testLeaveGroupByTutor method");
 	}
 
-	@Test(priority = 13, description = "Verify Tutor can able to Delete Student Created Group ")
+	@Test(priority = 12, description = "Verify Tutor can able to Delete Student Created Group ",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Delete Student Created Group")
 	@Story("Verify Delete Group")
@@ -427,8 +409,10 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testDeleteGroupByTutor method");
 	}
+	
+	
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

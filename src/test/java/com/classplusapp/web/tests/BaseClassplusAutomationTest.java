@@ -74,7 +74,7 @@ public class BaseClassplusAutomationTest {
 		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST
 	}
 
-	@BeforeSuite
+	@BeforeSuite(groups="sanity")
 	public void initTestData() {
 
 		if (testDataProp == null) {

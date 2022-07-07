@@ -34,7 +34,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
@@ -48,7 +48,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions")
+	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
@@ -56,7 +56,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testStartBroadCastByFaculty method");
 
 		try {
-			super.testChatsTab(chatsPage);
+			chatsPage.clickOnChatsTab();
 			chatsPage.clickOnImgMoreOptions();
 			startBroadCastPage.clickOnStartBroadCast();
 
@@ -120,7 +120,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInStartBroadCast method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast")
+	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -217,7 +217,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 6, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 6, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -241,7 +241,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendBroadCastMessage method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
@@ -249,7 +249,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			if (driver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 				logger.debug("Driver quit successfully");
 			}
 		} catch (Exception ex) {

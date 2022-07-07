@@ -34,7 +34,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
@@ -48,7 +48,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions")
+	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
 	@Story("Verify Multiple batch announcement in moreOptions")
@@ -56,7 +56,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleBatchAnnocument method");
 
 		try {
-			super.testChatsTab(chatsPage);
+			chatsPage.clickOnChatsTab();
 			chatsPage.clickOnImgMoreOptions();
 			multipleBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
@@ -125,7 +125,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInMultiBatchAnnouncement method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement")
+	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
@@ -161,7 +161,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			chatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
 			// Assertion for MultipleBatchAnnouncement Title
-			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
+			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementTxt();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,
 					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
@@ -193,7 +193,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			super.testSelectImages(chatsPage, 'E');
 
 			// Assertion for MultipleBatchAnnouncement Title
-			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
+			String lblMultipleBatchAnnouncement = multipleBatchAnnouncementPage.getTitleMultipleBatchAnnouncementTxt();
 			Assert.assertEquals(lblMultipleBatchAnnouncement,
 					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
@@ -205,7 +205,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -218,7 +218,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			chatsPage.clickOnSendButton();
 
 			// Assertion for MultipleBatchAnnouncement Sent
-			String LblMultiBatchAnnouncementSent = multipleBatchAnnouncementPage.getLblMultiBatchAnnouncementSentText();
+			String LblMultiBatchAnnouncementSent = multipleBatchAnnouncementPage.getMultiBatchAnnouncementSentTxt();
 			Assert.assertEquals(LblMultiBatchAnnouncementSent,
 					expectedAssertionsProp.getProperty(LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT));
 
@@ -258,7 +258,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAnnouncementInBatchGroupAtFacultyEnd method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

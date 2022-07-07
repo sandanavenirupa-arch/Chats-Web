@@ -157,10 +157,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
+		//this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudentSenderName);
-		this.lblStudentSenderName.click();
+	//	this.explicitWait(lblStudentSenderName);
+		//this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -168,10 +168,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudent2Recipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
+	//	this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudent2SenderName);
-		this.lblStudent2SenderName.click();
+	//	this.explicitWait(lblStudent2SenderName);
+	//	this.lblStudent2SenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -179,10 +179,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudent3Recipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
+	//	this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudent3SenderName);
-		this.lblStudent3SenderName.click();
+		//this.explicitWait(lblStudent3SenderName);
+	//	this.lblStudent3SenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}

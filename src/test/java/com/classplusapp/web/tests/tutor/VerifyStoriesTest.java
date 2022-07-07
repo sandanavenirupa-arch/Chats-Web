@@ -29,7 +29,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
@@ -46,7 +46,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to add a video which should be display in the chat page")
+	@Test(priority = 1, description = "Verify Tutor can able to add a video which should be display in the chat page",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to add a video which should be display in the chat page")
 	@Story("Verify Tutor can able to add a video which should be display in the chat page")
@@ -109,7 +109,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddVideo method");
 	}
 
-	@Test(priority = 2, description = "Verify Tutor can able to view the video in batch chat group")
+	@Test(priority = 2, description = "Verify Tutor can able to view the video in batch chat group",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to view the video in batch chat group")
 	@Story("Verify Tutor can able to view the video in batch chat group")

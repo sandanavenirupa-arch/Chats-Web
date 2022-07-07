@@ -36,7 +36,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
-	@BeforeClass
+	@BeforeClass(groups="sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
@@ -54,7 +54,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 	}
 	
-	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions")
+	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
 	@Story("Verify Multiple batch announcement in moreOptions")
@@ -62,7 +62,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleBatchAnnocumentByTutor method");
 
 		try {
-			super.testChatsTab(tutorChatsPage);
+			tutorChatsPage.clickOnChatsTab();
 			tutorChatsPage.clickOnImgMoreOptions();
 			tutorMultiBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
@@ -71,7 +71,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 			// Assertion for MultipleBatchAnnouncement Title
-			String titleMultipleBatchAnnouncement = tutorMultiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementText();
+			String titleMultipleBatchAnnouncement = tutorMultiBatchAnnouncementPage.getTitleMultipleBatchAnnouncementTxt();
 			Assert.assertEquals(titleMultipleBatchAnnouncement,
 					expectedAssertionsProp.getProperty(TITLE_MULTIPLE_BATCH_ANNOUNCEMENT));
 
@@ -131,7 +131,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInMultiBatchAnnouncement method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement")
+	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
@@ -189,7 +189,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text")
+	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -202,7 +202,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnSendButton();
 
 			// Assertion for MultipleBatchAnnouncement Sent String
-			String LblMultiBatchAnnouncementSent = tutorMultiBatchAnnouncementPage.getLblMultiBatchAnnouncementSentText();
+			String LblMultiBatchAnnouncementSent = tutorMultiBatchAnnouncementPage.getMultiBatchAnnouncementSentTxt();
 			Assert.assertEquals(LblMultiBatchAnnouncementSent,
 					expectedAssertionsProp.getProperty(LABEL_MULTIPLE_BATCH_ANNOUNCEMENT_SENT));
 
@@ -266,15 +266,16 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAnnouncementInBatchGroupAtStudentEnd method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (tutorDriver != null) {
+			if (tutorDriver != null && stuDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

@@ -26,13 +26,16 @@ public class FacultyConversationPage extends ChatsPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
 	private WebElement txtFacultyTwoSenderName;
-	
+
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish']")
 	private WebElement txtFacultyThreeSenderName;
-	
+
 	@FindBy(xpath = "//span[@class='CreateGroup_adminLable__38zVL']")
 	private WebElement lblAdminTag;
-	
+
+	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
+	private WebElement imgHeaderBackButton;
+
 	public FacultyConversationPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of FacultyConversationPage method");
@@ -125,7 +128,16 @@ public class FacultyConversationPage extends ChatsPage {
 
 		return lblAdminTag.getText();
 	}
-	
+
+	public void clickOnHeaderBackButton() {
+		logger.info("Starting of clickOnHeaderBackButton method");
+
+		this.imgHeaderBackButton.click();
+
+		logger.info("Starting of clickOnHeaderBackButton method");
+
+	}
+
 	public String isGreenColorDisplayed() {
 		logger.info("Starting of isGreenColorDisplayed method");
 
@@ -138,22 +150,19 @@ public class FacultyConversationPage extends ChatsPage {
 		logger.info("Starting of isGreenColorDisplayed method");
 		return hex;
 	}
-	
+
 	public boolean getFacultyTwoSenderNameTxt() {
 		logger.info("Starting of getStudentSenderNameTxt method");
 		logger.info("Ending of getStudentSenderNameTxt method");
 
 		return txtFacultyTwoSenderName.isDisplayed();
 	}
-	
+
 	public boolean getFacultyThreeSenderNameTxt() {
 		logger.info("Starting of getStudentSenderNameTxt method");
 		logger.info("Ending of getStudentSenderNameTxt method");
 
 		return txtFacultyThreeSenderName.isDisplayed();
 	}
-	
-	
-
 
 }
