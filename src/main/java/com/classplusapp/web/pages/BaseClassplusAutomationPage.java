@@ -10,16 +10,20 @@ import java.io.File;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class BaseClassplusAutomationPage {
@@ -98,7 +102,7 @@ public class BaseClassplusAutomationPage {
 	public void explicitWait(List<WebElement> categoryOptions) {
 		logger.info("Startng of explicitWait method");
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(12));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(50));
 		wait.until(ExpectedConditions.visibilityOfAllElements(categoryOptions));
 
 		logger.info("Ending of explicitWait method");
@@ -266,6 +270,14 @@ public class BaseClassplusAutomationPage {
 		return countValue;
 	}
 	
+	protected void fluentWait(WebElement element) {
+		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds(50L))
+				.pollingEvery(Duration.ofSeconds(5L)).ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+		wait.until(ExpectedConditions.visibilityOf(element));
+		JavascriptExecutor jsExec = (JavascriptExecutor) driver;
+		jsExec.executeScript("arguments[0].click();", element);
+		 	}
 	
 	public void implicitWait(Duration duration) {
 		logger.info("Starting of implicitWait Method");

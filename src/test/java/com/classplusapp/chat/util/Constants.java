@@ -21,10 +21,11 @@ public class Constants {
 
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT_IN_START_BROAD_CAST = "faculty.recepient.startBroadCast";
 	public static final String SEARCH_FOR_TUTOR_RECEPIENT = "tutor.recepient";
+	public static final String CHAT_RECEPIENT = "chat.recepient";
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_TWO_RECEPIENT = "facultyTwo.recepient.startConversation";
-	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyTHree.recepient.startConversation";
+	public static final String SEARCH_FOR_FACULTY_THREE_RECEPIENT = "facultyThree.recepient.startConversation";
 
 	public static final String SEARCH_FOR_PARENT_ONE_RECEPIENT = "parentOne.recepient.startConversation";
 	public static final String SEARCH_FOR_PARENT_TWO_RECEPIENT = "parentTwo.recepient.startConversation";
@@ -32,6 +33,7 @@ public class Constants {
 	public static final String STUDENT_RECEPIENT = "student.recepient";
 	public static final String STUDENT_ONE__RECEPIENT = "student.one.recepient";
 	public static final String STUDENT_TWO__RECEPIENT = "student.two.recepient";
+	public static final String STUDENT_THREE__RECEPIENT = "student.three.recepient";
 	public static final String SELECT_STUDENT_ONE__RECEPIENT = "select.student.one.recepient";
 	public static final String SELECT_STUDENT_TWO__RECEPIENT = "student.two.recepient";
 	public static final String FACULTY_RECEPIENT = "faculty.recepient";
@@ -47,6 +49,7 @@ public class Constants {
 	public static final String TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_AT_STUDENT_END_TXT = "turnOffReplies.in.groupChat.InfoLabel.studentEnd";
 
 	public static final String TURN_OFF_REPLIES_INFO_TXT = "turnOffReplies.tutorEnd.InfoLabel";
+	public static final String TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT = "turnOffReplies.parentEnd.InfoLabe";
 	public static final String VALIDATE_TURN_OFF_REPLIES = "turnOffReplies.studentEnd.InfoLabel";
 
 	public static final String TUTOR_CREATED_GROUP_NAME = "tutor.create.groupName";
@@ -62,6 +65,8 @@ public class Constants {
 	public static final String SEND_HYPERLINK_URL = "send.hyperlink.url";
 	
 	public static final String SEND_EMAIL = "send.email";
+	
+	public static final String STUDENT_SEARCH_COURSE = "student.search.course";
 
 	/* EXPECTED ASSERTIONS PROPERTIES */
 	/* Site Login */
@@ -70,12 +75,16 @@ public class Constants {
 	public static final String LABEL_BATCHES = "label.batches";
 	/* Chats */
 	public static final String LABEL_CHATS = "label.chats.text";
+	public static final String LABEL_STORE = "label.store.text";
+	public static final String LABEL_COURSE_NAME = "label.course.text";
 	public static final String LABEL_STUDENTS_ARE_WAITING_FOR_YOU = "label.students.are.waiting.for.you";
 	
 	public static final String LABEL_STARTING_LETTER_OF_A_NAME = "label.starting.letter.of.name";
 	
 	public static final String LABEL_MESSAGES = "label.message";
+	public static final String LABEL_USERS = "label.users";
 	public static final String COLOR_FOR_ACTIVE = "label.color.for.active";
+	public static final String COLOR_FOR_ADMIN_TAG = "label.color.for.adminTag";
 	
 	public static final String LABEL_START_CONVERSATION = "label.start.a.conversation";
 
@@ -88,6 +97,9 @@ public class Constants {
 	public static final String LABEL_STUDENT1_NAME_TXT = "label.student1Name.txt";
 	public static final String LABEL_STUDENT2_NAME_TXT = "label.student2Name.txt";
 	public static final String LABEL_STUDENT3_NAME_TXT = "label.student3Name.txt";
+	public static final String LABEL_STUDENT4_NAME_TXT = "label.student4Name.txt";
+	
+
 	public static final String LABEL_FACULTY_NAME_TXT = "label.facultyName.txt";
 
 	public static final String LABEL_PARENT_NAME_TXT = "label.parentName.txt";
@@ -135,6 +147,7 @@ public class Constants {
 	public static final String TOAST_FOR_TURNED_ON_TXT = "toast.message.replies.turnedOn";
 	public static final String TOAST_FOR_MUTE_CONVERSATION_TXT = "toast.message.mute.conversation";
 	public static final String TOAST_FOR_UNMUTE_CONVERSATION_TXT = "toast.message.unmute.conversation";
+	public static final String TOAST_FOR_LEAVE_GROUP_TXT = "toast.message.leave.group";
 
 	public static final String VIDEO_TAB_TXT = "label.videoTab";
 	public static final String VIDEOS_TXT = "label.video";
@@ -195,8 +208,11 @@ public class Constants {
 	
 	public static final String DOCUMENT_FILE_TXT = "document.file.txt";
 	
-	
+	public static final String ADMIN_TAG = "admin.tag.txt";
 
+	public static final String LABEL_OVERVIEW = "label.overview.text";
+	public static final String LABEL_CONTENT = "label.content.text";
+	public static final String LABEL_TALK_TO_TUTOR = "label.talk.to.tutor.text";
 	
 	
 

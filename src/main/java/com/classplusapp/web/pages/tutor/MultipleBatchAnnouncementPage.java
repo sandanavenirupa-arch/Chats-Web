@@ -12,7 +12,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//li[text()=' Multiple batch announcement']")
 	private WebElement txtMultipleBatchAnnouncement;
-	
+
 	@FindBy(xpath = "//li[text()='Multiple batch announcement']")
 	private WebElement lblMultipleBatchAnnouncement;
 
@@ -27,7 +27,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//input[@class='input_sendSMSInput__ViNsw']")
 	private WebElement chkSendSMS;
-	
+
 	@FindBy(xpath = "//p[text()='Send SMS']")
 	private WebElement lblSendSMS;
 
@@ -37,7 +37,10 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Multibatch announcement sent']")
 	private WebElement lblMultiBatchAnnouncementSent;
 
-	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementPage.class.getName());
+	@FindBy(xpath = "(//span[text()='Testdata for sending message'])[1]")
+	private WebElement lblReceivedAnnouncement;
+
+	static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementPage.class.getName());
 
 	public MultipleBatchAnnouncementPage(WebDriver driver) {
 		super(driver);
@@ -50,13 +53,10 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	public void clickOnMultipleBatchAnnocument() {
 		logger.info("Starting of clickOnMultipleBatchAnnocument method");
-		
+
 		try {
-		//	this.explicitWait(lblMultipleBatchAnnouncement);
 			this.lblMultipleBatchAnnouncement.click();
-		
 		} catch (Exception e) {
-			//this.explicitWait(lblMultipleBatchAnnouncement);
 			this.clickOnWebElement(lblMultipleBatchAnnouncement);
 		}
 
@@ -65,65 +65,65 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 	public void clickOnSearchRecipients(String batchName, String batchName2) {
 		logger.info("Starting of clickOnSearchRecipients method");
-	
-		//this.explicitWait(txtSearchBar);
+
 		this.txtSearchBar.click();
 		this.txtSearchBar.sendKeys(batchName);
-		
-		//this.explicitWait(lblSelectBatch);
 		this.lblSelectBatch.click();
-		
-		//this.explicitWait(txtSearchBar);
 		this.txtSearchBar.clear();
 		this.txtSearchBar.sendKeys(batchName2);
-		
-		//this.explicitWait(lblSelectBatch);
 		this.lblSelectBatch.click();
-		
+
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
 
 	public void clickOnSendSMS() {
 		logger.info("Starting of clickOnSendSMS method");
 
-		//this.explicitWait(lblSendSMS);
 		this.clickOnWebElement(chkSendSMS);
 
 		logger.info("Ending of clickOnSendSMS method");
 	}
 
-	// Assertion methods
-	public String getlblMultipleBatchAnnouncementText() {
-		logger.info("Starting of getlblMultipleBatchAnnouncementText method");
-		logger.info("Ending of getlblMultipleBatchAnnouncementText method");
+	public String getMultipleBatchAnnouncementTxt() {
+		logger.info("Starting of getMultipleBatchAnnouncementTxt method");
+		logger.info("Ending of getMultipleBatchAnnouncementTxt method");
 
 		return txtMultipleBatchAnnouncement.getText();
 	}
 
-	public String getSendTxtSMS() {
-		logger.info("Starting of getSendTxtSMS method");
-		
+	public String getSendSMSTxt() {
+		logger.info("Starting of getSendSMSTxt method");
+
 		this.explicitWait(lblSendSMS);
-		logger.info("Ending of getSendTxtSMS method");
-		
+		logger.info("Ending of getSendSMSTxt method");
+
 		return lblSendSMS.getText();
 	}
-	
-	public String getTitleMultipleBatchAnnouncementText() {
-		logger.info("Starting of getTitleMultipleBatchAnnouncementText method");
-		logger.info("Ending of getTitleMultipleBatchAnnouncementText method");
+
+	public String getTitleMultipleBatchAnnouncementTxt() {
+		logger.info("Starting of getTitleMultipleBatchAnnouncementTxt method");
+		logger.info("Ending of getTitleMultipleBatchAnnouncementTxt method");
 
 		return msgMultipleBatchAnnouncement.getText();
 	}
 
-	public String getLblMultiBatchAnnouncementSentText() {
-		logger.info("Starting of getLblMultiBatchAnnouncementSentText method");
-		
+	public String getMultiBatchAnnouncementSentTxt() {
+		logger.info("Starting of getMultiBatchAnnouncementSentTxt method");
+
 		this.explicitWait(lblMultiBatchAnnouncementSent);
-		
-		logger.info("Ending of getLblMultiBatchAnnouncementSentText method");
-		
+
+		logger.info("Ending of getMultiBatchAnnouncementSentTxt method");
 
 		return lblMultiBatchAnnouncementSent.getText();
+	}
+
+	public String getReceivedAnnouncement() {
+		logger.info("Starting of getReceivedAnnouncement method");
+
+		this.explicitWait(lblReceivedAnnouncement);
+
+		logger.info("Ending of getReceivedAnnouncement method");
+
+		return lblReceivedAnnouncement.getText();
 	}
 }

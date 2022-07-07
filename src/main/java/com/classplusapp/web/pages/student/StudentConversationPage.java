@@ -2,6 +2,13 @@ package com.classplusapp.web.pages.student;
 
 import java.awt.image.BufferedImage;
 import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
@@ -9,7 +16,9 @@ import javax.imageio.ImageIO;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
 
 import com.classplusapp.web.pages.BaseClassplusAutomationPage;
@@ -22,7 +31,7 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[@class='headerValue']")
 	private WebElement lblAssignmentsHeadinglabel;
 
-	@FindBy(xpath = "//span[text()='Gunjan Gupta']")
+	@FindBy(xpath = "//span[text()='Gunjan Preprod']")
 	private WebElement lblSenderName;
 
 	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']")
@@ -37,6 +46,12 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Mallesh'] ")
 	private WebElement lblStudent2SenderName;
 
+	@FindBy(xpath = "//div[text()='Raghava'] ")
+	private WebElement lblStudent3SenderName;
+
+	@FindBy(xpath = "//li[text()='Leave Group']")
+	private WebElement lblLeaveGroup;
+
 	/*
 	 * @FindBy(xpath =
 	 * "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rupa']"
@@ -48,6 +63,9 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Mallesh']")
 	private WebElement txtStudent2SenderName;
+
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghava']")
+	private WebElement txtStudent3SenderName;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
 	private List<WebElement> lblListStudentGroupContainer;
@@ -72,6 +90,36 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//input[@value='StudentCreatedGroup']")
 	private WebElement lblGroupName;
+
+	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
+	private List<WebElement> lblDateOrTimeTxt;
+
+	@FindBy(xpath = "//span[@class='CreateGroup_adminLable__38zVL']")
+	private WebElement lblAdminTag;
+
+	@FindBy(xpath = "//p[text()='Store']")
+	private WebElement btnStore;
+
+	@FindBy(xpath = "//span[contains(text(),'Hello NestJS')]")
+	private WebElement lblCourse;
+
+	@FindBy(xpath = "//span[text()='Overview']")
+	private WebElement lblOverview;
+
+	@FindBy(xpath = "//span[text()='Content']")
+	private WebElement lblContent;
+
+	@FindBy(xpath = "//p[contains(text(),'Talk to Tutor')]")
+	private WebElement btnTalkToTutor;
+
+	@FindBy(xpath = "//input[@placeholder='Search for a course']")
+	private WebElement txtSearch;
+
+	@FindBy(xpath = "//div[@class='publishPopupTitle']")
+	private WebElement lblCoureTitle;
+
+	@FindBy(xpath = "//p[text()='Store']")
+	private WebElement lblStore;
 
 	public StudentConversationPage(WebDriver driver) {
 		super(driver);
@@ -109,10 +157,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
+		//this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudentSenderName);
-		this.lblStudentSenderName.click();
+	//	this.explicitWait(lblStudentSenderName);
+		//this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -120,10 +168,21 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudent2Recipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
+	//	this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblStudent2SenderName);
-		this.lblStudent2SenderName.click();
+	//	this.explicitWait(lblStudent2SenderName);
+	//	this.lblStudent2SenderName.click();
+
+		logger.info("Ending of clickOnStudentRecipient method");
+	}
+
+	public void clickOnStudent3Recipient(String userName) {
+		logger.info("Starting of clickOnStudentRecipient method");
+
+	//	this.explicitWait(lblListOfSenderNames);
+		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		//this.explicitWait(lblStudent3SenderName);
+	//	this.lblStudent3SenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -138,6 +197,13 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		// this.lblStudentGroupName.click();
 
 		logger.info("Ending of clickOnStudentGroup method");
+	}
+
+	public String getLeaveGroupLabel() {
+		logger.info("Starting of getDeleteGroupLabel method");
+		logger.info("Ending of getDeleteGroupLabel method");
+
+		return lblLeaveGroup.getText();
 	}
 
 	public void clickOnStudentCreatedGroupName(String userName) {
@@ -196,9 +262,115 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		return txtStudent2SenderName.getText();
 	}
 
+	public String getStudent3SenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtStudent3SenderName.getText();
+	}
+
+	public String getAdminTag() {
+		logger.info("Starting of getAdminTag method");
+		logger.info("Starting of getAdminTag method");
+
+		return lblAdminTag.getText();
+	}
+
+	public void clickOnStoreButton() {
+		logger.info("starting of clickOnStoreButton method");
+
+		try {
+			this.btnStore.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(btnStore);
+		}
+
+		logger.info("Ending of clickOnStoreButton method");
+	}
+
+	public void setSearchInStore(String strSearch) {
+		logger.info("Starting of setSearchInStore method");
+
+		this.txtSearch.sendKeys(strSearch);
+
+		logger.info("Ending of setSearchInStore method");
+	}
+
+	public void clickOnCourse() {
+		logger.info("starting of clickOnCourse method");
+
+		this.lblCourse.click();
+
+		logger.info("Ending clickOnCourse method");
+	}
+
+	public String getOverviewTxt() {
+		logger.info("Starting of getOverviewTxt method");
+		logger.info("Ending of getOverviewTxt method");
+
+		return lblOverview.getText();
+	}
+
+	public String getContentTxt() {
+		logger.info("Starting of getContentTxt method");
+		logger.info("Ending of getContentTxt method");
+
+		return lblContent.getText();
+	}
+
+	public void clickOnTalkToTutorButton() {
+		logger.info("starting of clickOnTalkToTutorButton  method");
+
+		this.clickOnWebElement(btnTalkToTutor);
+
+		logger.info("Ending of clickOnTalkToTutorButton method");
+	}
+
+	public String getTalkToTutorTxt() {
+		logger.info("starting of getTalkToTutorTxt  method");
+		logger.info("Ending of getTalkToTutorTxt method");
+
+		return btnTalkToTutor.getText();
+	}
+
+	public void clickOnBackNavigationToStore() {
+		logger.info("starting of clickOnBackNavigationToStore  method");
+
+		this.driver.navigate().back();
+
+		logger.info("Ending of clickOnBackNavigationToStore method");
+	}
+
+	public String getCoureTxt() {
+		logger.info("Starting of getCoureTxt method");
+		logger.info("Ending of getCoureTxt method");
+
+		return lblCoureTitle.getText();
+	}
+
+	public String getStoreTxt() {
+		logger.info("Starting of getStoreTxt method");
+		logger.info("Ending of getStoreTxt method");
+
+		return lblCoureTitle.getText();
+	}
+
+	public String isGreenColorDisplayed() {
+		logger.info("Starting of isGreenColorDisplayed method");
+
+		String colorString = this.lblAdminTag.getCssValue("background-color");
+
+		String hex = Color.fromString(colorString).asHex();
+
+		System.out.println("**********************************************" + hex);
+
+		logger.info("Starting of isGreenColorDisplayed method");
+		return hex;
+	}
+
 	public boolean getSenderNameTxt() {
 		logger.info("Starting of getLblSenderNameTxt method");
-		logger.info("Starting of getLblSenderNameTxt method");
+		logger.info("Ending of getLblSenderNameTxt method");
 
 		return lblSenderName.isDisplayed();
 	}
@@ -228,5 +400,83 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		return lblGroupName.getAttribute("value");
 	}
 
+	public List getDescendingOrderOfLHSDayStatus() {
+		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");
+
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+		List<String> strListTimeam = new ArrayList<String>();
+		List<String> strListTimepm = new ArrayList<String>();
+		List<String> strListYesterday = new ArrayList<String>();
+		List<String> strListDate = new ArrayList<String>();
+
+		// Condition for Different set of status of day chats
+		for (WebElement str : lblDateOrTimeTxt) {
+			if (str.getText().endsWith("am"))
+				strListTimeam.add(str.getText());
+			else if (str.getText().endsWith("pm"))
+				strListTimepm.add(str.getText());
+			else if (str.getText().endsWith("DAY"))
+				strListYesterday.add(str.getText());
+			else {
+				strListDate.add(str.getText().replace("/", "-"));
+
+			}
+		}
+
+		LocalDate[] date = new LocalDate[strListDate.size()];
+		Date[] dat = new Date[strListDate.size()];
+		for (int i = 0; i < strListDate.size(); i++) {
+			try {
+				date[i] = LocalDate.parse(strListDate.get(i));
+				dat[i] = Date.from(date[i].atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		Collections.sort(strListTimeam, Collections.reverseOrder());
+		Collections.sort(strListTimepm, Collections.reverseOrder());
+		Collections.sort(strListYesterday);
+		Arrays.sort(date, Collections.reverseOrder());
+
+		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (String str : strListTimepm) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (String str : strListYesterday) {
+			listOfLHSDayStatus.add(str);
+		}
+
+		for (Date str : dat) {
+			// System.out.println(str.getYear()+"/"+str.getMonthValue()+"/"+str.getDayOfMonth());
+			SimpleDateFormat dateTimeFormatter = new SimpleDateFormat("YYYY/MM/dd");
+			dateTimeFormatter.format(str);
+			logger.debug(dateTimeFormatter.format(str));
+			listOfLHSDayStatus.add(dateTimeFormatter.format(str));
+		}
+		logger.info("Ending of getDescendingOrderOfLHSDayStatus method");
+
+		return listOfLHSDayStatus;
+
+	}
+
+	public List getDescendingOrderDayStatusOfLHS() {
+		logger.info("Starting of getDescendingOrderDayStatusOfLHS method");
+
+		List<String> listOfLHSDayStatus = new ArrayList<String>();
+		for (WebElement str : lblDateOrTimeTxt) {
+			listOfLHSDayStatus.add(str.getText());
+
+		}
+
+		logger.info("Ending of getDescendingOrderDayStatusOfLHS method");
+
+		return listOfLHSDayStatus;
+	}
 
 }

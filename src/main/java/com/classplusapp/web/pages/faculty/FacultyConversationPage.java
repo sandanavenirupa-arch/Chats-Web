@@ -12,6 +12,7 @@ import java.util.List;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
@@ -22,6 +23,18 @@ public class FacultyConversationPage extends ChatsPage {
 
 	@FindBys({ @FindBy(xpath = "//div[@class='DateTime_time__2LwRn List_marginZero__39KOC']") })
 	private List<WebElement> lblDateOrTimeTxt;
+
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghuna']")
+	private WebElement txtFacultyTwoSenderName;
+
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Sathish']")
+	private WebElement txtFacultyThreeSenderName;
+
+	@FindBy(xpath = "//span[@class='CreateGroup_adminLable__38zVL']")
+	private WebElement lblAdminTag;
+
+	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
+	private WebElement imgHeaderBackButton;
 
 	public FacultyConversationPage(WebDriver driver) {
 		super(driver);
@@ -107,6 +120,49 @@ public class FacultyConversationPage extends ChatsPage {
 
 		return listOfLHSDayStatus;
 
+	}
+
+	public String getAdminTag() {
+		logger.info("Starting of getAdminTag method");
+		logger.info("Starting of getAdminTag method");
+
+		return lblAdminTag.getText();
+	}
+
+	public void clickOnHeaderBackButton() {
+		logger.info("Starting of clickOnHeaderBackButton method");
+
+		this.imgHeaderBackButton.click();
+
+		logger.info("Starting of clickOnHeaderBackButton method");
+
+	}
+
+	public String isGreenColorDisplayed() {
+		logger.info("Starting of isGreenColorDisplayed method");
+
+		String colorString = this.lblAdminTag.getCssValue("background-color");
+
+		String hex = Color.fromString(colorString).asHex();
+
+		System.out.println("**********************************************" + hex);
+
+		logger.info("Starting of isGreenColorDisplayed method");
+		return hex;
+	}
+
+	public boolean getFacultyTwoSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyTwoSenderName.isDisplayed();
+	}
+
+	public boolean getFacultyThreeSenderNameTxt() {
+		logger.info("Starting of getStudentSenderNameTxt method");
+		logger.info("Ending of getStudentSenderNameTxt method");
+
+		return txtFacultyThreeSenderName.isDisplayed();
 	}
 
 }

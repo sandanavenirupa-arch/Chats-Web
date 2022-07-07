@@ -49,7 +49,7 @@ public class BaseClassplusAutomationTest {
 	protected DevTools chromeDevTools=null;
 	protected WebDriver childWebDriver = null;
 	protected static String browserDriverPath = null;
-	protected static WebDriver globalDriver = null; 
+	protected static WebDriver globalDriver = null;
 	private static String loginURL = "https://webp-gcp.classplusapp.com";
 
 	protected ClassplusLoginPage loginPage = null;
@@ -65,7 +65,7 @@ public class BaseClassplusAutomationTest {
 	protected static final String STUDENTONE_MOBILE_NUMBER = System.getProperty("chat_studentOne_mobile_number");
 	protected static final String STUDENTTWO_MOBILE_NUMBER = System.getProperty("chat_studentTwo_mobile_number");
 	protected static final String FACULTY_ONE_MOBILE_NUMBER = System.getProperty("chat_facultyOne_mobile_number");
-	protected static final String FACULTYTWO_MOBILE_NUMBER = System.getProperty("chat_facultyTwo_mobile_number");
+	protected static final String FACULTY_TWO_MOBILE_NUMBER = System.getProperty("chat_facultyTwo_mobile_number");
 	protected static final String PARENT_MOBILE_NUBMER = System.getProperty("chat_parent_mobile_number");
 
 	public enum WEB_DRIVER {
@@ -74,7 +74,7 @@ public class BaseClassplusAutomationTest {
 		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST
 	}
 
-	@BeforeSuite
+	@BeforeSuite(groups="sanity")
 	public void initTestData() {
 
 		if (testDataProp == null) {
@@ -410,6 +410,9 @@ public class BaseClassplusAutomationTest {
 		logger.info("Starting of LoginToSite method");
 		try {
 			this.siteLogin(orgCode, mobileNumber, emailAddress, childDriver);
+
+			String lblLoginHeading = this.loginPage.getLoginHeadingText();
+			Assert.assertEquals(lblLoginHeading, expectedAssertionsProp.getProperty(LABEL_LOGIN_HEADING));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing LoginTosite: " + e.getMessage());
