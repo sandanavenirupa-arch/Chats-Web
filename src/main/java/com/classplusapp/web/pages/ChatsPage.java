@@ -1122,6 +1122,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnMuteConversation method");
 	}
+	
+	public String getMuteConversationTxt1() {
+		logger.info("Starting of clickOnMuteConversation method");
+		logger.info("Ending of clickOnMuteConversation method");
+
+		return lblMuteConversation.getText();
+	}
 
 	public void clickOnUnmuteConversation() {
 		logger.info("Starting of clickOnMuteOrUnmuteConversation method");

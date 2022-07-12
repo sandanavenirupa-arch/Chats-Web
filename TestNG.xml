@@ -14,16 +14,37 @@
 	<test name="Tutor side automation">
 		<classes>
 
-				
-			
 			<class
+				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
+
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
+
+
+	
+			<!-- <class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+
 			<class
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
 			<class
@@ -43,11 +64,8 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
 			<class
-				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" /> 
+  -->
 		</classes>
 	</test>
 </suite>

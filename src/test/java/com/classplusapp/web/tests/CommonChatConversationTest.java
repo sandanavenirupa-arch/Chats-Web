@@ -791,7 +791,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testLabelMuteAndUnmuteConversation(ChatsPage chatsPage) {
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
-		
 		try {
 			if (chatsPage.isDisplayedImageMute())
 				Assert.assertEquals(chatsPage.getMuteConversationLabel(),
@@ -806,7 +805,6 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
-	
 		try {
 			if (chatsPage.isDisplayedImageMute()) {
 				chatsPage.clickOnMuteConversation();
