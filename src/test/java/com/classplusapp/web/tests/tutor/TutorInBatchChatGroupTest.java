@@ -265,7 +265,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 			// Assertion for Participant count label
 			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
-					tutorChatsPage.getListOfParticipantsCountTxt());
+					tutorChatsPage.getListOfParticipantsCountText());
 
 			tutorChatsPage.clickOnBackInGroupInformation();
 

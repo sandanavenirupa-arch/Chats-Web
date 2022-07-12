@@ -1930,6 +1930,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		return this.lblListOfParticipantst.size() - 1;
 		// return this.lblListOfParticipantst.size();
 	}
+	
+	public int getListOfParticipantsCountText() {
+		logger.info("Starting of getListOfParticipantsCount method");
+		logger.info("Ending of getListOfParticipantsCount method");
+
+		
+		return this.lblListOfParticipantst.size();
+	}
 
 	public String getVideoAddedInBatchesTxt() {
 		logger.info("Starting of getVideoAddedInBatchesTxt method");
