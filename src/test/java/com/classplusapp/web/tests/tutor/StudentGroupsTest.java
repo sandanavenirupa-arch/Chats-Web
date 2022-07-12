@@ -111,7 +111,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			assertTrue(tutorChatsPage.getImgMoreOptions());
 
 			// Assertion for SenderName
-			assertTrue(tutorChatsPage.getTxtSearchBar());
+			assertTrue(tutorChatsPage.getSearchBarTxt());
 
 			// Assertion for Label Messages
 			String lblMessages = tutorChatsPage.getMessageTxt();
@@ -262,7 +262,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
 
 					// Validating the mute conversation
-					assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
+					assertTrue(tutorChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
 				}
 			} catch (Exception e) {
 

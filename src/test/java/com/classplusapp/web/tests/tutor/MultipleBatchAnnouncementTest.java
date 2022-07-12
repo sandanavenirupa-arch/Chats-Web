@@ -67,7 +67,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			tutorMultiBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = tutorChatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = tutorChatsPage.getSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 			// Assertion for MultipleBatchAnnouncement Title
@@ -140,7 +140,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		try {
 			// Assertion for SenderName
-			assertTrue(tutorChatsPage.getTxtSearchBar());
+			assertTrue(tutorChatsPage.getSearchBarTxt());
 
 			tutorMultiBatchAnnouncementPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH),
 					testDataProp.getProperty(SEARCH_FOR_BATCH2));
@@ -227,7 +227,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnBatch();
 			tutorChatsPage.clickOnAnnouncementTab();
 			
-			String announcementInBatch = tutorMultiBatchAnnouncementPage.getReceivedAnnouncement();
+			String announcementInBatch = tutorMultiBatchAnnouncementPage.getReceivedAnnouncementTxt();
 			Assert.assertEquals(announcementInBatch,
 					expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
@@ -254,7 +254,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			//stuChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			stuChatsPage.clickOnAnnouncementTab();
 			
-			String announcementInBatch = studentMultiBatchAnnouncementPage.getReceivedAnnouncement();
+			String announcementInBatch = studentMultiBatchAnnouncementPage.getReceivedAnnouncementTxt();
 			Assert.assertEquals(announcementInBatch,
 					expectedAssertionsProp.getProperty(SEND_MESSAGE));
 

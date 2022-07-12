@@ -380,7 +380,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFacultyWithActiveItemGreedDotByTutor method");
 
 		try {
-			Assert.assertTrue(tutorChatsPage.getGreenColorDisplayed(testDataProp.getProperty(FACULTY_RECEPIENT)));
+			Assert.assertTrue(tutorChatsPage.isDisplayedGreenColor(testDataProp.getProperty(FACULTY_RECEPIENT)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing for Faculty Is With Active Green Color Displayed: "
@@ -400,7 +400,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					facultyChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  for Tutor Is With Active Green Color Displayed: "
@@ -528,13 +528,13 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// tutor end testcase
-			Assert.assertTrue(tutorChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(tutorChatsPage.isDisplayedDownloadButton());
 
 			tutorChatsPage.clickOnDownloadButton();
 			tutorChatsPage.closeTab();
 
 			// faculty end testcase
-			Assert.assertTrue(tutorChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(tutorChatsPage.isDisplayedDownloadButton());
 
 			facultyChatsPage.clickOnDownloadButton();
 			facultyChatsPage.closeTab();
@@ -955,8 +955,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
 
 		try {
-			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHS()
-					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatus()));
+			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHSTxt()
+					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatusTxt()));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
@@ -978,7 +978,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			facultyChatsPage.clickOnProfile();
 			facultyChatsPage.clickOnEditButton();
 			facultyChatsPage
-					.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+					.setProfilePhoto(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));

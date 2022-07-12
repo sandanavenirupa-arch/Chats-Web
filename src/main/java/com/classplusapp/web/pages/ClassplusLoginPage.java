@@ -81,11 +81,11 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	public ClassplusLoginPage(WebDriver driver) {
 		super(driver);
-		logger.info("Starting of ClassplusLogin method");
+		logger.info("Starting of ClassplusLoginPage method");
 
 		PageFactory.initElements(driver, this);
 
-		logger.info("Ending of ClassplusLogin method");
+		logger.info("Ending of ClassplusLoginPage method");
 	}
 
 	public String getLoginHeadingText() {
@@ -97,7 +97,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	public void setOrgCode(String strOrgCode) {
 		logger.info("Starting of setOrgCode method");
-      //  this.waitForElementVisibilty(txtOrgCode);
+		
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
 
@@ -125,8 +125,8 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of strEmailAddress method");
 	}
 
-	public void clickProceedSecurely() {
-		logger.info("Starting of clickProceedSecurely method");
+	public void clickOnProceedSecurelyButton() {
+		logger.info("Starting of clickOnProceedSecurelyButton method");
 
 		try {
 			Thread.sleep(1000);
@@ -135,16 +135,16 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 			this.clickOnWebElement(btnProceedSecurely);
 		}
 
-		logger.info("Ending of clickProceedSecurely method");
+		logger.info("Ending of clickOnProceedSecurelyButton method");
 	}
 
 	public void clickForAlterantiveLogin() {
-		logger.info("Starting of clickEmailInstead method");
+		logger.info("Starting of clickForAlterantiveLogin method");
 
 		this.explicitWait(txtAlternativeLogin);
 		this.clickOnWebElement(txtAlternativeLogin);
 
-		logger.info("Ending of clickEmailInsted method");
+		logger.info("Ending of clickForAlterantiveLogin method");
 	}
 
 	public void loginToClassplusUsingMobileNumber(String strOrgCode, String strMobileNumber, String strEmailAddress) {
@@ -162,7 +162,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 				e1.printStackTrace();
 			}
 		}
-		this.clickProceedSecurely();
+		this.clickOnProceedSecurelyButton();
 
 		logger.info("Ending of LoginToClassplusUsingMobileNumber method");
 	}
@@ -173,17 +173,17 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		this.setOrgCode(strOrgCode);
 		this.clickForAlterantiveLogin();
 		this.setEmailAddress(strEmailAddress);
-		this.clickProceedSecurely();
+		this.clickOnProceedSecurelyButton();
 
 		logger.info("Ending of loginToClassPlusUsingEmailAddress method");
 	}
 
-	public void clickBackToLogin() {
-		logger.info("Starting of clickBackToLoginPage method");
+	public void clickOnBackToLogin() {
+		logger.info("Starting of clickOnBackToLogin method");
 
 		this.btnBackToLogin.click();
 
-		logger.info("Ending of clickBackToLoginPage method");
+		logger.info("Ending of clickOnBackToLogin method");
 	}
 
 	public void setOTP(String strOTP) {
@@ -195,21 +195,21 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of setOTP method");
 	}
 
-	public void clickResendOTP() {
-		logger.info("Starting of clickResendOTP methond");
+	public void clickOnResendOTP() {
+		logger.info("Starting of clickOnResendOTP methond");
 
 		this.btnResendOTP.click();
 
-		logger.info("Ending of clickResendOTP methond");
+		logger.info("Ending of clickOnResendOTP methond");
 	}
 
-	public void clickVerifyOTP() {
-		logger.info("Starting of clickVerifyOTP method");
+	public void clickOnVerifyOTP() {
+		logger.info("Starting of clickOnVerifyOTP method");
 
 		this.explicitWait(btnVerifyOTP);
 		this.btnVerifyOTP.click();
 
-		logger.info("Ending of clickVerifyOTP method");
+		logger.info("Ending of clickOnVerifyOTP method");
 	}
 
 	public void clickOnListBox() {
@@ -221,7 +221,6 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	}
 
 	public void clickOnLogOut() {
-
 		logger.info("Starting of clickOnLogOut method ");
 
 		this.clickOnWebElement(lblUerProfile);
@@ -240,105 +239,105 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnOk method");
 	}
 
-	public String getInvalidOrgCodeErrorMessage() {
-		logger.info("Starting of getInvalidOrgCode method");
-		logger.info("Ending of getInvalidOrgCode method");
+	public String getInvalidOrgCodeErrorMessageTxt() {
+		logger.info("Starting of getInvalidOrgCodeErrorMessageTxt method");
+		logger.info("Ending of getInvalidOrgCodeErrorMessageTxt method");
 
 		return txtInvalidOrgCode.getText();
 	}
 
-	public String getInvalidMobileNumberErrorMessage() {
-		logger.info("Starting of getInvalidMobileNumber method");
-		logger.info("Ending of getInvalidMobileNumber method");
+	public String getInvalidMobileNumberErrorMessageTxt() {
+		logger.info("Starting of getInvalidMobileNumberErrorMessageTxt method");
+		logger.info("Ending of getInvalidMobileNumberErrorMessageTxt method");
 
 		return msgError.getText();
 	}
 
-	public String getInvalidEmailAddressErrorMessage() {
-		logger.info("Starting of getInvalidEmailAddressErrorMessage method");
-		logger.info("Ending of getInvalidEmailAddressErrorMessage method");
+	public String getInvalidEmailAddressErrorMessageTxt() {
+		logger.info("Starting of getInvalidEmailAddressErrorMessageTxt method");
+		logger.info("Ending of getInvalidEmailAddressErrorMessageTxt method");
 
 		return msgError.getText();
 	}
 
-	public String getPageTitle(WebDriver driver) {
-		logger.info("Starting of getPageTitle method");
-		logger.info("Ending of getPageTitle method");
+	public String getPageTitleTxt(WebDriver driver) {
+		logger.info("Starting of getPageTitleTxt method");
+		logger.info("Ending of getPageTitleTxt method");
 
 		return driver.getTitle();
 	}
 
-	public String getOTPSentMessageText() {
-		logger.info("Starting of getOTPSentMessageText method");
+	public String getOTPSentMessageTxt() {
+		logger.info("Starting of getOTPSentMessageTxt method");
 
 		String otpMessageText = this.msgOTPSent.getText();
 
-		logger.info("Ending of getOTPSentMessageText method");
+		logger.info("Ending of getOTPSentMessageTxt method");
 
 		return otpMessageText;
 	}
 
-	public String getOTPVerifiedMessageText() {
-		logger.info("Starting of getOTPVerifiedMessageText method");
-		
+	public String getOTPVerifiedMessageTxt() {
+		logger.info("Starting of getOTPVerifiedMessageTxt method");
+
 		this.explicitWait(msgOTPVerified);
 		String otpVerifiedMessageText = this.msgOTPVerified.getText();
-		logger.info("Ending of getOTPVerifiedMessageText method");
+		logger.info("Ending of getOTPVerifiedMessageTxt method");
 
 		return otpVerifiedMessageText;
 	}
 
-	public String getOTPHeadingText() {
-		logger.info("Starting of getOTPHeadingText method");
+	public String getOTPHeadingTxt() {
+		logger.info("Starting of getOTPHeadingTxt method");
 
 		this.explicitWait(txtOTPHeading);
 		String otpHeadingText = this.txtOTPHeading.getText();
 
-		logger.info("Ending of getOTPHeadingText method");
+		logger.info("Ending of getOTPHeadingTxt method");
 
 		return otpHeadingText;
 	}
 
-	public String getErrorMessageText() {
-		logger.info("Starting of getErrorMessageText method");
+	public String getErrorMessageTxt() {
+		logger.info("Starting of getErrorMessageTxt method");
 
 		this.explicitWait(msgError);
 		String errorMessageText = this.msgError.getText();
 
-		logger.info("Ending of getErrorMessageText method");
+		logger.info("Ending of getErrorMessageTxt method");
 
 		return errorMessageText;
 	}
 
-	public String getLoginToAccountText() {
-		logger.info("Starting of getLoginToAccountText method");
+	public String getLoginToAccountTxt() {
+		logger.info("Starting of getLoginToAccountTxt method");
 
 		this.explicitWait(lblLoginToAccount);
 		String loginToAccountText = this.lblLoginToAccount.getText();
 
-		logger.info("Ending of getLoginToAccountText method");
+		logger.info("Ending of getLoginToAccountTxt method");
 
 		return loginToAccountText;
 	}
 
-	public String getDashBoardText() {
-		logger.info("Starting of getDashBoardText method");
+	public String getDashBoardTxt() {
+		logger.info("Starting of getDashBoardTxt method");
 
 		this.explicitWait(lblDashBoard);
 		String dashBoardText = this.lblDashBoard.getText();
 
-		logger.info("Ending of getDashBoardText method");
+		logger.info("Ending of getDashBoardTxt method");
 
 		return dashBoardText;
 	}
 
-	public String getLogoutConfirmMessageText() {
-		logger.info("Starting of getLogoutConfirmMessageText method");
+	public String getLogoutConfirmMessageTxt() {
+		logger.info("Starting of getLogoutConfirmMessageTxt method");
 
 		this.explicitWait(msgLogoutConfirmation);
 		String logoutConfirmMessageText = this.msgLogoutConfirmation.getText();
 
-		logger.info("Ending of getLogoutConfirmMessageText method");
+		logger.info("Ending of getLogoutConfirmMessageTxt method");
 
 		return logoutConfirmMessageText;
 	}

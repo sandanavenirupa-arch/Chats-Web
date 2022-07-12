@@ -61,7 +61,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			startBroadCastPage.clickOnStartBroadCast();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -134,7 +134,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			startBroadCastPage.clickOnSelectLabel();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -178,7 +178,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
 			// Assertion for BroadCast Message Title
-			String lblBroadCastMessage = startBroadCastPage.getLblBroadCastMessageText();
+			String lblBroadCastMessage = startBroadCastPage.getBroadCastMessageTxt();
 			Assert.assertEquals(lblBroadCastMessage, expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));
 
 		} catch (Exception e) {
@@ -229,7 +229,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnSendButton();
 
 			// Assertion for Send BroadCast Message Sent
-			String lblBroadCastMessageSent = startBroadCastPage.getLblSendBroadCastMessageSentText();
+			String lblBroadCastMessageSent = startBroadCastPage.getSendBroadCastMessageSentTxt();
 			Assert.assertEquals(lblBroadCastMessageSent,
 					expectedAssertionsProp.getProperty(LABEL_BROADCAST_MESSAGE_SENT));
 

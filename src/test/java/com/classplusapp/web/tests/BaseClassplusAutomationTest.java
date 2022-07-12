@@ -448,17 +448,17 @@ public class BaseClassplusAutomationTest {
 			String xPath = "//p[contains(text(),'Enter OTP here')]";
 			this.fluentWaitForElement(childDriver, xPath);
 
-			String getOTPHeadingText = this.loginPage.getOTPHeadingText();
+			String getOTPHeadingText = this.loginPage.getOTPHeadingTxt();
 			Assert.assertEquals(getOTPHeadingText, expectedAssertionsProp.getProperty(LABEL_OTP_HEADING));
 
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
-			this.loginPage.clickVerifyOTP();
+			this.loginPage.clickOnVerifyOTP();
 
-			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
+			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
 			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
 
 			// Assertion for Dashboard Batches Tab
-			String lblBatchesTxt = this.loginPage.getDashBoardText();
+			String lblBatchesTxt = this.loginPage.getDashBoardTxt();
 			Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
 
 		} catch (Exception e) {

@@ -1,10 +1,6 @@
 package com.classplusapp.web.pages.tutor;
 
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.IOException;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.List;
 
@@ -66,14 +62,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Parent']")
 	private WebElement lblParentSenderName;
-	
+
 	@FindBy(xpath = "//span[text()='Parent']")
 	private WebElement lblParent;
 
 	@FindBy(xpath = "//div[text()='Rajeshwari']")
 	private WebElement lblParentOneSenderName;
 
-	@FindBys({@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']")})
+	@FindBys({ @FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']") })
 	private List<WebElement> lblListOfSenderNames;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
@@ -184,7 +180,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//p[@class='empty-subheading']")
 	private WebElement lblEmptyHeading;
-	
+
 	@FindBy(xpath = "//li[text()='Leave Group']")
 	private WebElement lblLeaveGroup;
 
@@ -217,8 +213,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	private static final Logger logger = Logger.getLogger(TutorConversationPage.class.getName());
 
 	public BufferedImage getProfileImage() {
-		BufferedImage img = null;
+		logger.info("Starting of getProfileImage method");
 
+		BufferedImage img = null;
 		URL url;
 		try {
 			url = new URL(imgProfile.getAttribute("src"));
@@ -229,11 +226,11 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 			e1.printStackTrace();
 		}
 
+		logger.info("Ending of getProfileImage method");
 		return img;
 	}
 
 	public boolean getIconSearch() {
-
 		logger.info("Starting of getIconSearch method");
 		logger.info("Ending of getIconSearch method");
 
@@ -286,12 +283,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnStudentRecipient method");
 
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-	/*	try {
-			this.lblStudentSenderName.click();
-		} catch (Exception e) {
-			this.clickOnWebElement(lblStudentSenderName);
-		}*/
-		// this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -305,7 +296,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			this.clickOnWebElement(lblParent);
 		}
-		// this.lblParentSenderName.click();
 
 		logger.info("Ending of clickOnParentRecipient method");
 	}
@@ -319,7 +309,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			this.clickOnWebElement(lblParentOneSenderName);
 		}
-		// this.lblParentSenderName.click();
 
 		logger.info("Ending of clickOnParentOneRecipient method");
 	}
@@ -341,7 +330,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	}
 
 	public String getBackgroundColor() {
-		logger.info("Starting of clickOnWaitingStudent method");
+		logger.info("Starting of getBackgroundColor method");
 		String data = null;
 		for (WebElement waitingstudent : listOfWaitingStudents) {
 
@@ -349,7 +338,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 			System.out.println(data);
 
 		}
-		logger.info("Ending of clickOnWaitingStudent method");
+		logger.info("Ending of getBackgroundColor method");
 
 		return data;
 	}
@@ -358,8 +347,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getParticipantsInfoTxt method");
 
 		int participantsCount = this.getCountText(lblParticipantsInfo);
-
-		// String participantsCount = lblParticipantsInfo.getText().substring(14, 16);
 
 		logger.info("Ending of getParticipantsInfoTxt method");
 
@@ -402,7 +389,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		this.pickFromWebElemetList(lblListStudentGroupContainer, groupName);
 		this.explicitWait(lblStudentGroupName);
 		this.clickOnWebElement(lblStudentGroupName);
-		// this.lblStudentGroupName.click();
 
 		logger.info("Ending of clickOnStudentGroup method");
 	}
@@ -448,7 +434,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnProfileChatOption method");
 
 		this.imgProfileChatOption.click();
-		;
 
 		logger.info("Ending of clickOnProfileChatOption method");
 	}
@@ -461,8 +446,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	}
 
 	public String getStudentGroupsHeaderInfoTxt() {
-		logger.info("Starting of getStudentGropsHeaderTxt method");
-		logger.info("Ending of getStudentGropsHeaderTxt method");
+		logger.info("Starting of getStudentGroupsHeaderInfoTxt method");
+		logger.info("Ending of getStudentGroupsHeaderInfoTxt method");
 
 		return studentGroupsHeaderInfo.getText();
 	}

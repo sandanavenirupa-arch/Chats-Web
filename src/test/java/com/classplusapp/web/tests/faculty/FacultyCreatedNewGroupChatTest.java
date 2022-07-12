@@ -77,15 +77,15 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			// Assertion for list of users
 			assertTrue(this.facultyOneChatsPage.getListOfUsers());
 			// Assertion for enter group name
-			assertTrue(this.facultyOneChatsPage.getGroupNameTxt());
+			assertTrue(this.facultyOneChatsPage.isDisplayedGroupNameTxt());
 			// Assertion for Create button
-			assertTrue(this.facultyOneChatsPage.getCreateGroupButton());
+			assertTrue(this.facultyOneChatsPage.isDisplayedCreateGroupButton());
 			// Assertion for participant count
 			Assert.assertEquals(facultyOneChatsPage.getParticipantCountTxt(),
 					facultyOneChatsPage.getListOfParticipantsCountTxt());
 			// Assertion for admin tag
-			Assert.assertEquals(facultyConversationPage.getAdminTag(), expectedAssertionsProp.getProperty(ADMIN_TAG));
-			Assert.assertEquals(facultyConversationPage.isGreenColorDisplayed(),
+			Assert.assertEquals(facultyConversationPage.getAdminTagTxt(), expectedAssertionsProp.getProperty(ADMIN_TAG));
+			Assert.assertEquals(facultyConversationPage.isDisplayedGreenColor(),
 					expectedAssertionsProp.getProperty(COLOR_FOR_ADMIN_TAG));
 
 		} catch (Exception e) {
@@ -135,7 +135,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			facultyOneChatsPage.setGroupName(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
 
-			assertTrue(this.facultyOneChatsPage.getCreateGroupButton());
+			assertTrue(this.facultyOneChatsPage.isDisplayedCreateGroupButton());
 
 			facultyOneChatsPage.clickOnCreateGroupButton();
 
