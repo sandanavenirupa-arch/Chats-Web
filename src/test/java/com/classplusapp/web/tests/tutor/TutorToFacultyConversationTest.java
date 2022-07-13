@@ -800,7 +800,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStatusOfChatWithYesterday method");
 	}
 
-	@Test(priority = 31, description = "Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 31, description = "Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -819,7 +819,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 32, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 32, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")

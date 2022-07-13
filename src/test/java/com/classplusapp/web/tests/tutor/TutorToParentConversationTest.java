@@ -655,7 +655,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentAndFileExtensionSentByParent method");
 	}
 
-	@Test(priority = 23, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2,groups="sanity")
+//	@Test(priority = 23, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -674,7 +674,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 24, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 24, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")

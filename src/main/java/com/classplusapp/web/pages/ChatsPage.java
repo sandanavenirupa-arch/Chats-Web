@@ -404,7 +404,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='error in fetching conversation list']")
 	private WebElement msgErrorFetchingInConversation;
 
-	@FindBy(xpath = "//div[text()='It’s empty out here']")
+	@FindBy(xpath = "//div[text()='Clear filters or add more users to see recipients here']")
 	private WebElement msgitsEmptyOutHere;
 
 	@FindBy(xpath = "//div[text()='No matches Found']")
@@ -941,6 +941,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnClearQuery method");
 
 		this.txtSearchBar.clear();
+		this.implicitWait(Duration.ofSeconds(5L));
 
 		logger.info("Starting of clickOnClearQuery method");
 	}
@@ -1446,7 +1447,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getStudentNameTxt(String userName) {
 		logger.info("Starting of getStudentNameTxt method");
 
-		this.implicitWait(Duration.ofSeconds(10000));
+	//	this.implicitWait(Duration.ofSeconds(10000));
 
 		logger.info("Ending of getStudentNameTxt method");
 
@@ -1778,7 +1779,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of isDisplayedImageMute method");
 		logger.info("Ending of isDisplayedImageMute method");
 
-		return imgMuteConversation.isDisplayed();
+		//return imgMuteConversation.isDisplayed();
+		
+		
+		try {
+			return imgMuteConversation.isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
 	}
 
 	public boolean isDisplayedImageUnMute() {

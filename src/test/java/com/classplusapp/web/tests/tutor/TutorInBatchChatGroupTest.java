@@ -108,7 +108,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 			super.testLabelReportConversation(tutorChatsPage);
 			super.testLabelBatchInformation(tutorChatsPage);
 			super.testLabelTurnOnOffReplies(tutorChatsPage);
-			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 
 		//	this.loginPage.clickOutside();
 
@@ -277,7 +277,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testBatchInformation method");
 	}
 
-	@Test(priority = 9, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
+	//@Test(priority = 9, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")

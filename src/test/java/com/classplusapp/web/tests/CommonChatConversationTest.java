@@ -802,7 +802,21 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		}
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 	}
+	
+/*	public void testLabelMuteAndUnmuteConversation(ChatsPage chatsPage) {
+		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
+		try {
+			if (chatsPage.getMuteConversationLabel().equals("Mute Conversation"))
+				Assert.assertEquals(chatsPage.getMuteConversationLabel(),
+						expectedAssertionsProp.getProperty(LABEL_MUTE_CONVERSATION));
 
+		} catch (Exception e) {
+			Assert.assertEquals(chatsPage.getUnmuteConversationLabel(),
+					expectedAssertionsProp.getProperty(LABEL_UNMUTE_CONVERSATION));
+		}
+		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
+	}
+*/
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 		try {
