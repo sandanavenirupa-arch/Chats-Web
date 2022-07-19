@@ -123,8 +123,9 @@ public class BaseClassplusAutomationPage {
 	}
 
 	public void pickFromWebElemetList(List<WebElement> webElements, String containsText) {
-		logger.info("Staritng of pickFromWebElemetList method");
+		logger.info("Starting of pickFromWebElemetList method");
 
+		logger.debug(webElements.size());
 		for (WebElement webElement : webElements) {
 			if (webElement.getText().contains(containsText)) {
 				this.clickOnWebElement(webElement);
@@ -133,6 +134,14 @@ public class BaseClassplusAutomationPage {
 		}
 
 		logger.info("Ending of pickFromWebElemetList method");
+	}
+	
+	public void hardWait(int seconds) {
+		try {
+			Thread.sleep(seconds * 1000);
+		} catch (InterruptedException ex) {
+			ex.printStackTrace();
+		}
 	}
 
 	public void pickFromWebElemetList(List<WebElement> webElements, List<WebElement> textWebElements,

@@ -26,6 +26,7 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactory;
@@ -96,7 +97,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@placeholder='Search by name or number']")
 	private WebElement txtSearchBar;
 
-	@FindBy(xpath = "//span[text()='Gunjan Preprod']")
+	@FindBy(xpath = "//span[text()='Gunjan']")
 	private WebElement lblSenderName;
 
 	@FindBy(xpath = "//span[text()='TutorCreatedGroup']")
@@ -105,8 +106,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='FacultyCreatedGroup']")
 	private WebElement lblFacultyCreatedGroup;
 
-	@FindBy(xpath = "//div[@class='List_unseenHeader__RnECG']//following-sibling::div")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']")
 	private List<WebElement> lblListOfSenderNames;
+	
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu Item_hasUnreadMsg__jKiST item undefined ']")
+	private List<WebElement> lblListOfUnreadMessages;
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']")
 	private List<WebElement> lblListOfUsers;
@@ -146,17 +150,17 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[contains(text(),'Raghuna')]")
 	private WebElement lblFacultyTwoSenderName;
-
+	
 	@FindBy(xpath = "//div[contains(text(),'Sathish')]")
 	private WebElement lblFacultyThreeSenderName;
 
-	@FindBy(xpath = "//div[text()='Vijaya']")
+	@FindBy(xpath = "//div[text()='Vijaya']")//div[contains(text(),'Sathish')]
 	private WebElement lblFacultyName;
 
 	@FindBy(xpath = "//span[text()='Vijaya']")
 	private WebElement lblFacultyNameInChatPage;
 
-	@FindBy(xpath = "//span[text()='Gunjan Preprod']")
+	@FindBy(xpath = "//span[text()='Gunjan']")
 	private WebElement lblTutorName;
 
 	@FindBy(xpath = "//span[text()='Parent']")
@@ -307,7 +311,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Batch' and contains(., 'Information')]")
 	private WebElement imgBatchInformation;
 
-	@FindBy(xpath = "//img[@src='/newApp/static/media/mute.ceb7bca9.svg']")
+	@FindBy(xpath = "//img[contains(@src,'/static/media/mute.ceb7bca9.svg')]")
 	private WebElement imgMuteConversation;
 
 	// img[@src='/static/media/mute.ceb7bca9.svg'](without newapp)
@@ -440,7 +444,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
 
-	@FindBy(xpath = "//span[text()='Gunjan Preprod added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
+	@FindBy(xpath = "//span[text()='Gunjan added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
 	private WebElement lblVideoAddedInBatches;
 
 	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
@@ -463,7 +467,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[@class='DateTime_time__2LwRn undefined']")
 	private WebElement lblDay;
-
+	
 	@FindBy(xpath = "//div[text()='We need atleast two participants in this group!']")
 	private WebElement lblWeNeedParticipantsTxt;
 
@@ -501,8 +505,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Announcements']")
 	private WebElement lblAnnouncemets;
 
-	String greenColor = "/../..//span//span[@class='Item_activeDot__2lLDe']";
-	WebElement lastElement;
+	String greenColor = "//span[@class='Item_activeDot__2lLDe']";
+	//WebElement lastElement;
 
 	public ChatsPage(WebDriver driver) {
 		super(driver);
@@ -835,18 +839,23 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		this.txtSearchBar.click();
 		this.txtSearchBar.sendKeys(userName);
-
+		
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
 
 	public void clickOnRecipients(String userName) {
 		logger.info("Starting of clickOnRecipients method");
 
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblSenderName);
-		this.lblSenderName.click();
+		try {
+			this.pickFromWebElemetList(lblListOfUnreadMessages, userName);
+			
+		}catch(Exception e) {
+			this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		}
+		
+		
 
-		logger.info("Starting of clickOnRecipients method");
+		logger.info("Ending of clickOnRecipients method");
 	}
 
 	public void clickOnTutorCreatedGroup(String userName) {
@@ -997,6 +1006,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.txtWriteSomethingHere.sendKeys(sendMessage);
 
 		logger.info("Ending of clickOnWriteSomeThingHereLabel method");
+	}
+	
+	public void setCopiedTextToWriteSomethingHereLabel() {
+		logger.info("Starting of setCopiedTextToWriteSomethingHereLabel method");
+		
+		Actions act = new Actions(driver);
+		this.txtWriteSomethingHere.click();
+		this.txtWriteSomethingHere.clear();
+		act.keyDown(Keys.CONTROL).sendKeys("v").keyUp(Keys.CONTROL).perform();
+		act.sendKeys(Keys.ENTER).perform();
+
+		logger.info("Ending of setCopiedTextToWriteSomethingHereLabel method");
 	}
 
 	public void setEmoticons(String text) {
@@ -1273,9 +1294,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnCopyMessage method");
 
 		try {
-			lastElement.click();
+			lblCopyMessage.click();
 		} catch (Exception e) {
-			this.clickOnWebElement(lastElement);
+			this.clickOnWebElement(lblCopyMessage);
 		}
 
 		logger.info("Ending of clickOnCopyMessage method");
@@ -1297,15 +1318,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnFacultyRecipientInChatPage method");
 
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.lblFacultyNameInChatPage.click();
+	//	this.lblFacultyNameInChatPage.click();
 
 		logger.info("Ending of clickOnFacultyRecipientInChatPage method");
 	}
 
 	public void clickOnFacultyTwoRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyTwoRecipient method");
-
-		this.lblFacultyTwoSenderName.click();
+	
+		this.fluentWait(lblFacultyTwoSenderName);
 
 		logger.info("Ending of clickOnFacultyTwoRecipient method");
 	}
@@ -1313,10 +1334,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnFacultyThreeRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyThreeRecipient method");
 
-		this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		this.explicitWait(lblFacultyThreeSenderName);
-		this.lblFacultyThreeSenderName.click();
+		this.fluentWait(lblFacultyThreeSenderName);
 
 		logger.info("Ending of clickOnFacultyThreeRecipient method");
 	}
@@ -1783,6 +1801,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		
 		try {
+			//Thread.sleep(5000);
 			return imgMuteConversation.isDisplayed();
 		} catch (Exception e) {
 			return false;
@@ -1868,8 +1887,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnBatchChatGroup(String userName) {
 		logger.info("Starting of clickOnBatchChatGroup method");
 
-		this.explicitWait(lblBatchName);
-		this.lblBatchName.click();
+		this.fluentWait(lblBatchName);
 
 		logger.info("Ending of clickOnBatchChatGroup method");
 	}
@@ -2184,13 +2202,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 			if ((lblActiveUserName.get(i) + greenColor) != null) {
 
-				return true;
+				return false;
 			}
 		}
 
 		logger.info("Starting of getNoGreenColorDisplayed method");
 
-		return false;
+		return true;
 	}
 
 	public void clickOnDownloadButton() {

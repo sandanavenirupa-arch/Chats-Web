@@ -146,8 +146,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	public void clickOnRecipients() {
 		logger.info("Starting of clickOnRecipients method");
 
-		this.explicitWait(lblSelectRecepient);
-		this.lblSelectRecepient.click();
+		this.fluentWait(lblSelectRecepient);
 
 		logger.info("Starting of clickOnRecipients method");
 	}

@@ -99,7 +99,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
 			// Assert for Mute or UnMute Label
-			super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
 			this.loginPage.clickOutside();
 
 		} catch (Exception e) {
@@ -133,44 +133,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendMessageByFacultyInBatchGroup method");
 	}
-
-	@Test(priority = 4, description = "Verify Report Conversation By Faculty in Batch Group",groups="sanity")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Report Conversation By Faculty in Batch Group")
-	@Story("Verify Report Conversation By Faculty in Batch Group")
-	public void testReportConversationByFacultyInBatchGroup() {
-		logger.info("Starting of testReportConversationByFacultyInBatchGroup method");
-
-		try {
-			super.testReportConversation(facultyChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Report Conversation By Faculty: " + e.getMessage());
-			logger.error("Error occured while testing Repor Conversation By Faculty", e);
-		}
-
-		logger.info("Ending of testReportConversationByFacultyInBatchGroup method");
-	}
-
-	@Test(priority = 5, description = "Verify Clear Conversation By Faculty in Batch Group",groups="sanity")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Clear Conversation By Faculty in Batch Group")
-	@Story("Verify Clear Conversation By Faculty in Batch Group")
-	public void testClearConversationByFacultyInBatchGroup() {
-		logger.info("Starting of testClearConversationByFacultyInBatchGroup method");
-
-		try {
-			super.testClearConversation(facultyChatsPage);
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Clear Conversation  By Faculty : " + e.getMessage());
-			logger.error("Error occured while testing Clear Conversation  By Faculty", e);
-		}
-
-		logger.info("Ending of testClearConversationByFacultyInBatchGroup method");
-	}
-
-	@Test(priority = 6, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
+	
+	@Test(priority = 4, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
@@ -189,6 +153,44 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
 	}
+
+
+	@Test(priority = 5, description = "Verify Report Conversation By Faculty in Batch Group",groups="sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Report Conversation By Faculty in Batch Group")
+	@Story("Verify Report Conversation By Faculty in Batch Group")
+	public void testReportConversationByFacultyInBatchGroup() {
+		logger.info("Starting of testReportConversationByFacultyInBatchGroup method");
+
+		try {
+			super.testReportConversation(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Report Conversation By Faculty: " + e.getMessage());
+			logger.error("Error occured while testing Repor Conversation By Faculty", e);
+		}
+
+		logger.info("Ending of testReportConversationByFacultyInBatchGroup method");
+	}
+
+	@Test(priority = 6, description = "Verify Clear Conversation By Faculty in Batch Group",groups="sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Clear Conversation By Faculty in Batch Group")
+	@Story("Verify Clear Conversation By Faculty in Batch Group")
+	public void testClearConversationByFacultyInBatchGroup() {
+		logger.info("Starting of testClearConversationByFacultyInBatchGroup method");
+
+		try {
+			super.testClearConversation(facultyChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Clear Conversation  By Faculty : " + e.getMessage());
+			logger.error("Error occured while testing Clear Conversation  By Faculty", e);
+		}
+
+		logger.info("Ending of testClearConversationByFacultyInBatchGroup method");
+	}
+
 
 	@AfterClass(groups="sanity")
 	public void quitDriver() {

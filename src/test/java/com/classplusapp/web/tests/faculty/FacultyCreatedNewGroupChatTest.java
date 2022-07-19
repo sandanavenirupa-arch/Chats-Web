@@ -71,7 +71,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(facultyOneChatsPage.getAddRecipientsTxt(),
 					expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
 			// Search Bar
-			super.testSearchBarLabel(facultyTwoChatsPage);
+			super.testSearchBarLabel(facultyOneChatsPage);
 			// Assertion for Label Users
 			Assert.assertEquals(facultyOneChatsPage.getMessageTxt(), expectedAssertionsProp.getProperty(LABEL_USERS));
 			// Assertion for list of users
@@ -313,11 +313,11 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			facultyOneChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			facultyOneChatsPage.clickOnSendButton();
-
-			super.testValidateSendMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			// asserting with timestamp with current systemTime
 			Assert.assertEquals(facultyOneChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
+			super.testValidateSendMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+		
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message With Time Stamp\" : " + e.getMessage());
 			logger.error("Error occured while testing Send Message With Time Stamp", e);

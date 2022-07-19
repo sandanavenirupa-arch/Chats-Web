@@ -243,7 +243,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			super.testLabelClearConversation(student1ChatsPage);
 			super.testLabelReportConversation(student1ChatsPage);
 			super.testLabelGroupInformation(student1ChatsPage);
-			super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
 			super.testLabelDeleteGroup(student1ChatsPage);
 			super.testLabelTurnOnOffReplies(student1ChatsPage);
 
@@ -490,7 +490,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	 * 
 	 * logger.info("Ending of testBackNavigationFromGroupInformation method"); }
 	 */
-	@Test(priority = 14, description = "Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
+	//@Test(priority = 14, description = "Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat")
 	@Story("Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat")
@@ -530,7 +530,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudentOne method");
 	}
 
-	@Test(priority = 15, description = "Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
+	//@Test(priority = 15, description = "Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat")
 	@Story("Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat")

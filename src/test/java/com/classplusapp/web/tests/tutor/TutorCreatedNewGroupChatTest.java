@@ -652,7 +652,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			super.testLabelClearConversation(parentChatsPage);
 			super.testLabelReportConversation(parentChatsPage);
-			super.testLabelMuteAndUnmuteConversation(parentChatsPage);
+		//	super.testLabelMuteAndUnmuteConversation(parentChatsPage);
 
 			this.loginPage.clickOutside();
 
@@ -800,7 +800,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testDownloadAndViewDocumentByParent method");
 	}
 
-	@Test(priority = 27, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2, groups = "sanity")
+//	@Test(priority = 27, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -837,7 +837,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 28, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	//@Test(priority = 28, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -874,7 +874,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
-	@Test(priority = 29, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	//@Test(priority = 29, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")

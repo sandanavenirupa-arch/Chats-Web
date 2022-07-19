@@ -1,10 +1,6 @@
 package com.classplusapp.web.tests.faculty;
 
-import static com.classplusapp.chat.util.Constants.ERROR_IN_FETCHING_ONVERSATION_TXT;
-import static com.classplusapp.chat.util.Constants.ITS_EMPTY_OUT_HERE_TXT;
-import static com.classplusapp.chat.util.Constants.SEND_MESSAGE;
-import static com.classplusapp.chat.util.Constants.SEND_MESSAGE_WITH_BLANK_SPACE;
-import static com.classplusapp.chat.util.Constants.SEND_MESSAGE_WITH_INVALID_QUERY;
+import static com.classplusapp.chat.util.Constants.*;
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -305,7 +301,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testAddImageFileByFaculty_OneAndFaculty_Two method");
 	}
 
-	@Test(priority = 13, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 13, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_One End")
@@ -315,7 +311,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 
 			facultyOneChatsPage.clickOnMenuVerticalIcon();
-			try {
+			/*try {
 				if (facultyOneChatsPage.isDisplayedImageMute()) {
 					facultyOneChatsPage.clickOnMuteConversation();
 
@@ -333,7 +329,9 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 				String unmuteConversationStudentEnd = facultyOneChatsPage.getUnmuteConversationTxt();
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-			}
+			}*/
+			
+			super.testMuteUnmuteConversation(facultyOneChatsPage, testDataProp.getProperty(FACULTY_TWO_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Faculty_One End : "
@@ -344,7 +342,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty_One method");
 	}
 
-	@Test(priority = 14, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 14, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_Two End")
@@ -354,7 +352,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 
 			facultyTwoChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(facultyOneChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT));
+		/*	try {
 				if (facultyTwoChatsPage.isDisplayedImageMute()) {
 					facultyTwoChatsPage.clickOnMuteConversation();
 
@@ -373,6 +372,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
 			}
+			
+			*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Faculty_Two End : "

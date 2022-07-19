@@ -503,6 +503,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testAddImageFile method");
 
 		tutorChatsPage.clickOnImgAttachment();
+		tutorChatsPage.cllickOnImageLabel();
+		
 		tutorChatsPage.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
 		tutorChatsPage.clickOnSendAttachments();
 
@@ -576,7 +578,13 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 			Assert.assertEquals(chatsPage.getCopyMessageTxt(),
 					expectedAssertionsProp.getProperty(TOAST_FOR_COPY_MESSAGE_TXT));
-
+			
+			chatsPage.setCopiedTextToWriteSomethingHereLabel();
+			
+			Assert.assertEquals(chatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
+			Assert.assertEquals(chatsPage.getSendMessageTxt(), expectedAssertionsProp.getProperty(SEND_MESSAGE));
+		
+			
 		} catch (Exception e) {
 			logger.error("Error occured while testing Copy Message By Tutor", e);
 		}
@@ -819,7 +827,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 */
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
-		try {
+		
 			if (chatsPage.isDisplayedImageMute()) {
 				chatsPage.clickOnMuteConversation();
 
@@ -828,13 +836,13 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 				// Validating the mute conversation
 				assertTrue(chatsPage.isDisplayedImgMuteIcon(userName));
-			}
-		} catch (Exception e) {
-			chatsPage.clickOnUnmuteConversation();
+			}else {
+				chatsPage.clickOnUnmuteConversation();
 
-			Assert.assertEquals(chatsPage.getUnmuteConversationTxt(),
-					expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-		}
+				Assert.assertEquals(chatsPage.getUnmuteConversationTxt(),
+						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
+			}
+			
 		logger.info("Ending of testMuteUnmuteConversation method");
 	}
 

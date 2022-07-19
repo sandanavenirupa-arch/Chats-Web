@@ -470,7 +470,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			super.testCopyMessage(tutorChatsPage);
-			super.testCopyMessage(studChatsPage);
+			//super.testCopyMessage(studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Copy Single Message By Tutor and Student : " + e.getMessage());
