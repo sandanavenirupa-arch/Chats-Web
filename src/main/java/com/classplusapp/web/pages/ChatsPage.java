@@ -2037,7 +2037,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getMessageTimeStampTxt method");
 
 		try {
-			Thread.sleep(8000);
+			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -2202,13 +2202,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 			if ((lblActiveUserName.get(i) + greenColor) != null) {
 
-				return false;
+				return true;
 			}
 		}
 
 		logger.info("Starting of getNoGreenColorDisplayed method");
 
-		return true;
+		return false;
 	}
 
 	public void clickOnDownloadButton() {

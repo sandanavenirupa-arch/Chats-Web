@@ -311,8 +311,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSentMessageWithTimeStampByFacultyOne method");
 
 		try {
-			facultyOneChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
-			facultyOneChatsPage.clickOnSendButton();
+			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			// asserting with timestamp with current systemTime
 			Assert.assertEquals(facultyOneChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 

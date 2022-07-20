@@ -301,7 +301,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testAddImageFileByFaculty_OneAndFaculty_Two method");
 	}
 
-	//@Test(priority = 13, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 13, description = "Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_One can able to Mute and UnMute Conversation for a Faculty_Two Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_One End")
@@ -342,7 +342,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty_One method");
 	}
 
-	//@Test(priority = 14, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 14, description = "Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty_Two can able to Mute Conversation for a Faculty_One Conversation")
 	@Story("Verify Mute and Unmute Conversation At Faculty_Two End")
@@ -352,7 +352,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 
 			facultyTwoChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(facultyOneChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT));
+			super.testMuteUnmuteConversation(facultyTwoChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT));
 		/*	try {
 				if (facultyTwoChatsPage.isDisplayedImageMute()) {
 					facultyTwoChatsPage.clickOnMuteConversation();

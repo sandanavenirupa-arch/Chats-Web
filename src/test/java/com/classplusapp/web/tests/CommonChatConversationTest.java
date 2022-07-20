@@ -112,7 +112,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of getCurrentSystemTime method");
 
 		Date time = new Date();
-		SimpleDateFormat formatTime = new SimpleDateFormat("hh:mm aa");
+		SimpleDateFormat formatTime = new SimpleDateFormat("hh:mm a");
 		String systemTime = formatTime.format(time);
 
 		logger.info("Ending of getCurrentSystemTime method");
@@ -505,7 +505,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		tutorChatsPage.clickOnImgAttachment();
 		tutorChatsPage.cllickOnImageLabel();
 		
-		tutorChatsPage.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE));
+		tutorChatsPage.cllickOnSelectImages(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 		tutorChatsPage.clickOnSendAttachments();
 
 		// Assertion for uploaded img for tutor end
@@ -580,8 +580,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 					expectedAssertionsProp.getProperty(TOAST_FOR_COPY_MESSAGE_TXT));
 			
 			chatsPage.setCopiedTextToWriteSomethingHereLabel();
-			
-			Assert.assertEquals(chatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
+	
 			Assert.assertEquals(chatsPage.getSendMessageTxt(), expectedAssertionsProp.getProperty(SEND_MESSAGE));
 		
 			
