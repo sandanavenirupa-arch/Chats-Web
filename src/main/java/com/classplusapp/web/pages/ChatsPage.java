@@ -280,7 +280,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBys({ @FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']") })
 	private List<WebElement> lblItemActiveDot;
 
-	@FindBy(xpath = "(//img[@src='/static/media/attachmentDownload.968d66c8.svg'])[last()]")
+	@FindBy(xpath = "(//img[contains(@src,'/static/media/attachmentDownload.968d66c8.svg')])[last()]")
 	private WebElement btnDownload;
 
 	@FindBy(xpath = "//img[@class='input_right__2Z46_']")
@@ -839,6 +839,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		this.txtSearchBar.click();
 		this.txtSearchBar.sendKeys(userName);
+		this.txtSearchBar.sendKeys(Keys.ENTER);
 		
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
@@ -1796,12 +1797,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean isDisplayedImageMute() {
 		logger.info("Starting of isDisplayedImageMute method");
 		logger.info("Ending of isDisplayedImageMute method");
-
-		//return imgMuteConversation.isDisplayed();
-		
 		
 		try {
-			//Thread.sleep(5000);
+			this.explicitWait(imgMuteConversation);
 			return imgMuteConversation.isDisplayed();
 		} catch (Exception e) {
 			return false;
