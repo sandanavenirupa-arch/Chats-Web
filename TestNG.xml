@@ -10,17 +10,22 @@
 	<test name="Chats Automation">
 		<classes>
 			
-	<classes name = "com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest"/>
-	<classes name = "com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest"/>
-	<classes name = "com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest"/>
-	<classes name = "com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest"/>
-	<classes name = "com.classplusapp.web.tests.faculty.StartBroadCastTest"/>
+	<class name = "com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest"/>
+	<class name = "com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest"/>
+	<class name = "com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest"/>
+	<class name = "com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest"/>
+	<class name = "com.classplusapp.web.tests.faculty.StartBroadCastTest"/>
 	
-	<classes name = "com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest"/>
-	<classes name = "com.classplusapp.web.tests.student.StudentInBatchChatGroupTest"/>
+	<class name = "com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest"/>
+	<class name = "com.classplusapp.web.tests.student.StudentInBatchChatGroupTest"/>
 
 			
 				
 		</classes>
+		
+		
+		
+		
+		
 	</test>
 	</suite>
