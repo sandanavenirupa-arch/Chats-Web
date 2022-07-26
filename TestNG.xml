@@ -18,7 +18,7 @@
 
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
-			<!-- <class
+			<class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
@@ -55,7 +55,7 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 
- -->
+
 
 
 
