@@ -440,22 +440,11 @@ public class BaseClassplusAutomationTest {
 	public void testVerifyOTP(WebDriver childDriver) {
 		logger.info("Starting of testVerifyOTP method");
 		try {
-
-			String xPath = "//p[contains(text(),'Enter OTP here')]";
-			this.fluentWaitForElement(childDriver, xPath);
-
-			String getOTPHeadingText = this.loginPage.getOTPHeadingTxt();
-			Assert.assertEquals(getOTPHeadingText, expectedAssertionsProp.getProperty(LABEL_OTP_HEADING));
-
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickOnVerifyOTP();
 
 			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
 			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
-
-			// Assertion for Dashboard Batches Tab
-			String lblBatchesTxt = this.loginPage.getDashBoardTxt();
-			Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());
