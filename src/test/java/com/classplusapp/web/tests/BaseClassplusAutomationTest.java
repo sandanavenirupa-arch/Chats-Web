@@ -257,13 +257,12 @@ public class BaseClassplusAutomationTest {
 				driver = new FirefoxDriver();
 
 			} else if (browser.equalsIgnoreCase("Chromium")) {
-				WebDriverManager.chromiumdriver().setup();
+				WebDriverManager.edgedriver().setup();
 				driver = new EdgeDriver();
 
 			} else if (browser.equalsIgnoreCase("IEDriverServer")) {
 				WebDriverManager.iedriver().setup();
 				driver = new InternetExplorerDriver();
-
 			}
 		}
 
@@ -409,9 +408,6 @@ public class BaseClassplusAutomationTest {
 	public void testLoginSiteUI(String orgCode, String mobileNumber, String emailAddress, WebDriver childDriver) {
 		logger.info("Starting of LoginToSite method");
 		try {
-			String lblLoginHeading = this.loginPage.getLoginHeadingText();
-			Assert.assertEquals(lblLoginHeading, expectedAssertionsProp.getProperty(LABEL_LOGIN_HEADING));
-			
 			this.siteLogin(orgCode, mobileNumber, emailAddress, childDriver);
 
 		} catch (Exception e) {

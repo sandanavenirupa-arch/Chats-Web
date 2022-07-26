@@ -800,7 +800,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testDownloadAndViewDocumentByParent method");
 	}
 
-//	@Test(priority = 27, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2, groups = "sanity")
+	@Test(priority = 27, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -809,7 +809,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+		/*	try {
 				if (tutorChatsPage.isDisplayedImageMute()) {
 					tutorChatsPage.clickOnMuteConversation();
 
@@ -827,7 +828,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-			}
+			}*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor : " + e.getMessage());
@@ -837,7 +838,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	//@Test(priority = 28, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 28, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -846,7 +847,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(studChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+			
+		/*	try {
 				if (studChatsPage.isDisplayedImageMute()) {
 					studChatsPage.clickOnMuteConversation();
 
@@ -865,7 +868,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
 			}
-
+*/
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
 			logger.error("Error occured while testing Mute and Unmute Conversation By Student", e);
@@ -874,7 +877,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
-	//@Test(priority = 29, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 29, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")
@@ -883,7 +886,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			parentChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(parentChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+			/*try {
 				if (parentChatsPage.isDisplayedImageMute()) {
 					parentChatsPage.clickOnMuteConversation();
 
@@ -902,6 +906,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
 			}
+			*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Parent : " + e.getMessage());
@@ -918,7 +923,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void testTurnOffOnRepliesByTutor() {
 		logger.info("Starting of testTurnOffOnRepliesByTutor method");
 
-		try { // super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
+		try { 
+			// super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());

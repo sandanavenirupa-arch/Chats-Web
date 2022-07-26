@@ -117,7 +117,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of getCurrentSystemTime method");
 
-		return systemTime;
+		return systemTime.toUpperCase();
 	}
 
 	public Long getConversationTimePeriod() {

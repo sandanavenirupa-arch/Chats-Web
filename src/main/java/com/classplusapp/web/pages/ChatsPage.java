@@ -2042,7 +2042,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 		logger.info("Ending of getMessageTimeStampTxt method");
 
-		return lblMsgUpdatedTime.getText();
+		return lblMsgUpdatedTime.getText().toUpperCase();
 	}
 
 	public String getDayTxt() {

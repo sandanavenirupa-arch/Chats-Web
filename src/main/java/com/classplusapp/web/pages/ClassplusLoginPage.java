@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
-	@FindBy(xpath = "//p[@class=\"accountLogin-heading\"]")
+	@FindBy(xpath = "//p[@class='accountLogin-heading']")
 	private WebElement lblLoginHeading;
 
 	@FindBy(xpath = "//input[@class='accountLogin-input']")
