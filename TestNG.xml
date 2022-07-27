@@ -14,7 +14,9 @@
 	<test name="Chats Automation">
 		<classes>
 
+	
 
+			
 
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
@@ -55,11 +57,7 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 
-
-
-
-
-
+ 
 		</classes>
 
 

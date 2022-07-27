@@ -98,6 +98,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	public void setOrgCode(String strOrgCode) {
 		logger.info("Starting of setOrgCode method");
 		
+		fluentWait(txtOrgCode);
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
 
