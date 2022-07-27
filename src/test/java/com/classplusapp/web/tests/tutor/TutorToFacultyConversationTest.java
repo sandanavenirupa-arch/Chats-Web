@@ -996,7 +996,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSetProfileByTutor method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

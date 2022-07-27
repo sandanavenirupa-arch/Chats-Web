@@ -11,13 +11,34 @@
 			<include name="sanity" />
 		</run>
 	</groups>
-	<test name="Chats Automation">
+
+	<test name="Tutor End Chats Automation">
 		<classes>
+			<class
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
+			<class
+				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+		</classes>
+	</test>
 
-	
-
-			
-
+	<test name="Faculty End Chats Automation">
+		<classes>
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			<class
@@ -28,41 +49,16 @@
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+		</classes>
+	</test>
 
-
+	<test name="Student End Chats Automation">
+		<classes>
 			<class
 				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />
-
-
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
-
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
-
-			<class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
-
-			<class
-				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
-
-			<class
-				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
-
- 
 		</classes>
-
-
-
-
-
 	</test>
+
 </suite>
