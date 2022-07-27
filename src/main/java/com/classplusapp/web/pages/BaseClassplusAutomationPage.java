@@ -1,10 +1,6 @@
 package com.classplusapp.web.pages;
 
-import java.awt.AWTException;
 import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.time.Duration;
@@ -28,31 +24,40 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class BaseClassplusAutomationPage {
 	protected WebDriver driver = null;
+	public static String TEST_FILE_PATH = null;
 
 	protected static final Logger logger = Logger.getLogger(BaseClassplusAutomationPage.class.getName());
 
-	public static String TEST_FILE_PATH = null;
-
 	public BaseClassplusAutomationPage(WebDriver driver) {
-		this.driver = driver;
+		logger.info("Starting of BaseClassplusAutomationPage method");
 
+		this.driver = driver;
 		if (TEST_FILE_PATH == null) {
 			TEST_FILE_PATH = getTestFilePath();
 
 			logger.debug("In Constructor " + TEST_FILE_PATH);
 		}
-
 		PageFactory.initElements(driver, this);
+
+		logger.info("Ending of BaseClassplusAutomationPage method");
+
 	}
 
 	public WebDriver getWebDriver() {
+		logger.info("Starting of getWebDriver method");
+		logger.info("Ending of getWebDriver method");
+
 		return this.driver;
 	}
 
 	public String getTestFilePath() {
-		// String path = "src/main/resources/testdata";
+		logger.info("Starting of getTestFilePath method");
+
 		String path = "src/main/resources";
 		File file = new File(path);
+
+		logger.info("Endong of getTestFilePath method");
+
 		return file.getAbsolutePath();
 	}
 
@@ -118,8 +123,9 @@ public class BaseClassplusAutomationPage {
 	}
 
 	public void pickFromWebElemetList(List<WebElement> webElements, String containsText) {
-		logger.info("Staritng of pickFromWebElemetList method");
+		logger.info("Starting of pickFromWebElemetList method");
 
+		logger.debug(webElements.size());
 		for (WebElement webElement : webElements) {
 			if (webElement.getText().contains(containsText)) {
 				this.clickOnWebElement(webElement);
@@ -128,6 +134,14 @@ public class BaseClassplusAutomationPage {
 		}
 
 		logger.info("Ending of pickFromWebElemetList method");
+	}
+	
+	public void hardWait(int seconds) {
+		try {
+			Thread.sleep(seconds * 1000);
+		} catch (InterruptedException ex) {
+			ex.printStackTrace();
+		}
 	}
 
 	public void pickFromWebElemetList(List<WebElement> webElements, List<WebElement> textWebElements,
@@ -151,34 +165,6 @@ public class BaseClassplusAutomationPage {
 		logger.info("Ending of pickFromWebElemetList method");
 	}
 
-	/*public void uploadFile(String filepath) {
-
-		Robot robot = null;
-		try {
-			robot = new Robot();
-
-			StringSelection stringSelection = new StringSelection(filepath);
-			Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-			clipboard.setContents(stringSelection, null);
-
-			robot.delay(500);
-			robot.keyPress(KeyEvent.VK_CONTROL);
-
-			robot.keyPress(KeyEvent.VK_V);
-			robot.keyRelease(KeyEvent.VK_V);
-			robot.keyRelease(KeyEvent.VK_CONTROL);
-
-			robot.keyPress(KeyEvent.VK_ENTER);
-
-			robot.delay(500);
-
-			robot.keyRelease(KeyEvent.VK_ENTER);
-
-		} catch (AWTException e2) {
-			e2.printStackTrace();
-		}
-	}
-*/
 	public void scrollIntoView(WebElement element) {
 		logger.info("Starting of scrollIntoView method");
 
@@ -217,22 +203,29 @@ public class BaseClassplusAutomationPage {
 	}
 
 	public void waitForElementVisibilty(WebElement element) {
+		logger.info("Starting of waitForElementVisibilty method");
+
 		WebDriverWait wait = new WebDriverWait(this.driver, Duration.ofSeconds(120));
 		wait.until(ExpectedConditions.visibilityOf(element));
 		wait.until(ExpectedConditions.elementToBeClickable(element));
 
+		logger.info("Ending of waitForElementVisibilty method");
 	}
 
 	public void dragAndSort(List<WebElement> webElementList, Integer targetIndex, Integer destIndex) {
+		logger.info("Starting of dragAndSort method");
 
 		Actions action = new Actions(driver);
 		WebElement target = webElementList.get(targetIndex);
 		WebElement dest = webElementList.get(destIndex);
-
 		action.click(target).clickAndHold().moveToElement(dest).moveByOffset(0, 50).release().build().perform();
+
+		logger.info("Ending of dragAndSort method");
 	}
 
 	protected void closeOSWindow() {
+		logger.info("Starting of closeOSWindow method");
+
 		Robot robot = null;
 		try {
 			if (System.getProperty("os.name").contains("Windows 10")) {
@@ -251,34 +244,42 @@ public class BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+
+		logger.info("Starting of closeOSWindow method");
 	}
-	
+
 	public Integer getCountText(WebElement lblCount) {
 		logger.info("Starting of getCountText method");
-		logger.info("Ending of getCountText method");
+
 		String participantsCount = lblCount.getText();
-		String returnCount="";
+		String returnCount = "";
 		System.out.println("Participants count is   " + participantsCount);
 		String str[] = participantsCount.split("\\D");
-		for(String s:str)
-			if(s!="")
-				returnCount=s;
-		int countValue=0;
-		if(!returnCount.equals(""))
-		countValue=Integer.parseInt(returnCount);
+		for (String s : str)
+			if (s != "")
+				returnCount = s;
+		int countValue = 0;
+		if (!returnCount.equals(""))
+			countValue = Integer.parseInt(returnCount);
 		System.out.println("Count" + countValue);
+
+		logger.info("Ending of getCountText method");
 		return countValue;
 	}
-	
+
 	protected void fluentWait(WebElement element) {
+		logger.info("Starting of fluentWait method");
+
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds(50L))
 				.pollingEvery(Duration.ofSeconds(5L)).ignoring(NoSuchElementException.class)
 				.ignoring(StaleElementReferenceException.class);
 		wait.until(ExpectedConditions.visibilityOf(element));
 		JavascriptExecutor jsExec = (JavascriptExecutor) driver;
 		jsExec.executeScript("arguments[0].click();", element);
-		 	}
-	
+
+		logger.info("Ending of fluentWait method");
+	}
+
 	public void implicitWait(Duration duration) {
 		logger.info("Starting of implicitWait Method");
 

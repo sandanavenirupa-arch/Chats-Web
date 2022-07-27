@@ -111,7 +111,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			assertTrue(tutorChatsPage.getImgMoreOptions());
 
 			// Assertion for SenderName
-			assertTrue(tutorChatsPage.getTxtSearchBar());
+			assertTrue(tutorChatsPage.getSearchBarTxt());
 
 			// Assertion for Label Messages
 			String lblMessages = tutorChatsPage.getMessageTxt();
@@ -223,7 +223,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			super.testLabelClearConversation(tutorChatsPage);
 			super.testLabelReportConversation(tutorChatsPage);
 			super.testLabelGroupInformation(tutorChatsPage);
-			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 			super.testLabelDeleteGroup(tutorChatsPage);
 			super.testLabelLeftGroup(tutorChatsPage, tutorConversationPage);
 
@@ -237,7 +237,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testVerticalThreedotedMenuByTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2,groups="sanity")
+	//@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
 	@Story("Verify Mute Conversation")
@@ -262,7 +262,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
 
 					// Validating the mute conversation
-					assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
+					assertTrue(tutorChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
 				}
 			} catch (Exception e) {
 

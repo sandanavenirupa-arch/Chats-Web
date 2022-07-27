@@ -99,7 +99,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
 			// Assert for Mute or UnMute Label
-			super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
 			this.loginPage.clickOutside();
 
 		} catch (Exception e) {
@@ -133,8 +133,29 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendMessageByFacultyInBatchGroup method");
 	}
+	
+	@Test(priority = 4, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
+	@Story("Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
+	public void testMuteOrUnmuteConversationByFaculty() {
+		logger.info("Starting of testMuteOrUnmuteConversationByFaculty method");
 
-	@Test(priority = 4, description = "Verify Report Conversation By Faculty in Batch Group",groups="sanity")
+		try {
+			facultyChatsPage.clickOnMenuVerticalIcon();
+			super.testMuteUnmuteConversation(facultyChatsPage,testDataProp.getProperty(BATCH_NAME_TXT));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Faculty for a Batch Group : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Mute and Unmute Conversation By Faculty for a Batch Group", e);
+		}
+
+		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
+	}
+
+
+	@Test(priority = 5, description = "Verify Report Conversation By Faculty in Batch Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation By Faculty in Batch Group")
 	@Story("Verify Report Conversation By Faculty in Batch Group")
@@ -152,7 +173,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByFacultyInBatchGroup method");
 	}
 
-	@Test(priority = 5, description = "Verify Clear Conversation By Faculty in Batch Group",groups="sanity")
+	@Test(priority = 6, description = "Verify Clear Conversation By Faculty in Batch Group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation By Faculty in Batch Group")
 	@Story("Verify Clear Conversation By Faculty in Batch Group")
@@ -170,25 +191,6 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByFacultyInBatchGroup method");
 	}
 
-	@Test(priority = 6, description = "Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
-	@Story("Verify Faculty can able to Mute and UnMute Conversation for a BatchChatGroup")
-	public void testMuteOrUnmuteConversationByFaculty() {
-		logger.info("Starting of testMuteOrUnmuteConversationByFaculty method");
-
-		try {
-			facultyChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(facultyChatsPage, testDataProp.getProperty(BATCH_NAME_TXT));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Faculty for a Batch Group : "
-					+ e.getMessage());
-			logger.error("Error occured while testing Mute and Unmute Conversation By Faculty for a Batch Group", e);
-		}
-
-		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
-	}
 
 	@AfterClass(groups="sanity")
 	public void quitDriver() {

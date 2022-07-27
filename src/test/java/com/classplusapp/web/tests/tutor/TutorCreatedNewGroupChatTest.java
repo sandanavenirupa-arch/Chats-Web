@@ -163,10 +163,10 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateGroupWithoutParticipantsByTutor method");
 
 		try {
-			assertTrue(this.tutorChatsPage.getGroupNameTxt());
+			assertTrue(this.tutorChatsPage.isDisplayedGroupNameTxt());
 			tutorChatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
 
-			assertTrue(this.tutorChatsPage.getCreateGroupButton());
+			assertTrue(this.tutorChatsPage.isDisplayedCreateGroupButton());
 
 			tutorChatsPage.clickOnCreateGroupButton();
 
@@ -200,34 +200,34 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			// Using Filters To Add Participants
 			// Assertion for ImgFilter
-			assertTrue(this.tutorChatsPage.getImgFilters());
+			assertTrue(this.tutorChatsPage.isDisplayedImgFilters());
 
 			tutorChatsPage.clickOnFilters();
 
 			// Assertion for Filters label
-			String LblFiltersTxt = tutorChatsPage.getLblFiltersTxt();
+			String LblFiltersTxt = tutorChatsPage.getFiltersTxt();
 			Assert.assertEquals(LblFiltersTxt, expectedAssertionsProp.getProperty(LABEL_FILTERS));
 
 			// Assertion for Students label
-			String LblStudentsTxt = tutorChatsPage.getLblStudentsTxt();
+			String LblStudentsTxt = tutorChatsPage.getStudentsTxt();
 			Assert.assertEquals(LblStudentsTxt, expectedAssertionsProp.getProperty(LABEL_STUDENTS_TXT));
 
 			tutorChatsPage.clickOnStudentRecipient();
 
 			// Assertion for Students label
-			String LblFacultyTxt = tutorChatsPage.getLblFacultyTxt();
+			String LblFacultyTxt = tutorChatsPage.getFacultyTxt();
 			Assert.assertEquals(LblFacultyTxt, expectedAssertionsProp.getProperty(LABEL_FACULTY_TXT));
 
 			tutorChatsPage.clickOnFacultyRecipient();
 
 			// Assertion for Students label
-			String LblParentTxt = tutorChatsPage.getLblParentTxt();
+			String LblParentTxt = tutorChatsPage.getParentTxt();
 			Assert.assertEquals(LblParentTxt, expectedAssertionsProp.getProperty(LABEL_PARENTS_TXT));
 
 			tutorChatsPage.clickOnParentRecipient();
 
 			// Assertion for Button presence
-			assertTrue(this.tutorChatsPage.getBtnApply());
+			assertTrue(this.tutorChatsPage.usDisplayedApplyButton());
 
 			tutorChatsPage.clickOnApplyButton();
 
@@ -300,7 +300,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
 					tutorChatsPage.getListOfParticipantsCountTxt());
 
-			assertTrue(this.tutorChatsPage.getCreateGroupButton());
+			assertTrue(this.tutorChatsPage.isDisplayedCreateGroupButton());
 
 			tutorChatsPage.clickOnCreateGroupButton();
 
@@ -310,7 +310,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			// Assertion for Updated group name
 
-			String lblgroupName = tutorChatsPage.getGroupName();
+			String lblgroupName = tutorChatsPage.getGroupNameTxt();
 			Assert.assertEquals(lblgroupName, expectedAssertionsProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
@@ -368,7 +368,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
 
-			Assert.assertFalse(studChatsPage.getGroupInformationText());
+			Assert.assertFalse(studChatsPage.isDisplayedGroupInformation());
 
 			this.studChatsPage.clickOutside();
 
@@ -652,7 +652,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			super.testLabelClearConversation(parentChatsPage);
 			super.testLabelReportConversation(parentChatsPage);
-			super.testLabelMuteAndUnmuteConversation(parentChatsPage);
+		//	super.testLabelMuteAndUnmuteConversation(parentChatsPage);
 
 			this.loginPage.clickOutside();
 
@@ -788,7 +788,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(parentChatsPage.getAddDocumentTxt(), expectedAssertionsProp
 					.getProperty(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE)));
 
-			Assert.assertTrue(parentChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(parentChatsPage.isDisplayedDownloadButton());
 			parentChatsPage.clickOnDownloadButton();
 			parentChatsPage.closeTab();
 
@@ -809,7 +809,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+		/*	try {
 				if (tutorChatsPage.isDisplayedImageMute()) {
 					tutorChatsPage.clickOnMuteConversation();
 
@@ -818,7 +819,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 
 					// Validating the mute conversation //
-					assertTrue(tutorChatsPage.getImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
+					assertTrue(tutorChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
 				}
 			} catch (Exception e) {
 
@@ -827,7 +828,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
-			}
+			}*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor : " + e.getMessage());
@@ -846,7 +847,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(studChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+			
+		/*	try {
 				if (studChatsPage.isDisplayedImageMute()) {
 					studChatsPage.clickOnMuteConversation();
 
@@ -855,7 +858,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 
 					// Validating the mute conversation //
-					assertTrue(studChatsPage.getImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
+					assertTrue(studChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
 				}
 			} catch (Exception e) {
 
@@ -865,7 +868,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
 			}
-
+*/
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
 			logger.error("Error occured while testing Mute and Unmute Conversation By Student", e);
@@ -883,7 +886,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			parentChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(parentChatsPage, testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+			/*try {
 				if (parentChatsPage.isDisplayedImageMute()) {
 					parentChatsPage.clickOnMuteConversation();
 
@@ -892,7 +896,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 							expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
 
 					// Validating the mute conversation //
-					assertTrue(studChatsPage.getImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
+					assertTrue(studChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME)));
 				}
 			} catch (Exception e) {
 
@@ -902,6 +906,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty("toast.message.unmute.conversation"));
 			}
+			*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Parent : " + e.getMessage());
@@ -918,7 +923,8 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void testTurnOffOnRepliesByTutor() {
 		logger.info("Starting of testTurnOffOnRepliesByTutor method");
 
-		try { // super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
+		try { 
+			// super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());
@@ -999,13 +1005,13 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			tutorChatsPage.clickOnGroupInformation();
 
-			assertTrue(this.tutorChatsPage.getGroupNameTxt());
+			assertTrue(this.tutorChatsPage.isDisplayedGroupNameTxt());
 
 			tutorChatsPage.clickOnClearQueryInGroupInformation();
 
 			tutorChatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_UPDATED_GROUP_NAME));
 
-			assertTrue(this.tutorChatsPage.getCreateGroupButton());
+			assertTrue(this.tutorChatsPage.isDisplayedCreateGroupButton());
 
 			tutorChatsPage.clickOnCreateGroupButton();
 
@@ -1015,7 +1021,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			// Assertion for Updated group name
 			// String updatedGroupName =
-			String updatedGroupName = tutorChatsPage.getGroupName();
+			String updatedGroupName = tutorChatsPage.getGroupNameTxt();
 			Assert.assertEquals(updatedGroupName, expectedAssertionsProp.getProperty("updated.group.name"));
 
 		} catch (Exception e) {

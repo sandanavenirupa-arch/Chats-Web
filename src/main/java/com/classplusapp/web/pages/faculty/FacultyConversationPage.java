@@ -47,8 +47,8 @@ public class FacultyConversationPage extends ChatsPage {
 
 	private static final Logger logger = Logger.getLogger(FacultyConversationPage.class.getName());
 
-	public List getDescendingOrderDayStatusOfLHS() {
-		logger.info("Starting of getDescendingOrderDayStatusOfLHS method");
+	public List getDescendingOrderDayStatusOfLHSTxt() {
+		logger.info("Starting of getDescendingOrderDayStatusOfLHSTxt method");
 
 		List<String> listOfLHSDayStatus = new ArrayList<String>();
 		for (WebElement str : lblDateOrTimeTxt) {
@@ -56,13 +56,13 @@ public class FacultyConversationPage extends ChatsPage {
 
 		}
 
-		logger.info("Ending of getDescendingOrderDayStatusOfLHS method");
+		logger.info("Ending of getDescendingOrderDayStatusOfLHSTxt method");
 
 		return listOfLHSDayStatus;
 	}
 
-	public List getDescendingOrderOfLHSDayStatus() {
-		logger.info("Starting of getDescendingOrderOfLHSDayStatus method");
+	public List getDescendingOrderOfLHSDayStatusTxt() {
+		logger.info("Starting of getDescendingOrderOfLHSDayStatusTxt method");
 
 		List<String> listOfLHSDayStatus = new ArrayList<String>();
 		List<String> strListTimeam = new ArrayList<String>();
@@ -116,15 +116,15 @@ public class FacultyConversationPage extends ChatsPage {
 			logger.debug(dateTimeFormatter.format(str));
 			listOfLHSDayStatus.add(dateTimeFormatter.format(str));
 		}
-		logger.info("Ending of getDescendingOrderOfLHSDayStatus method");
+		logger.info("Ending of getDescendingOrderOfLHSDayStatusTxt method");
 
 		return listOfLHSDayStatus;
 
 	}
 
-	public String getAdminTag() {
-		logger.info("Starting of getAdminTag method");
-		logger.info("Starting of getAdminTag method");
+	public String getAdminTagTxt() {
+		logger.info("Starting of getAdminTagTxt method");
+		logger.info("Starting of getAdminTagTxt method");
 
 		return lblAdminTag.getText();
 	}
@@ -138,8 +138,8 @@ public class FacultyConversationPage extends ChatsPage {
 
 	}
 
-	public String isGreenColorDisplayed() {
-		logger.info("Starting of isGreenColorDisplayed method");
+	public String isDisplayedGreenColor() {
+		logger.info("Starting of isDisplayedGreenColor method");
 
 		String colorString = this.lblAdminTag.getCssValue("background-color");
 
@@ -147,7 +147,7 @@ public class FacultyConversationPage extends ChatsPage {
 
 		System.out.println("**********************************************" + hex);
 
-		logger.info("Starting of isGreenColorDisplayed method");
+		logger.info("Starting of isDisplayedGreenColor method");
 		return hex;
 	}
 

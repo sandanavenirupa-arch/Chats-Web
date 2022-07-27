@@ -61,7 +61,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			multipleBatchAnnouncementPage.clickOnMultipleBatchAnnocument();
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -137,7 +137,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 					testDataProp.getProperty(SEARCH_FOR_BATCH2));
 
 			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getLblSelectRecipientsTxt();
+			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
@@ -243,7 +243,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			chatsPage.clickOnBatch();
 			chatsPage.clickOnAnnouncementTab();
 
-			String announcementInBatch = multipleBatchAnnouncementPage.getReceivedAnnouncement();
+			String announcementInBatch = multipleBatchAnnouncementPage.getReceivedAnnouncementTxt();
 			Assert.assertEquals(announcementInBatch, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {

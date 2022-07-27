@@ -1,7 +1,5 @@
 package com.classplusapp.web.pages.student;
 
-import java.awt.image.BufferedImage;
-import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -10,8 +8,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-
-import javax.imageio.ImageIO;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -157,10 +153,9 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		//this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-	//	this.explicitWait(lblStudentSenderName);
-		//this.lblStudentSenderName.click();
+//		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		// this.lblStudentSenderName.click();
+		this.fluentWait(lblStudentSenderName);
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -168,10 +163,11 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudent2Recipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-	//	this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-	//	this.explicitWait(lblStudent2SenderName);
-	//	this.lblStudent2SenderName.click();
+		// this.explicitWait(lblListOfSenderNames);
+		//this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		// this.explicitWait(lblStudent2SenderName);
+		// this.lblStudent2SenderName.click();
+		this.fluentWait(lblStudent2SenderName);
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
@@ -179,10 +175,12 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudent3Recipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-	//	this.explicitWait(lblListOfSenderNames);
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
-		//this.explicitWait(lblStudent3SenderName);
-	//	this.lblStudent3SenderName.click();
+		// this.explicitWait(lblListOfSenderNames);
+		//this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		// this.explicitWait(lblStudent3SenderName);
+		// this.lblStudent3SenderName.click();
+		
+		this.fluentWait(lblStudent3SenderName);
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}

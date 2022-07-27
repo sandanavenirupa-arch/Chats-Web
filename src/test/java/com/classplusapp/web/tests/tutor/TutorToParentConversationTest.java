@@ -152,7 +152,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			tutorConversationPage.clickOnProfileChatOption();
 
 			// Assert for header name in chat page
-			Assert.assertEquals(tutorChatsPage.getHeaderName(),
+			Assert.assertEquals(tutorChatsPage.getHeaderNameTxt(),
 					expectedAssertionsProp.getProperty(LABEL_PARENT_NAME_TXT));
 
 		} catch (Exception e) {
@@ -288,7 +288,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			parentChatsPage.clickOnProfile();
 			parentChatsPage.clickOnEditButton();
 			parentChatsPage
-					.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+					.setProfilePhoto(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
@@ -546,7 +546,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					parentChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					parentChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			// every time tutor need to log out then only these case will be passed
@@ -655,7 +655,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentAndFileExtensionSentByParent method");
 	}
 
-	@Test(priority = 23, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2,groups="sanity")
+//	@Test(priority = 23, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -674,7 +674,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 24, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 24, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")
@@ -703,7 +703,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			try {
-				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
+				if (tutorChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
 					tutorChatsPage.clickOnTurnOffReplies();
 
 					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
@@ -782,8 +782,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
 
 		try {
-			Assert.assertTrue(parentConversationPage.getDescendingOrderDayStatusOfLHS()
-					.equals(parentConversationPage.getDescendingOrderOfLHSDayStatus()));
+			Assert.assertTrue(parentConversationPage.getDescendingOrderDayStatusOfLHSTxt()
+					.equals(parentConversationPage.getDescendingOrderOfLHSDayStatusTxt()));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "

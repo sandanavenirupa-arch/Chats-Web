@@ -108,7 +108,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 			super.testLabelReportConversation(tutorChatsPage);
 			super.testLabelBatchInformation(tutorChatsPage);
 			super.testLabelTurnOnOffReplies(tutorChatsPage);
-			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
+			//super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 
 		//	this.loginPage.clickOutside();
 
@@ -265,7 +265,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 			// Assertion for Participant count label
 			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
-					tutorChatsPage.getListOfParticipantsCountTxt());
+					tutorChatsPage.getListOfParticipantsCountText());
 
 			tutorChatsPage.clickOnBackInGroupInformation();
 
@@ -277,7 +277,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testBatchInformation method");
 	}
 
-	@Test(priority = 9, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
+	//@Test(priority = 9, description = "Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a BatchChatGroup")
 	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")
@@ -461,7 +461,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByTutor method");
 	}
 
-	@Test(priority = 21, description = "Verify Tutor a can able to copy a message in a batch chat group ",groups="sanity")
+	@Test(priority = 13, description = "Verify Tutor a can able to copy a message in a batch chat group ",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a batch chat group ")
 	@Story("Verify Copy Message in Batch Chat Group")
@@ -470,7 +470,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			super.testCopyMessage(tutorChatsPage);
-			super.testCopyMessage(studChatsPage);
+			//super.testCopyMessage(studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Copy Single Message By Tutor and Student : " + e.getMessage());
@@ -480,7 +480,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByTutor method");
 	}
 
-	 @Test(priority = 22, description = "Verify Tutor can able to delete single message in a batch chat group",groups="sanity")
+	 @Test(priority = 14, description = "Verify Tutor can able to delete single message in a batch chat group",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a batch chat group")
 	@Story("Verify Delete Single Message in Batch Chat Group")

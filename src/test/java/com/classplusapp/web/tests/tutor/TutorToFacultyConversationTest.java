@@ -102,7 +102,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversationByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters for Faculty",groups="sanity")
+	//@Test(priority = 3, description = "Verify Filters for Faculty",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Faculty")
 	@Story("Verify Filters for Faculty")
@@ -302,11 +302,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 			// Asserting status of day
 			Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
-
-			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-
 			// asserting rhs time with system time
 			Assert.assertEquals(this.getCurrentSystemTime(), tutorChatsPage.getMessageTimeStampTxt());
+
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(),
 					tutorChatsPage.getLHSTimestamp(testDataProp.getProperty(FACULTY_RECEPIENT)));
@@ -380,7 +379,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFacultyWithActiveItemGreedDotByTutor method");
 
 		try {
-			Assert.assertTrue(tutorChatsPage.getGreenColorDisplayed(testDataProp.getProperty(FACULTY_RECEPIENT)));
+			Assert.assertTrue(tutorChatsPage.isDisplayedGreenColor(testDataProp.getProperty(FACULTY_RECEPIENT)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing for Faculty Is With Active Green Color Displayed: "
@@ -400,7 +399,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					facultyChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  for Tutor Is With Active Green Color Displayed: "
@@ -478,7 +477,6 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.setEmoticons("😄");
-			tutorChatsPage.clickOnSendButton();
 
 			super.testValidateSendMessage(tutorChatsPage, "😄");
 
@@ -528,13 +526,13 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// tutor end testcase
-			Assert.assertTrue(tutorChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(tutorChatsPage.isDisplayedDownloadButton());
 
 			tutorChatsPage.clickOnDownloadButton();
 			tutorChatsPage.closeTab();
 
 			// faculty end testcase
-			Assert.assertTrue(tutorChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(facultyChatsPage.isDisplayedDownloadButton());
 
 			facultyChatsPage.clickOnDownloadButton();
 			facultyChatsPage.closeTab();
@@ -714,7 +712,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSendMessage(facultyChatsPage, testDataForChat);
 			// Validation
-			super.testValidateReceivedMessage(tutorChatsPage, testDataForChat);
+			super.testValidateSendMessage(facultyChatsPage, testDataForChat);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing with different data sent  By Faculty : " + e.getMessage());
@@ -819,7 +817,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 32, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	//@Test(priority = 32, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -955,8 +953,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
 
 		try {
-			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHS()
-					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatus()));
+			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHSTxt()
+					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatusTxt()));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
@@ -978,7 +976,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			facultyChatsPage.clickOnProfile();
 			facultyChatsPage.clickOnEditButton();
 			facultyChatsPage
-					.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+					.setProfilePhoto(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));

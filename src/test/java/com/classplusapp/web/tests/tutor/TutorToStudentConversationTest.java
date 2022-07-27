@@ -92,10 +92,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHSInTutorEnd method");
 
 		try {
-			logger.debug(tutorChatsPage.getDescendingOrderDayStatusOfLHS());
-			logger.debug(tutorChatsPage.getDescendingOrder());
 			Assert.assertTrue(
-					tutorChatsPage.getDescendingOrderDayStatusOfLHS().equals(tutorChatsPage.getDescendingOrder()));
+					tutorChatsPage.getDescendingOrderDayStatusOfLHSTxt().equals(tutorChatsPage.getDescendingOrder()));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that time/date for chats is in decending order on LHS\" : "
@@ -158,7 +156,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByTutor method");
 
 		try {
-			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
@@ -182,7 +179,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			tutorChatsPage.clickOnProfile();
 			tutorChatsPage.clickOnEditButton();
 			tutorChatsPage
-					.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+					.setProfilePhoto(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
@@ -464,7 +461,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnProfile();
 			studChatsPage.clickOnEditButton();
-			studChatsPage.setProfilePhote(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
+			studChatsPage.setProfilePhoto(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH));
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
@@ -534,7 +531,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testAddDocumentFile(studChatsPage);
 
 			// faculty end testcase
-			Assert.assertTrue(studChatsPage.getDownloadButtonImage());
+			Assert.assertTrue(studChatsPage.isDisplayedDownloadButton());
 
 			studChatsPage.clickOnDownloadButton();
 			studChatsPage.closeTab();
@@ -662,12 +659,12 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					studChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			// every time tutor need to log out then only these case will be passed
 			Assert.assertFalse(
-					studChatsPage.getGreenColorDisplayed(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					studChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
@@ -791,7 +788,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			// asserting rhs time with system time
 			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(),
-					studChatsPage.getLHSTimestamp("Gunjan Preprod"));
+					studChatsPage.getLHSTimestamp("Gunjan"));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -856,7 +853,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			// Assertion for Chats Txt and chat recepient
 			Assert.assertEquals(studChatsPage.getChatsTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
-			Assert.assertEquals(studChatsPage.getHeaderName(), expectedAssertionsProp.getProperty(CHAT_RECEPIENT));
+			Assert.assertEquals(studChatsPage.getHeaderNameTxt(), expectedAssertionsProp.getProperty(CHAT_RECEPIENT));
 
 			studentConversationPage.clickOnBackNavigationToStore();
 
@@ -889,7 +886,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	@Test(priority = 34, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2)
+	@Test(priority = 33, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -909,7 +906,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 35, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 34, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -929,7 +926,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
 	}
 
-	@Test(priority = 36, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 35, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Student Conversation")
 	@Story("Verify TurnOffOnReplies")
@@ -939,7 +936,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 			try {
-				if (tutorChatsPage.isDisplayedImgTurnOffReplies()) {
+				if (tutorChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
 					tutorChatsPage.clickOnTurnOffReplies();
 
 					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
@@ -971,7 +968,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	@Test(priority = 37, description = "Verify Report Conversation in Chat Page",groups="sanity")
+	@Test(priority = 36, description = "Verify Report Conversation in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -990,7 +987,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndStudent method");
 	}
 
-	@Test(priority = 38, description = "Verify Clear Conversation in Chat Page",groups="sanity")
+	@Test(priority = 37, description = "Verify Clear Conversation in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -1009,7 +1006,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByTutorAndStudent method");
 	}
 
-	@Test(priority = 39, description = "Verify Tutor can able to copy a message in a chat body",groups="sanity")
+	@Test(priority = 38, description = "Verify Tutor can able to copy a message in a chat body",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a chat body")
 	@Story("Verify Copy Message")
@@ -1028,7 +1025,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByTutorAndStudent method");
 	}
 
-	@Test(priority = 40, description = "Verify Tutor can able to delete single message in a chat body",groups="sanity")
+	@Test(priority = 39, description = "Verify Tutor can able to delete single message in a chat body",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a chat body")
 	@Story("Verify Delete Single Message")
@@ -1048,7 +1045,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testDeleteSingleMessageByTutorAndStudent method");
 	}
 
-	@Test(priority = 41, description = "Verify Tutor can able to navigate from Batch Chat Profile",groups="sanity")
+	@Test(priority = 40, description = "Verify Tutor can able to navigate from Batch Chat Profile",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to navigate from Batch Chat Profile ")
 	@Story("Verify Tutor can able to navigate from Batch Chat Profile")
@@ -1098,7 +1095,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testNavigateBatchProfileChat method");
 	}
 
-	@Test(priority = 42, description = "Verify Tutor can able to navigate from Batch Chat Profile",groups="sanity")
+	@Test(priority = 41, description = "Verify Tutor can able to navigate from Batch Chat Profile",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to navigate from Batch Chat Profile ")
 	@Story("Verify Tutor can able to navigate from Batch Chat Profile")

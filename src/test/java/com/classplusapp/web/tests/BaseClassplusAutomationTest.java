@@ -51,7 +51,7 @@ public class BaseClassplusAutomationTest {
 	protected static String browserDriverPath = null;
 	protected static WebDriver globalDriver = null;
 	private static String loginURL = "https://webp-gcp.classplusapp.com";
-
+//https://webp-gcp.classplusapp.com
 	protected ClassplusLoginPage loginPage = null;
 	protected static Map<String, String> chromeDriverMap = new HashMap<String, String>();
 	private static final Logger logger = Logger.getLogger(BaseClassplusAutomationTest.class.getName());
@@ -257,13 +257,12 @@ public class BaseClassplusAutomationTest {
 				driver = new FirefoxDriver();
 
 			} else if (browser.equalsIgnoreCase("Chromium")) {
-				WebDriverManager.chromiumdriver().setup();
+				WebDriverManager.edgedriver().setup();
 				driver = new EdgeDriver();
 
 			} else if (browser.equalsIgnoreCase("IEDriverServer")) {
 				WebDriverManager.iedriver().setup();
 				driver = new InternetExplorerDriver();
-
 			}
 		}
 
@@ -411,9 +410,6 @@ public class BaseClassplusAutomationTest {
 		try {
 			this.siteLogin(orgCode, mobileNumber, emailAddress, childDriver);
 
-			String lblLoginHeading = this.loginPage.getLoginHeadingText();
-			Assert.assertEquals(lblLoginHeading, expectedAssertionsProp.getProperty(LABEL_LOGIN_HEADING));
-
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing LoginTosite: " + e.getMessage());
 			logger.error("Error occured while testing the LoginTosite   ", e);
@@ -444,22 +440,11 @@ public class BaseClassplusAutomationTest {
 	public void testVerifyOTP(WebDriver childDriver) {
 		logger.info("Starting of testVerifyOTP method");
 		try {
-
-			String xPath = "//p[contains(text(),'Enter OTP here')]";
-			this.fluentWaitForElement(childDriver, xPath);
-
-			String getOTPHeadingText = this.loginPage.getOTPHeadingText();
-			Assert.assertEquals(getOTPHeadingText, expectedAssertionsProp.getProperty(LABEL_OTP_HEADING));
-
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
-			this.loginPage.clickVerifyOTP();
+			this.loginPage.clickOnVerifyOTP();
 
-			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageText();
+			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
 			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
-
-			// Assertion for Dashboard Batches Tab
-			String lblBatchesTxt = this.loginPage.getDashBoardText();
-			Assert.assertEquals(lblBatchesTxt, expectedAssertionsProp.getProperty(LABEL_BATCHES));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());

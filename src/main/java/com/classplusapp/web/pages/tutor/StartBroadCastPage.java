@@ -66,7 +66,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//div[text()='Message broadcasted succesfully']")
 	private WebElement lblBroadCastMessageSent;
-	
+
 	@FindBy(xpath = "//div[text()='Raghuna']")
 	private WebElement lblSelectRecepient;
 
@@ -119,7 +119,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 	}
 
 	public void clickOnSearchRecipientsInFilters(String batchName) throws InterruptedException {
-		logger.info("Starting of clickOnSearchRecipients method");
+		logger.info("Starting of clickOnSearchRecipientsInFilters method");
 
 		this.explicitWait(etSearchBarInFilters);
 		this.etSearchBarInFilters.click();
@@ -140,27 +140,24 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 		}
 
-		logger.info("Starting of clickOnSearchRecipients method");
+		logger.info("Starting of clickOnSearchRecipientsInFilters method");
 	}
-
 
 	public void clickOnRecipients() {
 		logger.info("Starting of clickOnRecipients method");
-		
-		//this.explicitWait(lblSelectBatch);
-		this.explicitWait(lblSelectRecepient);
-		this.lblSelectRecepient.click();
-		
+
+		this.fluentWait(lblSelectRecepient);
+
 		logger.info("Starting of clickOnRecipients method");
 	}
-	
+
 	public void clickOnApplyFiltersButton() {
-		logger.info("Starting of clickOnApplyFilters method");
+		logger.info("Starting of clickOnApplyFiltersButton method");
 
 		this.explicitWait(btnApplyFilters);
 		this.clickOnWebElement(btnApplyFilters);
 
-		logger.info("Starting of clickOnApplyFilters method");
+		logger.info("Starting of clickOnApplyFiltersButton method");
 	}
 
 	public void clickOnSelectLabel() {
@@ -172,25 +169,25 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSelectLabel method");
 	}
 
-	public String getLblBroadCastMessageText() {
-		logger.info("Starting of getLblBroadCastMessageText method");
-		logger.info("Ending of getLblBroadCastMessageText method");
+	public String getBroadCastMessageTxt() {
+		logger.info("Starting of getBroadCastMessageTxt method");
+		logger.info("Ending of getBroadCastMessageTxt method");
 
 		return lblBroadCastMessage.getText();
 	}
 
-	public String getLblSendBroadCastMessageSentText() {
-		logger.info("Starting of getLblSendBroadCastMessageSent method");
-		logger.info("Ending of getLblSendBroadCastMessageSent method");
+	public String getSendBroadCastMessageSentTxt() {
+		logger.info("Starting of getSendBroadCastMessageSentTxt method");
+		logger.info("Ending of getSendBroadCastMessageSentTxt method");
 
 		System.out.println(lblBroadCastMessageSent.getText());
 
 		return lblBroadCastMessageSent.getText();
 	}
 
-	public String getLblFiltersText() {
-		logger.info("Starting of getLblFiltersText method");
-		logger.info("Ending of getLblFiltersText method");
+	public String getFiltersTxt() {
+		logger.info("Starting of getFiltersTxt method");
+		logger.info("Ending of getFiltersTxt method");
 
 		return lblFilters.getText();
 	}
