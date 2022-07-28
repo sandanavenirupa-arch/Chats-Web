@@ -249,6 +249,9 @@ public class BaseClassplusAutomationTest {
 				options.addArguments("--dns-prefetch-disable");
 				options.addArguments("--disable-gpu");
 				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+				
+				options.setHeadless(true); 
+				options.addArguments("--no-sandbox");
 
 				driver = new ChromeDriver(options);
 
@@ -453,12 +456,11 @@ public class BaseClassplusAutomationTest {
 		logger.info("Ending of testVerifyOTP method");
 	}
 
-	protected boolean isHeadless() {
-
-		if (ExecutionMode.HEADLESS.getMode())
-			return true;
-		else
-			return false;
-
-	}
+	/*
+	 * protected boolean isHeadless() {
+	 * 
+	 * if (ExecutionMode.HEADLESS.getMode()) return true; else return false;
+	 * 
+	 * }
+	 */
 }
