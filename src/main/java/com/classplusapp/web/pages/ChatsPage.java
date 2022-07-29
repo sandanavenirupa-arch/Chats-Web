@@ -139,7 +139,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBys({ @FindBy(xpath = "//div[@class='CreateGroup_senderName__anM05']") })
 	private List<WebElement> lblListOfParticipantst;
 
-	@FindBys({ @FindBy(xpath = "//div[@class='MsgItem_alignSelfRight__2ff7z']/div") })
+	@FindBys({ @FindBy(xpath = "(//div[@class='MsgItem_alignSelfRight__2ff7z']/div)[last()]") })
 	private List<WebElement> lblListMessageContainer;
 
 	@FindBy(xpath = "//*[text()='Vijaya']")
@@ -855,7 +855,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 		
 		
-
+		
+		
+		
 		logger.info("Ending of clickOnRecipients method");
 	}
 
@@ -1103,14 +1105,26 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnMenuVerticalIcon() {
 		logger.info("Starting of clickOnMenuVerticalIcon method");
 
-		try {
-			this.mnuThreeDotVerticalIcon.click();
-		} catch (Exception e) {
-			this.clickOnWebElement(mnuThreeDotVerticalIcon);
-		}
+		/*
+		 * try { this.mnuThreeDotVerticalIcon.click(); } catch (Exception e) {
+		 * this.clickOnWebElement(mnuThreeDotVerticalIcon); }
+		 */
+		hardWait(2);
+		this.fluentWait(mnuThreeDotVerticalIcon);
 
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
+	
+	public void clickOutsideInUserPage() {
+		logger.info("Starting of clickOutsideInUserPage method");
+
+	//	Actions action = new Actions(driver);
+	//	action.moveByOffset(400, 600).click().build().perform();
+		this.lblChats.click();
+
+		logger.info("Ending of clickOutsideInUserPage method");
+	}
+
 
 	public void clickOnTurnOnReplies() {
 		logger.info("Starting of clickOnTurnOnReplies method");
@@ -1605,9 +1619,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getAddDocumentTxt() {
 		logger.info("Starting of getAddDocumentTxt method");
-
-		System.out.println(lblAddDocument.getText());
-
+		
+		this.explicitWait(lblAddDocument);
+		
 		logger.info("Ending of getAddDocumentTxt method");
 
 		return lblAddDocument.getText();
@@ -1622,13 +1636,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getSendMessageTxt() {
 		logger.info("Starting of getSendMessageTxt method");
-
-		try {
-			Thread.sleep(10000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		
+		this.hardWait(5);
 		logger.info("Ending of getSendMessageTxt method");
 
 		return lblSentMessage.getText();
@@ -1972,6 +1981,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getVideoAddedInBatchesTxt() {
 		logger.info("Starting of getVideoAddedInBatchesTxt method");
+		
+		hardWait(5);
 		logger.info("Ending of getVideoAddedInBatchesTxt method");
 
 		return lblVideoAddedInBatches.getText();

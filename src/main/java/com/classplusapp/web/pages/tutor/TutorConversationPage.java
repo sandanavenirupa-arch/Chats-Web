@@ -282,7 +282,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentRecipient(String userName) {
 		logger.info("Starting of clickOnStudentRecipient method");
 
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		//this.pickFromWebElemetList(lblListOfSenderNames, userName);
+		this.fluentWait(lblStudent);
 
 		logger.info("Ending of clickOnStudentRecipient method");
 	}

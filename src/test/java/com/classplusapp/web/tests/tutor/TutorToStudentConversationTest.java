@@ -84,7 +84,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndStudentEnd method");
 	}
 
-	@Test(priority = 2, description = "Verify that time/date for chats is in decending order on LHS")
+	//@Test(priority = 2, description = "Verify that time/date for chats is in decending order on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
 	@Story("Verify that time/date for chats is in decending order on LHS")

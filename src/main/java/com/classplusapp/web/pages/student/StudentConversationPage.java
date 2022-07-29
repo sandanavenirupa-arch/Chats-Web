@@ -188,11 +188,13 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentGroup(String groupName) {
 		logger.info("Starting of clickOnStudentGroup method");
 
-		this.explicitWait(lblListStudentGroupContainer);
+	/*.explicitWait(lblListStudentGroupContainer);
 		this.pickFromWebElemetList(lblListStudentGroupContainer, groupName);
 		this.explicitWait(lblStudentGroupName);
 		this.clickOnWebElement(lblStudentGroupName);
-		// this.lblStudentGroupName.click();
+		// this.lblStudentGroupName.click();*/
+		
+		this.fluentWait(lblStudentGroupName);
 
 		logger.info("Ending of clickOnStudentGroup method");
 	}
@@ -207,10 +209,12 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentCreatedGroupName(String userName) {
 		logger.info("Starting of clickOnStudentCreatedGroupName method");
 
-		this.explicitWait(lblListOfSenderNames);
+		/*this.explicitWait(lblListOfSenderNames);
 		this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		this.explicitWait(lblStudentGroupName);
-		this.lblStudentGroupName.click();
+		this.lblStudentGroupName.click();*/
+		
+		this.fluentWait(lblStudentGroupName);
 
 		logger.info("Ending of clickOnStudentCreatedGroupName method");
 	}

@@ -261,11 +261,11 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			super.testLabelClearConversation(student1ChatsPage);
 			super.testLabelReportConversation(student1ChatsPage);
 			super.testLabelGroupInformation(student1ChatsPage);
-			//super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
+			super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
 			super.testLabelDeleteGroup(student1ChatsPage);
 			super.testLabelTurnOnOffReplies(student1ChatsPage);
 
-			this.loginPage.clickOutside();
+			this.student1ChatsPage.clickOutsideInUserPage();
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -423,9 +423,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			// Assertion for Batch label
 			Assert.assertEquals(student1ChatsPage.getParticipantCountTxt(),
-					student1ChatsPage.getListOfParticipantsCountTxt());
+					student1ChatsPage.getListOfParticipantsCountText());
 
-			// tutorConversationPage.clickOnBackInGroupInformation();
+			student1ChatsPage.clickOnBackInGroupInformation();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Gro : " + e.getMessage());
@@ -588,7 +588,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			super.testClearConversation(student1ChatsPage);
-			super.testClearConversation(student1ChatsPage);
+			super.testClearConversation(student2ChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Clear Conversation By StudentOne and StudentTwo : "
@@ -625,7 +625,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void testAddImageFileByStudentOneAndStudentTwo() {
 		logger.info("Starting of testAddImageFileByStudentOneAndStudentTwo method");
 
-		try {
+		try {			
 			super.testAddImageFile(student1ChatsPage);
 			super.testAddImageFile(student2ChatsPage);
 
@@ -675,7 +675,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testDeleteSingleMessageByStudentOne method");
 	}
 
-	@Test(priority = 25, description = "Verify Tutor can able to Delete Student Created Group ",groups = "sanity")
+	@Test(priority = 26, description = "Verify Tutor can able to Delete Student Created Group ",groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Delete Student Created Group")
 	@Story("Verify Delete Group")
@@ -709,7 +709,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testDeleteGroupByTutor method");
 	}
 
-	@Test(priority = 26, description = "Verify StudentTwo can able to Leave Group from StudentOne Created Group",groups = "sanity")
+	@Test(priority = 25, description = "Verify StudentTwo can able to Leave Group from StudentOne Created Group",groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify StudentTwo can able to Leave Group from StudentOne Created Group")
 	@Story("Verify Leave Group")
