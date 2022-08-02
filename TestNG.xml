@@ -12,36 +12,8 @@
 		</run>
 	</groups>
 
-	<test name="Tutor End Chats Automation">
-		<classes>
-	
-			
-		 <class
-				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
-		
-		<!-- 	<class
-				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
-  -->
- 
-		</classes>
-	</test>
-
-	<!-- <test name="Faculty End Chats Automation">
+	<test name="Faculty End Chats Automation">
 		<classes>
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
@@ -66,6 +38,33 @@
 			<class
 				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />
 		</classes>
-	</test> -->
+	</test>
+	
+	<test name="Tutor End Chats Automation">
+		<classes>
+	
+			
+		 <class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.MultipleBatchAnnouncementTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StartBroadCastTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
+			<class
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
+  
+		</classes>
+	</test>
+
 	
 </suite>
