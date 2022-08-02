@@ -445,8 +445,8 @@ public class BaseClassplusAutomationTest {
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickOnVerifyOTP();
 
-			String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
-			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+		/*	String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
+			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());

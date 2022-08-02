@@ -838,6 +838,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSearchRecipients method");
 
 		this.txtSearchBar.click();
+		this.txtSearchBar.clear();
 		this.txtSearchBar.sendKeys(userName);
 		this.txtSearchBar.sendKeys(Keys.ENTER);
 		hardWait(5);
