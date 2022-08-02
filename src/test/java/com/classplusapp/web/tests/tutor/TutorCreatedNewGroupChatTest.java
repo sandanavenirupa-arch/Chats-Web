@@ -190,7 +190,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateNewGroupChatByTutor method");
 
 		try {
-			tutorChatsPage.clickOnChatsTab();
+		//	tutorChatsPage.clickOnChatsTab();
 			tutorChatsPage.clickOnImgMoreOptions();
 			tutorChatsPage.clickOnNewGroupChat();
 

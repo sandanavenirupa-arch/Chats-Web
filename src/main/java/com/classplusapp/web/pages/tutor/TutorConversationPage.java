@@ -307,12 +307,14 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnParentOneRecipient(String userName) {
 		logger.info("Starting of clickOnParentOneRecipient method");
 
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+	/*	this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		try {
 			this.lblParentOneSenderName.click();
 		} catch (Exception e) {
 			this.clickOnWebElement(lblParentOneSenderName);
-		}
+		}*/
+		
+		fluentWait(lblParentOneSenderName);
 
 		logger.info("Ending of clickOnParentOneRecipient method");
 	}
