@@ -1380,6 +1380,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getChatsTabTxt() {
 		logger.info("Starting of getChatsTabTxt method");
+		
+		hardWait(2);
+		
 		logger.info("Ending of getChatsTabTxt method");
 
 		return lblChatsTab.getText();

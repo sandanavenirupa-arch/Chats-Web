@@ -213,6 +213,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		//this.explicitWait(btnVerifyOTP);
 		hardWait(2);
 		this.btnVerifyOTP.click();
+		hardWait(2);
 
 		logger.info("Ending of clickOnVerifyOTP method");
 	}
