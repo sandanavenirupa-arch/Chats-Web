@@ -46,7 +46,7 @@ public class BaseClassplusAutomationTest {
 
 	protected static final String BASE_DIR = System.getProperty("user.dir");
 	protected static final String FILE_SEPARATOR = System.getProperty("file.separator");
-	protected DevTools chromeDevTools=null;
+	protected DevTools chromeDevTools = null;
 	protected WebDriver childWebDriver = null;
 	protected static String browserDriverPath = null;
 	protected static WebDriver globalDriver = null;
@@ -74,7 +74,7 @@ public class BaseClassplusAutomationTest {
 		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST
 	}
 
-	@BeforeSuite(groups="sanity")
+	@BeforeSuite(groups = "sanity")
 	public void initTestData() {
 
 		if (testDataProp == null) {
@@ -181,8 +181,6 @@ public class BaseClassplusAutomationTest {
 			} else if (browser.equalsIgnoreCase("Chrome")) {
 				WebDriverManager.chromedriver().setup();
 
-		
-				
 				ChromeOptions options = new ChromeOptions();
 
 				options.addArguments("enable-automation");
@@ -249,6 +247,10 @@ public class BaseClassplusAutomationTest {
 				options.addArguments("--dns-prefetch-disable");
 				options.addArguments("--disable-gpu");
 				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+
+				
+				/* options.setHeadless(true); options.addArguments("--no-sandbox"); */
+				 
 
 				driver = new ChromeDriver(options);
 
@@ -461,4 +463,5 @@ public class BaseClassplusAutomationTest {
 			return false;
 
 	}
+
 }

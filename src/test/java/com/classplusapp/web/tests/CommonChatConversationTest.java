@@ -644,10 +644,12 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 
 	public void testCreateNewGroupChatByStudent(ChatsPage stuChatsPage, StudentConversationPage studentConversationPage,
-			String groupName) {
+			String groupNames) {
 		logger.info("Starting of testCreateNewGroupChatByStudent method");
 
 		try {
+			stuChatsPage.setGroupName(groupNames);
+			
 			// Add Participants and Asserted whether added the participants or not
 			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
 			studentConversationPage

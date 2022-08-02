@@ -60,24 +60,26 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@DataProvider(name = "StudentCreatedGroup")
+	@DataProvider(name = "groupNames")
 	public Object[] getDataFromDataprovider() {
 
-		return new Object[] { "StudentCreatedGroup", "leaveGrp" };
+		return new Object[] { "StudentCreatedGroup","leaveGrp" };
 
 	}
 
-	@Test(priority = 1, description = "Verify Student Created Group ", dataProvider = "StudentCreatedGroup" ,groups="sanity")
+	@Test(priority = 1, description = "Verify Student Created Group ", dataProvider = "groupNames" ,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student Created Group ")
 	@Story("Verify Student Created Group ")
-	public void testCreateGrsoupByStudent(String groupName) {
+	public void testCreateGrsoupByStudent(String groupNames) {
 		logger.info("Starting of testCreateGroup method");
 		try {
 			studChatsPage.clickOnChatsTab();
 			studChatsPage.clickOnImgMoreOptions();
 			studChatsPage.clickOnNewGroupChat();
-			super.testCreateNewGroupChatByStudent(studChatsPage, studentConversationPage, groupName);
+			super.testCreateNewGroupChatByStudent(studChatsPage, studentConversationPage, groupNames);
+			
+			Thread.sleep(5000);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
@@ -237,7 +239,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testVerticalThreedotedMenuByTutor method");
 	}
 
-	//@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2,groups="sanity")
+	@Test(priority = 7, description = "Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page", invocationCount = 2,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute a Student Created Group Conversation in Student Groups Page")
 	@Story("Verify Mute Conversation")
@@ -252,7 +254,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
+			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+		/*	try {
 				if (tutorChatsPage.isDisplayedImageMute()) {
 
 					tutorChatsPage.clickOnMuteConversation();
@@ -271,7 +274,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-			}
+			}*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "

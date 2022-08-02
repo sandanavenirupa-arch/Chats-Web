@@ -207,7 +207,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 		logger.info("Ending of testDeleteVideo method");
 	}
 
-	@AfterClass
+	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

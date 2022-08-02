@@ -17,13 +17,13 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@class='accountLogin-input accountLogin-input-mobile']")
 	private WebElement txtMobileNumber;
 
-	@FindBy(xpath = "//button[contains(text(),'Proceed Securely')]")
+	@FindBy(xpath = "//button[@class='ui primary button']")//button[contains(text(),'Proceed Securely')]
 	private WebElement btnProceedSecurely;
-
-	@FindBy(xpath = "//p[@class=\"accountLogin-type-text\"]")
+	
+	@FindBy(xpath = "//p[@class='accountLogin-type-text']")
 	private WebElement txtAlternativeLogin;
 
-	@FindBy(xpath = "//input[@data-cy=\"login_email\"]")
+	@FindBy(xpath = "//input[@data-cy='login_email']")
 	private WebElement txtEmailInput;
 
 	@FindBy(xpath = "//div[@class='accountLogin-org-error-text']")
@@ -32,12 +32,12 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//label[@class='accountLogin-error-message']")
 	private WebElement msgLoginError;
 
-	@FindBy(xpath = "//button[@class=\"otp-back-button\"]")
+	@FindBy(xpath = "//button[@class='otp-back-button']")
 	private WebElement btnBackToLogin;
 
-	@FindBy(xpath = "//div[@class=\"otp-container\"]/input")
-	private WebElement txtOTPInput;
-
+	@FindBy(xpath = "//input[@id='otp_input']")
+	private WebElement txtOTPInput;//div[@class=\"otp-container\"]/input
+	
 	@FindBy(xpath = "//div[contains(text(), 'Send OTP again')]")
 	private WebElement btnResendOTP;
 
@@ -98,6 +98,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	public void setOrgCode(String strOrgCode) {
 		logger.info("Starting of setOrgCode method");
 		
+		fluentWait(txtOrgCode);
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
 
