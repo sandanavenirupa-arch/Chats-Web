@@ -35,6 +35,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		try {
 			// Checking for whether user has any Unread messages with active green dot
 			checkActiveWithGreenDot(chatsPage);
+			
+			
 			// Assertion for Chats Tab
 			Assert.assertEquals(chatsPage.getChatsTabTxt(), expectedAssertionsProp.getProperty(LABEL_CHATS));
 
