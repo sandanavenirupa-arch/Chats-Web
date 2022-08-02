@@ -16,10 +16,14 @@ import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
+@Epic("Stories")
+@Feature("Verify Stories")
 public class VerifyStoriesTest extends CommonChatConversationTest {
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
@@ -118,7 +122,8 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 		try {
 			// Tutor end
-			super.testChatsTab(tutorChatsPage);
+			//super.testChatsTab(tutorChatsPage);
+			tutorChatsPage.clickOnChatsTab();
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
@@ -130,7 +135,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 			// studentEnd
-			super.testChatsTab(studChatsPage);
+			studChatsPage.clickOnChatsTab();
 			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
