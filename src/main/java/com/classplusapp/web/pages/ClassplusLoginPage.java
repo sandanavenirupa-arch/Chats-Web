@@ -99,7 +99,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of setOrgCode method");
 		
 		//fluentWait(txtOrgCode);
-		hardWait(2);
+		hardWait(5);
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
 

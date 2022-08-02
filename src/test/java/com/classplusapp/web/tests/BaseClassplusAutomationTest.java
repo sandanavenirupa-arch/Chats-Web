@@ -356,7 +356,7 @@ public class BaseClassplusAutomationTest {
 		// accountLogin-input-mobile']";
 		// this.fluentWaitForElement(driver, xPath);
 
-		this.loginPage.clickOutside();
+		//this.loginPage.clickOutside();
 		this.loginPage.loginToClassplusUsingMobileNumber(strOrgCode, strMobileNumber, strEmailAddress);
 
 		logger.info("Ending of siteLogin method");
