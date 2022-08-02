@@ -57,7 +57,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")
 	private WebElement txtParentSenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Parent']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='parent']")
 	private WebElement txtParentTwoSenderName;
 
 	@FindBy(xpath = "//*[text()='parent']")

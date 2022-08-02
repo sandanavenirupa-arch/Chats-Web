@@ -15,13 +15,15 @@
 	<test name="Tutor End Chats Automation">
 		<classes>
 
-			<class
+			
+			
+		 <class
 				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
-			<class
+			<!-- <class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
@@ -35,13 +37,13 @@
 				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" />
 
 			<class
-				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />
-
+				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" /> -->
+ 
 
 		</classes>
 	</test>
 
-	<test name="Faculty End Chats Automation">
+	<!-- <test name="Faculty End Chats Automation">
 		<classes>
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
@@ -66,6 +68,6 @@
 			<class
 				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />
 		</classes>
-	</test>
+	</test> -->
 	
 </suite>
