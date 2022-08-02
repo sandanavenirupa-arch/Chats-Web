@@ -123,6 +123,10 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			super.testFilters(tutorChatsPage);
 			super.testSelectParentInFilters(tutorChatsPage);
 			super.testApplyButtonInFilters(tutorChatsPage);
+			
+			// Tutor Search and select the Parent Recepient
+			super.testSearchRecepientForParent(tutorChatsPage);
+			super.testSelectParentRecepient(tutorChatsPage, tutorConversationPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -140,9 +144,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testProfileNameAtTutorEnd method");
 
 		try {
-			// Tutor Search and select the Parent Recepient
-			super.testSearchRecepientForParent(tutorChatsPage);
-			super.testSelectParentRecepient(tutorChatsPage, tutorConversationPage);
 			tutorChatsPage.clickOnProfileHeaderNameTxt();
 
 			// Assertion for header name in profile info page
@@ -715,7 +716,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 					String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
 					Assert.assertEquals(lblInfoStudentEnd,
-							expectedAssertionsProp.getProperty(VALIDATE_TURN_OFF_REPLIES));
+							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
 				}
 			} catch (Exception e) {
 				tutorChatsPage.clickOnTurnOnReplies();

@@ -248,9 +248,9 @@ public class BaseClassplusAutomationTest {
 				options.addArguments("--disable-gpu");
 				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
 
-				/*
-				 * options.setHeadless(true); options.addArguments("--no-sandbox");
-				 */
+				
+				  options.setHeadless(true); options.addArguments("--no-sandbox");
+				 
 
 				driver = new ChromeDriver(options);
 

@@ -60,10 +60,10 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Parent']")
 	private WebElement txtParentTwoSenderName;
 
-	@FindBy(xpath = "//div[text()='Parent']")
+	@FindBy(xpath = "//*[text()='parent']")
 	private WebElement lblParentSenderName;
 
-	@FindBy(xpath = "//span[text()='Parent']")
+	@FindBy(xpath = "//*[text()='parent']")
 	private WebElement lblParent;
 
 	@FindBy(xpath = "//div[text()='Rajeshwari']")
@@ -121,7 +121,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	private WebElement lblStudentsTab;
 
 	// student need to select
-	@FindBy(xpath = "//span[text()='Rupa']")
+	@FindBy(xpath = "//*[text()='Rupa']")
 	private WebElement lblStudent;
 
 	@FindBy(xpath = "//div[@class='profile-option']")
@@ -195,9 +195,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	private WebElement lblUnseenHeader;
 
 	@FindBys({
-			@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div/child::span/child::span[@class='Item_img__2HaKx']/following-sibling::span") })
+			@FindBy(xpath = "//div[@class='UnseenConversation_unseenHeader__3RZgG']//following-sibling::div//child::div/child::div") })
 	private List<WebElement> listOfWaitingStudents;
-
+	//div[@class='sc-bdVaJa fBGGOg']
 	@FindBy(xpath = "(//img[@class='Item_img__2HaKx'])[last()]")
 	private WebElement imgProfile;
 
@@ -291,13 +291,16 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnParentRecipient(String userName) {
 		logger.info("Starting of clickOnParentRecipient method");
 
-		this.pickFromWebElemetList(lblListOfSenderNames, userName);
+	//	this.pickFromWebElemetList(lblListOfSenderNames, userName);
 		/*try {
 			this.lblParent.click();
 		} catch (Exception e) {
 			this.clickOnWebElement(lblParent);
 		}
 */
+		hardWait(2);
+		this.fluentWait(lblParent);
+		
 		logger.info("Ending of clickOnParentRecipient method");
 	}
 
@@ -738,12 +741,12 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnWaitingStudent method");
 	}
 
-	public String getWaitingStudentStartingLetterTxt() {
+/*	public String getWaitingStudentStartingLetterTxt() {
 		logger.info("Starting of getWaitingStudentStartingLetterTxt method");
 		logger.info("Ending of getWaitingStudentStartingLetterTxt method");
 
 		String element = listOfWaitingStudents.get(0).getText();
 		return element;
 	}
-
+*/
 }

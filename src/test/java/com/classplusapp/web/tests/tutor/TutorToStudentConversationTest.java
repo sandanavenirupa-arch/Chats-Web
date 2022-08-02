@@ -400,11 +400,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testStatusOfChatWithLHSDate method");
 
 		try {
-			super.testSearchRecepientForTutor(studChatsPage);
-			super.testSelectTutorRecepient(studChatsPage);
 			studChatsPage.clickOnRecepientLHSDateTxt();
-			// Logging info status of day
-			logger.debug("Long Back Date in the chat list" + studChatsPage.getDayTxt());
+	
 			if (studChatsPage.getDayTxt().matches("([0-9]{4})/([0-9]{2})/([0-9]{2})")) {
 				logger.debug("Long Back Date in the chat list" + studChatsPage.getDayTxt());
 			} else {
@@ -470,8 +467,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			System.out.println(diff.hasDiff());
 			Assert.assertFalse(diff.hasDiff());
 
-			super.testChatsTab(studChatsPage);
-
 		} catch (Exception e) {
 			Assert.fail(
 					"Exception occured while testing that user is able to set its profile pic from account profile, which is visible to other users or not. : "
@@ -504,11 +499,14 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorConversationPage.getUnseenHeaderTxt(),
 					expectedAssertionsProp.getProperty(LABEL_STUDENTS_ARE_WAITING_FOR_YOU));
 
-			// Assertion for Students are waiting for you header
-			Assert.assertEquals(tutorConversationPage.getWaitingStudentStartingLetterTxt(),
-					expectedAssertionsProp.getProperty(LABEL_STARTING_LETTER_OF_A_NAME));
+		/*	Assert.assertEquals(tutorConversationPage.getWaitingStudentStartingLetterTxt(),
+					expectedAssertionsProp.getProperty(LABEL_STARTING_LETTER_OF_A_NAME));*/
 
 			tutorConversationPage.clickOnWaitingStudent();
+			
+			Assert.assertEquals(tutorChatsPage.getStudentHeaderNameTxt(),
+					expectedAssertionsProp.getProperty(LABEL_STUDENT1_NAME_TXT));
+			
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
@@ -528,6 +526,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDownloadAndViewDocumentByStudent method");
 
 		try {
+			studChatsPage.clickOnChatsTab();
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
+			
 			super.testAddDocumentFile(studChatsPage);
 
 			// faculty end testcase
@@ -641,7 +643,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testValidateSendMessage(studChatsPage, "😄");
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
+			Assert.fail("Exception occured while testing that user is able to send any emoticons or not: "
 					+ e.getMessage());
 			logger.error("Error occured while testing that user is able to send any emoticons or not. ", e);
 		}
@@ -661,14 +663,14 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			Assert.assertTrue(
 					studChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
-			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+			/*this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			// every time tutor need to log out then only these case will be passed
 			Assert.assertFalse(
 					studChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
-			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+			this.tutorChatsPage = new ChatsPage(this.tutorDriver);*/
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -687,7 +689,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testConversationTimePeriodForStudentToTutor method");
 
 		try {
-			super.testSelectTutorRecepient(studChatsPage);
+		//	super.testSelectTutorRecepient(studChatsPage);
 			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
@@ -820,7 +822,9 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testSelectTutorRecepient(studChatsPage);
 
 			// Asserting status of day
-			logger.debug(studChatsPage.getDayTxt());
+			logger.info(studChatsPage.getDayTxt());
+			Assert.assertTrue(studChatsPage.getChatHistoryTxt());
+
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -886,7 +890,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFileByTutor method");
 	}
 
-	@Test(priority = 33, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2)
+	@Test(priority = 33, description = "Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation", invocationCount = 2, groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Student Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -906,7 +910,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 34, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2)
+	@Test(priority = 34, description = "Verify Student can able to Mute Conversation for a Tutor Conversation", invocationCount = 2 ,groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -916,7 +920,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
 
-			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			super.testMuteUnmuteConversation(studChatsPage, testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
@@ -948,7 +952,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 					String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
 					Assert.assertEquals(lblInfoStudentEnd,
-							expectedAssertionsProp.getProperty(VALIDATE_TURN_OFF_REPLIES));
+							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_INFO_TXT));
 				}
 			} catch (Exception e) {
 				tutorChatsPage.clickOnTurnOnReplies();
