@@ -21,6 +21,10 @@
 		<extentreports-version>5.0.8</extentreports-version>
 		<maven-surefire-plugin-version>3.0.0-M3</maven-surefire-plugin-version>
 
+
+				
+				
+
 	</properties>
 
 	<dependencies>
@@ -131,21 +135,10 @@
 					</systemPropertyVariables>
 					<suiteXmlFiles>
 						<suiteXmlFile>TutorSuiteTestNg.xml</suiteXmlFile>
-					<!-- 	<suiteXmlFile>StudentSuiteTestNg.xml</suiteXmlFile>
-						<suiteXmlFile>FacultySuiteTestNg.xml</suiteXmlFile> -->
+						<suiteXmlFile>StudentSuiteTestNg.xml</suiteXmlFile>
+						<suiteXmlFile>FacultySuiteTestNg.xml</suiteXmlFile>
 					</suiteXmlFiles>
-				
-					<argLine>
-						-javaagent:"${settings.localRepo9sitory}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-					</argLine>
 				</configuration>
-				<dependencies>
-					<dependency>
-						<groupId>org.aspectj</groupId>
-						<artifactId>aspectjweaver</artifactId>
-						<version>${aspectj.version}</version>
-					</dependency>
-				</dependencies>
 			</plugin>
 		</plugins>
 	</build>
