@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="automation-classplus-chat">
+<suite name="automation-classplus-student-chat">
 	<parameter name="browser" value="Chrome" />
 	<!--Chats-Web-Automation -->
 	<parameter name="siteURL"
@@ -15,8 +15,8 @@
 		<classes>
 			<class
 				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
-		<!-- 	<class
-				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" /> -->
+			<class
+				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />
 		</classes>
 	</test>
 </suite>

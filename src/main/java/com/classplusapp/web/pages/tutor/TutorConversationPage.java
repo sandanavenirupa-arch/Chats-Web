@@ -679,8 +679,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public String getSuccessTxt() {
 		logger.info("Starting of getSuccessTxt method");
 
-		this.explicitWait(msgSuccess);
-
+		hardWait(1);
+		
 		logger.info("Ending of getSuccessTxt method");
 
 		return msgSuccess.getText();
