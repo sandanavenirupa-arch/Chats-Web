@@ -66,7 +66,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//*[text()='parent']")
 	private WebElement lblParent;
 
-	@FindBy(xpath = "//div[text()='Rajeshwari']")
+	@FindBy(xpath = "//div[text()='RajeshwariParent']")
 	private WebElement lblParentOneSenderName;
 
 	@FindBys({ @FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']") })
@@ -678,8 +678,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	public String getSuccessTxt() {
 		logger.info("Starting of getSuccessTxt method");
-
-		hardWait(1);
+		
+		this.explicitWait(msgSuccess);
 		
 		logger.info("Ending of getSuccessTxt method");
 
