@@ -446,28 +446,6 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			student1ChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(student1ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
-		/*	try {
-				if (student1ChatsPage.isDisplayedImageMute()) {
-
-					student1ChatsPage.clickOnMuteConversation();
-
-					String muteConversationStudentEnd = student1ChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
-							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
-
-					// Validating the mute conversation
-					assertTrue(student1ChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
-				}
-			} catch (Exception e) {
-
-				student1ChatsPage.clickOnUnmuteConversation();
-
-				String unmuteConversationStudentEnd = student1ChatsPage.getUnmuteConversationTxt();
-				Assert.assertEquals(unmuteConversationStudentEnd,
-						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-			}
-			*/
-
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By StudentOne for a Group Chat : "
 					+ e.getMessage());
@@ -487,29 +465,6 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			student2ChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
-
-		/*	try {
-				if (student2ChatsPage.isDisplayedImageMute()) {
-					student2ChatsPage.clickOnMuteConversation();
-
-					String muteConversationStudentEnd = student2ChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
-							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
-
-					// Validating the mute conversation
-					assertTrue(student2ChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
-				}
-			} catch (Exception e) {
-
-				student2ChatsPage.clickOnUnmuteConversation();
-
-				String unmuteConversationStudentEnd = student2ChatsPage.getUnmuteConversationTxt();
-				Assert.assertEquals(unmuteConversationStudentEnd,
-						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-
-			}
-			
-			*/
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -748,7 +703,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			if (studentDriver1 != null && student2ChatsPage != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+			//	this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 				logger.info("Driver quit successfully");

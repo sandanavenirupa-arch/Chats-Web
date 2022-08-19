@@ -1805,12 +1805,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		for (WebElement webElement : imgMuteIconInList) {
 			if (webElement.getText().contains(containsText)) {
 				hardWait(3);
+				return imgMuteIcon.isDisplayed();
 				//this.explicitWait(imgMuteIcon);
 			}
 		}
 		logger.info("Ending of isDisplayedImgMuteIcon method");
 
-		return imgMuteIcon.isDisplayed();
+		;
+		return false;
 	}
 
 	public boolean isDisplayedImageMute() {

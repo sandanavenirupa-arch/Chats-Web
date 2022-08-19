@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.student;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -13,7 +12,6 @@ import org.testng.annotations.Test;
 
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.ClassplusLoginPage;
-
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -34,7 +32,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(StudentInBatchChatGroupTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
@@ -51,7 +49,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}
 
-	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.",groups="sanity")
+	@Test(priority = 1, description = "Verify UI of the already created batches groups and the groups in which added when land on chat screen.", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
@@ -110,7 +108,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
 	}
 
-	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page",groups="sanity")
+	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Student in Batch Group")
@@ -165,7 +163,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendShortAndLongMessageByStudent method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

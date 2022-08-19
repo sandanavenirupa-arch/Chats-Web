@@ -364,7 +364,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			if (facultyOneDriver != null && facultyTwoDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+			//	this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 				this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
 
