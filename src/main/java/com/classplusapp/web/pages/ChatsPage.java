@@ -1084,6 +1084,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnSendButton method");
 
 		this.btnSend.click();
+		hardWait(3);
 
 		logger.info("Ending of clickOnSendButton method");
 	}
@@ -2141,7 +2142,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 
 		logger.info("Starting of getLHSTimestamp method");
-		return lhsTimeStamp;
+		return lhsTimeStamp.toUpperCase();
 	}
 
 	public BufferedImage getImgGreenColor() {
