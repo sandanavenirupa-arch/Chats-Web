@@ -14,6 +14,8 @@
 	<test name="Faculty End Chats Automation">
 		<classes>
 			<class
+				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
+			<!-- <class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
@@ -22,7 +24,7 @@
 			<class
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
 			<class
-				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" /> -->
 		</classes>
 	</test>	
 </suite>

@@ -132,9 +132,10 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnProceedSecurelyButton method");
 
 		try {
-			Thread.sleep(2000);
+			hardWait(2);
 			this.btnProceedSecurely.click();
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
+			hardWait(2);
 			this.clickOnWebElement(btnProceedSecurely);
 		}
 
