@@ -703,7 +703,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			if (studentDriver1 != null && student2ChatsPage != null) {
 				Thread.sleep(5000);
-			//	this.loginPage.clickOnLogOut();
+				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
 				logger.info("Driver quit successfully");

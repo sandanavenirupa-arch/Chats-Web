@@ -444,7 +444,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
 
-	@FindBy(xpath = "//span[text()='Gunjan added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
+	@FindBy(xpath = "//span[text()='Gunjan gupta added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
 	private WebElement lblVideoAddedInBatches;
 
 	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
@@ -1732,6 +1732,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getTurnedOnRepliesTxt() {
 		logger.info("Starting of getTurnedOnRepliesTxt method");
 		logger.info("Ending of getTurnedOnRepliesTxt method");
+
+		this.explicitWait(msgTurnedOnReplies);
 
 		return msgTurnedOnReplies.getText();
 	}

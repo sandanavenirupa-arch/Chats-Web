@@ -60,7 +60,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab", groups = "sanity")
+//	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab", groups = "sanity")
 	@Description("Test Description:Verify Tutor can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to click Chats Tab")
@@ -104,7 +104,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQuery method");
 
 		try {
-			super.testChatsTab(tutorChatsPage);
+			//super.testChatsTab(tutorChatsPage);
 			tutorChatsPage.clickOnImgMoreOptions();
 
 			assertTrue(this.tutorChatsPage.getNewGroupChatTxt());
@@ -190,7 +190,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateNewGroupChatByTutor method");
 
 		try {
-		//	tutorChatsPage.clickOnChatsTab();
+			tutorChatsPage.clickOnChatsTab();
 			tutorChatsPage.clickOnImgMoreOptions();
 			tutorChatsPage.clickOnNewGroupChat();
 
