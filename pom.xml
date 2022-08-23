@@ -133,8 +133,8 @@
 					<!-- 	<suiteXmlFile>${TutorSuiteTestNg.xml}</suiteXmlFile>
 						<suiteXmlFile>${StudentSuiteTestNg.xml}</suiteXmlFile> 
 							<suiteXmlFile>${FacultySuiteTestNg.xml}</suiteXmlFile> -->
-					
-						<suiteXmlFile>${StudentSuiteTestNg.xml}</suiteXmlFile> 
+							<suiteXmlFile>${StudentSuiteTestNg.xml}</suiteXmlFile> 
+							<suiteXmlFile>${FacultySuiteTestNg.xml}</suiteXmlFile>
 					</suiteXmlFiles>
 				</configuration>
 			</plugin>

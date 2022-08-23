@@ -141,7 +141,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendShortAndLongMessageByStudent method");
 
 		try {
-			// sending long message
+			// sending short message
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			studChatsPage.clickOnSendButton();
 
