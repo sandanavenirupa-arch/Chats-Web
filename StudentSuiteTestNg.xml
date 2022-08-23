@@ -9,8 +9,8 @@
 		<run>
 			<include name="sanity" />
 		</run>
-	</groups>
- -->
+	</groups> -->
+
 	<test name="Student End Chats Automation">
 		<classes>
 			<class
