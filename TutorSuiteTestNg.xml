@@ -4,22 +4,16 @@
 	<!--Chats-Web-Automation -->
 	<parameter name="siteURL"
 		value="https://webp-gcp.classplusapp.com" />
-<!-- 
+
 	<groups>
 		<run>
 			<include name="sanity" />
 		</run>
-	</groups> -->
+	</groups>
 
 	<test name="Tutor End Chats Automation">
 		<classes>
-	
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
-			<class
-				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+			
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
 			<class

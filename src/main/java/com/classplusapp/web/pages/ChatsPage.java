@@ -399,9 +399,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	private WebElement imgMuteIcon;
 	// div[@class='List_senderName__UvVhm']/span[text()='Rupa']/parent::div/following-sibling::div/img
 
-	@FindBy(xpath = "//img[@class='List_muteIcon__1y1rn']")
-	private List<WebElement> imgMuteIconInList;
+	/*@FindBy(xpath = "//img[@class='List_muteIcon__1y1rn']")
+	private List<WebElement> imgMuteIconInList;*/
 
+
+	@FindBys({ @FindBy(xpath = "//div[@class='List_senderName__UvVhm']") })
+	private List<WebElement> imgMuteIconInList;
+	
 	@FindBy(xpath = "//div[text()='No conversations found']")
 	private WebElement msgNoConversation;
 
@@ -1805,9 +1809,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean isDisplayedImgMuteIcon(String containsText) {
 		logger.info("Starting of isDisplayedImgMuteIcon method");
 
+		logger.debug(imgMuteIconInList.size());
 		for (WebElement webElement : imgMuteIconInList) {
+			logger.debug(webElement.getText());
+			logger.debug(containsText);
 			if (webElement.getText().contains(containsText)) {
 				hardWait(3);
+				System.out.println(imgMuteIcon.isDisplayed());
 				return imgMuteIcon.isDisplayed();
 				//this.explicitWait(imgMuteIcon);
 			}

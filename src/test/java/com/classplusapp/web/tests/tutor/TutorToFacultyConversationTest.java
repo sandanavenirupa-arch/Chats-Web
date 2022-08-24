@@ -102,7 +102,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversationByTutor method");
 	}
 
-	//@Test(priority = 3, description = "Verify Filters for Faculty",groups="sanity")
+	@Test(priority = 3, description = "Verify Filters for Faculty",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Faculty")
 	@Story("Verify Filters for Faculty")
@@ -152,12 +152,11 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 5, description = "Verify Tutor can able to send message to Faculty in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
 	@Story("Verify Send Message By Tutor to Faculty")
-	public void testSendMessageByTutorToFaculty(String browser) {
+	public void testSendMessageByTutorToFaculty() {
 		logger.info("Starting of testSendMessageByTutorToFaculty method");
 
 		try {
@@ -605,7 +604,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-	@Test(priority = 24, description = "Verify Chat History When Application Is Closed By Faculty")
+	//@Test(priority = 24, description = "Verify Chat History When Application Is Closed By Faculty")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Chat History When Application Is Closed By Faculty")
 	@Story("Verify Chat History When Application Is Closed By Faculty")

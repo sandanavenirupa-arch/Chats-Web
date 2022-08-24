@@ -801,7 +801,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-	@Test(priority = 30, description = "Verify Chat History When Application Is Closed By Student")
+//	@Test(priority = 30, description = "Verify Chat History When Application Is Closed By Student")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Chat History When Application Is Closed By Student")
 	@Story("Verify Chat History When Application Is Closed By Parent")
