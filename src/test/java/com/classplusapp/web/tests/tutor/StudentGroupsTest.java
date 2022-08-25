@@ -131,7 +131,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Ending of testStudentGroups method");
 	}
 	
-	@Test(priority = 3, description = "Verify Search Ounctionality On Student Groups Screen")
+	@Test(priority = 3, description = "Verify Search functionality On Student Groups Screen")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search Ounctionality On Student Groups Screen")
 	@Story("Verify Search Ounctionality On Student Groups Screen")
@@ -139,7 +139,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQueryInStudentvGroupsByFaculty method");
 
 		try {
-			studChatsPage.clickOnChatsTab();
+			facChatsPage.clickOnChatsTab();
+			//facChatsPage.clickONS
 			facChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			String lblNoConveration = facChatsPage.getNoConversationTxt();
@@ -246,11 +247,11 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	public void testMuteConversationByTutor() {
 		logger.info("Starting of testMuteConversationByTutor method");
 
-		// chat need to present in the body in order to pass report on conversation
+	/*	// chat need to present in the body in order to pass report on conversation
 		studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 		studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
-		super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+		super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));*/
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
