@@ -60,7 +60,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-//	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab", groups = "sanity")
+	@Test(priority = 1, description = "Verify Tutor can able to click Chats Tab", groups = "sanity")
 	@Description("Test Description:Verify Tutor can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor can able to click Chats Tab")
@@ -132,12 +132,11 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQuery method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 3, description = "Verify selected list  green dot or not if online in New group chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in  New group chat Pagee")
 	@Story("Verify selected list  green dot or not if online in New group chat Page")
-	public void testGreenDotInGroupChatByTutor(String browser) {
+	public void testGreenDotInGroupChatByTutor() {
 		logger.info("Starting of testGreenDotInGroupChatByStudentOne method");
 
 		try {
@@ -234,7 +233,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			// Assertion for AddRecipients
 			String lblSelectRecipients = tutorChatsPage.getAddRecipientsTxt();
 			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_ADD_RECIPIENT));
-
+			
 			// Add Participants and Asserted whether added the participants or not
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_STUDENT_RECEPIENT));
 			tutorConversationPage.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_RECEPIENT));
@@ -299,6 +298,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			// Asserting Change in Participant count
 			Assert.assertEquals(tutorChatsPage.getParticipantCountTxt(),
 					tutorChatsPage.getListOfParticipantsCountTxt());
+			
+			tutorChatsPage.setGroupName(testDataProp.getProperty(Constants.TUTOR_CREATED_GROUP_NAME));
+			
 
 			assertTrue(this.tutorChatsPage.isDisplayedCreateGroupButton());
 
