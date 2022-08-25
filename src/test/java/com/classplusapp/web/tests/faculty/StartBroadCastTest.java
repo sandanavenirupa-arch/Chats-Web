@@ -145,12 +145,11 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 5, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in Start a broadcast Pagee")
 	@Story("Verify selected list  green dot or not if online in Start a broadcast Page")
-	public void testGreenDotInStartBroadCastByFaculty(String browser) {
+	public void testGreenDotInStartBroadCastByFaculty() {
 		logger.info("Starting of testGreenDotInStartBroadCastByFaculty method");
 
 		try {

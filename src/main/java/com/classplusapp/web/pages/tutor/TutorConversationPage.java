@@ -54,7 +54,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Vijaya']")
 	private WebElement txtFacultySenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajeshwari']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='parent']")
 	private WebElement txtParentSenderName;
 
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='parent']")
@@ -66,7 +66,7 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//*[text()='parent']")
 	private WebElement lblParent;
 
-	@FindBy(xpath = "//div[text()='RajeshwariParent']")
+	@FindBy(xpath = "//div[text()='parent']")
 	private WebElement lblParentOneSenderName;
 
 	@FindBys({ @FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']") })

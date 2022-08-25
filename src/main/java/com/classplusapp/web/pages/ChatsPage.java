@@ -508,8 +508,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[text()='Announcements']")
 	private WebElement lblAnnouncemets;
+	
+	@FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']")
+	private WebElement greenColor;
 
-	String greenColor = "//span[@class='Item_activeDot__2lLDe']";
+	//String greenColor = "//span[@class='Item_activeDot__2lLDe']";
 	//WebElement lastElement;
 
 	public ChatsPage(WebDriver driver) {
@@ -2232,9 +2235,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		for (int i = 0; i < (lblActiveUserName.size()); i++) {
 
-			if ((lblActiveUserName.get(i) + greenColor) != null) {
+		/*	if ((lblActiveUserName.get(i) +greenColor)!= null) {
 
 				return true;
+			}*/
+			try {
+				greenColor.isDisplayed();
+			}catch(NoSuchElementException e) {
+				//e.printStackTrace();
+				return false;
 			}
 		}
 
