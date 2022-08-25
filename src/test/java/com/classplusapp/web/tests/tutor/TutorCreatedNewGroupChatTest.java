@@ -862,7 +862,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByParent method");
 	}
 
-	@Test(priority = 30, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation", invocationCount = 2)
+	//@Test(priority = 30, description = "Verify Tutor can able to TurnOffOnReplies for a Student Conversation", invocationCount = 2)
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Student Conversation")
 	@Story("Verify TurnOffOnReplies")
@@ -870,7 +870,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testTurnOffOnRepliesByTutor method");
 
 		try { 
-			 super.testTurnOffOnReplies(tutorChatsPage,studChatsPage);
+			// super.testTUR(tutorChatsPage,studChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing TurnOffOnReplies By Tutor: " + e.getMessage());

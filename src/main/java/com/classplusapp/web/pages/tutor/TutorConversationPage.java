@@ -453,6 +453,9 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 
 	public String getStudentGroupsHeaderInfoTxt() {
 		logger.info("Starting of getStudentGroupsHeaderInfoTxt method");
+		
+		this.explicitWait(studentGroupsHeaderInfo);
+		
 		logger.info("Ending of getStudentGroupsHeaderInfoTxt method");
 
 		return studentGroupsHeaderInfo.getText();
