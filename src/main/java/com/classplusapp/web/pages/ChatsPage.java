@@ -160,7 +160,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Vijaya']")
 	private WebElement lblFacultyNameInChatPage;
 
-	@FindBy(xpath = "//*[text()='Gunjan']")
+	@FindBy(xpath = "//*[text()='Gunjan gupta']")
 	private WebElement lblTutorName;
 
 	@FindBy(xpath = "//span[text()='Parent']")
@@ -193,7 +193,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']/span/span")
 	private WebElement lblHeaderName;
 
-	@FindBy(xpath = "//span/span[text()='Parent']")
+	@FindBy(xpath = "//span/span[text()='parent']")
 	private WebElement lblProfileHeaderName;
 
 	@FindBy(xpath = "//li[text()='Leave Group']")
@@ -270,6 +270,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//textarea[@type='text']")
 	private WebElement txtWriteSomethingHere;
+	
+	@FindBy(xpath = "//div[@class='tooltip']")
+	private WebElement imgStudentGroups;
 
 	@FindBy(xpath = "//img[@src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABySURBVHgBlZHRDYAgDERPXYARHI1NdAUnQifQDZjDLzwIKAFD6DUv/blLmxZIclBkIYakOolGJYeZ2MxYlg2eLNAy5yE1xZE/YyspciPu2VtmCE2gEUL5wC7wXz5wCAJbeljfWV+JH/cFdXFmQ9awRdQDI96DZkVQ9CYAAAAASUVORK5CYII=']")
 	private WebElement imgGreenColor;
@@ -311,7 +314,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//li[text()='Batch' and contains(., 'Information')]")
 	private WebElement imgBatchInformation;
 
-	@FindBy(xpath = "//img[contains(@src,'/static/media/mute.ceb7bca9.svg')]")
+	@FindBy(xpath = "//li[text()='Mute' or text()='Unmute']")
 	private WebElement imgMuteConversation;
 
 	// img[@src='/static/media/mute.ceb7bca9.svg'](without newapp)
@@ -1068,6 +1071,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnEnterKeyUsingKeyBoard method");
 	}
+	
+
+	public void clickOnStudentGroups() {
+		logger.info("Starting of clickOnStudentGroups method");
+
+		this.imgStudentGroups.click();
+
+		logger.info("Ending of clickOnStudentGroups method");
+	}
+
 
 	public String getGroupInformationTxt() {
 		logger.info("Starting of getGroupInformationTxt method");
@@ -1833,12 +1846,20 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of isDisplayedImageMute method");
 		logger.info("Ending of isDisplayedImageMute method");
 		
-		try {
-			this.explicitWait(imgMuteConversation);
+		/*try {///logic to be written in this mettod
+			//this.explicitWait(imgMuteConversation);
 			return imgMuteConversation.isDisplayed();
 		} catch (Exception e) {
 			return false;
-		}
+		}*/
+		logger.debug(imgMuteConversation.getText());
+		if(imgMuteConversation.getText().trim().equals("Mute Conversation")) 
+			return true;
+		else 
+			return false;
+		
+		
+		
 	}
 
 	public boolean isDisplayedImageUnMute() {
@@ -1859,8 +1880,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean isDisplayedImgTurnOffRepliesTxt() {
 		logger.info("Starting of isDisplayedImgTurnOffRepliesTxt method");
 		logger.info("Ending of isDisplayedImgTurnOffRepliesTxt method");
+		
+		if(lblTurnOfReplies.getText().trim().equals("Turn Off replies"))
+			return true;
+		else
+			return false;
 
-		return imgTurnOfReplies.isDisplayed();
+		//return imgTurnOfReplies.isDisplayed();
 	}
 
 	public String getTurnOfRepliesTxt() {
@@ -2332,7 +2358,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.etInputFile.sendKeys(filePath);
 		this.closeOSWindow();
 
-		logger.info("Starting of setProfilePhoto method");
+		logger.info("Ending of setProfilePhoto method");
 
 	}
 

@@ -96,9 +96,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='StudentCreatedGroup']")
 	private WebElement lblGroupHeaderName;
 
-	@FindBy(xpath = "//div[@class='tooltip']")
-	private WebElement imgStudentGroups;
-
 	@FindBy(xpath = "//span[@class='Header_studentGroups__1KRsz']")
 	private WebElement lblStudentGroups;
 
@@ -317,14 +314,6 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 		fluentWait(lblParentOneSenderName);
 
 		logger.info("Ending of clickOnParentOneRecipient method");
-	}
-
-	public void clickOnStudentGroups() {
-		logger.info("Starting of clickOnStudentGroups method");
-
-		this.imgStudentGroups.click();
-
-		logger.info("Ending of clickOnStudentGroups method");
 	}
 
 	public void clickOnHeaderBackButton() {

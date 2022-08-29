@@ -51,8 +51,9 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
 		this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+		
+		
 		this.facChatsPage = new ChatsPage(this.facultyDriver);
-
 		this.studChatsPage = new ChatsPage(this.studentDriver);
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 		this.studentConversationPage = new StudentConversationPage(this.studentDriver);
@@ -97,7 +98,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of testStudentGroups method");
 
 		try {
-			super.testChatsTab(tutorChatsPage);
+			tutorChatsPage.clickOnChatsTab(); //change with chats tab
 			// Assertion for Student Groups tool tip
 			assertTrue(tutorChatsPage.getStudentGroupsToolTip());
 
@@ -105,7 +106,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			String activeColorTxt = this.tutorConversationPage.isActiveColorDisplayed();
 			Assert.assertEquals(activeColorTxt, expectedAssertionsProp.getProperty(COLOR_FOR_ACTIVE));
 
-			tutorConversationPage.clickOnStudentGroups();
+			tutorChatsPage.clickOnStudentGroups();
 
 			assertTrue(tutorConversationPage.getStudentGroupsTxt());
 
@@ -140,7 +141,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 		try {
 			facChatsPage.clickOnChatsTab();
-			//facChatsPage.clickONS
+			facChatsPage.clickOnStudentGroups();
 			facChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			String lblNoConveration = facChatsPage.getNoConversationTxt();
@@ -247,37 +248,25 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	public void testMuteConversationByTutor() {
 		logger.info("Starting of testMuteConversationByTutor method");
 
-	/*	// chat need to present in the body in order to pass report on conversation
-		studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-		studentConversationPage.clickOnStudentGroup(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-
-		super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));*/
-
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-		/*	try {
+	
 				if (tutorChatsPage.isDisplayedImageMute()) {
-
 					tutorChatsPage.clickOnMuteConversation();
 
-					String muteConversationStudentEnd = tutorChatsPage.getMuteConversationTxt();
-					Assert.assertEquals(muteConversationStudentEnd,
+					Assert.assertEquals(tutorChatsPage.getMuteConversationTxt(),
 							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
 
-					// Validating the mute conversation
 					assertTrue(tutorChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
-				}
-			} catch (Exception e) {
-
+				} else {
 				tutorChatsPage.clickOnUnmuteConversation();
 
 				String unmuteConversationStudentEnd = tutorChatsPage.getUnmuteConversationTxt();
 				Assert.assertEquals(unmuteConversationStudentEnd,
 						expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
-			}*/
-
+			}
 		} catch (Exception e) {
+			
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor for a Batch Group : "
 					+ e.getMessage());
 			logger.error("Error occured while testing Mute and Unmute Conversation By Tutor for a Batch Group", e);

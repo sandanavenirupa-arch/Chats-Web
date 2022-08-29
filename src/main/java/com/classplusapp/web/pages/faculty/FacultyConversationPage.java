@@ -101,6 +101,10 @@ public class FacultyConversationPage extends ChatsPage {
 		Collections.sort(strListYesterday);
 		Arrays.sort(date, Collections.reverseOrder());
 
+		for (String str : strListTimepm) {
+			listOfLHSDayStatus.add(str);
+		} 
+		
 		for (String str : strListTimeam) {
 			listOfLHSDayStatus.add(str);
 		}

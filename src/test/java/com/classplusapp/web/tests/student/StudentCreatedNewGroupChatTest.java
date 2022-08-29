@@ -464,7 +464,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			student2ChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
 			Assert.fail(

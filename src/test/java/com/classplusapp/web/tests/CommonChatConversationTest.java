@@ -448,6 +448,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testValidateSendMessage method");
 	}
 
+	//not usage this method
 	public void testBlankMessage(ChatsPage chatsPage) {
 		logger.info("Starting of testBlankMessage method");
 
@@ -814,7 +815,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 	}
 	
-/*	public void testLabelMuteAndUnmuteConversation(ChatsPage chatsPage) {
+	/*public void testLabelMuteAndUnmuteConversation(ChatsPage chatsPage) {
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 		try {
 			if (chatsPage.getMuteConversationLabel().equals("Mute Conversation"))
@@ -827,7 +828,8 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		}
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 	}
-*/
+	*/
+
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 		

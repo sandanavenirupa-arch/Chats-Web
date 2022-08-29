@@ -88,7 +88,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
 			// chatsPage.clickOnClearQuery();
-
+ 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
 					+ e.getMessage());
