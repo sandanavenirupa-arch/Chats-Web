@@ -97,11 +97,11 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 		Collections.sort(strListYesterday);
 		Arrays.sort(date, Collections.reverseOrder());
 
-		for (String str : strListTimeam) {
+		for (String str : strListTimepm) {
 			listOfLHSDayStatus.add(str);
 		}
-
-		for (String str : strListTimepm) {
+		
+		for (String str : strListTimeam) {
 			listOfLHSDayStatus.add(str);
 		}
 

@@ -84,7 +84,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndStudentEnd method");
 	}
 
-	//@Test(priority = 2, description = "Verify that time/date for chats is in decending order on LHS")
+	@Test(priority = 2, description = "Verify that time/date for chats is in decending order on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
 	@Story("Verify that time/date for chats is in decending order on LHS")
@@ -262,8 +262,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
-
-			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
+			
+			super.testValidateSendMessage(tutorChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 
 			SystemTimeAtStudentEnd = super.getConversationTimePeriod();
 			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtStudentEnd;
@@ -437,8 +437,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByStudent method");
 
 		try {
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
 			super.testSendMessage(studChatsPage, testDataForChatBox);
-			super.testValidateReceivedMessage(tutorChatsPage, testDataForChatBox);
+			super.testValidateSendMessage(studChatsPage, testDataForChatBox);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing with different data sent  By Student : " + e.getMessage());
@@ -640,7 +642,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.setEmoticons("😄");
 
-			super.testValidateSendMessage(studChatsPage, "😄");
+		//	super.testValidateSendMessage(studChatsPage, "ðŸ˜„");
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that user is able to send any emoticons or not: "
@@ -695,9 +697,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
 
 			super.testValidateReceivedMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-
-			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
-
 			SystemTimeAtStudentEnd = super.getConversationTimePeriod();
 
 			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtStudentEnd;
@@ -801,7 +800,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-//	@Test(priority = 30, description = "Verify Chat History When Application Is Closed By Student")
+	@Test(priority = 30, description = "Verify Chat History When Application Is Closed By Student")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Chat History When Application Is Closed By Student")
 	@Story("Verify Chat History When Application Is Closed By Parent")

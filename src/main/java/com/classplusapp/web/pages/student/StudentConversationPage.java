@@ -442,13 +442,13 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		Collections.sort(strListYesterday);
 		Arrays.sort(date, Collections.reverseOrder());
 
-		for (String str : strListTimeam) {
-			listOfLHSDayStatus.add(str);
-		}
-
 		for (String str : strListTimepm) {
 			listOfLHSDayStatus.add(str);
 		}
+		
+		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}	
 
 		for (String str : strListYesterday) {
 			listOfLHSDayStatus.add(str);

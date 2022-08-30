@@ -221,7 +221,7 @@ public class BaseClassplusAutomationTest {
 				ChromeOptions options = new ChromeOptions();
 
 				options.addArguments("enable-automation");
-				options.addArguments("--no-sandbox");
+
 				options.addArguments("--disable-extensions");
 				options.addArguments("--dns-prefetch-disable");
 				options.addArguments("--disable-gpu");

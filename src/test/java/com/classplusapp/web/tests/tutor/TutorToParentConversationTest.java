@@ -342,10 +342,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			parentChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 			parentChatsPage.clickOnEnterKeyUsingKeyBoard();
 			
-			super.testValidateSendMessage(parentChatsPage, testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
-
-		//	super.testBlankMessage(parentChatsPage);
-
+			Assert.assertNotEquals(parentChatsPage.getSendMessageTxt(), testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+		
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
 			logger.error("Error occured while testing test Send Message With Blank Space", e);
@@ -584,8 +582,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			} else {
 				logger.debug("There are no Yesterday Conversations");
 			}
-			super.testSearchRecepientForTutor(parentChatsPage);
-			super.testSelectTutorRecepient(parentChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -639,6 +635,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testAddDocumentFileByParent method");
 
 		try {
+			super.testSearchRecepientForTutor(parentChatsPage);
+			super.testSelectTutorRecepient(parentChatsPage);
+			
 			super.testAddDocumentFile(parentChatsPage);
 
 			String expectedFileName = expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT);
@@ -705,7 +704,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			try {
 				if (tutorChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
 					tutorChatsPage.clickOnTurnOffReplies();
 
@@ -719,8 +717,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 					String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
 					Assert.assertEquals(lblInfoStudentEnd,
 							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
-				}
-			} catch (Exception e) {
+				}else {
 				tutorChatsPage.clickOnTurnOnReplies();
 
 				String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
