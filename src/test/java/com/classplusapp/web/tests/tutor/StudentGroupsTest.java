@@ -227,7 +227,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			super.testLabelClearConversation(tutorChatsPage);
 			super.testLabelReportConversation(tutorChatsPage);
 			super.testLabelGroupInformation(tutorChatsPage);
-			//super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
+			super.testLabelMuteAndUnmuteConversation(tutorChatsPage);
 			super.testLabelDeleteGroup(tutorChatsPage);
 			super.testLabelLeftGroup(tutorChatsPage, tutorConversationPage);
 
@@ -256,6 +256,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 					Assert.assertEquals(tutorChatsPage.getMuteConversationTxt(),
 							expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
+					
+					super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 					assertTrue(tutorChatsPage.isDisplayedImgMuteIcon(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME)));
 				} else {

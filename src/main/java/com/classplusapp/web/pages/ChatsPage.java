@@ -2156,11 +2156,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getDayTxt() {
 		logger.info("Starting of getDayTxt method");
-
-		this.implicitWait(Duration.ofMinutes(10L));
-
 		logger.info("Ending of getDayTxt method");
-
+		
+		try {
+			return lblDay.getText();
+		} catch (Exception e) {
+			logger.debug("There are no long days back chat conversations");;
+		}
 		return lblDay.getText();
 	}
 
@@ -2194,7 +2196,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnRecepientLHSDateTxt() {
 		logger.info("Starting of clickOnRecepientLHSDateTxt method");
 
-		this.implicitWait(Duration.ofMinutes(5L));
+		//this.implicitWait(Duration.ofMinutes(5L));
 		for (int i = 0; i < (lblDate.size()); i++) {
 			System.out.println(lblDate.get(i).getText());
 			if (lblDate.get(i).getText().matches("([0-9]{4})/([0-9]{2})/([0-9]{2})")) {
