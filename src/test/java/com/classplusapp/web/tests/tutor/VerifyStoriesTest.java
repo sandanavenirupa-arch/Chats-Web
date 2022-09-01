@@ -103,6 +103,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 			tutorConversationPage.clickOnCheckVideo();
 
+		//	if(tutorConversationPage.getVideoAddedInBatchesTxt().contains(	expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED)))
 			Assert.assertEquals(tutorConversationPage.getSuccessTxt(), expectedAssertionsProp.getProperty(SUCCESS_TXT));
 
 		} catch (Exception e) {
@@ -131,8 +132,8 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorChatsPage.getBatchGroupHeaderNameTxt(),
 					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
-			Assert.assertTrue(tutorChatsPage.getVideoAddedInBatchesTxt().contains(
-					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED)));
+			Assert.assertEquals(tutorChatsPage.getVideoAddedInBatchesTxt(),
+					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 			// studentEnd
 			studChatsPage.clickOnChatsTab();
@@ -143,8 +144,8 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			Assert.assertEquals(studChatsPage.getBatchGroupHeaderNameTxt(),
 					expectedAssertionsProp.getProperty(BATCH_NAME_TXT));
 
-			Assert.assertTrue(studChatsPage.getVideoAddedInBatchesTxt().contains(
-					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED)));
+			Assert.assertEquals(studChatsPage.getVideoAddedInBatchesTxt(),
+					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Video Added In Batch\" : " + e.getMessage());

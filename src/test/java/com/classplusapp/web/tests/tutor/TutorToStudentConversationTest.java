@@ -92,6 +92,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHSInTutorEnd method");
 
 		try {
+			System.out.println(tutorChatsPage.getDescendingOrderDayStatusOfLHSTxt());
+			System.out.println(tutorChatsPage.getDescendingOrder());
 			Assert.assertTrue(
 					tutorChatsPage.getDescendingOrderDayStatusOfLHSTxt().equals(tutorChatsPage.getDescendingOrder()));
 
@@ -439,6 +441,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSearchRecepientForTutor(studChatsPage);
 			super.testSelectTutorRecepient(studChatsPage);
+			
 			super.testSendMessage(studChatsPage, testDataForChatBox);
 			super.testValidateSendMessage(studChatsPage, testDataForChatBox);
 

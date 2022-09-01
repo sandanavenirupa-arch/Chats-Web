@@ -452,7 +452,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
 
-	@FindBy(xpath = "//span[text()='Gunjan gupta added Java Tutorial For Beginners [2022] | Java Full Course In 11 Hours | Java Programming | Simplilearn in the batch. Watch the video now']")
+	@FindBy(xpath = "(//span[contains(text(),'Gunjan gupta added Java Full Course 2022 | Java Tutorial For Beginners | Core Java Full Course | Simplilearn in the batch. Watch the video now')])[last()]")
 	private WebElement lblVideoAddedInBatches;
 
 	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")

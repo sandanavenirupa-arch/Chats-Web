@@ -85,8 +85,32 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testUIOfCreatedBatchGroupByStudent method");
 	}
+	
+	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start")
+	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start")
+	@Severity(SeverityLevel.MINOR)
+	@Story("Verify in chat search field by name or number but by putting space at the start")
+	public void testSearchInChatByPuttingSpaceAtStart() {
+		logger.info("Starting of testSearchInChatByPuttingSpaceAtStart method");
 
-	@Test(priority = 2, description = "Verify Send Message With Blank Space By Student")
+		try {
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
+			Assert.assertEquals(studChatsPage.getNoConversationTxt(),
+					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
+			
+			studChatsPage.clickOnClearQuery();
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Search Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Search Chats Tab", e);
+		}
+
+		logger.info("Ending of testSearchInChatByPuttingSpaceAtStart method");
+	}
+
+
+	@Test(priority = 3, description = "Verify Send Message With Blank Space By Student")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message With Blank Space By Student")
 	@Story("Verify Send Message With Blank Space")
@@ -108,7 +132,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
 	}
 
-	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page", groups = "sanity")
+	@Test(priority = 4, description = "Verify Student can able to send message in Batch Group Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Student in Batch Group")
@@ -133,7 +157,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageAndTimeStampByStudentInBatchGroup method");
 	}
 
-	@Test(priority = 4, description = "Verify Send Short And Long Message")
+	@Test(priority = 5, description = "Verify Send Short And Long Message")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Short And Long Message")
 	@Story("Verify Send Short And Long Message")

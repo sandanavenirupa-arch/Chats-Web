@@ -13,11 +13,12 @@
 
 	<test name="Tutor End Chats Automation">
 		<classes>
-	
-			 <class
-				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
+	 		<class
+				name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
 				 <class
 				name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
+				 <class
+				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
 			<class
