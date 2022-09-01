@@ -550,6 +550,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getHeaderNameInInfoTxt() {
 		logger.info("Starting of getHeaderNameInInfoTxt method");
+		
+		hardWait(3);
+		
 		logger.info("Ending of getHeaderNameInInfoTxt method");
 
 		return lblHeaderNameInInfo.getText();

@@ -265,7 +265,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you" };
+				"someone@gmail.com", "@$%$##&*", "Good  to  see     you" };
 
 	}
 
@@ -364,7 +364,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			logger.debug("Last chat was on :" + testHowlongChatSaved(facultyChatsPage) + "Done");
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing how long a chat saved\" : " + e.getMessage());
+			Assert.fail("Exception occured while testifng how long a chat saved\" : " + e.getMessage());
 			logger.error("Error occured while testing how long a chat saved", e);
 		}
 
@@ -700,7 +700,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see                you" };
+				"someone@gmail.com", "@$%$##&*", "Good  to  see                you" };
 
 	}
 
