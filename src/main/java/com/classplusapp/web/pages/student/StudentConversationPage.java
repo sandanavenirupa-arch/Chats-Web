@@ -323,7 +323,11 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnTalkToTutorButton() {
 		logger.info("starting of clickOnTalkToTutorButton  method");
 
-		this.clickOnWebElement(btnTalkToTutor);
+		try {
+			this.btnTalkToTutor.click();
+		}catch(Exception e) {
+			this.clickOnWebElement(btnTalkToTutor);
+		}
 
 		logger.info("Ending of clickOnTalkToTutorButton method");
 	}

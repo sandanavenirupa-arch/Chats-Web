@@ -427,7 +427,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you" };
+				"someone@gmail.com", "@$%$##&*", "Good  to  see     you" };
 
 	}
 
@@ -493,6 +493,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testStudentsAreWaitingForYouAtTutorEnd method");
 		try {
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+			studChatsPage.clickOnChatsTab();
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
+			super.testSendMessage(studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
@@ -882,6 +886,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testAddDocumentFileByTutor method");
 		try {
 			super.testAddDocumentFile(tutorChatsPage);
+			
+			studChatsPage.clickOnChatsTab();
+			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSelectTutorRecepient(studChatsPage);
 			super.testAddDocumentFile(studChatsPage);
 
 		} catch (Exception e) {
