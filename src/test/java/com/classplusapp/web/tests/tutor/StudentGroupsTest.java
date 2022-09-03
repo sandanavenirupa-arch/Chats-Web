@@ -16,6 +16,7 @@ import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -408,10 +409,12 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (tutorDriver != null) {
+			if (tutorDriver != null && studentDriver != null && facultyDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

@@ -42,7 +42,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 				WEB_DRIVER.TUTOR_DRIVER_TEST);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
 
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 		this.loginPage = new ClassplusLoginPage(tutorDriver);
