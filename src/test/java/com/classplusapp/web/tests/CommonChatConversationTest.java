@@ -654,7 +654,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			stuChatsPage.setGroupName(groupNames);
 			
 			// Add Participants and Asserted whether added the participants or not
-			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
+			stuChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
 			studentConversationPage
 					.clickOnStudentRecipient(testDataProp.getProperty(Constants.SELECT_STUDENT_ONE__RECEPIENT));
 
@@ -665,9 +665,9 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			// Asserting Change in Participant count
 			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
 
-			stuChatsPage.clickOnClearQuery();
+			stuChatsPage.clickOnClearQueryAtStudentEnd();
 
-			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_TWO__RECEPIENT));
+			stuChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(Constants.STUDENT_TWO__RECEPIENT));
 			studentConversationPage
 					.clickOnStudent2Recipient(testDataProp.getProperty(Constants.SELECT_STUDENT_TWO__RECEPIENT));
 
@@ -678,9 +678,9 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			// Asserting Change in Participant count
 			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
 
-			stuChatsPage.clickOnClearQuery();
+			stuChatsPage.clickOnClearQueryAtStudentEnd();
 
-			stuChatsPage.clickOnSearchRecipients(testDataProp.getProperty(Constants.STUDENT_THREE__RECEPIENT));
+			stuChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(Constants.STUDENT_THREE__RECEPIENT));
 			studentConversationPage
 					.clickOnStudent3Recipient(testDataProp.getProperty(Constants.STUDENT_THREE__RECEPIENT));
 
@@ -691,7 +691,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			// Asserting Change in Participant count
 			Assert.assertEquals(stuChatsPage.getParticipantCountTxt(), stuChatsPage.getListOfParticipantsCountTxt());
 
-			stuChatsPage.clickOnClearQuery();
+			stuChatsPage.clickOnClearQueryAtStudentEnd();
 
 			stuChatsPage.clickOnThreeDottedMenu();
 			stuChatsPage.clickOnRemoveParticipant();

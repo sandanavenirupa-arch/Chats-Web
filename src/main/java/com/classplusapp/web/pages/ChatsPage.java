@@ -96,6 +96,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//input[@placeholder='Search by name or number']")
 	private WebElement txtSearchBar;
+	
+	@FindBy(xpath = "//input[@placeholder='Search by name']")
+	private WebElement txtSearchBarAtStudentEnd;
 
 	@FindBy(xpath = "//span[text()='Gunjan']")
 	private WebElement lblSenderName;
@@ -865,6 +868,19 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnSearchRecipients method");
 	}
 
+	public void clickOnSearchRecipientsForStudent(String userName) {
+		logger.info("Starting of clickOnSearchRecipientsForStudent method");
+
+		this.txtSearchBarAtStudentEnd.click();
+		this.txtSearchBarAtStudentEnd.clear();
+		this.txtSearchBarAtStudentEnd.sendKeys(userName);
+		this.txtSearchBarAtStudentEnd.sendKeys(Keys.ENTER);
+		hardWait(5);
+
+		logger.info("Ending of clickOnSearchRecipientsForStudent method");
+	}
+
+	
 	public void clickOnRecipients(String userName) {
 		logger.info("Starting of clickOnRecipients method");
 
@@ -979,7 +995,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Starting of clickOnClearQuery method");
 	}
+	
+	public void clickOnClearQueryAtStudentEnd() {
+		logger.info("Starting of clickOnClearQuery method");
 
+		this.txtSearchBarAtStudentEnd.clear();
+		this.implicitWait(Duration.ofSeconds(5L));
+
+		logger.info("Starting of clickOnClearQuery method");
+	}
+	
+	
+	
 	public void clickOnImgAttachment() {
 		logger.info("Starting of clickOnImgAttachment method");
 
@@ -1839,7 +1866,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getErrorFetchingConversationTxt method");
 
 		this.explicitWait(msgErrorFetchingInConversation);
-
+		
 		logger.info("Ending of getErrorFetchingConversationTxt method");
 
 		return msgErrorFetchingInConversation.getText();

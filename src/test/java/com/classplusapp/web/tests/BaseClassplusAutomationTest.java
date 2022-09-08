@@ -249,7 +249,7 @@ public class BaseClassplusAutomationTest {
 				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
 
 				
-				 options.setHeadless(true); options.addArguments("--no-sandbox");
+				// options.setHeadless(true); options.addArguments("--no-sandbox");
 				 
 
 				driver = new ChromeDriver(options);

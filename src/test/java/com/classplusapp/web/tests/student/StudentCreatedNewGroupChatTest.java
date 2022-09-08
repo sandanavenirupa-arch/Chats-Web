@@ -88,18 +88,18 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQuery method");
 
 		try {
-			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			String lblErrorFetchingInConveration = student1ChatsPage.getErrorFetchingConversationTxt();
 			Assert.assertEquals(lblErrorFetchingInConveration,
 					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
 
-			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
 
 			String lblItsEmptyOUtHere = student1ChatsPage.getItsEmptyOutHereTxt();
 			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
-			student1ChatsPage.clickOnClearQuery();
+			//student1ChatsPage.clickOnClearQueryAtStudentEnd();
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -155,12 +155,11 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOption method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 5, description = "Verify selected list green dot or not if online in New group chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in  New group chat Pagee")
 	@Story("Verify selected list  green dot or not if online in New group chat Page")
-	public void testGreenDotInGroupChatByStudentOne(String browser) {
+	public void testGreenDotInGroupChatByStudentOne() {
 		logger.info("Starting of testGreenDotInGroupChatByStudentOne method");
 
 		try {
@@ -210,7 +209,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			student2ChatsPage.clickOnChatsTab();
-			student2ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			student2ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentTwoConversationPage
 					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
@@ -649,12 +648,13 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(deleteGroup,
 					expectedAssertionsProp.getProperty("toast.message.delete.group.conversation"));
 
-			student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 			// Not working in the site in progress of assertion
 
 			// Validating the Deleted Conversation //
-			// assertTrue(this.student1ChatsPage.getNoConversationTxt());
+			Assert.assertEquals(student1ChatsPage.getNoConversationFoundTxt(),
+					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
@@ -683,7 +683,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			String leaveGroup = student2ChatsPage.getLeftGroupTxt();
 			Assert.assertEquals(leaveGroup, expectedAssertionsProp.getProperty(TOAST_FOR_LEAVE_GROUP_TXT));
 
-			student2ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			student2ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 			Assert.assertEquals(student2ChatsPage.getNoConversationFoundTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
