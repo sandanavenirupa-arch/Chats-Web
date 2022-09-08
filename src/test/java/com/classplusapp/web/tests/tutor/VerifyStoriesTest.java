@@ -137,7 +137,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 			// studentEnd
 			studChatsPage.clickOnChatsTab();
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label
