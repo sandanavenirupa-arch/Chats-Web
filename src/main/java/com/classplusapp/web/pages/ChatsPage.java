@@ -1170,13 +1170,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public void clickOnMenuVerticalIcon() {
 		logger.info("Starting of clickOnMenuVerticalIcon method");
-
-		hardWait(5);
-	//	this.explicitWait(mnuThreeDotVerticalIcon);
-		//this.mnuThreeDotVerticalIcon.click();
-		this.clickOnWebElement(mnuThreeDotVerticalIcon);
-		//this.fluentWait(mnuThreeDotVerticalIcon);
-
+		
+		try {
+			this.explicitWait(mnuThreeDotVerticalIcon);
+			this.mnuThreeDotVerticalIcon.click();
+		}catch(Exception e) {
+			this.explicitWait(mnuThreeDotVerticalIcon);
+			this.clickOnWebElement(mnuThreeDotVerticalIcon);		}
+		
+	
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
 
@@ -1206,13 +1208,17 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnTurnOffReplies() {
 		logger.info("Starting of clickOnTurnOfReplies method");
 
-		try {
+	/*	try {
+			
 			this.lblTurnOfReplies.click();
 		} catch (Exception e) {
 			this.clickOnWebElement(lblTurnOfReplies);
 
 		}
-
+*/
+		this.explicitWait(lblTurnOfReplies);
+		this.lblTurnOfReplies.click();
+		
 		logger.info("Ending of clickOnTurnOfReplies method");
 	}
 
@@ -1516,6 +1522,18 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 			return false;
 		}
 	}
+	
+
+	public boolean getSearchBarStudentEndTxt() {
+		logger.info("Starting of getSearchBarTxt method");
+		logger.info("Ending of getSearchBarTxt method");
+
+		try {
+			return txtSearchBarAtStudentEnd.isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
+	}
 
 	public String getFacultyNameTxt() {
 		logger.info("Starting of getFacultyNameTxt method");
@@ -1699,6 +1717,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getWriteSomethingHereTxt method");
 
 		try {
+			hardWait(2);
 			return txtWriteSomethingHere.isDisplayed();
 		} catch (Exception e) {
 			return false;

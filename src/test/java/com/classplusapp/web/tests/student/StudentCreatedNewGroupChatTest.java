@@ -370,7 +370,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			student1ChatsPage.clickOnMenuVerticalIcon();
-			try {
+		
 				if (student1ChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
 					student1ChatsPage.clickOnTurnOffReplies();
 
@@ -385,17 +385,15 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 					Assert.assertEquals(lblInfoStudentTwoEnd,
 							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT));
 
+				}else {
+					student1ChatsPage.clickOnTurnOffReplies();
+
+					String turnOnReplies = student1ChatsPage.getTurnedOnRepliesTxt();
+					Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
+
+					super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 				}
-			} catch (Exception e) {
-				student1ChatsPage.clickOnTurnOnReplies();
-
-				String turnOnReplies = student1ChatsPage.getTurnedOnRepliesTxt();
-				Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
-
-				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			}
-
+			
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing TurnOffOnReplies By StudentOne : " + e.getMessage());
 			logger.error("Error occured while testing TurnOffOnReplies By StudentOne ", e);
@@ -462,10 +460,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudentTwo method");
 
 		try {
-			if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
 				student1ChatsPage.clickOnMenuVerticalIcon();
 				student1ChatsPage.clickOnTurnOnReplies();
-			}
+			}*/
 			student2ChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
@@ -506,10 +504,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentTwo method");
 
 		try {
-			if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
 				student1ChatsPage.clickOnMenuVerticalIcon();
 				student1ChatsPage.clickOnTurnOnReplies();
-			}	
+			}	*/
 				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 				super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));

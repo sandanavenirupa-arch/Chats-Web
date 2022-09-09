@@ -25,7 +25,6 @@ import io.qameta.allure.Story;
 @Epic("Start a conversation")
 @Feature("Faculty to Faculty Conversation")
 public class FacultyToFacultyConversationTest extends CommonChatConversationTest {
-
 	private WebDriver facultyOneDriver = null;
 	private WebDriver facultyTwoDriver = null;
 	private ChatsPage facultyOneChatsPage = null;
@@ -59,7 +58,6 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 			// Tutor End
 			super.testChatsTab(facultyOneChatsPage);
-
 			// Faculty End
 			super.testChatsTab(facultyTwoChatsPage);
 
@@ -124,14 +122,12 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
-			String lblErrorFetchingInConveration = facultyOneChatsPage.getErrorFetchingConversationTxt();
-			Assert.assertEquals(lblErrorFetchingInConveration,
+			Assert.assertEquals(facultyOneChatsPage.getErrorFetchingConversationTxt(),
 					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
 
 			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
 
-			String lblItsEmptyOUtHere = facultyOneChatsPage.getItsEmptyOutHereTxt();
-			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+			Assert.assertEquals(facultyOneChatsPage.getItsEmptyOutHereTxt(), expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
 			facultyOneChatsPage.clickOnClearQuery();// insert step into search method
 

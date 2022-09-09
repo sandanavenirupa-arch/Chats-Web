@@ -69,7 +69,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			// Assert for more option
 			super.testMoreOptionsImage(studChatsPage);
 			// Search Bar
-			super.testSearchBarLabel(studChatsPage);
+			super.testSearchBarLabelAtStudentEnd(studChatsPage);
 
 			// Assertion for Label Users
 			Assert.assertEquals(studChatsPage.getMessageTxt(), expectedAssertionsProp.getProperty(LABEL_MESSAGES));
@@ -94,7 +94,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchInChatByPuttingSpaceAtStart method");
 
 		try {
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			Assert.assertEquals(studChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
@@ -145,7 +145,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 			// Student End
 			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));

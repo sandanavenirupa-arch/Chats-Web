@@ -83,6 +83,14 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSearchBarLabel method");
 	}
+	
+	public void testSearchBarLabelAtStudentEnd(ChatsPage chatsPage) {
+		logger.info("Starting of testSearchBarLabelAtStudentEnd method");
+
+		assertTrue(chatsPage.getSearchBarStudentEndTxt());
+
+		logger.info("Ending of testSearchBarLabelAtStudentEnd method");
+	}
 
 	public void testMessageLabel(ChatsPage chatsPage) {
 		logger.info("Starting of testMessageLabel method");
