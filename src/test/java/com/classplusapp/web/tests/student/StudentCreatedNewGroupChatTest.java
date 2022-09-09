@@ -412,6 +412,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testGroupInformation method");
 
 		try {
+			Thread.sleep(5000);
 			student1ChatsPage.clickOnMenuVerticalIcon();
 			student1ChatsPage.clickOnGroupInformation();
 
