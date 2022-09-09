@@ -377,10 +377,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testSelectTutorRecepient method");
 	}
 
+	public void checkEnableModeForChatBox(ChatsPage chatsPage,String message){
+		
+		
+		
+	}
 	public void testSendMessage(ChatsPage chatsPage, String message) {
 		logger.info("Starting of testSendMessage method");
 
 		// Assertipon for chat box
+		
 		assertTrue(chatsPage.getWriteSomethingHereTxt());
 
 		chatsPage.clickOnWriteSomeThingHereLabel(message);

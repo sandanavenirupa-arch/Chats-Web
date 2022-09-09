@@ -427,7 +427,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			student1ChatsPage.clickOnBackInGroupInformation();
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Gro : " + e.getMessage());
+			Assert.fail("Exception occured while testing Group Information : " + e.getMessage());
 			logger.error("Error occured while testing Group Information", e);
 		}
 
@@ -502,9 +502,14 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentTwo method");
 
 		try {
-			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+				student1ChatsPage.clickOnMenuVerticalIcon();
+				student1ChatsPage.clickOnTurnOnReplies();
+			}	
+				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+				super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			
 
 		} catch (Exception e) {
 			logger.error("Error occured while testing Send Message in Group  By StudentTwo", e);

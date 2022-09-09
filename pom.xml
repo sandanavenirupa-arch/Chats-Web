@@ -130,8 +130,8 @@
 
 					</systemPropertyVariables>
 					<suiteXmlFiles>
-					<suiteXmlFile>${FacultySuiteTestNg.xml}</suiteXmlFile> 
-					<suiteXmlFile>${StudentSuiteTestNg.xml}</suiteXmlFile> 
+				<!-- 	<suiteXmlFile>${FacultySuiteTestNg.xml}</suiteXmlFile> 
+					<suiteXmlFile>${StudentSuiteTestNg.xml}</suiteXmlFile>  -->
 					<suiteXmlFile>${TutorSuiteTestNg.xml}</suiteXmlFile>
 					
 							

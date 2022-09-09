@@ -1059,6 +1059,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnWriteSomeThingHereLabel method");
 	}
+	
+	public boolean isSelectedWriteSomethingHereLabel() {
+		logger.info("Starting of isSelectedWriteSomethingHereLabel method");
+		logger.info("Ending of isSelectedWriteSomethingHereLabel method");
+	
+		return txtWriteSomethingHere.isSelected();
+		
+	}
 
 	public void setCopiedTextToWriteSomethingHereLabel() {
 		logger.info("Starting of setCopiedTextToWriteSomethingHereLabel method");
@@ -1792,6 +1800,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		this.explicitWait(txtTurnedOffReplies);
 
 		return txtTurnedOffReplies.getText();
+	}
+	
+	public boolean isDisplayedTurnedOffRepliesInfoTxt() {
+		return txtTurnedOffReplies.isDisplayed();
 	}
 
 	public String getCannotUploadMoreImagesTxt() {
