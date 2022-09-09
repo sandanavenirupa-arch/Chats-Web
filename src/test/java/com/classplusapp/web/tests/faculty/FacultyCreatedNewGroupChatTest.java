@@ -35,7 +35,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(FacultyCreatedNewGroupChatTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in FacultyCreatedNewGroupChat");
@@ -51,9 +51,9 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of initClassplusSiteLogin method in FacultyCreatedNewGroupChat");
 	}
-	
+
 	@Test(priority = 1, description = "Verify UI of the screen should be perfect. Left side all persons lists should appear, search field should be available.")
-	@Severity(SeverityLevel.CRITICAL)
+	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify UI of the screen should be perfect. Left side all persons lists should appear, search field should be available.")
 	@Story("Verify UI of the screen should be perfect. Left side all persons lists should appear, search field should be available.")
 	public void testUINewGroupChatByFaculty() {
@@ -84,20 +84,26 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(facultyOneChatsPage.getParticipantCountTxt(),
 					facultyOneChatsPage.getListOfParticipantsCountTxt());
 			// Assertion for admin tag
-			Assert.assertEquals(facultyConversationPage.getAdminTagTxt(), expectedAssertionsProp.getProperty(ADMIN_TAG));
+			Assert.assertEquals(facultyConversationPage.getAdminTagTxt(),
+					expectedAssertionsProp.getProperty(ADMIN_TAG));
+			// Color for admin text
 			Assert.assertEquals(facultyConversationPage.isDisplayedGreenColor(),
 					expectedAssertionsProp.getProperty(COLOR_FOR_ADMIN_TAG));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing create group without participants : " + e.getMessage());
-			logger.error("Error occured while testing create group without participants", e);
+			Assert.fail(
+					"Exception occured while testing UI of the screen should be perfect. Left side all persons lists should appear, search field should be available. : "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing UI of the screen should be perfect. Left side all persons lists should appear, search field should be available.",
+					e);
 		}
 
 		logger.info("Ending of testUINewGroupChatByFaculty method");
 	}
 
 	@Test(priority = 2, description = "Verify Search with Invalid Queries")
-	@Severity(SeverityLevel.MINOR)
+	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
 	public void testSearchWithInvalidQuery() {
@@ -126,7 +132,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 	}
 
 	@Test(priority = 3, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")
-	@Severity(SeverityLevel.CRITICAL)
+	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify Whether New Group Can Be Created Without Any Participants Or Not")
 	@Story("Verify Whether New Group Can Be Created Without Any Participants Or Not")
 	public void testCreateGroupWithoutParticipantsByFaculty() {
@@ -150,10 +156,10 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateGroupWithoutParticipantsByFaculty method");
 	}
 
-	@Test(priority = 4, description = "Verify With No Filters")
-	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description:Verify Verify With No Filters")
-	@Story("Verify With No Filters")
+	@Test(priority = 4, description = "Verify With No Filters at Faculty New Group Chat")
+	@Severity(SeverityLevel.NORMAL)
+	@Description("Test Description:Verify Verify With No Filters at Faculty New Group Chat")
+	@Story("Verify With No Filters at Faculty New Group Chat")
 	public void testWithNoFilterOption() {
 		logger.info("Starting of testWithNoFilterOption method");
 
@@ -161,47 +167,50 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertFalse(facultyOneChatsPage.getImgFilter());
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing With No Filters : " + e.getMessage());
-			logger.error("Error occured while testing With No Filters ", e);
+			Assert.fail("Exception occured while testing With No Filters at Faculty New Group Chat: " + e.getMessage());
+			logger.error("Error occured while testing With No Filters at Faculty New Group Chat", e);
 		}
 
 		logger.info("Ending of testWithNoFilterOption method");
 	}
 
-	@Parameters({ "browser" })
-	@Test(priority = 5, description = "Verify selected list  green dot or not if online in New group chat Page")
+	@Test(priority = 5, description = "Verify selected list green dot or not if online in New group chat Page")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify selected list  green dot or not if online in  New group chat Pagee")
-	@Story("Verify selected list  green dot or not if online in New group chat Page")
-	public void testGreenDotInGroupChatByFacultyOne(String browser) {
+	@Description("Test Description:Verify selected list green dot or not if online in  New group chat Pagee")
+	@Story("Verify selected list green dot or not if online in New group chat Page")
+	public void testGreenDotInGroupChatByFacultyOne() {
 		logger.info("Starting of testGreenDotInGroupChatByFacultyOne method");
 
 		try {
 			Assert.assertFalse(facultyOneChatsPage.getNoGreenColorDisplayed());
+
 			facultyConversationPage.clickOnHeaderBackButton();
-			
+
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Tutor With Active Item Greed Dot By FacultyOne: "
-					+ e.getMessage());
-			logger.error("Error occured while testing Tutor With Active Item Greed Dot By FacultyOne", e);
+			Assert.fail(
+					"Exception occured while testingselected list green dot or not if online in New group chat Page By FacultyOne: "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while selected list green dot or not if online in New group chat Page By FacultyOne",
+					e);
 		}
 
 		logger.info("Ending of testGreenDotInGroupChatByFacultyOne method");
 	}
 
-	@Test(priority = 6, description = "Verify Create NewGroupChat By Tutor",groups="sanity")
+	@Test(priority = 6, description = "Verify Create NewGroupChat By FacultyS", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Create NewGroupChat By Faculty")
 	@Story("Verify Create NewGroupChat By Faculty")
 	public void testCreateNewGroupChatByFaculty() {
 		logger.info("Starting of testCreateNewGroupChatByFaculty method");
 
-		try {			
+		try {
 			facultyOneChatsPage.clickOnChatsTab();
 			facultyOneChatsPage.clickOnImgMoreOptions();
 			facultyOneChatsPage.clickOnNewGroupChat();
 			facultyOneChatsPage.setGroupName(testDataProp.getProperty(FACULTY_CREATED_GROUP_NAME));
-			
+
 			// Add Participants and Asserted whether added the participants or not
 			facultyOneChatsPage
 					.clickOnSearchRecipients(testDataProp.getProperty(Constants.SEARCH_FOR_FACULTY_TWO_RECEPIENT));
@@ -232,18 +241,18 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(GROUP_CREATED_TXT));
 
 			// Assertion for Updated group name
-		//	Assert.assertEquals(facultyOneChatsPage.getGroupName(),
-			//		expectedAssertionsProp.getProperty(Constants.FACULTY_CREATED_GROUP_NAME));
+			// Assert.assertEquals(facultyOneChatsPage.getGroupName(),
+			// expectedAssertionsProp.getProperty(Constants.FACULTY_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
-			logger.error("Error occured while testing New group chat", e);
+			Assert.fail("Exception occured while testing Create NewGroupChat : " + e.getMessage());
+			logger.error("Error occured while testing Create NewGroupChat", e);
 		}
 
 		logger.info("Ending of testCreateNewGroupChatByFaculty method");
 	}
 
-	@Test(priority = 7, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.",groups="sanity")
+	@Test(priority = 7, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
 	@Story("Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
@@ -252,19 +261,14 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(facultyOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-			
-		
 			super.testChatsTab(facultyTwoChatsPage);
-
-					
 			super.testSearchBar(facultyTwoChatsPage);
+
 			super.testSearchFacultyCreatedGroup(facultyTwoChatsPage);
 			super.testSelectFacultyCreatedGroup(facultyTwoChatsPage);
-
 			super.testValidateReceivedMessage(facultyTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			super.testSendMessage(facultyTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
 			super.testValidateReceivedMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
@@ -276,7 +280,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 	}
 
 	@Test(priority = 8, description = "Verify Send Short And Long Message")
-	@Severity(SeverityLevel.CRITICAL)
+	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify Send Short And Long Message")
 	@Story("Verify Send Short And Long Message")
 	public void testSendShortAndLongMessageByFacultyOne() {
@@ -316,7 +320,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			Assert.assertEquals(facultyOneChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
 			super.testValidateSendMessage(facultyOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-		
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message With Time Stamp\" : " + e.getMessage());
 			logger.error("Error occured while testing Send Message With Time Stamp", e);
@@ -326,7 +330,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 	}
 
 	@Test(priority = 10, description = "Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo in group ")
-	@Severity(SeverityLevel.CRITICAL)
+	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo in group")
 	@Story("Verify that how much time is it taking to send a message from FacultyOne to FacultyTwo")
 	public void testConversationTimePeriodForFacultyOnetoFacultyTwoInGroup() {
@@ -357,7 +361,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testConversationTimePeriodForFacultyOnetoFacultyTwoInGroup method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

@@ -412,7 +412,6 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testGroupInformation method");
 
 		try {
-			Thread.sleep(5000);
 			student1ChatsPage.clickOnMenuVerticalIcon();
 			student1ChatsPage.clickOnGroupInformation();
 
@@ -463,6 +462,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudentTwo method");
 
 		try {
+			if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+				student1ChatsPage.clickOnMenuVerticalIcon();
+				student1ChatsPage.clickOnTurnOnReplies();
+			}
 			student2ChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 

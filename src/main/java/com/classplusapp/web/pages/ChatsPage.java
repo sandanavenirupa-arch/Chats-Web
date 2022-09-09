@@ -1171,8 +1171,11 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnMenuVerticalIcon() {
 		logger.info("Starting of clickOnMenuVerticalIcon method");
 
-		hardWait(2);
-		this.fluentWait(mnuThreeDotVerticalIcon);
+		hardWait(5);
+	//	this.explicitWait(mnuThreeDotVerticalIcon);
+		//this.mnuThreeDotVerticalIcon.click();
+		this.clickOnWebElement(mnuThreeDotVerticalIcon);
+		//this.fluentWait(mnuThreeDotVerticalIcon);
 
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
