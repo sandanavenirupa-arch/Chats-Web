@@ -5,14 +5,15 @@
 	<parameter name="siteURL"
 		value="https://webp-gcp.classplusapp.com" />
 
-	<groups>
+<!-- 	<groups>
 		<run>
 			<include name="sanity" />
 		</run>
-	</groups>
+	</groups> -->
 
 	<test name="Tutor End Chats Automation">
 		<classes>
+		
 		
 			 <class 
 			 	name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
@@ -31,7 +32,7 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />  
 			 <class 
-			 	name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" />
+			 	name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
 			
 		
 		</classes>
