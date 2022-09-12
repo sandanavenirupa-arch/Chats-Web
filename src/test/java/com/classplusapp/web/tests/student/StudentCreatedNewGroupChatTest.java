@@ -45,10 +45,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 
 		this.studentDriver1 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 		this.student1ChatsPage = new ChatsPage(this.studentDriver1);
 		this.studentDriver2 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 
 		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
 		this.studentOneConversationPage = new StudentConversationPage(this.studentDriver1);
@@ -80,7 +80,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testNewGroupChatByStudentOne method");
 	}
 
-	/*@Test(priority = 2, description = "Verify Search with Invalid Queries")
+	@Test(priority = 2, description = "Verify Search with Invalid Queries")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
@@ -463,7 +463,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
 				student1ChatsPage.clickOnMenuVerticalIcon();
 				student1ChatsPage.clickOnTurnOnReplies();
-			}
+			}*/
 			student2ChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
@@ -507,7 +507,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
 				student1ChatsPage.clickOnMenuVerticalIcon();
 				student1ChatsPage.clickOnTurnOnReplies();
-			}	
+			}	*/
 				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 				super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
@@ -660,8 +660,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			// Not working in the site in progress of assertion
 
 			// Validating the Deleted Conversation //
-		//	Assert.assertEquals(student1ChatsPage.getNoConversationFoundTxt(),
-				//	expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
+			Assert.assertEquals(student1ChatsPage.getNoConversationFoundTxt(),
+					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
@@ -692,8 +692,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 			student2ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
-		//	Assert.assertEquals(student2ChatsPage.getNoConversationFoundTxt(),
-				//	expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
+			Assert.assertEquals(student2ChatsPage.getNoConversationFoundTxt(),
+					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Leave Group : " + e.getMessage());
@@ -702,7 +702,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testLeaveGroupByStudentTwo method");
 	}
-*/
+
 	@AfterClass(groups="sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
@@ -711,8 +711,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			if (studentDriver1 != null && student2ChatsPage != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
+				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

@@ -38,7 +38,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin methond");
 		
 		this.driver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.startBroadCastPage = new StartBroadCastPage(this.driver);
@@ -263,7 +263,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			if (driver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

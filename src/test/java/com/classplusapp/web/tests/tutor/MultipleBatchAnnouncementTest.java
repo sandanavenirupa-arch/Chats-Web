@@ -42,9 +42,9 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in MultipleBatchAnnouncementTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 		this.stuDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.stuChatsPage = new ChatsPage(this.stuDriver);
@@ -275,8 +275,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 			if (tutorDriver != null && stuDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

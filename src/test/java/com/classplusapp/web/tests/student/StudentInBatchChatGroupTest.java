@@ -38,9 +38,9 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
 		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
 
 		this.loginPage = new ClassplusLoginPage(tutorDriver);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
@@ -59,7 +59,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			// Student End
 			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
@@ -195,8 +195,8 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			if (tutorDriver != null && studentDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
 
 				logger.info("Driver quit successfully");
 			}

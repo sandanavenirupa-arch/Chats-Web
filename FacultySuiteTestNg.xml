@@ -16,12 +16,12 @@
 				
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
-			<class
+			 <class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
 			<class
-				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" /> 
 			<class
 				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
 		</classes>

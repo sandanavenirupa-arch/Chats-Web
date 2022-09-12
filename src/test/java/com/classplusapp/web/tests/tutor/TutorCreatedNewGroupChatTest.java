@@ -46,11 +46,11 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
 		this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
 		this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
-				WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
 
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.studChatsPage = new ChatsPage(this.studentDriver);
@@ -1016,9 +1016,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			if (tutorDriver != null && studentDriver != null && studentDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
+				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
+				this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

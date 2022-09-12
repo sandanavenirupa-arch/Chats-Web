@@ -38,9 +38,9 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Starting of initClassplusSiteLogin method in FacultyToFacultyConversationTest");
 
 		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 		this.facultyTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_TWO_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 
 		this.facultyTwoChatsPage = new ChatsPage(this.facultyTwoDriver);
 		this.facultyOneChatsPage = new ChatsPage(this.facultyOneDriver);
@@ -491,8 +491,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 			if (facultyOneDriver != null && facultyTwoDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
+				this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

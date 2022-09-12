@@ -49,9 +49,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest);
 		this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
-				WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+				WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest);
 
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.parentChatsPage = new ChatsPage(this.parentDriver);
