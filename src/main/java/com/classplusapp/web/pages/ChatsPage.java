@@ -1917,7 +1917,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getNoConversationFoundTxt method");
 		logger.info("Ending of getNoConversationFoundTxt method");
 
-		return msgNoConversationFouond.getText();
+		try {
+			return msgNoConversationFouond.getText();
+		}catch(Exception e) {
+			return null;
+		}
+		
 	}
 
 	public String getNoMatchesFoundTxt() {

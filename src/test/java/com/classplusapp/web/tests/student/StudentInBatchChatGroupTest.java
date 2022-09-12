@@ -59,7 +59,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			// Student End
 			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
