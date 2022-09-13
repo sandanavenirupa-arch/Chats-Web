@@ -148,7 +148,6 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Starting of testSearchAndSelectRecipientByFacultyOne method");
 
 		try {
-			// Search and select the faculty recepient
 			super.testSearchRecepientForFacultyTwo(facultyOneChatsPage);
 			super.testSelectFacultyTwoRecepient(facultyOneChatsPage);
 

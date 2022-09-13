@@ -210,7 +210,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageUsingKeyEnterByStudent method");
 
 		try {
-			super.testSearchRecepientForTutor(studChatsPage);
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			studChatsPage.clickOnEnterKeyUsingKeyBoard();
@@ -387,7 +387,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS : "
+					"Exception occured while tesing that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS : "
 							+ e.getMessage());
 			logger.error(
 					"Error occured while testing that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS",
@@ -442,7 +442,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByStudent method");
 
 		try {
-			super.testSearchRecepientForTutor(studChatsPage);
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 			
 			super.testSendMessage(studChatsPage, testDataForChatBox);
@@ -497,7 +497,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			studChatsPage.clickOnChatsTab();
-			super.testSearchRecepientForTutor(studChatsPage);
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 			super.testSendMessage(studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
@@ -539,7 +539,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			studChatsPage.clickOnChatsTab();
-			super.testSearchRecepientForTutor(studChatsPage);
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 			
 			super.testAddDocumentFile(studChatsPage);
@@ -827,7 +827,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			this.studentConversationPage = new StudentConversationPage(this.studentDriver);
 
 			super.testChatsTab(studChatsPage);
-			super.testSearchRecepientForTutor(studChatsPage);
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 
 			// Asserting status of day

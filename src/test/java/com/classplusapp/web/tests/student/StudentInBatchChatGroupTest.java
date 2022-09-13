@@ -59,7 +59,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			// Student End
 			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			// Assertion for Batch label String LblStudentEndBatchGroupHeaderName =
@@ -99,7 +99,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			Assert.assertEquals(studChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
-			studChatsPage.clickOnClearQuery();
+			studChatsPage.clickOnClearQueryAtStudentEnd();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search in Chats Tab: " + e.getMessage());
@@ -143,9 +143,9 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
 			// Student End
-			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
-			studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			super.testChatsTab(tutorChatsPage);
+			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
