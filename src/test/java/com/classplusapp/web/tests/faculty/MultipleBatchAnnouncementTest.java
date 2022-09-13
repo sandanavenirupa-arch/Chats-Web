@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.faculty;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -27,14 +26,13 @@ import io.qameta.allure.Story;
 @Epic("Multiple-Batch-Announcement")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
-
 	private WebDriver driver = null;
 	private MultipleBatchAnnouncementPage multipleBatchAnnouncementPage = null;
 	private ChatsPage chatsPage = null;
 
 	private static final Logger logger = Logger.getLogger(MultipleBatchAnnouncementTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
@@ -48,7 +46,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions",groups="sanity")
+	@Test(priority = 1, description = "Verify Multiple batch announcement in moreOptions", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Multiple batch announcement in moreOptions")
 	@Story("Verify Multiple batch announcement in moreOptions")
@@ -125,7 +123,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInMultiBatchAnnouncement method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement",groups="sanity")
+	@Test(priority = 4, description = "Verify Select Recipient in Multiple batch announcement", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipient in Multiple batch announcement")
 	@Story("Verify Select Recipient in Multiple batch announcementv")
@@ -205,7 +203,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
+	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -258,7 +256,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAnnouncementInBatchGroupAtFacultyEnd method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

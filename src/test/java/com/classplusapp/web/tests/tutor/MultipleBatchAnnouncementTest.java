@@ -188,10 +188,10 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text", groups = "sanity")
+	@Test(priority = 5, description = "Make Announcement", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("Make Announcement with Attachments.")
+	@Description("Test Description: Make Announcement")
+	@Story("Make Announcement")
 	public void testMakeAnnouncement() {
 		logger.info("Starting of testMakeAnnouncement method");
 
@@ -211,10 +211,10 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testMakeAnnouncement method");
 	}
 
-	@Test(priority = 6, description = "whether announcement which is made is displayed in the Announcement tab or not")
+	@Test(priority = 6, description = "whether announcement which is made is displayed in the Announcement tab or not at Tutor end")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("whether announcement which is made is displayed in the Announcement tab or not")
+	@Description("Test Description:Verify swhether announcement which is made is displayed in the Announcement tab or not at Tutor end")
+	@Story("Verify swhether announcement which is made is displayed in the Announcement tab or not at Tutor end")
 	public void testAnnouncementInBatchGroupAtTutorEnd() {
 		logger.info("Starting of testAnnouncementInBatchGroupAtTutorEnd method");
 
@@ -229,20 +229,20 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing  announcement which is made is displayed in the Announcement tab or not : "
+					"Exception occured while testing  announcement which is made is displayed in the Announcement tab or not at Tutor end : "
 							+ e.getMessage());
 			logger.error(
-					"Error occured while testing  announcement which is made is displayed in the Announcement tab or not",
+					"Error occured while testing  announcement which is made is displayed in the Announcement tab or not at Tutor end",
 					e);
 		}
 
 		logger.info("Ending of testAnnouncementInBatchGroupAtTutorEnd method");
 	}
 
-	@Test(priority = 7, description = "whether announcement which is made is displayed in the Announcement tab or not")
+	@Test(priority = 7, description = "whether announcement which is made is displayed in the Announcement tab or not at Student end")
 	@Severity(SeverityLevel.MINOR)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("whether announcement which is made is displayed in the Announcement tab or not")
+	@Description("Test Description: Make Announcement with attachments like Document,Image and Text at Student end")
+	@Story("whether announcement which is made is displayed in the Announcement tab or not at Student end")
 	public void testAnnouncementInBatchGroupAtStudentEnd() {
 		logger.info("Starting of testAnnouncementInBatchGroupAtStudentEnd method");
 
@@ -257,10 +257,10 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing announcement which is made is displayed in the Announcement tab or not : "
+					"Exception occured while testing announcement which is made is displayed in the Announcement tab or not at Student end : "
 							+ e.getMessage());
 			logger.error(
-					"Error occured while testing  announcement which is made is displayed in the Announcement tab or not",
+					"Error occured while testing  announcement which is made is displayed in the Announcement tab or not at Student end",
 					e);
 		}
 

@@ -1,8 +1,6 @@
 package com.classplusapp.web.tests;
 
-import static com.classplusapp.chat.util.Constants.LABEL_LOGIN_HEADING;
-import static com.classplusapp.chat.util.Constants.LABEL_OTP_HEADING;
-import static com.classplusapp.chat.util.Constants.LOGIN_OTP;
+import static com.classplusapp.chat.util.Constants.*;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;

@@ -43,7 +43,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
@@ -61,7 +61,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor and Parent can able to click Chats Tab ",groups="sanity")
+	@Test(priority = 1, description = "Verify Tutor and Parent can able to click Chats Tab ", groups = "sanity")
 	@Description("Test Description:Verify Tutor and Parent can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor and Parent can able to click Chats Tab")
@@ -88,10 +88,10 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndParentEnd method");
 	}
 
-	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start")
-	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start")
+	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start by Tutor")
+	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start by Tutor")
 	@Severity(SeverityLevel.MINOR)
-	@Story("Verify in chat search field by name or number but by putting space at the start")
+	@Story("Verify in chat search field by name or number but by putting space at the start by Tutor")
 	public void testSearchInChatByPuttingSpaceAtStartByTutor() {
 		logger.info("Starting of testSearchInChatByPuttingSpaceAtStartByTutor method");
 
@@ -100,7 +100,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 			Assert.assertEquals(tutorChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
-			
+
 			tutorChatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
@@ -110,11 +110,11 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSearchInChatByPuttingSpaceAtStartByTutor method");
 	}
-	
-	@Test(priority = 3, description = "Verify in chat search field by name or number but by putting space at the start")
-	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start")
+
+	@Test(priority = 3, description = "Verify in chat search field by name or number but by putting space at the start by Parent")
+	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start by Parent")
 	@Severity(SeverityLevel.MINOR)
-	@Story("Verify in chat search field by name or number but by putting space at the start")
+	@Story("Verify in chat search field by name or number but by putting space at the start  by Parent")
 	public void testSearchInChatByPuttingSpaceAtStartByParent() {
 		logger.info("Starting of testSearchInChatByPuttingSpaceAtStartByParent method");
 
@@ -123,7 +123,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 			Assert.assertEquals(parentChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
-			
+
 			parentChatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
@@ -134,7 +134,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchInChatByPuttingSpaceAtStartByParent method");
 	}
 
-	@Test(priority = 4, description = "Verify Start a conversation in moreOptions",groups="sanity")
+	@Test(priority = 4, description = "Verify Start a conversation in moreOptions", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a conversation in moreOptions")
 	@Story("Verify Start a conversation in moreOptions")
@@ -157,7 +157,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversation method");
 	}
 
-	@Test(priority = 5, description = "Verify Filters for Parent",groups="sanity")
+	@Test(priority = 5, description = "Verify Filters for Parent", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Parent")
 	@Story("Verify Filters for Parent")
@@ -169,7 +169,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			super.testFilters(tutorChatsPage);
 			super.testSelectParentInFilters(tutorChatsPage);
 			super.testApplyButtonInFilters(tutorChatsPage);
-			
+
 			// Tutor Search and select the Parent Recepient
 			super.testSearchRecepientForParent(tutorChatsPage);
 			super.testSelectParentRecepient(tutorChatsPage, tutorConversationPage);
@@ -213,7 +213,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtTutorEnd method");
 	}
 
-	@Test(priority = 7, description = "Verify Tutor can able to send message in Chat Page",groups="sanity")
+	@Test(priority = 7, description = "Verify Tutor can able to send message in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message in Chat Page")
 	@Story("Verify Send Message By Tutor")
@@ -241,7 +241,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testChatHistoryWhenApplicationIsClosedByTutor method");
 
 		try {
-			//Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
+			// Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST);
@@ -254,7 +254,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 			// Asserting status of day
 			Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
-			//logger.debug(tutorChatsPage.getDayTxt());
+			// logger.debug(tutorChatsPage.getDayTxt());
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -342,7 +342,6 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getProfileImage(), expectedImage);
 			Assert.assertFalse(diff.hasDiff());
 
-		
 		} catch (Exception e) {
 			Assert.fail(
 					"Exception occured while testing that user is able to set its profile pic from account profile, which is visible to other users or not. : "
@@ -355,7 +354,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtParentEnd method");
 	}
 
-	@Test(priority = 12, description = "Verify Parent can able to send message in Chat Page",groups="sanity")
+	@Test(priority = 12, description = "Verify Parent can able to send message in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Parent can able to send message in Chat Page")
 	@Story("Verify Send Message By Parent")
@@ -371,7 +370,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			super.testValidateSendMessage(parentChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
-			logger.error("Error occured while testing Send Message By Tutor", e);
+			Assert.fail("Exception occured while testing that Parent can able to send message in Chat Page: "
+					+ e.getMessage());
+			logger.error("Error occured while testing Parent can able to send message in Chat Page", e);
 		}
 
 		logger.info("Ending of testSendMessageWithScrollingByParent method");
@@ -387,9 +388,10 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			parentChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 			parentChatsPage.clickOnEnterKeyUsingKeyBoard();
-			
-			Assert.assertNotEquals(parentChatsPage.getSendMessageTxt(), testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
-		
+
+			Assert.assertNotEquals(parentChatsPage.getSendMessageTxt(),
+					testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message With Blank Space \" : " + e.getMessage());
 			logger.error("Error occured while testing test Send Message With Blank Space", e);
@@ -460,7 +462,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			parentChatsPage.setEmoticons("ðŸ˜„");
 
-		//	super.testValidateSendMessage(parentChatsPage, "ðŸ˜„");
+			// super.testValidateSendMessage(parentChatsPage, "ðŸ˜„");
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
@@ -538,7 +540,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testChatHistoryWhenApplicationIsClosedByParent method");
 
 		try {
-		//	Assert.assertTrue(parentChatsPage.getChatHistoryTxt());
+			// Assert.assertTrue(parentChatsPage.getChatHistoryTxt());
 
 			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
 			this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
@@ -594,13 +596,14 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			Assert.assertTrue(
 					parentChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
 
-		/*
-			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-			// every time tutor need to log out then only these case will be passed
-			// Assert.assertFalse(parentChatsPage.getGreenColorDisplayed());
-			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.TUTOR_DRIVER_TEST);
-			this.tutorChatsPage = new ChatsPage(this.tutorDriver);*/
+			/*
+			 * this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST); // every time tutor need to
+			 * log out then only these case will be passed //
+			 * Assert.assertFalse(parentChatsPage.getGreenColorDisplayed());
+			 * this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE,
+			 * TUTOR_MOBILENUMBER, EMAIL_ADDRESS, WEB_DRIVER.TUTOR_DRIVER_TEST);
+			 * this.tutorChatsPage = new ChatsPage(this.tutorDriver);
+			 */
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -683,7 +686,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSearchRecepientForTutor(parentChatsPage);
 			super.testSelectTutorRecepient(parentChatsPage);
-			
+
 			super.testAddDocumentFile(parentChatsPage);
 
 			String expectedFileName = expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT);
@@ -703,7 +706,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentAndFileExtensionSentByParent method");
 	}
 
-	@Test(priority = 25, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 25, description = "Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Parent Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -722,7 +725,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	@Test(priority = 26, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 26, description = "Verify Parent can able to Mute Conversation for a Tutor Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Parent can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Parent End")
@@ -741,7 +744,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByParent method");
 	}
 
-	@Test(priority = 27, description = "Verify Tutor can able to TurnOffOnReplies for a Parent Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 27, description = "Verify Tutor can able to TurnOffOnReplies for a Parent Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to TurnOffOnReplies for a Parent Conversation")
 	@Story("Verify TurnOffOnReplies")
@@ -750,20 +753,21 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-				if (tutorChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
-					tutorChatsPage.clickOnTurnOffReplies();
+			if (tutorChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
+				tutorChatsPage.clickOnTurnOffReplies();
 
-					String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
-					Assert.assertEquals(turnOffReplies,
-							expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
+				String turnOffReplies = tutorChatsPage.getTurnedOffRepliesTxt();
+				Assert.assertEquals(turnOffReplies,
+						expectedAssertionsProp.getProperty("toast.message.replies.turnedOff"));
 
-					String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoTutorEnd, expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
+				String lblInfoTutorEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoTutorEnd,
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
 
-					String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoStudentEnd,
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
-				}else {
+				String lblInfoStudentEnd = tutorChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoStudentEnd,
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_AT_PARENT_END_INFO_TXT));
+			} else {
 				tutorChatsPage.clickOnTurnOnReplies();
 
 				String turnOnReplies = tutorChatsPage.getTurnedOnRepliesTxt();
@@ -782,7 +786,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testTurnOffOnRepliesByTutor method");
 	}
 
-	@Test(priority = 28, description = "Verify Report Conversation in Chat Page",groups="sanity")
+	@Test(priority = 28, description = "Verify Report Conversation in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -801,7 +805,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndParent method");
 	}
 
-	@Test(priority = 29, description = "Verify Clear Conversation in  Chat Page",groups="sanity")
+	@Test(priority = 29, description = "Verify Clear Conversation in  Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -838,10 +842,10 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		}
 
 		logger.info("Ending of testDayStatusInDescendingOrderOnLHS method");
-		
+
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

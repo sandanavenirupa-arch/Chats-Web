@@ -182,7 +182,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInGroupChatByFacultyOne method");
 
 		try {
-			Assert.assertFalse(facultyOneChatsPage.getNoGreenColorDisplayed());
+			Assert.assertFalse(facultyOneChatsPage.IsDisplayedNoGreenColor());
 
 			facultyConversationPage.clickOnHeaderBackButton();
 

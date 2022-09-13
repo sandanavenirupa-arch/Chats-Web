@@ -28,7 +28,6 @@ import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 import org.testng.Assert;
@@ -71,14 +70,23 @@ public class BaseClassplusAutomationTest {
 	public enum WEB_DRIVER {
 
 		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST, FACULTY_ONE_DRIVER_TEST,
-		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST,
-		FACULTY_ONE_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest,FACULTY_TWO_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest,TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest,
-		STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest,FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest,FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest,
-		FACULTY_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest,FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest,STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest,STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest,TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest
-	,STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest,TUTOR_DRIVER_TEST_IN_MultipleBatchAnnouncementTest,STUDENT_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest,TUTOR_DRIVER_TEST_IN_StartBroadCastTest,TUTOR_DRIVER_TEST_IN_StudentGroupsTest,STUDENT_ONE_DRIVER_TEST_IN_StudentGroupsTest,FACULTY_ONE_DRIVER_TEST_IN_StudentGroupsTest
-	,TUTOR_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest,STUDENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest,PARENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest,TUTOR_DRIVER_TEST_IN_TutorInBatchChatGroupTest,STUDENT_ONE_DRIVER_TEST_IN_TutorInBatchChatGroupTest,
-	TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest,FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest,TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest,PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest,TUTOR_DRIVER_TEST_IN_VerifyStoriesTest,
-	STUDENT_ONE_DRIVER_TEST_IN_VerifyStoriesTest
+		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST, FACULTY_ONE_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest,
+		FACULTY_TWO_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest, TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest,
+		STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest,
+		FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest,
+		FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest,
+		FACULTY_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest, FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest,
+		STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest,
+		STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest, TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest,
+		STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest, TUTOR_DRIVER_TEST_IN_MultipleBatchAnnouncementTest,
+		STUDENT_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest, TUTOR_DRIVER_TEST_IN_StartBroadCastTest,
+		TUTOR_DRIVER_TEST_IN_StudentGroupsTest, STUDENT_ONE_DRIVER_TEST_IN_StudentGroupsTest,
+		FACULTY_ONE_DRIVER_TEST_IN_StudentGroupsTest, TUTOR_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest,
+		STUDENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest, PARENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest,
+		TUTOR_DRIVER_TEST_IN_TutorInBatchChatGroupTest, STUDENT_ONE_DRIVER_TEST_IN_TutorInBatchChatGroupTest,
+		TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest, FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest,
+		TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest, PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest,
+		TUTOR_DRIVER_TEST_IN_VerifyStoriesTest, STUDENT_ONE_DRIVER_TEST_IN_VerifyStoriesTest
 	}
 
 	@BeforeSuite(groups = "sanity")
@@ -255,9 +263,7 @@ public class BaseClassplusAutomationTest {
 				options.addArguments("--disable-gpu");
 				options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
 
-				
 				// options.setHeadless(true); options.addArguments("--no-sandbox");
-				 
 
 				driver = new ChromeDriver(options);
 
@@ -287,71 +293,6 @@ public class BaseClassplusAutomationTest {
 		webDriverPool.put(webDriver, driver);
 		return driver;
 	}
-	/*
-	 * protected synchronized WebDriver getWebDriver(String browser, WEB_DRIVER
-	 * webDriver) { logger.info("Starting of method getWebDriver");
-	 * 
-	 * WebDriver driver = webDriverPool.get(webDriver);
-	 * 
-	 * String osPath = System.getProperty("os.name");
-	 * 
-	 * // Use existing driver if (driver != null) {
-	 * logger.debug("Using existing web driver " + webDriver); return driver; }
-	 * 
-	 * if (osPath.contains("Linux")) {
-	 * 
-	 * if (browser.equalsIgnoreCase("Firefox")) {
-	 * WebDriverManager.firefoxdriver().setup(); FirefoxOptions options = new
-	 * FirefoxOptions(); options.setHeadless(true);
-	 * options.addArguments("--no-sandbox"); driver = new FirefoxDriver(options); }
-	 * else if (browser.equalsIgnoreCase("Chrome")) {
-	 * WebDriverManager.chromedriver().setup(); ChromeOptions options = new
-	 * ChromeOptions(); options.setHeadless(true);
-	 * options.addArguments("--no-sandbox"); driver = new ChromeDriver(options); } }
-	 * else if (osPath.contains("Mac OS X")) { browserDriverPath =
-	 * "/usr/bin/safaridriver";
-	 * 
-	 * if (browserDriverPath.contains("safaridriver")) {
-	 * System.setProperty("webdriver.safari.driver", browserDriverPath); driver =
-	 * new SafariDriver();
-	 * 
-	 * logger.debug("Safari driver path " + browserDriverPath); } } else {
-	 * 
-	 * if (browser.equalsIgnoreCase("Chrome")) {
-	 * WebDriverManager.chromedriver().setup();
-	 * 
-	 * 
-	 * 
-	 * ChromeOptions options = new ChromeOptions(); options.setHeadless(true);
-	 * options.addArguments("--no-sandbox");
-	 * 
-	 * 
-	 * driver = new ChromeDriver( options );
-	 * 
-	 * } else if (browser.equalsIgnoreCase("Firefox")) {
-	 * WebDriverManager.firefoxdriver().setup(); driver = new FirefoxDriver();
-	 * 
-	 * } else if (browser.equalsIgnoreCase("Chromium")) {
-	 * WebDriverManager.chromiumdriver().setup(); driver = new EdgeDriver();
-	 * 
-	 * } else if (browser.equalsIgnoreCase("IEDriverServer")) {
-	 * WebDriverManager.iedriver().setup(); driver = new InternetExplorerDriver();
-	 * 
-	 * } }
-	 * 
-	 * driver.manage().window().maximize(); driver.manage().deleteAllCookies();
-	 * driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(50));
-	 * driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
-	 * 
-	 * logger.info("***************** Driver Successfully Created **************** "
-	 * + driver.getTitle());
-	 * 
-	 * logger.info("End of method getWebDriver");
-	 * 
-	 * webDriverPool.put(webDriver, driver);
-	 * 
-	 * return driver; }
-	 */
 
 	public void siteLogin(String strOrgCode, String strMobileNumber, String strEmailAddress, WebDriver driver) {
 		logger.info("Starting of siteLogin method");
@@ -363,7 +304,7 @@ public class BaseClassplusAutomationTest {
 		// accountLogin-input-mobile']";
 		// this.fluentWaitForElement(driver, xPath);
 
-		//this.loginPage.clickOutside();
+		// this.loginPage.clickOutside();
 		this.loginPage.loginToClassplusUsingMobileNumber(strOrgCode, strMobileNumber, strEmailAddress);
 
 		logger.info("Ending of siteLogin method");
@@ -452,8 +393,11 @@ public class BaseClassplusAutomationTest {
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickOnVerifyOTP();
 
-		/*	String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
-			Assert.assertEquals(getOTPVerifiedText, expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));*/
+			/*
+			 * String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
+			 * Assert.assertEquals(getOTPVerifiedText,
+			 * expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+			 */
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing VerifyOTP: " + e.getMessage());

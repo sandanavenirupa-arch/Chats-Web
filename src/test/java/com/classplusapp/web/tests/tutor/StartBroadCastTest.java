@@ -13,7 +13,6 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
-
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -26,7 +25,6 @@ import io.qameta.allure.Story;
 @Epic("Broadcast Message - Tutor End")
 @Feature("Start a broadcast")
 public class StartBroadCastTest extends CommonChatConversationTest {
-
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
@@ -36,7 +34,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
-		
+
 		this.driver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 
@@ -88,7 +86,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
 			// chatsPage.clickOnClearQuery();
- 
+
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
 					+ e.getMessage());
@@ -171,12 +169,15 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInStartBroadCastByTutor method");
 
 		try {
-			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
+			Assert.assertFalse(chatsPage.IsDisplayedNoGreenColor());
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing Tutor With Active Item Greed Dot By Parent: " + e.getMessage());
-			logger.error("Error occured while testing Tutor With Active Item Greed Dot By Parent", e);
+					"Exception occured while testing selected list  green dot or not if online in Start a broadcast Page: "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing selected list  green dot or not if online in Start a broadcast Page",
+					e);
 		}
 
 		logger.info("Ending of testGreenDotInStartBroadCastByTutor method");
@@ -233,10 +234,10 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text", groups = "sanity")
+	@Test(priority = 7, description = "Send Broadcast Message", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("Make Announcement with Attachments.")
+	@Description("Test Description: Send Broadcast Message")
+	@Story("Send Broadcast Message")
 	public void testSendBroadCastMessage() {
 		logger.info("Starting of testSendBroadCastMessage method");
 

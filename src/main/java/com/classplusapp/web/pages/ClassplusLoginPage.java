@@ -17,9 +17,9 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//input[@class='accountLogin-input accountLogin-input-mobile']")
 	private WebElement txtMobileNumber;
 
-	@FindBy(xpath = "//button[contains(text(),'Proceed Securely')]")//button[contains(text(),'Proceed Securely')]
+	@FindBy(xpath = "//button[contains(text(),'Proceed Securely')]") // button[contains(text(),'Proceed Securely')]
 	private WebElement btnProceedSecurely;
-	
+
 	@FindBy(xpath = "//p[@class='accountLogin-type-text']")
 	private WebElement txtAlternativeLogin;
 
@@ -36,8 +36,8 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	private WebElement btnBackToLogin;
 
 	@FindBy(xpath = "//input[@id='otp_input']")
-	private WebElement txtOTPInput;//div[@class=\"otp-container\"]/input
-	
+	private WebElement txtOTPInput;// div[@class=\"otp-container\"]/input
+
 	@FindBy(xpath = "//div[contains(text(), 'Send OTP again')]")
 	private WebElement btnResendOTP;
 
@@ -97,8 +97,8 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	public void setOrgCode(String strOrgCode) {
 		logger.info("Starting of setOrgCode method");
-		
-		//fluentWait(txtOrgCode);
+
+		// fluentWait(txtOrgCode);
 		hardWait(5);
 		this.txtOrgCode.clear();
 		this.txtOrgCode.sendKeys(strOrgCode);
@@ -109,8 +109,8 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	public void setMobileNumber(String strMobileNumber) {
 		logger.info("Starting of setMobileNumber method");
 
-	//	this.explicitWait(txtMobileNumber);
-	
+		// this.explicitWait(txtMobileNumber);
+
 		hardWait(2);
 		this.txtMobileNumber.clear();
 		this.txtMobileNumber.sendKeys(strMobileNumber);
@@ -193,7 +193,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	public void setOTP(String strOTP) {
 		logger.info("Starting of setOTP  method");
 
-		//this.explicitWait(txtOTPInput);
+		// this.explicitWait(txtOTPInput);
 		hardWait(2);
 		this.txtOTPInput.sendKeys(strOTP);
 
@@ -211,7 +211,7 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 	public void clickOnVerifyOTP() {
 		logger.info("Starting of clickOnVerifyOTP method");
 
-		//this.explicitWait(btnVerifyOTP);
+		// this.explicitWait(btnVerifyOTP);
 		hardWait(2);
 		this.btnVerifyOTP.click();
 		hardWait(2);

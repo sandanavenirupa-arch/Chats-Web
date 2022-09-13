@@ -52,7 +52,6 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			this.clickOnWebElement(lblFacultyTwoSenderName);
 		}
-		// this.lblStudentSenderName.click();
 
 		logger.info("Ending of clickOnFacultyTwoRecipient method");
 	}
@@ -100,7 +99,7 @@ public class ParentConversationPage extends BaseClassplusAutomationPage {
 		for (String str : strListTimepm) {
 			listOfLHSDayStatus.add(str);
 		}
-		
+
 		for (String str : strListTimeam) {
 			listOfLHSDayStatus.add(str);
 		}

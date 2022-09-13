@@ -183,8 +183,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 			super.testClearConversation(facultyChatsPage);
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Clear Conversation  By Faculty : " + e.getMessage());
-			logger.error("Error occured while testing Clear Conversation  By Faculty", e);
+			Assert.fail("Exception occured while testing Clear Conversation By Faculty : " + e.getMessage());
+			logger.error("Error occured while testing Clear Conversation By Faculty", e);
 		}
 
 		logger.info("Ending of testClearConversationByFacultyInBatchGroup method");

@@ -85,11 +85,11 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testUIOfCreatedBatchGroupByStudent method");
 	}
-	
-	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start")
-	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start")
+
+	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start by Student")
+	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start by Student")
 	@Severity(SeverityLevel.MINOR)
-	@Story("Verify in chat search field by name or number but by putting space at the start")
+	@Story("Verify in chat search field by name or number but by putting space at the start by Student")
 	public void testSearchInChatByPuttingSpaceAtStart() {
 		logger.info("Starting of testSearchInChatByPuttingSpaceAtStart method");
 
@@ -98,17 +98,16 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 			Assert.assertEquals(studChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
-			
+
 			studChatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Search Chats Tab: " + e.getMessage());
-			logger.error("Error occured while testing Search Chats Tab", e);
+			Assert.fail("Exception occured while testing Search in Chats Tab: " + e.getMessage());
+			logger.error("Error occured while testing Search in Chats Tab", e);
 		}
 
 		logger.info("Ending of testSearchInChatByPuttingSpaceAtStart method");
 	}
-
 
 	@Test(priority = 3, description = "Verify Send Message With Blank Space By Student")
 	@Severity(SeverityLevel.CRITICAL)
@@ -151,6 +150,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message in Batch Group  By Student " + e.getMessage());
 			logger.error("Error occured while testing Send Message in Batch Group  By Student", e);
 		}
 

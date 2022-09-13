@@ -219,7 +219,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testSmoothScrollIng(studChatsPage);
 
 		} catch (Exception e) {
-			logger.error("Error occured while testing Send Message By Tutor", e);
+			Assert.fail(
+					"Exception occured while testing Send Message with Enter key by Student : "
+							+ e.getMessage());
+			logger.error("Error occured while testing Send Message with Enter key by Student", e);
 		}
 
 		logger.info("Ending of testSendMessageUsingKeyEnterByStudent method");
@@ -1102,8 +1105,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorConversationPage.getChatsLabel(), expectedAssertionsProp.getProperty(CHATS_LABEL));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing  : " + e.getMessage());
-			logger.error("Error occured while testNavigateBatchProfileChat", e);
+			Assert.fail("Exception occured while testing NavigateBatchProfileChat  : " + e.getMessage());
+			logger.error("Error occured while NavigateBatchProfileChat", e);
 		}
 
 		logger.info("Ending of testNavigateBatchProfileChat method");
@@ -1152,8 +1155,8 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing  : " + e.getMessage());
-			logger.error("Error occured while testNavigateAssignmentsTalkToTutorByStudent", e);
+			Assert.fail("Exception occured while testing NavigateAssignmentsTalkToTutorByStudent : " + e.getMessage());
+			logger.error("Error occured while testing NavigateAssignmentsTalkToTutorByStudent", e);
 		}
 
 		logger.info("Ending of testNavigateBatchProfileChat method");

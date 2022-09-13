@@ -33,7 +33,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
@@ -50,7 +50,7 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor can able to add a video which should be display in the chat page",groups="sanity")
+	@Test(priority = 1, description = "Verify Tutor can able to add a video which should be display in the chat page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to add a video which should be display in the chat page")
 	@Story("Verify Tutor can able to add a video which should be display in the chat page")
@@ -103,27 +103,26 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 
 			tutorConversationPage.clickOnCheckVideo();
 
-		//	if(tutorConversationPage.getVideoAddedInBatchesTxt().contains(	expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED)))
 			Assert.assertEquals(tutorConversationPage.getSuccessTxt(), expectedAssertionsProp.getProperty(SUCCESS_TXT));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Add Video\" : " + e.getMessage());
+			Assert.fail("Exception occured while testing Add Video" + e.getMessage());
 			logger.error("Error occured while testing Add Video", e);
 		}
 
 		logger.info("Ending of testAddVideo method");
 	}
 
-	@Test(priority = 2, description = "Verify Tutor can able to view the video in batch chat group",groups="sanity")
+	@Test(priority = 2, description = "Verify Tutor can able to view the video in batch chat group", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to view the video in batch chat group")
 	@Story("Verify Tutor can able to view the video in batch chat group")
-	public void testViewVideoMessageInBatch() {
-		logger.info("Starting of testViewVideoMessageInBatch method");
+	public void testViewVideoMessageInBatchAtTutorEnd() {
+		logger.info("Starting of testViewVideoMessageInBatchAtTutorEnd method");
 
 		try {
 			// Tutor end
-			//super.testChatsTab(tutorChatsPage);
+			// super.testChatsTab(tutorChatsPage);
 			tutorChatsPage.clickOnChatsTab();
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
 			tutorChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
@@ -135,6 +134,22 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorChatsPage.getVideoAddedInBatchesTxt(),
 					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing View Video by Tutor In Batch" + e.getMessage());
+			logger.error("Error occured while testing View Video by Tutor In Batch", e);
+		}
+
+		logger.info("Ending of testViewVideoMessageInBatchAtTutorEnd method");
+	}
+
+	@Test(priority = 3, description = "Verify Tutor can able to view the video in batch chat group", groups = "sanity")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Tutor can able to view the video in batch chat group")
+	@Story("Verify Tutor can able to view the video in batch chat group")
+	public void testViewVideoMessageInBatchAtStudentEnd() {
+		logger.info("Starting of testViewVideoMessageInBatchAtStudentEnd method");
+
+		try {
 			// studentEnd
 			studChatsPage.clickOnChatsTab();
 			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_BATCH));
@@ -148,14 +163,14 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(LABEL_VIDEO_ADDED));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Video Added In Batch\" : " + e.getMessage());
-			logger.error("Error occured while testing Video Added In Batch", e);
+			Assert.fail("Exception occured while testing View Video by Student In Batch" + e.getMessage());
+			logger.error("Error occured while testing View Video by Student In Batch", e);
 		}
 
-		logger.info("Ending of testViewVideoMessageInBatch method");
+		logger.info("Ending of testViewVideoMessageInBatchAtStudentEnd method");
 	}
 
-	@Test(priority = 3, description = "Verify Tutor can able to delete a video")
+	@Test(priority = 4, description = "Verify Tutor can able to delete a video")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Tutor can able to delete a video")
 	@Story("Verify Tutor can able to delete a video")
@@ -206,14 +221,14 @@ public class VerifyStoriesTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(EMPTY_HEADING_TXT));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Delete Video\" : " + e.getMessage());
+			Assert.fail("Exception occured while testing Delete Video" + e.getMessage());
 			logger.error("Error occured while testing Delete Video", e);
 		}
 
 		logger.info("Ending of testDeleteVideo method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 

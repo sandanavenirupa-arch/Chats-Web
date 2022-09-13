@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.student;
 
 import static com.classplusapp.chat.util.Constants.*;
-
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -9,14 +8,12 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
-
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -29,10 +26,10 @@ import io.qameta.allure.Story;
 @Epic("New group chat")
 @Feature("Student Created New group chat")
 public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
-	private WebDriver studentDriver1 = null;
-	private WebDriver studentDriver2 = null;
-	private ChatsPage student1ChatsPage = null;
-	private ChatsPage student2ChatsPage = null;
+	private WebDriver studentOneDriver = null;
+	private WebDriver studentTwoDriver = null;
+	private ChatsPage studentOneChatsPage = null;
+	private ChatsPage studentTwoChatsPage = null;
 	private StudentConversationPage studentOneConversationPage = null;
 	private StudentConversationPage studentTwoConversationPage = null;
 	Long SystemTimeAtStudentOneEnd, SystemTimeAtStudentTwoEnd;
@@ -44,15 +41,15 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 
-		this.studentDriver1 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.studentOneDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
-		this.student1ChatsPage = new ChatsPage(this.studentDriver1);
-		this.studentDriver2 = super.loginClassPlusSite(browser, ORG_CODE, STUDENTTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
+		this.studentOneChatsPage = new ChatsPage(this.studentOneDriver);
+		this.studentTwoDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTTWO_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 
-		this.student2ChatsPage = new ChatsPage(this.studentDriver2);
-		this.studentOneConversationPage = new StudentConversationPage(this.studentDriver1);
-		this.studentTwoConversationPage = new StudentConversationPage(this.studentDriver2);
+		this.studentTwoChatsPage = new ChatsPage(this.studentTwoDriver);
+		this.studentOneConversationPage = new StudentConversationPage(this.studentOneDriver);
+		this.studentTwoConversationPage = new StudentConversationPage(this.studentTwoDriver);
 
 		logger.info("Ending of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 	}
@@ -65,15 +62,15 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testNewGroupChatByStudentOne method");
 
 		try {
-			student1ChatsPage.clickOnChatsTab();
-			student1ChatsPage.clickOnImgMoreOptions();
+			studentOneChatsPage.clickOnChatsTab();
+			studentOneChatsPage.clickOnImgMoreOptions();
 
-			assertTrue(this.student1ChatsPage.getNewGroupChatTxt());
+			assertTrue(this.studentOneChatsPage.getNewGroupChatTxt());
 
-			student1ChatsPage.clickOnNewGroupChat();
+			studentOneChatsPage.clickOnNewGroupChat();
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
+			Assert.fail("Exception occured while testing New group chat:" + e.getMessage());
 			logger.error("Error occured while testing New group chat", e);
 		}
 
@@ -88,18 +85,20 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchWithInvalidQuery method");
 
 		try {
-			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			studentOneChatsPage
+					.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
-			String lblErrorFetchingInConveration = student1ChatsPage.getErrorFetchingConversationTxt();
+			String lblErrorFetchingInConveration = studentOneChatsPage.getErrorFetchingConversationTxt();
 			Assert.assertEquals(lblErrorFetchingInConveration,
 					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
 
-			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
+			studentOneChatsPage
+					.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
 
-			String lblItsEmptyOUtHere = student1ChatsPage.getItsEmptyOutHereTxt();
+			String lblItsEmptyOUtHere = studentOneChatsPage.getItsEmptyOutHereTxt();
 			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
-			//student1ChatsPage.clickOnClearQueryAtStudentEnd();
+			// student1ChatsPage.clickOnClearQueryAtStudentEnd();
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -118,14 +117,14 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateGroupWithoutParticipantsByStudent method");
 
 		try {
-			assertTrue(this.student1ChatsPage.isDisplayedGroupNameTxt());
-			student1ChatsPage.setGroupName(testDataProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
+			assertTrue(this.studentOneChatsPage.isDisplayedGroupNameTxt());
+			studentOneChatsPage.setGroupName(testDataProp.getProperty(Constants.STUDENT_CREATED_GROUP_NAME));
 
-			assertTrue(this.student1ChatsPage.isDisplayedCreateGroupButton());
+			assertTrue(this.studentOneChatsPage.isDisplayedCreateGroupButton());
 
-			student1ChatsPage.clickOnCreateGroupButton();
+			studentOneChatsPage.clickOnCreateGroupButton();
 
-			String lblWeNeedParticipantsTxt = student1ChatsPage.getWeNeedParticipantsTxt();// change method name
+			String lblWeNeedParticipantsTxt = studentOneChatsPage.getWeNeedParticipantsTxt();// change method name
 			Assert.assertEquals(lblWeNeedParticipantsTxt,
 					expectedAssertionsProp.getProperty(LABEL_WE_NEED_PARTICIPANTS_TEXT));
 
@@ -145,7 +144,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testWithNoFilterOption method");
 
 		try {
-			Assert.assertFalse(student1ChatsPage.getImgFilter());
+			Assert.assertFalse(studentOneChatsPage.getImgFilter());
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing With No Filters : " + e.getMessage());
@@ -163,7 +162,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInGroupChatByStudentOne method");
 
 		try {
-			Assert.assertFalse(student1ChatsPage.getNoGreenColorDisplayed());
+			Assert.assertFalse(studentOneChatsPage.IsDisplayedNoGreenColor());
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -182,15 +181,16 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCreateNewGroupChatByStudentOne method");
 
 		try {
-			//student1ChatsPage.clickOnChatsTab();
-		//	student1ChatsPage.clickOnImgMoreOptions();
-		//	student1ChatsPage.clickOnNewGroupChat();
-			
-			super.testCreateNewGroupChatByStudent(student1ChatsPage, studentOneConversationPage, "StudentCreatedGroup");
+			// student1ChatsPage.clickOnChatsTab();
+			// student1ChatsPage.clickOnImgMoreOptions();
+			// student1ChatsPage.clickOnNewGroupChat();
 
-			//student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-		//	studentOneConversationPage
-					//.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			super.testCreateNewGroupChatByStudent(studentOneChatsPage, studentOneConversationPage,
+					"StudentCreatedGroup");
+
+			// student1ChatsPage.clickOnSearchRecipients(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			// studentOneConversationPage
+			// .clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
@@ -200,7 +200,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateNewGroupChatByStudentOne method");
 	}
 
-	@Test(priority = 7, description = "Verify Select Group Name By StudentTwo",groups = "sanity")
+	@Test(priority = 7, description = "Verify Select Group Name By StudentTwo", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Group Name By StudentTwo")
 	@Story("Verify Select Group Name By StudentTwo")
@@ -208,8 +208,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchGroupNameByStudentTwo method");
 
 		try {
-			student2ChatsPage.clickOnChatsTab();
-			student2ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentTwoChatsPage.clickOnChatsTab();
+			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentTwoConversationPage
 					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
@@ -229,13 +229,13 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleUsersConversation method");
 
 		try {
-			super.testSendMessage(student1ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(studentOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			super.testValidateReceivedMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateReceivedMessage(studentTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
-			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(studentTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			super.testValidateReceivedMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateReceivedMessage(studentOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Multiple Users Conversation\" : " + e.getMessage());
@@ -253,22 +253,21 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testVerticalThreedotedMenuByStudentOne method");
 
 		try {
-			super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(studentTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			student1ChatsPage.clickOnMenuVerticalIcon();
+			studentOneChatsPage.clickOnMenuVerticalIcon();
 
-			super.testLabelClearConversation(student1ChatsPage);
-			super.testLabelReportConversation(student1ChatsPage);
-			super.testLabelGroupInformation(student1ChatsPage);
-			super.testLabelMuteAndUnmuteConversation(student1ChatsPage);
-			super.testLabelDeleteGroup(student1ChatsPage);
-			super.testLabelTurnOnOffReplies(student1ChatsPage);
+			super.testLabelClearConversation(studentOneChatsPage);
+			super.testLabelReportConversation(studentOneChatsPage);
+			super.testLabelGroupInformation(studentOneChatsPage);
+			super.testLabelMuteAndUnmuteConversation(studentOneChatsPage);
+			super.testLabelDeleteGroup(studentOneChatsPage);
+			super.testLabelTurnOnOffReplies(studentOneChatsPage);
 
-			this.student1ChatsPage.clickOutsideInUserPage();
+			this.studentOneChatsPage.clickOutsideInUserPage();
 
 		} catch (Exception e) {
-			Assert.fail(
-					"Exception occured while testing Vertical Three doted Menu By StudentOne \" : " + e.getMessage());
+			Assert.fail("Exception occured while testing Vertical Three doted Menu By StudentOne" + e.getMessage());
 			logger.error("Error occured while testing Vertical Three doted Menu By StudentOne", e);
 		}
 
@@ -283,19 +282,19 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testAdminTagForCreatedGroupByStudentOne method");
 
 		try {
-			student1ChatsPage.clickOnMenuVerticalIcon();
-			student1ChatsPage.clickOnGroupInformation();
+			studentOneChatsPage.clickOnMenuVerticalIcon();
+			studentOneChatsPage.clickOnGroupInformation();
 
 			Assert.assertEquals(studentOneConversationPage.getAdminTag(),
 					expectedAssertionsProp.getProperty(ADMIN_TAG));
 			Assert.assertEquals(studentOneConversationPage.isGreenColorDisplayed(),
 					expectedAssertionsProp.getProperty(COLOR_FOR_ADMIN_TAG));
 
-			student1ChatsPage.clickOnBackInGroupInformation();
+			studentOneChatsPage.clickOnBackInGroupInformation();
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing 'Admin' in green colour is mentioned or not for the one who created the group \" : "
+					"Exception occured while testing 'Admin' in green colour is mentioned or not for the one who created the group"
 							+ e.getMessage());
 			logger.error(
 					"Error occured while testing 'Admin' in green colour is mentioned or not for the one who created the group",
@@ -313,15 +312,15 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testConversationTimePeriodForStudentOneToStudentTwo method");
 
 		try {
-			super.testSendMessage(student1ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(studentOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			SystemTimeAtStudentOneEnd = super.getConversationTimePeriod();
 
-			super.testValidateReceivedMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateReceivedMessage(studentTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			String systemTime = this.getCurrentSystemTime();
 
-			String msgTimeStamp = student1ChatsPage.getMessageTimeStampTxt();
+			String msgTimeStamp = studentOneChatsPage.getMessageTimeStampTxt();
 			logger.debug(msgTimeStamp);
 			Assert.assertEquals(msgTimeStamp, systemTime);
 
@@ -332,7 +331,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing how much time is it taking to send a message from StudentOne to StudentTwo\\\" : "
+					"Exception occured while testing how much time is it taking to send a message from StudentOne to StudentTwo"
 							+ e.getMessage());
 			logger.error(
 					"Error occured while testing Verify that how much time is it taking to send a message from StudentOne to StudentTwo",
@@ -350,18 +349,18 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testHowLongChatSavedAtStudentOneEnd method");
 
 		try {
-			super.testHowlongChatSaved(student1ChatsPage);
-			logger.debug("Last chat was on :" + testHowlongChatSaved(student1ChatsPage) + "Done");
+			super.testHowlongChatSaved(studentOneChatsPage);
+			logger.debug("Last chat was on :" + testHowlongChatSaved(studentOneChatsPage) + "Done");
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing how long a chat saved\" : " + e.getMessage());
+			Assert.fail("Exception occured while testing how long a chat saved" + e.getMessage());
 			logger.error("Error occured while testing how long a chat saved", e);
 		}
 
 		logger.info("Ending of testHowLongChatSavedAtStudentOneEnd method");
 	}
 
-	@Test(priority = 13, description = "Verify Student_One can able to TurnOffOnReplies for a Student created group", invocationCount = 2,groups = "sanity")
+	@Test(priority = 13, description = "Verify Student_One can able to TurnOffOnReplies for a Student created group", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student_One can able to TurnOffOnReplies for a Student created group")
 	@Story("Verify Student_One can able to TurnOffOnReplies for a Student created group")
@@ -369,40 +368,40 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testTurnOffOnRepliesByStudentOne method");
 
 		try {
-			student1ChatsPage.clickOnMenuVerticalIcon();
-		
-				if (student1ChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
-					student1ChatsPage.clickOnTurnOffReplies();
+			studentOneChatsPage.clickOnMenuVerticalIcon();
 
-					String turnOffReplies = student1ChatsPage.getTurnedOffRepliesTxt();
-					Assert.assertEquals(turnOffReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
+			if (studentOneChatsPage.isDisplayedImgTurnOffRepliesTxt()) {
+				studentOneChatsPage.clickOnTurnOffReplies();
 
-					String lblInfoStudentOneEnd = student1ChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoStudentOneEnd,
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT));
+				String turnOffReplies = studentOneChatsPage.getTurnedOffRepliesTxt();
+				Assert.assertEquals(turnOffReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_OFF_TXT));
 
-					String lblInfoStudentTwoEnd = student2ChatsPage.getTurnedOffRepliesInfoTxt();
-					Assert.assertEquals(lblInfoStudentTwoEnd,
-							expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT));
+				String lblInfoStudentOneEnd = studentOneChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoStudentOneEnd,
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT));
 
-				}else {
-					student1ChatsPage.clickOnTurnOffReplies();
+				String lblInfoStudentTwoEnd = studentTwoChatsPage.getTurnedOffRepliesInfoTxt();
+				Assert.assertEquals(lblInfoStudentTwoEnd,
+						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_GROUP_CHAT_INFO_TXT));
 
-					String turnOnReplies = student1ChatsPage.getTurnedOnRepliesTxt();
-					Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
+			} else {
+				studentOneChatsPage.clickOnTurnOffReplies();
 
-					super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-				}
-			
+				String turnOnReplies = studentOneChatsPage.getTurnedOnRepliesTxt();
+				Assert.assertEquals(turnOnReplies, expectedAssertionsProp.getProperty(TOAST_FOR_TURNED_ON_TXT));
+
+				super.testSendMessage(studentTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			}
+
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing TurnOffOnReplies By StudentOne : " + e.getMessage());
-			logger.error("Error occured while testing TurnOffOnReplies By StudentOne ", e);
+			Assert.fail("Exception occured while testing TurnOffOnReplies By StudentOne :" + e.getMessage());
+			logger.error("Error occured while testing TurnOffOnReplies By StudentOne", e);
 		}
 
 		logger.info("Ending of testTurnOffOnRepliesByStudentOne method");
 	}
 
-	@Test(priority = 14, description = "Verify StudentOne can able to View Group Information",groups = "sanity")
+	@Test(priority = 14, description = "Verify StudentOne can able to View Group Information", groups = "sanity")
 	@Description("Test Description:Verify StudentOne can able to View Group Information")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify StudentOne can able to View Group Information")
@@ -410,8 +409,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testGroupInformation method");
 
 		try {
-			student1ChatsPage.clickOnMenuVerticalIcon();
-			student1ChatsPage.clickOnGroupInformation();
+			studentOneChatsPage.clickOnMenuVerticalIcon();
+			studentOneChatsPage.clickOnGroupInformation();
 
 			// Assertion for Batch label
 			String LblBatchGroupHeaderName = studentOneConversationPage.getGroupNameInGroupInformation();
@@ -419,10 +418,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 			// Assertion for Batch label
-			Assert.assertEquals(student1ChatsPage.getParticipantCountTxt(),
-					student1ChatsPage.getListOfParticipantsCountText());
+			Assert.assertEquals(studentOneChatsPage.getParticipantCountTxt(),
+					studentOneChatsPage.getListOfParticipantsCountText());
 
-			student1ChatsPage.clickOnBackInGroupInformation();
+			studentOneChatsPage.clickOnBackInGroupInformation();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Group Information : " + e.getMessage());
@@ -431,8 +430,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testGroupInformation method");
 	}
-	
-	@Test(priority = 15, description = "Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
+
+	@Test(priority = 15, description = "Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat")
 	@Story("Verify StudentOne can able to Mute and UnMute Conversation for a Group Chat")
@@ -440,8 +439,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudentOne method");
 
 		try {
-			student1ChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(student1ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentOneChatsPage.clickOnMenuVerticalIcon();
+			super.testMuteUnmuteConversation(studentOneChatsPage, testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By StudentOne for a Group Chat : "
@@ -452,7 +451,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudentOne method");
 	}
 
-	@Test(priority = 16, description = "Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2,groups = "sanity")
+	@Test(priority = 16, description = "Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat")
 	@Story("Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat")
@@ -460,12 +459,13 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudentTwo method");
 
 		try {
-		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
-				student1ChatsPage.clickOnMenuVerticalIcon();
-				student1ChatsPage.clickOnTurnOnReplies();
-			}*/
-			student2ChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(student2ChatsPage,testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			/*
+			 * if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+			 * student1ChatsPage.clickOnMenuVerticalIcon();
+			 * student1ChatsPage.clickOnTurnOnReplies(); }
+			 */
+			studentTwoChatsPage.clickOnMenuVerticalIcon();
+			super.testMuteUnmuteConversation(studentTwoChatsPage, testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -477,7 +477,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudentTwo method");
 	}
 
-	@Test(priority = 17, description = "Verify StudentOne can able to send message in Group Chat Page",groups = "sanity")
+	@Test(priority = 17, description = "Verify StudentOne can able to send message in Group Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify StudentOne can able to send message in Group Chat Page")
 	@Story("Verify Send Message By StudentOne in Group Chat")
@@ -485,18 +485,19 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentOne method");
 
 		try {
-			super.testSendMessage(student1ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(studentOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-			super.testValidateSendMessage(student2ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateSendMessage(studentTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message in Group By StudentOne : " + e.getMessage());
 			logger.error("Error occured while testing Send Message in Group By StudentOne", e);
 		}
 
 		logger.info("Ending of testSendMessageByStudentOne method");
 	}
 
-	@Test(priority = 18, description = "Verify StudentTwo can able to send message in Group Chat Page",groups = "sanity")
+	@Test(priority = 18, description = "Verify StudentTwo can able to send message in Group Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify StudentTwo can able to send message in Group Chat Page")
 	@Story("Verify Send Message By StudentTwo in Group Chat")
@@ -504,23 +505,24 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByStudentTwo method");
 
 		try {
-		/*	if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
-				student1ChatsPage.clickOnMenuVerticalIcon();
-				student1ChatsPage.clickOnTurnOnReplies();
-			}	*/
-				super.testSendMessage(student2ChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			/*
+			 * if(!student2ChatsPage.isSelectedWriteSomethingHereLabel()) {
+			 * student1ChatsPage.clickOnMenuVerticalIcon();
+			 * student1ChatsPage.clickOnTurnOnReplies(); }
+			 */
+			super.testSendMessage(studentTwoChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
-				super.testValidateSendMessage(student1ChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
-			
+			super.testValidateSendMessage(studentOneChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Send Message in Group By StudentTwo : " + e.getMessage());
 			logger.error("Error occured while testing Send Message in Group  By StudentTwo", e);
 		}
 
 		logger.info("Ending of testSendMessageByStudentTwo method");
 	}
 
-	@Test(priority = 19, description = "Verify Report Conversation in Group Chat",groups = "sanity")
+	@Test(priority = 19, description = "Verify Report Conversation in Group Chat", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in Group Chat")
 	@Story("Verify Report Conversation")
@@ -528,8 +530,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testReportConversationByStudentOneAndStudentTwo method");
 
 		try {
-			super.testReportConversation(student1ChatsPage);
-			super.testReportConversation(student2ChatsPage);
+			super.testReportConversation(studentOneChatsPage);
+			super.testReportConversation(studentTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Report Conversation By StudentOne and StudentTwo : "
@@ -540,7 +542,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByStudentOneAndStudentTwo method");
 	}
 
-	@Test(priority = 20, description = "Verify Clear Conversation in Group Chat",groups = "sanity")
+	@Test(priority = 20, description = "Verify Clear Conversation in Group Chat", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Group Chat.")
 	@Story(" Verify Clear Conversation")
@@ -548,8 +550,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testClearConversationByTutorAndStudent method");
 
 		try {
-			super.testClearConversation(student1ChatsPage);
-			super.testClearConversation(student2ChatsPage);
+			super.testClearConversation(studentOneChatsPage);
+			super.testClearConversation(studentTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Clear Conversation By StudentOne and StudentTwo : "
@@ -568,8 +570,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testAddDocumentFileByStudentOneAndStudentTwo method");
 
 		try {
-			super.testAddDocumentFile(student1ChatsPage);
-			super.testAddDocumentFile(student2ChatsPage);
+			super.testAddDocumentFile(studentOneChatsPage);
+			super.testAddDocumentFile(studentTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
@@ -586,9 +588,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void testAddImageFileByStudentOneAndStudentTwo() {
 		logger.info("Starting of testAddImageFileByStudentOneAndStudentTwo method");
 
-		try {			
-			super.testAddImageFile(student1ChatsPage);
-			super.testAddImageFile(student2ChatsPage);
+		try {
+			super.testAddImageFile(studentOneChatsPage);
+			super.testAddImageFile(studentTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Image File  : " + e.getMessage());
@@ -598,7 +600,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFileByStudentOneAndStudentTwo method");
 	}
 
-	@Test(priority = 23, description = "Verify Tutor a can able to copy a message in a group chat ",groups = "sanity")
+	@Test(priority = 23, description = "Verify Tutor a can able to copy a message in a group chat ", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a group chat ")
 	@Story("Verify Copy Message in Group Chat")
@@ -606,8 +608,8 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testCopyMessageByStudentOneAndStudentTwo method");
 
 		try {
-			super.testCopyMessage(student1ChatsPage);
-			super.testCopyMessage(student2ChatsPage);
+			super.testCopyMessage(studentOneChatsPage);
+			super.testCopyMessage(studentTwoChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Copy Single Message By StudentOne And StudentTwo : "
@@ -618,7 +620,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByStudentOneAndStudentTwo method");
 	}
 
-	@Test(priority = 24, description = "Verify Tutor can able to delete single message in a batch chat group",groups = "sanity")
+	@Test(priority = 24, description = "Verify Tutor can able to delete single message in a batch chat group", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to delete single message in a batch chat group")
 	@Story("Verify Delete Single Message in Batch Chat Group")
@@ -626,52 +628,52 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testDeleteSingleMessageByStudentOne method");
 
 		try {
-			super.testDeleteSingleMessage(student1ChatsPage);
+			super.testDeleteSingleMessage(studentOneChatsPage);
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Delete Single Message By Tutor : " + e.getMessage());
-			logger.error("Error occured while testing Delete Single Message  By Tutor", e);
+			Assert.fail("Exception occured while testing Delete Single Message By StudentOne : " + e.getMessage());
+			logger.error("Error occured while testing Delete Single Message  By StudentOne", e);
 		}
 
 		logger.info("Ending of testDeleteSingleMessageByStudentOne method");
 	}
 
-	@Test(priority = 26, description = "Verify Tutor can able to Delete Student Created Group ",groups = "sanity")
+	@Test(priority = 26, description = "Verify Tutor can able to Delete Student Created Group ", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Delete Student Created Group")
 	@Story("Verify Delete Group")
 	public void testDeleteGroupByStudentOne() {
 		logger.info("Starting of testDeleteGroupByTutor method");
 		try {
-			student1ChatsPage.clickOnMenuVerticalIcon();
-			student1ChatsPage.clickOnDeleteGroup();
+			studentOneChatsPage.clickOnMenuVerticalIcon();
+			studentOneChatsPage.clickOnDeleteGroup();
 
-			String deleteConfirmationTxt = student1ChatsPage.getHeaderDeleteConfirmationTxt();
+			String deleteConfirmationTxt = studentOneChatsPage.getHeaderDeleteConfirmationTxt();
 			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(DELETE_CONFIRMATION_TXT));
 
-			student1ChatsPage.clickOnDeleteButton();
+			studentOneChatsPage.clickOnDeleteButton();
 
-			String deleteGroup = student1ChatsPage.getDeleteGroupTxt();
+			String deleteGroup = studentOneChatsPage.getDeleteGroupTxt();
 			Assert.assertEquals(deleteGroup,
 					expectedAssertionsProp.getProperty("toast.message.delete.group.conversation"));
 
-			student1ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentOneChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 			// Not working in the site in progress of assertion
 
 			// Validating the Deleted Conversation //
-			Assert.assertEquals(student1ChatsPage.getNoConversationFoundTxt(),
+			Assert.assertEquals(studentOneChatsPage.getNoConversationFoundTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Delete Group : " + e.getMessage());
-			logger.error("Error occured while testing Delete Group", e);
+			Assert.fail("Exception occured while testing Delete Group by StudentOne : " + e.getMessage());
+			logger.error("Error occured while testing Delete Group by StudentOne", e);
 		}
 
 		logger.info("Ending of testDeleteGroupByTutor method");
 	}
 
-	@Test(priority = 25, description = "Verify StudentTwo can able to Leave Group from StudentOne Created Group",groups = "sanity")
+	@Test(priority = 25, description = "Verify StudentTwo can able to Leave Group from StudentOne Created Group", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify StudentTwo can able to Leave Group from StudentOne Created Group")
 	@Story("Verify Leave Group")
@@ -679,36 +681,36 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testLeaveGroupByStudentTwo method");
 
 		try {
-			student2ChatsPage.clickOnMenuVerticalIcon();
-			student2ChatsPage.clickOnLeaveGroup();
+			studentTwoChatsPage.clickOnMenuVerticalIcon();
+			studentTwoChatsPage.clickOnLeaveGroup();
 
-			String deleteConfirmationTxt = student2ChatsPage.getHeaderConfirmationTxt();
+			String deleteConfirmationTxt = studentTwoChatsPage.getHeaderConfirmationTxt();
 			Assert.assertEquals(deleteConfirmationTxt, expectedAssertionsProp.getProperty(LEAVE_CONFIRMATION_TXT));
 
-			student2ChatsPage.clickOnLeaveButton();
+			studentTwoChatsPage.clickOnLeaveButton();
 
-			String leaveGroup = student2ChatsPage.getLeftGroupTxt();
+			String leaveGroup = studentTwoChatsPage.getLeftGroupTxt();
 			Assert.assertEquals(leaveGroup, expectedAssertionsProp.getProperty(TOAST_FOR_LEAVE_GROUP_TXT));
 
-			student2ChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
-			Assert.assertEquals(student2ChatsPage.getNoConversationFoundTxt(),
+			Assert.assertEquals(studentTwoChatsPage.getNoConversationFoundTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Leave Group : " + e.getMessage());
-			logger.error("Error occured while testing Leave Group", e);
+			Assert.fail("Exception occured while testing Leave Group by StudentTwo : " + e.getMessage());
+			logger.error("Error occured while testing Leave Group by StudentTwo", e);
 		}
 
 		logger.info("Ending of testLeaveGroupByStudentTwo method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (studentDriver1 != null && student2ChatsPage != null) {
+			if (studentOneDriver != null && studentTwoChatsPage != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);

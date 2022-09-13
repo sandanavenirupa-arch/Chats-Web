@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.tutor;
 
 import static com.classplusapp.chat.util.Constants.*;
-
 import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
@@ -12,11 +11,11 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
+
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.pages.tutor.TutorConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
-import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -28,7 +27,6 @@ import io.qameta.allure.Story;
 @Epic("Chats-Student Groups")
 @Feature("Student Groups")
 public class StudentGroupsTest extends CommonChatConversationTest {
-
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;
 	private WebDriver facultyDriver = null;
@@ -68,7 +66,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 
 	}
 
-	@Test(priority = 1, description = "Verify Student Created Group ", dataProvider = "groupNames", groups = "sanity")
+	@Test(priority = 1, description = "Verify Student Created Group", dataProvider = "groupNames", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Student Created Group")
 	@Story("Verify Student Created Group")
@@ -79,12 +77,11 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			studChatsPage.clickOnImgMoreOptions();
 			studChatsPage.clickOnNewGroupChat();
 			super.testCreateNewGroupChatByStudent(studChatsPage, studentConversationPage, groupNames);
-
 			Thread.sleep(5000);
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Create Group : " + e.getMessage());
-			logger.error("Error occured while testing Create Group", e);
+			Assert.fail("Exception occured while testing Create Group By Student : " + e.getMessage());
+			logger.error("Error occured while testing Create Group sBy Student ", e);
 		}
 
 		logger.info("Ending of testCreateGrsoupByStudent method");
@@ -148,9 +145,9 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			Assert.assertEquals(lblNoConveration, expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
-			Assert.fail(
-					"Exception occured while testing Search With Invalid Query In StudentGroups  : " + e.getMessage());
-			logger.error("Error occured while testing Search With Invalid Query In Student Groups ", e);
+			Assert.fail("Exception occured while testing Search With Invalid Query In StudentGroups at Faculty end  : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In Student Groups at Faculty end ", e);
 		}
 
 		logger.info("Ending of testSearchWithInvalidQueryInStudentvGroupsByFaculty method");
@@ -170,15 +167,15 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 			Assert.assertEquals(lblNoConveration, expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
 		} catch (Exception e) {
-			Assert.fail(
-					"Exception occured while testing Search With Invalid Query In StudentGroups  : " + e.getMessage());
-			logger.error("Error occured while testing Search With Invalid Query In Student Groups ", e);
+			Assert.fail("Exception occured while testing Search With Invalid Query In StudentGroups at Tutor end : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Search With Invalid Query In StudentGroups at Tutor end ", e);
 		}
 
 		logger.info("Ending of testSearchWithInvalidQueryInStudentvGroupsByTutor method");
 	}
 
-	@Test(priority = 5, description = "Verify Search for Student Created Group Student Groups Page", groups = "sanity")
+	@Test(priority = 5, description = "Verify Search for Student Created Group in Student Groups Page", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Search for Student Created Group in Student Groups Page")
 	@Story("Verify Search for Student Created Group")

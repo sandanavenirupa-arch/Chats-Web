@@ -5,12 +5,12 @@
 	<parameter name="siteURL"
 		value="https://webp-gcp.classplusapp.com" />
 
-<!-- 	<groups>
+	<groups>
 		<run>
 			<include name="sanity" />
 		</run>
 	</groups>
- -->
+
 	<test name="Faculty End Chats Automation">
 		<classes>
 				
