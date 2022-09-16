@@ -22,7 +22,7 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
 @Epic("Student Conversation in Batch-Chat-Group")
-@Feature("Batch Group Convewrsation")
+@Feature("Batch Group Chat")
 public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 	private WebDriver tutorDriver = null;
 	private WebDriver studentDriver = null;

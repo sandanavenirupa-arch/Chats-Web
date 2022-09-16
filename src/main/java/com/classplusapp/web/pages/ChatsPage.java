@@ -20,9 +20,11 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -455,7 +457,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Successfully updated conversation']")
 	private WebElement msgUpdatedGroupName;
 
-	@FindBy(xpath = "(//span[contains(text(),'Gunjan gupta added Java Full Course 2022 | Java Tutorial For Beginners | Core Java Full Course | Simplilearn in the batch. Watch the video now')])[last()]")
+	@FindBy(xpath = "(//span[contains(text(),'added Java Full Course 2022 | Java Tutorial For Beginners | Core Java Full Course | Simplilearn in the batch. Watch the video now')])[last()]")
 	private WebElement lblVideoAddedInBatches;
 
 	@FindBy(xpath = "//span[@class='Header_backButton__2L_EF']")
@@ -543,6 +545,20 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	}
 
+	public void clickOutside() {
+		logger.info("Starting of clickOutside method");
+
+		WebElement ele= driver.findElement(By.xpath("//div[@class='Details_msgsContainer__nQ3R5']"));
+		Point point = ele.getLocation();
+		int xcord = point.getX();
+		int ycord = point.getY();
+		
+		Actions action = new Actions(driver);
+		action.moveByOffset(xcord, ycord).click().build().perform();
+
+		logger.info("Ending of clickOutside method");
+	}
+	
 	public void clickOnProfileHeaderNameTxt() {
 		logger.info("Starting of clickOnProfileHeaderNameTxt method");
 
@@ -1032,6 +1048,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnStudentGroups() {
 		logger.info("Starting of clickOnStudentGroups method");
 
+		hardWait(5);
 		this.imgStudentGroups.click();
 
 		logger.info("Ending of clickOnStudentGroups method");
@@ -1084,13 +1101,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of clickOnMenuVerticalIcon method");
 		
 		try {
-			this.explicitWait(mnuThreeDotVerticalIcon);
+			hardWait(5);
+			//this.explicitWait(mnuThreeDotVerticalIcon);
 			this.mnuThreeDotVerticalIcon.click();
 		}catch(Exception e) {
-			this.explicitWait(mnuThreeDotVerticalIcon);
-			this.clickOnWebElement(mnuThreeDotVerticalIcon);		}
+			hardWait(5);
+			this.clickOnWebElement(mnuThreeDotVerticalIcon);		
+			}
 		
-	
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
 

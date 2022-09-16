@@ -23,8 +23,8 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
-@Epic("New group chat")
-@Feature("Student Created New group chat")
+@Epic("Student Created New group chat")
+@Feature("New group chat ")
 public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	private WebDriver studentOneDriver = null;
 	private WebDriver studentTwoDriver = null;
@@ -692,10 +692,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 			String leaveGroup = studentTwoChatsPage.getLeftGroupTxt();
 			Assert.assertEquals(leaveGroup, expectedAssertionsProp.getProperty(TOAST_FOR_LEAVE_GROUP_TXT));
 
-			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+		/*	studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 
 			Assert.assertEquals(studentTwoChatsPage.getNoConversationFoundTxt(),
-					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
+					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));*/
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Leave Group by StudentTwo : " + e.getMessage());

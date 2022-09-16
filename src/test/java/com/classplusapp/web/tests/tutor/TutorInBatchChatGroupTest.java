@@ -225,7 +225,7 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 						expectedAssertionsProp.getProperty(TURN_OFF_REPLIES_IN_BATCH_CHAT_GROUP_INFO_TXT));
 
 				studChatsPage.clickOnChatsTab();
-				studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_BATCH));
+				studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_BATCH);
 				studChatsPage.clickOnBatchChatGroup(testDataProp.getProperty(SEARCH_FOR_BATCH));
 
 				Assert.assertEquals(studChatsPage.getTurnedOffRepliesInfoTxt(),

@@ -99,8 +99,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
 			// Assert for Mute or UnMute Label
-			// super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
-			this.loginPage.clickOutside();
+			super.testLabelMuteAndUnmuteConversation(facultyChatsPage);
+			this.facultyChatsPage.clickOutside();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing vertical three doted menu  : " + e.getMessage());

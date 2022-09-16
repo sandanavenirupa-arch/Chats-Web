@@ -197,15 +197,6 @@ public class BaseClassplusAutomationPage {
 		logger.info("Ending of closeWindow method");
 	}
 
-	public void clickOutside() {
-		logger.info("Starting of clickOutside method");
-
-		Actions action = new Actions(driver);
-		action.moveByOffset(0, 0).click().build().perform();
-
-		logger.info("Ending of clickOutside method");
-	}
-
 	public void waitForElementVisibilty(WebElement element) {
 		logger.info("Starting of waitForElementVisibilty method");
 

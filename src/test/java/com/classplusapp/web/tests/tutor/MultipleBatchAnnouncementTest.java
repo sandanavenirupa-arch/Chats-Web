@@ -23,7 +23,7 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
-@Epic("Multiple-Batch-Announcement - Tutor End")
+@Epic("Tutor Send Announcement for Multiple Batches")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 

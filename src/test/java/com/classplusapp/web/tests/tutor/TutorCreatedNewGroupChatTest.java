@@ -657,7 +657,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 			super.testLabelReportConversation(parentChatsPage);
 			super.testLabelMuteAndUnmuteConversation(parentChatsPage);
 
-			this.loginPage.clickOutside();
+			this.parentChatsPage.clickOutside();
 
 		} catch (Exception e) { //
 			Assert.fail("Exception occured while testing vertical three doted menu : " + e.getMessage());
