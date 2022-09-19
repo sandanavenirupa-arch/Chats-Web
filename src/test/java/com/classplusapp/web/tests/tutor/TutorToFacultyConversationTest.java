@@ -123,7 +123,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersForFaculty method");
 	}
 
-	@Test(priority = 4, description = "Verify Search With Invalid Query")
+	//@Test(priority = 4, description = "Verify Search With Invalid Query")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search With Invalid Query")
 	@Story("Verify Search With Invalid Query")
@@ -161,7 +161,6 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Search and select the faculty recepient
-			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForFaculty(tutorChatsPage);
 			super.testSelectFacultyRecepient(tutorChatsPage);
 			// Tutor sent message to Faculty
@@ -298,12 +297,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			// Asserting status of day
-			Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
-			// asserting rhs time with system time
-			Assert.assertEquals(this.getCurrentSystemTime(), tutorChatsPage.getMessageTimeStampTxt());
-
+			
 			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(),
@@ -400,7 +394,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					facultyChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.isDisplayedGreenColor(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  for Tutor Is With Active Green Color Displayed: "
@@ -606,8 +600,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	}
 
 	@Parameters({ "browser" })
-	// @Test(priority = 24, description = "Verify Chat History When Application Is
-	// Closed By Faculty")
+	@Test(priority = 24, description = "Verify Chat History When Application Is Closed By Faculty")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Chat History When Application Is Closed By Faculty")
 	@Story("Verify Chat History When Application Is Closed By Faculty")
@@ -619,10 +612,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			Assert.assertTrue(facultyChatsPage.getChatHistoryTxt());
 
 			// quiting the driver
-			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 			// initialising again the page objects
 			this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+					WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 			this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 			this.facultyConversationPage = new FacultyConversationPage(this.facultyDriver);
 
@@ -763,7 +756,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 			// asserting the lhs time w.r.to rhs
 			Assert.assertEquals(facultyChatsPage.getMessageTimeStampTxt(),
-					facultyChatsPage.getLHSTimestamp(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.getLHSTimestamp(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -832,7 +825,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(facultyChatsPage,
-					expectedAssertionsProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+					SEARCH_FOR_TUTOR_RECEPIENT);
 
 		} catch (Exception e) {
 			Assert.fail(

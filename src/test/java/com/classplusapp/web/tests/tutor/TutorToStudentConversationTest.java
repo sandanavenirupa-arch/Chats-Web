@@ -237,7 +237,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnChatsTab();
-			super.testSearchBar(tutorChatsPage);
+			//super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 			super.testAddDocumentFile(tutorChatsPage);
@@ -323,7 +323,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 				logger.debug("There are no Yesterday Conversations");
 			}
 			// Tutor Search and select the Student Recepient
-			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 
@@ -495,13 +494,13 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	public void testStudentsAreWaitingForYouAtTutorEnd(String browser) {
 		logger.info("Starting of testStudentsAreWaitingForYouAtTutorEnd method");
 		try {
-			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			studChatsPage.clickOnChatsTab();
 			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
 			super.testSelectTutorRecepient(studChatsPage);
 			super.testSendMessage(studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.TUTOR_DRIVER_TEST);
+					WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 			this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 
@@ -820,9 +819,9 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			Assert.assertTrue(studChatsPage.getChatHistoryTxt());
 
-			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			this.studentDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.STUDENT_ONE_DRIVER_TEST);
+					WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			this.studChatsPage = new ChatsPage(this.studentDriver);
 			this.studentConversationPage = new StudentConversationPage(this.studentDriver);
 

@@ -76,6 +76,9 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "(//i[@class='dropdown icon'])[last()]")
 	private WebElement lblUerProfile;
+	
+	@FindBy(xpath = "//span[@class='profile-thumbnail']")
+	private WebElement lblProfileName;
 
 	private static final Logger logger = Logger.getLogger(ClassplusLoginPage.class.getName());
 
@@ -336,6 +339,14 @@ public class ClassplusLoginPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of getDashBoardTxt method");
 
 		return dashBoardText;
+	}
+	
+	public String getProfileNameTxt() {
+		logger.info("Starting of getProfileNameTxt method");
+		logger.info("Ending of getProfileNameTxt method");
+	
+		return lblProfileName.getText();
+
 	}
 
 	public String getLogoutConfirmMessageTxt() {

@@ -36,6 +36,7 @@ import org.testng.annotations.Listeners;
 
 import com.classplusapp.chat.util.ExecutionMode;
 import com.classplusapp.chat.util.TestListener;
+import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.ClassplusLoginPage;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -51,7 +52,7 @@ public class BaseClassplusAutomationTest {
 	protected static WebDriver globalDriver = null;
 	private static String loginURL = "https://webp-gcp.classplusapp.com";
 //https://webp-gcp.classplusapp.com
-	protected ClassplusLoginPage loginPage = null;
+	protected static ClassplusLoginPage loginPage = null;
 	protected static Map<String, String> chromeDriverMap = new HashMap<String, String>();
 	private static final Logger logger = Logger.getLogger(BaseClassplusAutomationTest.class.getName());
 	protected static Properties testDataProp = null;
@@ -66,11 +67,12 @@ public class BaseClassplusAutomationTest {
 	protected static final String FACULTY_ONE_MOBILE_NUMBER = System.getProperty("chat_facultyOne_mobile_number");
 	protected static final String FACULTY_TWO_MOBILE_NUMBER = System.getProperty("chat_facultyTwo_mobile_number");
 	protected static final String PARENT_MOBILE_NUBMER = System.getProperty("chat_parent_mobile_number");
+	
+//	public static final String SEARCH_FOR_TUTOR_RECEPIENT = loginPage.getProfileNameTxt();
 
 	public enum WEB_DRIVER {
 
-		LOGIN_DRIVER_TEST, TUTOR_DRIVER_TEST, STUDENT_ONE_DRIVER_TEST, STUDENT_TWO_DRIVER_TEST, FACULTY_ONE_DRIVER_TEST,
-		FACULTY_TWO_DRIVER_TEST, PARENT_ONE_DRIVER_TEST, FACULTY_ONE_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest,
+		LOGIN_DRIVER_TEST,FACULTY_ONE_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest,
 		FACULTY_TWO_DRIVER_TEST_IN_FacultyCreatedNewGroupChatTest, TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest,
 		STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest,
 		FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest,
@@ -86,7 +88,8 @@ public class BaseClassplusAutomationTest {
 		TUTOR_DRIVER_TEST_IN_TutorInBatchChatGroupTest, STUDENT_ONE_DRIVER_TEST_IN_TutorInBatchChatGroupTest,
 		TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest, FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest,
 		TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest, PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest,
-		TUTOR_DRIVER_TEST_IN_VerifyStoriesTest, STUDENT_ONE_DRIVER_TEST_IN_VerifyStoriesTest
+		TUTOR_DRIVER_TEST_IN_VerifyStoriesTest, STUDENT_ONE_DRIVER_TEST_IN_VerifyStoriesTest,TUTOR_DRIVER_TEST_IN_FacultyInBatchChatGroupTest,
+		FACULTY_ONE_DRIVER_TEST_IN_FacultyInBatchChatGroupTest
 	}
 
 	@BeforeSuite(groups = "sanity")
@@ -342,6 +345,12 @@ public class BaseClassplusAutomationTest {
 		this.initClassplusSiteLogin(browser, childDriver);
 		this.testLoginSiteUI(orgCode, mobileNumber, emailAddress, childDriver);
 		this.testVerifyOTP(childDriver);
+		
+		if(mobileNumber.equals(TUTOR_MOBILENUMBER)) {
+			SEARCH_FOR_TUTOR_RECEPIENT = loginPage.getProfileNameTxt();
+			
+			logger.debug("Tutor Name :" +SEARCH_FOR_TUTOR_RECEPIENT);
+		}
 
 		return childDriver;
 	}
@@ -392,11 +401,12 @@ public class BaseClassplusAutomationTest {
 		try {
 			this.loginPage.setOTP(testDataProp.getProperty(LOGIN_OTP));
 			this.loginPage.clickOnVerifyOTP();
-
 			/*
 			 * String getOTPVerifiedText = this.loginPage.getOTPVerifiedMessageTxt();
 			 * Assert.assertEquals(getOTPVerifiedText,
 			 * expectedAssertionsProp.getProperty(LOGIN_OTP_SUCCESS_MESSAGE));
+			 * 
+			 * 
 			 */
 
 		} catch (Exception e) {

@@ -228,7 +228,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSearchBar method");
 
 		// Assertion for SenderName
-		assertTrue(chatsPage.getSearchBarTxt());
+		assertTrue(chatsPage.getSearchBarStudentEndTxt());
 
 		logger.info("Ending of testSearchBar method");
 	}
@@ -249,6 +249,18 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testSearchTutorCreatedGroup method");
 
 		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+		// Assertion for TutorCreated group label
+		Assert.assertEquals(
+				chatsPage.getTutorCreatedGroupNameTxt(expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME)),
+				expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME));
+
+		logger.info("Ending of testSearchTutorCreatedGroup method");
+	}
+
+	public void testSearchTutorCreatedGroupByStudent(ChatsPage chatsPage) {
+		logger.info("Starting of testSearchTutorCreatedGroup method");
+
+		chatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(TUTOR_CREATED_GROUP_NAME));
 		// Assertion for TutorCreated group label
 		Assert.assertEquals(
 				chatsPage.getTutorCreatedGroupNameTxt(expectedAssertionsProp.getProperty(TUTOR_CREATED_GROUP_NAME)),
@@ -313,11 +325,11 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testSearchRecepientForTutor(ChatsPage chatsPage) {
 		logger.info("Starting of testSearchRecepientForTutor method");
 
-		chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+		chatsPage.clickOnSearchRecipients(SEARCH_FOR_TUTOR_RECEPIENT);
 
 		// Assertion for Students label
 		Assert.assertEquals(chatsPage.getTutorNameTxt(),
-				expectedAssertionsProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+				SEARCH_FOR_TUTOR_RECEPIENT);
 
 		logger.info("Ending of testSearchRecepientForTutor method");
 	}
@@ -366,10 +378,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	public void testSelectTutorRecepient(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSelectTutorRecepient method");
 
-		tutorChatsPage.clickOnRecipients(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+		tutorChatsPage.clickOnRecipients();
 
 		Assert.assertEquals(tutorChatsPage.getHeaderNameTxt(),
-				expectedAssertionsProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+				SEARCH_FOR_TUTOR_RECEPIENT);
 
 		logger.info("Ending of testSelectTutorRecepient method");
 	}
@@ -470,14 +482,14 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testBlankMessage method");
 	}
 
-	public void testAddDocumentFile(ChatsPage tutorChatsPage) {
+	public void testAddDocumentFile(ChatsPage chatsPage) {
 		logger.info("Starting of testAddDocumentFile method");
 
-		tutorChatsPage.clickOnImgAttachment();
-		tutorChatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
+		chatsPage.clickOnImgAttachment();
+		chatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
 		// Assertion for uploaded doc for tutor end
-		Assert.assertEquals(tutorChatsPage.getAddDocumentTxt(), expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT));
+	//	Assert.assertEquals(chatsPage.getAddDocumentTxt(), expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT));
 
 		logger.info("Ending of testAddDocumentFile method");
 	}

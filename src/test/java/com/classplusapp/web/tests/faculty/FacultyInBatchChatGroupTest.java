@@ -39,10 +39,10 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin method in BatchChatGroupTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
 
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 		this.loginPage = new ClassplusLoginPage(tutorDriver);
@@ -198,8 +198,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 			if (tutorDriver != null && facultyDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
 
 				logger.info("Driver quit successfully");
 			}

@@ -242,9 +242,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
-			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest);
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.TUTOR_DRIVER_TEST);
+					WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest);
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 			this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 
@@ -542,9 +542,9 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 		try {
 			// Assert.assertTrue(parentChatsPage.getChatHistoryTxt());
 
-			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest);
 			this.parentDriver = super.loginClassPlusSite(browser, ORG_CODE, PARENT_MOBILE_NUBMER, EMAIL_ADDRESS,
-					WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+					WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest);
 			this.parentChatsPage = new ChatsPage(this.parentDriver);
 			this.parentConversationPage = new ParentConversationPage(this.parentDriver);
 
@@ -594,7 +594,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					parentChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					parentChatsPage.isDisplayedGreenColor(SEARCH_FOR_TUTOR_RECEPIENT));
 
 			/*
 			 * this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST); // every time tutor need to
@@ -602,8 +602,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			 * Assert.assertFalse(parentChatsPage.getGreenColorDisplayed());
 			 * this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE,
 			 * TUTOR_MOBILENUMBER, EMAIL_ADDRESS, WEB_DRIVER.TUTOR_DRIVER_TEST);
-			 * this.tutorChatsPage = new ChatsPage(this.tutorDriver);
-			 */
+			 * this.tutorChatsPage = new ChatsPage(this.tutorDriver);*/
+			 
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -643,6 +643,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testStatusOfChatWithYesterday method");
 	}
+	
+
 
 	@Test(priority = 23, description = "Verify that user is able to see the dateif conversation happened long back in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
@@ -656,7 +658,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 			// Asserting status of day
 			logger.debug("Long Back Date in the chat list" + parentChatsPage.getDayTxt());
-
+					
+			
 			if (parentChatsPage.getDayTxt().matches("([0-9]{4})/([0-9]{2})/([0-9]{2})")) {
 				logger.debug("Long Back Date in the chat list" + parentChatsPage.getDayTxt());
 			} else {
@@ -734,7 +737,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		try {
 			parentChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(parentChatsPage, testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			super.testMuteUnmuteConversation(parentChatsPage,SEARCH_FOR_TUTOR_RECEPIENT);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Parent : " + e.getMessage());
@@ -853,8 +856,8 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 			if (tutorDriver != null && parentDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest);
+				this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {

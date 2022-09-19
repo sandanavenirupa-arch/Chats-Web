@@ -16,7 +16,7 @@ public class Constants {
 	public static final String SEND_MESSAGE_WITH_INVALID_QUERY = "send.message.with.invalid_Query";
 	public static final String SEND_LONG_MESSAGE = "send.long.message";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT_IN_START_BROAD_CAST = "faculty.recepient.startBroadCast";
-	public static final String SEARCH_FOR_TUTOR_RECEPIENT = "tutor.recepient";
+	public static  String SEARCH_FOR_TUTOR_RECEPIENT = null;
 	public static final String CHAT_RECEPIENT = "chat.recepient";
 	public static final String SEARCH_FOR_STUDENT_RECEPIENT = "student.recepient.startConversation";
 	public static final String SEARCH_FOR_FACULTY_RECEPIENT = "faculty.recepient.startConversation";

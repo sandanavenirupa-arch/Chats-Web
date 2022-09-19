@@ -165,7 +165,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Vijaya']")
 	private WebElement lblFacultyNameInChatPage;
 
-	@FindBy(xpath = "//*[text()='Gunjan gupta']")
+	@FindBy(xpath = "//*[contains(text(),'Gunjan')]")
 	private WebElement lblTutorName;
 
 	@FindBy(xpath = "//span[text()='Parent']")
@@ -521,9 +521,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']")
 	private WebElement greenColor;
 
-	// String greenColor = "//span[@class='Item_activeDot__2lLDe']";
-	// WebElement lastElement;
-
 	public ChatsPage(WebDriver driver) {
 		super(driver);
 		logger.info("Starting of ChatsPage method");
@@ -570,7 +567,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getHeaderNameInInfoTxt() {
 		logger.info("Starting of getHeaderNameInInfoTxt method");
 		
-		hardWait(3);
+		hardWait(5);
 		
 		logger.info("Ending of getHeaderNameInInfoTxt method");
 
@@ -844,7 +841,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	}
 
 	
-	public void clickOnRecipients(String userName) {
+	public void clickOnRecipients() {
 		logger.info("Starting of clickOnRecipients method");
 
 		/*
@@ -967,7 +964,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		lblDocument.click();
 		etInputFile.sendKeys(filePath);
 		this.closeOSWindow();
-
+		hardWait(5);
+		
 		logger.info("Ending of clickOnDocumentLabel method");
 	}
 
@@ -1191,6 +1189,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getReportConversationLabel() {
 		logger.info("Starting of getReportConversationLabel method");
+		
+		hardWait(3);
+		
 		logger.info("Ending of getReportConversationLabel method");
 
 		return lblReportConversation.getText();
@@ -1199,7 +1200,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getClearConversationLabel() {
 		logger.info("Starting of getClearConversationLabel method");
 
-		this.implicitWait(Duration.ofMinutes(5L));
+		hardWait(3);
 
 		logger.info("Ending of getClearConversationLabel method");
 
@@ -1208,6 +1209,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getMuteConversationLabel() {
 		logger.info("Starting of getMuteConversationLabel method");
+	
+		hardWait(3);
 		logger.info("Ending of getMuteConversationLabel method");
 
 		return lblMuteConversation.getText();
@@ -1229,6 +1232,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getUnmuteConversationLabel() {
 		logger.info("Starting of getUnmuteConversationLabel method");
+		
+		hardWait(3);
+		
 		logger.info("Ending of getUnmuteConversationLabel method");
 
 		return lblUnmuteConversation.getText();
