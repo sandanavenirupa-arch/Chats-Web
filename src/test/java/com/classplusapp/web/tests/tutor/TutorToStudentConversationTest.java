@@ -210,7 +210,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageUsingKeyEnterByStudent method");
 
 		try {
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			studChatsPage.clickOnEnterKeyUsingKeyBoard();
@@ -233,6 +233,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Description("Test Description:Verify Add Document and File Extension")
 	@Story("Verify Add Document and File Extension")
 	public void testAddDocumentAndFileExtensionSentByTutor() {
+				
 		logger.info("Starting of testAddDocumentAndFileExtensionSentByTutor method");
 
 		try {
@@ -441,7 +442,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByStudent method");
 
 		try {
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			
 			super.testSendMessage(studChatsPage, testDataForChatBox);
@@ -496,7 +497,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			studChatsPage.clickOnChatsTab();
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			super.testSendMessage(studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
@@ -538,7 +539,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			studChatsPage.clickOnChatsTab();
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			
 			super.testAddDocumentFile(studChatsPage);
@@ -585,6 +586,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Test with Single Select
+					
 			super.testSelectImages(studChatsPage, 1);
 
 		} catch (Exception e) {
@@ -599,6 +601,10 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Selecting with Same Image Multiple Times")
 	@Story("Verify Selecting with Same Image Multiple Times")
+			
+				
+				
+				
 	public void testSelectWithSameImageMultipleTimesByStudent() {
 		logger.info("Starting of testSelectWithSameImageMultipleTimesByStudent method");
 
@@ -672,7 +678,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					studChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					studChatsPage.isDisplayedGreenColor(SEARCH_FOR_TUTOR_RECEPIENT));
 
 			/*this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
 			// every time tutor need to log out then only these case will be passed
@@ -826,7 +832,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			this.studentConversationPage = new StudentConversationPage(this.studentDriver);
 
 			super.testChatsTab(studChatsPage);
-			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 
 			// Asserting status of day
@@ -857,6 +863,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			Assert.assertEquals(studentConversationPage.getOverviewTxt(),
 					expectedAssertionsProp.getProperty(LABEL_OVERVIEW));
 			Assert.assertEquals(studentConversationPage.getContentTxt(),
+							
 					expectedAssertionsProp.getProperty(LABEL_CONTENT));
 			Assert.assertEquals(studentConversationPage.getTalkToTutorTxt(),
 					expectedAssertionsProp.getProperty(LABEL_TALK_TO_TUTOR));
@@ -890,7 +897,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testAddDocumentFile(tutorChatsPage);
 			
 			studChatsPage.clickOnChatsTab();
-			super.testSearchRecepientForTutor(studChatsPage);
+			super.testSearchRecepientForTutorByStudent(studChatsPage);
 			super.testSelectTutorRecepient(studChatsPage);
 			super.testAddDocumentFile(studChatsPage);
 
@@ -928,11 +935,12 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Story("Verify Mute and Unmute Conversation At Student End")
 	public void testMuteOrUnmuteConversationByStudent() {
 		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
-
+				
+		
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
 
-			super.testMuteUnmuteConversation(studChatsPage, testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT));
+			super.testMuteUnmuteConversation(studChatsPage, SEARCH_FOR_TUTOR_RECEPIENT);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
@@ -1003,6 +1011,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndStudent method");
 	}
 
+			
 	@Test(priority = 37, description = "Verify Clear Conversation in Chat Page",groups="sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")

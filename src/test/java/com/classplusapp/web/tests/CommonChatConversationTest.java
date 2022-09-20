@@ -333,6 +333,19 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSearchRecepientForTutor method");
 	}
+	
+
+	public void testSearchRecepientForTutorByStudent(ChatsPage chatsPage) {
+		logger.info("Starting of testSearchRecepientForTutor method");
+
+		chatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
+
+		// Assertion for Students label
+		Assert.assertEquals(chatsPage.getTutorNameTxt(),
+				SEARCH_FOR_TUTOR_RECEPIENT);
+
+		logger.info("Ending of testSearchRecepientForTutor method");
+	}
 
 	public void testSearchRecepientForParent(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testSearchRecepientForParent method");
@@ -521,6 +534,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			}
 
 		}
+				
 		chatsPage.clickOnSendAttachments();
 
 		logger.info("Starting of testSelectImages method");

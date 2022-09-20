@@ -167,6 +167,9 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Starting of testValidateSendMessageWithTimeStamp method");
 
 		try {
+			tutorChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
+			tutorChatsPage.clickOnEnterKeyUsingKeyBoard();
+			
 			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 
 			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));

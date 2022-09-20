@@ -664,7 +664,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testVerticalThreedotedMenuByParent method");
 	}
-
+	
 	@Test(priority = 20, description = "Verify how long a chat can be saved at parent end")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify how long a chat can be saved at parent end")

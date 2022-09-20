@@ -906,7 +906,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getGroupNameTxt method");
 		logger.info("Ending of getGroupNameTxt method");
 
-		this.implicitWait(Duration.ofSeconds(5L));
+		hardWait(5);
 
 		return lblHeaderName.getText();
 	}
@@ -1201,6 +1201,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of getClearConversationLabel method");
 
 		hardWait(3);
+		logger.debug(lblClearConversation.getText());
 
 		logger.info("Ending of getClearConversationLabel method");
 
@@ -1953,11 +1954,14 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public String getVideoAddedInBatchesTxt() {
 		logger.info("Starting of getVideoAddedInBatchesTxt method");
-
+	
 		hardWait(5);
+		String str[] = lblVideoAddedInBatches.getText().split("[.]",0);
+		for (String s : str)
+			logger.debug(s);
 		logger.info("Ending of getVideoAddedInBatchesTxt method");
 
-		return lblVideoAddedInBatches.getText();
+		return str[1];
 	}
 
 	public void clickOnBackInGroupInformation() {

@@ -324,8 +324,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		logger.info("starting of clickOnTalkToTutorButton  method");
 
 		try {
+			hardWait(3);
 			this.btnTalkToTutor.click();
 		}catch(Exception e) {
+			hardWait(3);
 			this.clickOnWebElement(btnTalkToTutor);
 		}
 
@@ -411,16 +413,21 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 		List<String> listOfLHSDayStatus = new ArrayList<String>();
 		List<String> strListTimeam = new ArrayList<String>();
+		List<String> strListTimetwelve = new ArrayList<String>();
 		List<String> strListTimepm = new ArrayList<String>();
 		List<String> strListYesterday = new ArrayList<String>();
 		List<String> strListDate = new ArrayList<String>();
 
 		// Condition for Different set of status of day chats
 		for (WebElement str : lblDateOrTimeTxt) {
-			if (str.getText().endsWith("am"))
+			if (str.getText().endsWith("am")) 
 				strListTimeam.add(str.getText());
-			else if (str.getText().endsWith("pm"))
+			else if (str.getText().endsWith("pm")) {
+				if(str.getText().contains("12:"))
+				strListTimetwelve.add(str.getText());
+					else
 				strListTimepm.add(str.getText());
+			}
 			else if (str.getText().endsWith("DAY"))
 				strListYesterday.add(str.getText());
 			else {
@@ -447,6 +454,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		Arrays.sort(date, Collections.reverseOrder());
 
 		for (String str : strListTimepm) {
+			listOfLHSDayStatus.add(str);
+		}
+		
+		for (String str : strListTimetwelve) {
 			listOfLHSDayStatus.add(str);
 		}
 		
