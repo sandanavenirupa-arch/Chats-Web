@@ -8,7 +8,7 @@
 	<!-- <groups>
 		<run>
 			<include name="sanity" />
-		</run>
+		</run>-+
 	</groups>
  -->
 	<test name="Faculty End Chats Automation">
@@ -22,7 +22,7 @@
 				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" /> 
-			<class
+			<classs
 				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
 		</classes>
 	</test>	

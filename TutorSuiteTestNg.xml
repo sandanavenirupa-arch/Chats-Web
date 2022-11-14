@@ -32,8 +32,6 @@
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />   
 			 <class 
 			 	name="com.classplusapp.web.tests.tutor.TutorToStudentConversationTest" /> 
-			 	
-			
 		
 		</classes>
 	</test>
