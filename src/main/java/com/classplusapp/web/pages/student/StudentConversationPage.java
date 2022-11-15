@@ -39,10 +39,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Rajitha'] ")
 	private WebElement lblStudentSenderName;
 
-	@FindBy(xpath = "//div[text()='Mallesh'] ")
+	@FindBy(xpath = "//div[text()='prassana'] ")
 	private WebElement lblStudent2SenderName;
 
-	@FindBy(xpath = "//div[text()='Raghava'] ")
+	@FindBy(xpath = "//div[text()='Jyosthna'] ")
 	private WebElement lblStudent3SenderName;
 
 	@FindBy(xpath = "//li[text()='Leave Group']")
@@ -57,10 +57,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajitha']")
 	private WebElement txtStudent1SenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Mallesh']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='prassana']")
 	private WebElement txtStudent2SenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghava']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Jyosthna']")
 	private WebElement txtStudent3SenderName;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")

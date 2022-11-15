@@ -657,7 +657,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		// Add Participants and Asserted whether added the participants or not
 		stuChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
 		studentConversationPage
-				.clickOnStudentRecipient(testDataProp.getProperty(Constants.SELECT_STUDENT_ONE__RECEPIENT));
+				.clickOnStudentRecipient(testDataProp.getProperty(Constants.STUDENT_ONE__RECEPIENT));
 
 		// Assertion for AddRecipientsS
 		Assert.assertEquals(studentConversationPage.getStudentOneSenderNameTxt(),
@@ -670,7 +670,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		stuChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(Constants.STUDENT_TWO__RECEPIENT));
 		studentConversationPage
-				.clickOnStudentTwoRecipient(testDataProp.getProperty(Constants.SELECT_STUDENT_TWO__RECEPIENT));
+				.clickOnStudentTwoRecipient(testDataProp.getProperty(Constants.STUDENT_TWO__RECEPIENT));
 
 		// Assertion for AddRecipients
 		Assert.assertEquals(studentConversationPage.getStudentTwoSenderNameTxt(),
