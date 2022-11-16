@@ -374,6 +374,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFacultyWithActiveItemGreedDotByTutor method");
 
 		try {
+			Thread.sleep(3000);
 			Assert.assertTrue(tutorChatsPage.isDisplayedGreenColor(testDataProp.getProperty(FACULTY_RECEPIENT)));
 
 		} catch (Exception e) {

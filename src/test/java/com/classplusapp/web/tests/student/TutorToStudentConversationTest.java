@@ -551,9 +551,9 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtStudentEnd method");
 	}
 
-	@Test(priority = 29, description = "Verify Send Message with Timestamp")
+	@Test(priority = 29, description = "Verify Send Message with LHS Timestamp")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Send Message with Timestamp")
+	@Description("Test Description:Verify Send Message with LHS Timestamp")
 	@Story("Verify Send Message with Timestamp")
 	public void testSentTimeStampWithLHSTimestampByStudent() {
 		logger.info("Starting of testSentTimeStampWithLHSTimestampByStudent method");
@@ -565,7 +565,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			// asserting rhs time with system time
-			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), studChatsPage.getLHSTimestamp("Gunjan"));
+			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(), studChatsPage.getLHSTimestamp(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());

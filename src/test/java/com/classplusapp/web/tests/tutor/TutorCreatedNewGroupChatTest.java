@@ -649,6 +649,7 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testVerticalThreedotedMenuByParent method");
 
 		try {
+			super.testSendMessage(parentChatsPage, SEND_MESSAGE);
 			parentChatsPage.clickOnMenuVerticalIcon();
 
 			super.testLabelClearConversation(parentChatsPage);

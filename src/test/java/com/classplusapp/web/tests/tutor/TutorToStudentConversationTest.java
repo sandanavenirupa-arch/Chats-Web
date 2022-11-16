@@ -804,7 +804,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			// asserting rhs time with system time
 			Assert.assertEquals(studChatsPage.getMessageTimeStampTxt(),
-					studChatsPage.getLHSTimestamp("Gunjan"));
+					studChatsPage.getLHSTimestamp(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());

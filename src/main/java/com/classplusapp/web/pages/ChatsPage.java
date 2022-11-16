@@ -1022,6 +1022,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		String script = "arguments[0].value=' " + text + "';";
 		((JavascriptExecutor) driver).executeScript(script, txtWriteSomethingHere);
 		txtWriteSomethingHere.sendKeys(Keys.ENTER);
+		//this.btnSend.click();
 
 		logger.info("Ending of setEmoticons method");
 	}
@@ -2091,6 +2092,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getLHSTimestamp(String userName) {
 		logger.info("Starting of getLHSTimestamp method");
 
+		System.out.println(userName);
 		System.out.println("size" + lblActiveUserName.size());
 		String lhsTimeStamp = null;
 		for (int i = 0; i < (lblActiveUserName.size()); i++) {
@@ -2102,6 +2104,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 				System.out.println(lblLHSTimeStamp.get(i).getText());
 				lhsTimeStamp = lblLHSTimeStamp.get(i).getText();
+				break;
 
 			}
 		}
@@ -2145,7 +2148,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public boolean isDisplayedGreenColor(String activeUserName) {
 		logger.info("Starting of isDisplayedGreenColor method");
 
-		this.implicitWait(Duration.ofMinutes(5L));
 		System.out.println("size" + lblActiveUserName.size());
 		for (int i = 0; i < (lblActiveUserName.size()); i++) {
 
@@ -2156,7 +2158,6 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 				logger.debug("in if------------" + lblActiveUserName.get(i).getText());
 				if ((lblActiveUserName.get(i) + "/../..//span//span[@class='Item_activeDot__2lLDe']") != null) {
 					System.out.println("Green appear");
-
 					return true;
 				}
 			}
