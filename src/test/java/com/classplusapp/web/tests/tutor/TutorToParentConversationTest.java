@@ -60,7 +60,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
-/*
+
 	@Test(priority = 1, description = "Verify Tutor and Parent can able to click Chats Tab ", groups = "sanity")
 	@Description("Test Description:Verify Tutor and Parent can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
@@ -472,7 +472,7 @@ public class TutorToParentConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendEmoticonsByParent method");
 	}
-*/
+
 	@Test(priority = 17, description = "Verify Send Message with Timestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Timestamp")

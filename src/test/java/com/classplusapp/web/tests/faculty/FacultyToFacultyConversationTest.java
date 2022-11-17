@@ -372,27 +372,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 
 			facultyTwoChatsPage.clickOnMenuVerticalIcon();
 			super.testMuteUnmuteConversation(facultyTwoChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT));
-			/*
-			 * try { if (facultyTwoChatsPage.isDisplayedImageMute()) {
-			 * facultyTwoChatsPage.clickOnMuteConversation();
-			 * 
-			 * String muteConversationStudentEnd =
-			 * facultyTwoChatsPage.getMuteConversationTxt();
-			 * Assert.assertEquals(muteConversationStudentEnd,
-			 * expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-			 * 
-			 * // Validating the mute conversation //
-			 * assertTrue(facultyOneChatsPage.getImgMuteIcon(testDataProp.getProperty(
-			 * STUDENT_RECEPIENT))); } } catch (Exception e) {
-			 * 
-			 * facultyTwoChatsPage.clickOnUnmuteConversation();
-			 * 
-			 * String unmuteConversationStudentEnd =
-			 * facultyOneChatsPage.getUnmuteConversationTxt();
-			 * Assert.assertEquals(unmuteConversationStudentEnd,
-			 * expectedAssertionsProp.getProperty("toast.message.unmute.conversation")); }
-			 * 
-			 */
+			
+			 
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Faculty_Two End : "
