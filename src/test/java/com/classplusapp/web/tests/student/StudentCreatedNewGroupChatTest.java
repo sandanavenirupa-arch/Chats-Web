@@ -8,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -15,6 +16,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.student.StudentConversationPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -28,8 +30,10 @@ import io.qameta.allure.Story;
 public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	private WebDriver studentOneDriver = null;
 	private WebDriver studentTwoDriver = null;
+	private WebDriver tutorDriver = null;
 	private ChatsPage studentOneChatsPage = null;
 	private ChatsPage studentTwoChatsPage = null;
+	private ChatsPage tutChatsPage = null;
 	private StudentConversationPage studentOneConversationPage = null;
 	private StudentConversationPage studentTwoConversationPage = null;
 	Long SystemTimeAtStudentOneEnd, SystemTimeAtStudentTwoEnd;
@@ -41,6 +45,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 
+		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
+		this.tutChatsPage = new ChatsPage(this.tutorDriver);
 		this.studentOneDriver = super.loginClassPlusSite(browser, ORG_CODE, STUDENTONE_MOBILE_NUMBER, EMAIL_ADDRESS,
 				WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 		this.studentOneChatsPage = new ChatsPage(this.studentOneDriver);
@@ -50,10 +57,12 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		this.studentTwoChatsPage = new ChatsPage(this.studentTwoDriver);
 		this.studentOneConversationPage = new StudentConversationPage(this.studentOneDriver);
 		this.studentTwoConversationPage = new StudentConversationPage(this.studentTwoDriver);
+		
+		super.testAllowStudyGroups(tutChatsPage);
 
 		logger.info("Ending of initClassplusSiteLogin method in StudentCreatedNewGroupChatTest");
 	}
-
+	
 	@Test(priority = 1, description = "Verify NewGroupChat By StudentOne", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify NewGroupChat By StudentOne")
@@ -710,9 +719,10 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (studentOneDriver != null && studentTwoChatsPage != null) {
+			if (studentOneDriver != null && studentTwoChatsPage != null && tutorDriver != null) {
 				Thread.sleep(5000);
 				this.loginPage.clickOnLogOut();
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				logger.info("Driver quit successfully");

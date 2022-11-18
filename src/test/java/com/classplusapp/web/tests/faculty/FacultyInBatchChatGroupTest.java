@@ -46,6 +46,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
 		this.loginPage = new ClassplusLoginPage(tutorDriver);
+		
+		super.testAllowStudyGroups(tutorChatsPage);
 
 		logger.info("Ending of initClassplusSiteLogin method in BatchChatGroupTest");
 	}

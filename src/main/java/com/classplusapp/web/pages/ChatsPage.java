@@ -46,6 +46,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//p[contains(text(),'Chats')]")
 	private WebElement lblChatsTab;
+	
+	@FindBy(xpath = "//i[@class='dropdown icon']")
+	private WebElement lblDropdown;
+	
+	@FindBy(xpath = "//p[contains(text(),'Settings')]")
+	private WebElement btnSettings;
+	
+	@FindBy(xpath = "//div[text()='Group Study']//parent::div//following-sibling::div//child::div")
+	private WebElement chkGroupStudyButton;
 
 	@FindBys({
 			@FindBy(xpath = "//div[@class='List_singleDigitUnreadCount__3IOvP']/parent::div/preceding-sibling::div") })
@@ -628,6 +637,51 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		}
 
 		logger.info("Ending of clickOnChatsTab method");
+	}
+	
+	public void clickOnDropdown() {
+		logger.info("Starting of clickOnSendMessage method");
+
+		hardWait(3);
+		try {
+			this.lblDropdown.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(lblDropdown);
+		}
+
+		logger.info("Ending of clickOnSendMessage method");
+	}
+	
+	public void clickOnSettings() {
+		logger.info("Starting of clickOnSettings method");
+
+		hardWait(3);
+		try {
+			this.btnSettings.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(btnSettings);
+		}
+
+		logger.info("Ending of clickOnSettings method");
+	}
+	
+	public void groupStudyCheckboxOff() {
+		logger.info("Starting of groupStudyCheckboxOff method");
+		
+		if(!isGroupStudyCheckbox())
+			chkGroupStudyButton.click();
+		
+		logger.info("Ending of groupStudyCheckboxOff method");
+	}
+	
+	public boolean isGroupStudyCheckbox() {
+		logger.info("Starting of isGroupStudyCheckbox method");
+		
+		hardWait(2);
+		
+		logger.info("Ending of isGroupStudyCheckbox method"+chkGroupStudyButton.isSelected());
+		
+		return chkGroupStudyButton.getAttribute("class").contains("checked");
 	}
 
 	public void clickOnBatchsTab() {

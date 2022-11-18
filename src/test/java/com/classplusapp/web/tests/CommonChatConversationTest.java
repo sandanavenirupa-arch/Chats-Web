@@ -647,6 +647,16 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testSearchRecepient method");
 	}
+	
+	public void testAllowStudyGroups(ChatsPage tutorChatsPage) {
+		logger.info("Starting of testSearchRecepient method");
+		
+		tutorChatsPage.clickOnDropdown();
+		tutorChatsPage.clickOnSettings();
+		tutorChatsPage.groupStudyCheckboxOff();
+		
+		logger.info("Ending of testSearchRecepient method");
+	}
 
 	public void testCreateNewGroupChatByStudent(ChatsPage stuChatsPage, StudentConversationPage studentConversationPage,
 			String groupNames) {

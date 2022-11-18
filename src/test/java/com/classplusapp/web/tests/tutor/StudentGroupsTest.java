@@ -55,6 +55,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		this.studChatsPage = new ChatsPage(this.studentDriver);
 		this.tutorConversationPage = new TutorConversationPage(this.tutorDriver);
 		this.studentConversationPage = new StudentConversationPage(this.studentDriver);
+		
+		super.testAllowStudyGroups(tutorChatsPage);
 
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
