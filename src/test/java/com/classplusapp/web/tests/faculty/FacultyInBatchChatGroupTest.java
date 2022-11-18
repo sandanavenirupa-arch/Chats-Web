@@ -145,7 +145,7 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(facultyChatsPage, testDataProp.getProperty(BATCH_NAME_TXT));
+			super.testMuteUnmuteConversation(tutorChatsPage,facultyChatsPage, testDataProp.getProperty(BATCH_NAME_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Faculty for a Batch Group : "

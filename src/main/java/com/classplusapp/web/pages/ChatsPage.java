@@ -1050,7 +1050,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	public void clickOnWriteSomeThingHereLabel(String sendMessage) {
 		logger.info("Starting of clickOnWriteSomeThingHereLabel method");
-
+		
 		this.txtWriteSomethingHere.click();
 		this.txtWriteSomethingHere.clear();
 		this.txtWriteSomethingHere.sendKeys(sendMessage);
@@ -1749,7 +1749,16 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	}
 	
 	public boolean isDisplayedTurnedOffRepliesInfoTxt() {
-		return txtTurnedOffReplies.isDisplayed();
+		
+		try {
+			
+			 txtTurnedOffReplies.isDisplayed();
+		}catch(Exception e) {
+			return false;
+		}
+		return true;
+		
+		
 	}
 
 	public String getCannotUploadMoreImagesTxt() {
@@ -2076,12 +2085,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getMessageTimeStampTxt() {
 		logger.info("Starting of getMessageTimeStampTxt method");
 
-		try {
-			Thread.sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		hardWait(5);
 		logger.info("Ending of getMessageTimeStampTxt method");
 
 		return lblMsgUpdatedTime.getText().toUpperCase();

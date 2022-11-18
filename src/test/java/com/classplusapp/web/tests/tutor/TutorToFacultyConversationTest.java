@@ -39,7 +39,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	private FacultyConversationPage facultyConversationPage = null;
 	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd;
 
-	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
+	private static final Logger logger = Logger.getLogger(TutorToFacultyConversationTest.class.getName());
 
 	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })

@@ -160,7 +160,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
-			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Send Message By Tutor: " + e.getMessage());
@@ -212,6 +212,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
+			super.testIsDisplayedTurnOffRepliesInfo(tutorChatsPage,studChatsPage);
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
 			studChatsPage.clickOnEnterKeyUsingKeyBoard();
 
@@ -266,7 +267,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testConversationTimePeriodForTutorToStudent method");
 
 		try {
-			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
 			
 			super.testValidateSendMessage(tutorChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
@@ -348,7 +349,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Student sent message to Tutor
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			// Assert for text
 			Assert.assertEquals(studChatsPage.getSendMessageTxt(), testDataProp.getProperty(SEND_MESSAGE));
 			// Assert for no of characters
@@ -445,7 +446,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			
-			super.testSendMessage(studChatsPage, testDataForChatBox);
+			super.testSendMessage(tutorChatsPage,studChatsPage, testDataForChatBox);
 			super.testValidateSendMessage(studChatsPage, testDataForChatBox);
 
 		} catch (Exception e) {
@@ -499,7 +500,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			studChatsPage.clickOnChatsTab();
 			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
-			super.testSendMessage(studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,studChatsPage,  testDataProp.getProperty(SEND_MESSAGE));
 			this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
 					WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			this.tutorChatsPage = new ChatsPage(this.tutorDriver);
@@ -519,7 +520,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 			Assert.assertEquals(tutorChatsPage.getStudentHeaderNameTxt(),
 					expectedAssertionsProp.getProperty(LABEL_STUDENT1_NAME_TXT));
 			
-			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
@@ -707,7 +708,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 		//	super.testSelectTutorRecepient(studChatsPage);
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
 
@@ -797,7 +798,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSentTimeStampWithLHSTimestampByStudent method");
 
 		try {
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			// Asserting status of day
 			Assert.assertTrue(studChatsPage.getChatHistoryTxt());
 
@@ -919,7 +920,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
 
-			super.testMuteUnmuteConversation(tutorChatsPage, testDataProp.getProperty(STUDENT_RECEPIENT));
+			super.testMuteUnmuteConversation(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(STUDENT_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Tutor : " + e.getMessage());
@@ -940,7 +941,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		try {
 			studChatsPage.clickOnMenuVerticalIcon();
 
-			super.testMuteUnmuteConversation(studChatsPage, SEARCH_FOR_TUTOR_RECEPIENT);
+			super.testMuteUnmuteConversation(tutorChatsPage,studChatsPage, SEARCH_FOR_TUTOR_RECEPIENT);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student : " + e.getMessage());
@@ -981,7 +982,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 				Assert.assertEquals(turnOnReplies,
 						expectedAssertionsProp.getProperty("toast.message.replies.turnedOn"));
 
-				super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+				super.testSendMessage(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			}
 
 		} catch (Exception e) {
@@ -1108,7 +1109,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 			tutorConversationPage.clickOnProfileChatOption();
 
-			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			Assert.assertEquals(tutorConversationPage.getChatsLabel(), expectedAssertionsProp.getProperty(CHATS_LABEL));
 
@@ -1158,7 +1159,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 					expectedAssertionsProp.getProperty(TALK_TO_TUTOR));
 
 			studentConversationPage.clickOnTalkToTutor();
-			super.testSendMessage(studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			super.testSendMessage(tutorChatsPage,studChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			super.testValidateSendMessage(studChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 

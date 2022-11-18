@@ -414,16 +414,44 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	}
 
-	public void testSendMessage(ChatsPage chatsPage, String message) {
+	public void testSendMessage(ChatsPage tutorChatsPage ,ChatsPage chatsPage ,String message) {
 		logger.info("Starting of testSendMessage method");
 
 		// Assertipon for chat box
 		assertTrue(chatsPage.getWriteSomethingHereTxt());
-
+		testIsDisplayedTurnOffRepliesInfo(tutorChatsPage,chatsPage);
+		
 		chatsPage.clickOnWriteSomeThingHereLabel(message);
 		chatsPage.clickOnSendButton();
 
 		logger.info("Ending of testSendMessage method");
+	}
+	
+	public void testSendMessage(ChatsPage chatsPage ,String message) {
+		logger.info("Starting of testSendMessage method");
+
+		// Assertipon for chat box
+		assertTrue(chatsPage.getWriteSomethingHereTxt());
+		
+		chatsPage.clickOnWriteSomeThingHereLabel(message);
+		chatsPage.clickOnSendButton();
+
+		logger.info("Ending of testSendMessage method");
+	}
+	
+	public void testIsDisplayedTurnOffRepliesInfo(ChatsPage tutorChatsPage ,ChatsPage chatsPage) {
+		if(chatsPage.isDisplayedTurnedOffRepliesInfoTxt()) {
+			tutorChatsPage.clickOnMenuVerticalIcon();
+			tutorChatsPage.clickOnTurnOnReplies();
+			chatsPage.refresh();
+			try {
+				Thread.sleep(3000);
+			} catch (Exception e) {
+				
+				e.getMessage();
+			}
+			
+		}
 	}
 
 	public void testWithNoFilters(ChatsPage chatsPage) {
@@ -818,6 +846,30 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 	}
 
+	public void testMuteUnmuteConversation(ChatsPage tutorChatsPage,ChatsPage chatsPage, String userName) {
+		logger.info("Starting of testMuteUnmuteConversation method");
+
+		if (chatsPage.isDisplayedImageMute()) {
+			chatsPage.clickOnMuteConversation();
+
+			Assert.assertEquals(chatsPage.getMuteConversationTxt(),
+					expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
+
+			testSendMessage(tutorChatsPage,chatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			// Validating the mute conversation
+			assertTrue(chatsPage.isDisplayedImgMuteIcon(userName));
+		} else {
+			chatsPage.clickOnUnmuteConversation();
+
+			Assert.assertEquals(chatsPage.getUnmuteConversationTxt(),
+					expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
+		}
+
+		logger.info("Ending of testMuteUnmuteConversation method");
+	}
+	
+	//Faculty end
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 
