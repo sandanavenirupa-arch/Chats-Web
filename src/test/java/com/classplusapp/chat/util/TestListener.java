@@ -2,6 +2,7 @@ package com.classplusapp.chat.util;
 import java.io.ByteArrayInputStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.UUID;
 
 import org.apache.log4j.Logger;
@@ -69,7 +70,7 @@ public class TestListener extends TestListenerAdapter {
 	public void onTestFailure(ITestResult iTestResult) {
 		logger.info(getTestMethodName(iTestResult) + " test is failed.");
 
-		// Get driver from BaseClassplusAutomationTest and assign to local webdriver
+	/*	// Get driver from BaseClassplusAutomationTest and assign to local webdriver
 		Object testClass = iTestResult.getInstance();
 		WebDriver driver = ((BaseClassplusAutomationTest) testClass).getChildWebDriver();
 		
@@ -78,7 +79,22 @@ public class TestListener extends TestListenerAdapter {
 			logger.info("Screenshot captured for test case:" + getTestMethodName(iTestResult));
 			saveScreenshotPNG("Test_Failure_Screenshot_", driver);
 		}
+		*/
 		
+		// Get driver from BaseClassplusAutomationTest and assign to local webdriver
+		Object testClass = iTestResult.getInstance();
+		List<WebDriver> drivers = ((BaseClassplusAutomationTest) testClass).getDriversList();
+		
+		for(WebDriver driver:drivers)
+		{
+		System.out.println("driver******************************"+driver);
+		
+		// Allure ScreenShotRobot and SaveTestLog
+		if (driver != null) {
+			logger.info("Screenshot captured for test case:" + getTestMethodName(iTestResult));
+			saveScreenshotPNG("Test_Failure_Screenshot_", driver);
+		}
+		}
 	}
 	
 	@Override

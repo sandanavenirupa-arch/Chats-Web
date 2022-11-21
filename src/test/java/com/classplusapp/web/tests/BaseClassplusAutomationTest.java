@@ -5,8 +5,10 @@ import static com.classplusapp.chat.util.Constants.*;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Hashtable;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.function.Function;
@@ -44,6 +46,9 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 @Listeners(TestListener.class)
 public class BaseClassplusAutomationTest {
 
+	protected List<WebDriver> lstDriver = new ArrayList<WebDriver>();
+	
+	
 	protected static final String BASE_DIR = System.getProperty("user.dir");
 	protected static final String FILE_SEPARATOR = System.getProperty("file.separator");
 	protected DevTools chromeDevTools = null;
@@ -294,6 +299,7 @@ public class BaseClassplusAutomationTest {
 		logger.info("End of method getWebDriver");
 
 		webDriverPool.put(webDriver, driver);
+		lstDriver.add(driver);
 		return driver;
 	}
 
@@ -346,7 +352,7 @@ public class BaseClassplusAutomationTest {
 		this.testLoginSiteUI(orgCode, mobileNumber, emailAddress, childDriver);
 		this.testVerifyOTP(childDriver);
 		
-		if(mobileNumber.equals(TUTOR_MOBILENUMBER)) {
+		if(mobileNumber.equals("9711153078")) {
 			SEARCH_FOR_TUTOR_RECEPIENT = loginPage.getProfileNameTxt();
 			
 			logger.debug("Tutor Name :" +SEARCH_FOR_TUTOR_RECEPIENT);
@@ -415,6 +421,13 @@ public class BaseClassplusAutomationTest {
 		}
 		logger.info("Ending of testVerifyOTP method");
 	}
+	
+	
+
+
+	public List<WebDriver> getDriversList() {
+			return lstDriver;
+		}
 
 	protected boolean isHeadless() {
 
