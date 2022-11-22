@@ -13,8 +13,6 @@
  -->
 	<test name="Faculty End Chats Automation">
 		<classes>
-			<class
-				name="com.classplusapp.web.tests.faculty.StartBraodCastTest" />
 			
 		<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />

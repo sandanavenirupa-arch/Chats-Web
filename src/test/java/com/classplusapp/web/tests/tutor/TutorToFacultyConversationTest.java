@@ -123,7 +123,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersForFaculty method");
 	}
 
-	//@Test(priority = 4, description = "Verify Search With Invalid Query")
+	@Test(priority = 4, description = "Verify Search With Invalid Query")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search With Invalid Query")
 	@Story("Verify Search With Invalid Query")
