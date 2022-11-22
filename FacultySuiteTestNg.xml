@@ -8,22 +8,24 @@
 	<!-- <groups>
 		<run>
 			<include name="sanity" />
-		</run>-+
+		</run>
 	</groups>
  -->
 	<test name="Faculty End Chats Automation">
 		<classes>
-			
 			<class
+				name="com.classplusapp.web.tests.faculty.StartBraodCastTest" />
+			
+		<class
 				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			 <class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
 			<class
-				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" /> 
-			<classs
-				name="com.classplusapp.web.tests.faculty.StartBroadCastTest" />
+				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />  
+			<class
+				name="com.classplusapp.web.tests.faculty.StartBraodCastTest" />
 		</classes>
 	</test>	
 </suite>

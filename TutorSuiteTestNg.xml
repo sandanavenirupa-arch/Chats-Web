@@ -13,8 +13,7 @@
 
 	<test name="Tutor End Chats Automation">
 		<classes>
-		
-	 	  <class 
+			  <class 
 			 	name="com.classplusapp.web.tests.tutor.TutorToFacultyConversationTest" />
 			 <class
 				name="com.classplusapp.web.tests.tutor.TutorToParentConversationTest" />

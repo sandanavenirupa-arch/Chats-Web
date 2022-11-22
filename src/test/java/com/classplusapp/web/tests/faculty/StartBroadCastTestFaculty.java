@@ -14,6 +14,7 @@ import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -24,12 +25,12 @@ import io.qameta.allure.Story;
 
 @Epic("Start a broadcast - Faculty End")
 @Feature("Start a broadcast")
-public class StartBroadCastTest extends CommonChatConversationTest {
+public class StartBroadCastTestFaculty extends CommonChatConversationTest {
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
 
-	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
+	private static final Logger logger = Logger.getLogger(StartBroadCastTestFaculty.class.getName());
 
 	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
@@ -37,7 +38,9 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
 		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
+		/*this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest);*/
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.startBroadCastPage = new StartBroadCastPage(this.driver);

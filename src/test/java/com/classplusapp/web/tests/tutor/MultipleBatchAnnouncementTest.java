@@ -26,7 +26,6 @@ import io.qameta.allure.Story;
 @Epic("Tutor Send Announcement for Multiple Batches")
 @Feature("Make Announcement")
 public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
-
 	private WebDriver tutorDriver = null;
 	private WebDriver stuDriver = null;
 	private MultipleBatchAnnouncementPage tutorMultiBatchAnnouncementPage = null;
