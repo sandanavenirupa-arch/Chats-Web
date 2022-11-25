@@ -602,10 +602,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Selecting with Same Image Multiple Times")
 	@Story("Verify Selecting with Same Image Multiple Times")
-			
-				
-				
-				
 	public void testSelectWithSameImageMultipleTimesByStudent() {
 		logger.info("Starting of testSelectWithSameImageMultipleTimesByStudent method");
 
@@ -669,12 +665,11 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendEmoticonsByStudent method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 24, description = "Verify for Tutor Is With Active GreenColor Displayed in Chat Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify for Tutor Is With Active Green Color Displayed in Chat Page")
 	@Story("Verify for Tutor Is With Active Green Color Displayed in Chat page")
-	public void testTutorWithActiveItemGreedDotByStudent(String browser) {
+	public void testTutorWithActiveItemGreedDotByStudent() {
 		logger.info("Starting of testTutorWithActiveItemGreedDotByStudent method");
 
 		try {

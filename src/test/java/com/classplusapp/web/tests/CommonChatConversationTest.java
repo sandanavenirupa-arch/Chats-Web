@@ -855,7 +855,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			Assert.assertEquals(chatsPage.getMuteConversationTxt(),
 					expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
 
-			testSendMessage(tutorChatsPage,chatsPage, testDataProp.getProperty(SEND_MESSAGE));
+			testSendMessage(chatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			// Validating the mute conversation
 			assertTrue(chatsPage.isDisplayedImgMuteIcon(userName));

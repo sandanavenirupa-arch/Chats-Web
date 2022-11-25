@@ -92,6 +92,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
 
 		try {
+			
 			Assert.assertTrue(studentConversationPage.getDescendingOrderDayStatusOfLHS()
 					.equals(studentConversationPage.getDescendingOrderOfLHSDayStatus()));
 
@@ -113,6 +114,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 
 		try {
 			// Tutor initiated Conversation
+			
 			super.testMoreOptionsImage(tutorChatsPage);
 			super.testSearchBarLabel(tutorChatsPage);
 			super.testMessageLabel(tutorChatsPage);
@@ -135,6 +137,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFiltersForStudents method");
 
 		try {
+			
 			// Filter and select the students list
 			super.testFilters(tutorChatsPage);
 			super.testSelectStudentInFilters(tutorChatsPage);
@@ -156,6 +159,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageByTutor method");
 
 		try {
+			
 			super.testSearchRecepientForStudent(tutorChatsPage);
 			super.testSelectStudentRecepient(tutorChatsPage, tutorConversationPage);
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
@@ -176,6 +180,7 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSendMessageUsingKeyEnterByStudent method");
 
 		try {
+			
 			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
 			studChatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(SEND_MESSAGE));
@@ -697,7 +702,6 @@ public class TutorToStudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testReportConversationByTutorAndStudent method");
 
 		try {
-			super.testReportConversation(tutorChatsPage);
 			super.testReportConversation(studChatsPage);
 
 		} catch (Exception e) {

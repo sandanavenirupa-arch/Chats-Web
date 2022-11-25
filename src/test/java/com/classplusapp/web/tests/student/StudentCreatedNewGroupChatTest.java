@@ -71,7 +71,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testNewGroupChatByStudentOne method");
 
 		try {
-			//studentOneChatsPage.clickOnChatsTab();
+			studentOneChatsPage.clickOnChatsTab();
 			studentOneChatsPage.clickOnImgMoreOptions();
 
 			assertTrue(this.studentOneChatsPage.getNewGroupChatTxt());
@@ -217,7 +217,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchGroupNameByStudentTwo method");
 
 		try {
-			//studentTwoChatsPage.clickOnChatsTab();
+			studentTwoChatsPage.clickOnChatsTab();
 			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
 			studentTwoConversationPage
 					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));

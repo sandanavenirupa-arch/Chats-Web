@@ -53,6 +53,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//p[contains(text(),'Settings')]")
 	private WebElement btnSettings;
 	
+	@FindBy(xpath = "//div[@class='Header_TabActive__rBN0q']")
+	private WebElement btnGeneralSettings;
+	
+	
 	@FindBy(xpath = "//div[text()='Group Study']//parent::div//following-sibling::div//child::div")
 	private WebElement chkGroupStudyButton;
 
@@ -209,7 +213,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span/span[text()='parent']")
 	private WebElement lblProfileHeaderName;
-
+	
+	@FindBy(xpath = "//div[@class='input_SearchForm__2jrd5']")
+	private WebElement ele;
+	
 	@FindBy(xpath = "//li[text()='Leave Group']")
 	private WebElement lblLeaveGroup;
 
@@ -554,7 +561,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOutside() {
 		logger.info("Starting of clickOutside method");
 
-		WebElement ele= driver.findElement(By.xpath("//div[@class='Details_msgsContainer__nQ3R5']"));
+		//WebElement ele= driver.findElement(By.xpath("//div[@class='Details_msgsContainer__nQ3R5']"));
 		Point point = ele.getLocation();
 		int xcord = point.getX();
 		int ycord = point.getY();
@@ -661,6 +668,8 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			this.clickOnWebElement(btnSettings);
 		}
+		
+		btnGeneralSettings.click();
 
 		logger.info("Ending of clickOnSettings method");
 	}
@@ -1958,6 +1967,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public void clickOnAnnouncementTab() {
 		logger.info("Starting of clickOnAnnouncementTab method");
 
+		hardWait(5);
 		this.lblAnnouncemets.click();
 
 		logger.info("Ending of clickOnAnnouncementTab method");
