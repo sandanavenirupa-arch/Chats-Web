@@ -13,10 +13,10 @@
 
 	<test name="Student End Chats Automation">
 		<classes>
-			<class
-				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" />
 			 <class
-				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" /> 
+				name="com.classplusapp.web.tests.student.StudentCreatedNewGroupChatTest" /> 
+			<!--  <class
+				name="com.classplusapp.web.tests.student.StudentInBatchChatGroupTest" />  -->
 		</classes>
 	</test>
 </suite>
