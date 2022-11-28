@@ -115,8 +115,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQuery() {
-		logger.info("Starting of testSearchWithInvalidQuery method");
+	public void testSearchWithInvalidQueryInStartConversation() {
+		logger.info("Starting of testSearchWithInvalidQueryInStartConversation method");
 
 		try {
 			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
@@ -137,7 +137,7 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 			logger.error("Error occured while testing Search With Invalid Query In New group chat ", e);
 		}
 
-		logger.info("Ending of testSearchWithInvalidQuery method");
+		logger.info("Ending of testSearchWithInvalidQueryInStartConversation method");
 	}
 
 	@Test(priority = 5, description = "Verify Search and Select Faculty Recipient", groups = "sanity")
@@ -327,30 +327,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Starting of testMuteOrUnmuteConversationByFaculty_One method");
 
 		try {
-
 			facultyOneChatsPage.clickOnMenuVerticalIcon();
-			/*
-			 * try { if (facultyOneChatsPage.isDisplayedImageMute()) {
-			 * facultyOneChatsPage.clickOnMuteConversation();
-			 * 
-			 * String muteConversationStudentEnd =
-			 * facultyOneChatsPage.getMuteConversationTxt();
-			 * Assert.assertEquals(muteConversationStudentEnd,
-			 * expectedAssertionsProp.getProperty("toast.message.mute.conversation"));
-			 * 
-			 * // Validating the mute conversation //
-			 * assertTrue(facultyOneChatsPage.getImgMuteIcon(testDataProp.getProperty(
-			 * STUDENT_RECEPIENT))); } } catch (Exception e) {
-			 * 
-			 * facultyOneChatsPage.clickOnUnmuteConversation();
-			 * 
-			 * String unmuteConversationStudentEnd =
-			 * facultyOneChatsPage.getUnmuteConversationTxt();
-			 * Assert.assertEquals(unmuteConversationStudentEnd,
-			 * expectedAssertionsProp.getProperty("toast.message.unmute.conversation")); }
-			 */
-
-			super.testMuteUnmuteConversation(facultyOneChatsPage, testDataProp.getProperty(FACULTY_TWO_RECEPIENT));
+			super.testMuteUnmuteConversation(facultyOneChatsPage, testDataProp.getProperty(FACULTY_TWO_RECEPIENT),testDataProp.getProperty(SEARCH_FOR_FACULTY_TWO_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Faculty_One End : "
@@ -369,12 +347,9 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		logger.info("Starting of testMuteOrUnmuteConversationByFaculty_Two method");
 
 		try {
-
 			facultyTwoChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(facultyTwoChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT));
+			super.testMuteUnmuteConversation(facultyTwoChatsPage, testDataProp.getProperty(FACULTY_RECEPIENT),testDataProp.getProperty(SEARCH_FOR_FACULTY_RECEPIENT));
 			
-			 
-
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Faculty_Two End : "
 					+ e.getMessage());

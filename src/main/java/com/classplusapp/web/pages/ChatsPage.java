@@ -53,11 +53,10 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//p[contains(text(),'Settings')]")
 	private WebElement btnSettings;
 	
-	@FindBy(xpath = "//div[@class='Header_TabActive__rBN0q']")
+	@FindBy(xpath = "//div[text()='General Settings']")
 	private WebElement btnGeneralSettings;
 	
-	
-	@FindBy(xpath = "//div[text()='Group Study']//parent::div//following-sibling::div//child::div")
+	@FindBy(xpath = "//div[text()='Group Study']/../div/div/child::div/following-sibling::div")
 	private WebElement chkGroupStudyButton;
 
 	@FindBys({
@@ -536,6 +535,12 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 	@FindBy(xpath = "//span[@class='Item_activeDot__2lLDe']")
 	private WebElement greenColor;
+	
+
+	@FindBy(xpath = "//div[@class='List_senderAndMsg__PTfMO']")
+	private WebElement cardInListSendMsg;
+	
+	
 
 	public ChatsPage(WebDriver driver) {
 		super(driver);
@@ -668,15 +673,26 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		} catch (Exception e) {
 			this.clickOnWebElement(btnSettings);
 		}
-		
-		btnGeneralSettings.click();
 
 		logger.info("Ending of clickOnSettings method");
 	}
 	
+
+	public void clickOnGeneralSettings() {
+		logger.info("Starting of clickOnGeneralSettings method");
+
+		try {
+			this.btnGeneralSettings.click();
+		} catch (Exception e) {
+			this.clickOnWebElement(btnGeneralSettings);
+		}
+		
+		logger.info("Ending of clickOnGeneralSettings method");
+	}
+	
 	public void groupStudyCheckboxOff() {
 		logger.info("Starting of groupStudyCheckboxOff method");
-		
+		hardWait(3);
 		if(!isGroupStudyCheckbox())
 			chkGroupStudyButton.click();
 		
@@ -687,9 +703,9 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		logger.info("Starting of isGroupStudyCheckbox method");
 		
 		hardWait(2);
+		System.out.println(chkGroupStudyButton.getAttribute("class").contains("checked"));
 		
-		logger.info("Ending of isGroupStudyCheckbox method"+chkGroupStudyButton.isSelected());
-		
+		logger.info("Ending of isGroupStudyCheckbox method");
 		return chkGroupStudyButton.getAttribute("class").contains("checked");
 	}
 
@@ -1384,6 +1400,15 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 
 		logger.info("Ending of clickOnFacultyRecipient method");
 	}
+	
+	public void clickOnMessageCard() {
+		logger.info("Starting of clickOnFacultyRecipient method");
+
+		hardWait(5);
+		fluentWait(cardInListSendMsg);
+
+		logger.info("Ending of clickOnFacultyRecipient method");
+	}
 
 	public void clickOnFacultyTwoRecipient(String userName) {
 		logger.info("Starting of clickOnFacultyTwoRecipient method");
@@ -1870,15 +1895,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 			logger.debug(webElement.getText());
 			logger.debug(containsText);
 			if (webElement.getText().contains(containsText)) {
-				hardWait(3);
 				System.out.println(imgMuteIcon.isDisplayed());
 				return imgMuteIcon.isDisplayed();
-				// this.explicitWait(imgMuteIcon);
 			}
 		}
 		logger.info("Ending of isDisplayedImgMuteIcon method");
 
-		;
+		
 		return false;
 	}
 

@@ -106,8 +106,8 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.NORMAL)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
-	public void testSearchWithInvalidQuery() {
-		logger.info("Starting of testSearchWithInvalidQuery method");
+	public void testSearchWithInvalidQueryInGroupChat() {
+		logger.info("Starting of testSearchWithInvalidQueryInGroupChat method");
 
 		try {
 			facultyOneChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
@@ -128,7 +128,7 @@ public class FacultyCreatedNewGroupChatTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Search With Invalid Query In New group chat ", e);
 		}
 
-		logger.info("Ending of testSearchWithInvalidQuery method");
+		logger.info("Ending of testSearchWithInvalidQueryInGroupChat method");
 	}
 
 	@Test(priority = 3, description = "Verify Whether New Group Can Be Create Without Any Participants Or Not")

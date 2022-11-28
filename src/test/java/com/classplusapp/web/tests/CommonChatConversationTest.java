@@ -681,6 +681,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		
 		tutorChatsPage.clickOnDropdown();
 		tutorChatsPage.clickOnSettings();
+		tutorChatsPage.clickOnGeneralSettings();
 		tutorChatsPage.groupStudyCheckboxOff();
 		
 		logger.info("Ending of testSearchRecepient method");
@@ -870,6 +871,38 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 	}
 	
 	//Faculty end
+	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName,String userNumber) {
+		logger.info("Starting of testMuteUnmuteConversation method");
+
+		if (chatsPage.isDisplayedImageMute()) {
+			chatsPage.clickOnMuteConversation();
+
+			Assert.assertEquals(chatsPage.getMuteConversationTxt(),
+					expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
+
+			if(userName.equals("Raghuna")||userName.equals("Vijaya")) {
+				chatsPage.clickOnSearchRecipients(userNumber);
+				chatsPage.clickOnMessageCard();
+				
+			}else {
+				chatsPage.clickOnSearchRecipients(userName);
+				chatsPage.clickOnBatchChatGroup(userName);
+			}
+
+			testSendMessage(chatsPage, testDataProp.getProperty(SEND_MESSAGE));
+
+			// Validating the mute conversation
+			assertTrue(chatsPage.isDisplayedImgMuteIcon(userName));
+		} else {
+			chatsPage.clickOnUnmuteConversation();
+
+			Assert.assertEquals(chatsPage.getUnmuteConversationTxt(),
+					expectedAssertionsProp.getProperty(TOAST_FOR_UNMUTE_CONVERSATION_TXT));
+		}
+
+		logger.info("Ending of testMuteUnmuteConversation method");
+	}
+	
 	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 
@@ -879,6 +912,10 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 			Assert.assertEquals(chatsPage.getMuteConversationTxt(),
 					expectedAssertionsProp.getProperty(TOAST_FOR_MUTE_CONVERSATION_TXT));
 
+			
+				chatsPage.clickOnSearchRecipients(userName);
+				chatsPage.clickOnMessageCard();
+			
 			testSendMessage(chatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			// Validating the mute conversation
