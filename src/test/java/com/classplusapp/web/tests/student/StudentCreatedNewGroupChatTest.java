@@ -209,27 +209,6 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testCreateNewGroupChatByStudentOne method");
 	}
 
-	@Test(priority = 7, description = "Verify Select Group Name By StudentTwo", groups = "sanity")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Select Group Name By StudentTwo")
-	@Story("Verify Select Group Name By StudentTwo")
-	public void testSearchGroupNameByStudentTwo() {
-		logger.info("Starting of testSearchGroupNameByStudentTwo method");
-
-		try {
-			studentTwoChatsPage.clickOnChatsTab();
-			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-			studentTwoConversationPage
-					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
-
-		} catch (Exception e) {
-			Assert.fail("Exception occured while testing New group chat: " + e.getMessage());
-			logger.error("Error occured while testing New group chat", e);
-		}
-
-		logger.info("Ending of testSelectGroupNameByStudentTwo method");
-	}
-
 	@Test(priority = 8, description = "Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that multiple users can do chat or discussion in their group and every chat should be visible to every member of the group.")
@@ -238,6 +217,13 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Starting of testMultipleUsersConversation method");
 
 		try {
+			//testSearchGroupNameByStudentTwo
+			studentTwoChatsPage.clickOnChatsTab();
+			studentTwoChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+			studentTwoConversationPage
+					.clickOnStudentCreatedGroupName(testDataProp.getProperty(STUDENT_CREATED_GROUP_NAME));
+
+			
 			super.testSendMessage(studentOneChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 			super.testValidateReceivedMessage(studentTwoChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
@@ -460,6 +446,7 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByStudentOne method");
 	}
 
+
 	@Test(priority = 16, description = "Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify StudentTwo can able to Mute and UnMute Conversation for a Group Chat")
@@ -571,25 +558,32 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByTutorAndStudent method");
 	}
 
-	@Test(priority = 21, description = "Verify Add Document")
+	@Test(priority = 12, description = "Verify Add Document and File extension")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Add Document")
-	@Story("Verify Add Document")
-	public void testAddDocumentFileByStudentOneAndStudentTwo() {
-		logger.info("Starting of testAddDocumentFileByStudentOneAndStudentTwo method");
+	@Description("Test Description:Verify Add Document  and File extension")
+	@Story("Verify Add Document and File extension")
+	public void testAddDocumentAndFileExtensionSentByStudent() {
+		logger.info("Starting of testAddDocumentAndFileExtensionSentByStudent method");
 
 		try {
 			super.testAddDocumentFile(studentOneChatsPage);
-			super.testAddDocumentFile(studentTwoChatsPage);
+
+			String expectedFileName = expectedAssertionsProp.getProperty(DOCUMENT_FILE_TXT);
+			String expectedResult = expectedFileName.substring(expectedFileName.length() - 3,
+					expectedFileName.length());
+			String actualFileName = studentOneChatsPage.getAddDocumentTxt();
+			String actualResult = actualFileName.substring(actualFileName.length() - 3, actualFileName.length());
+			Assert.assertEquals(actualResult, expectedResult);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
 			logger.error("Error occured while testing Add Document File", e);
 		}
 
-		logger.info("Ending of testAddDocumentFileByStudentOneAndStudentTwo method");
+		logger.info("Ending of testAddDocumentAndFileExtensionSentByStudent method");
 	}
 
+	//extra testcase
 	@Test(priority = 22, description = "Verify Add Image")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image")
@@ -721,7 +715,9 @@ public class StudentCreatedNewGroupChatTest extends CommonChatConversationTest {
 		try {
 			if (studentOneDriver != null && studentTwoChatsPage != null && tutorDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(studentOneDriver);
+				this.initClassplusSiteLogout(studentTwoDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_TWO_DRIVER_TEST_IN_StudentCreatedNewGroupChatTest);

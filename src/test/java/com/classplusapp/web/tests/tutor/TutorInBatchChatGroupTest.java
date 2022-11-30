@@ -510,7 +510,8 @@ public class TutorInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			if (tutorDriver != null && studentDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(studentDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorInBatchChatGroupTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorInBatchChatGroupTest);
 

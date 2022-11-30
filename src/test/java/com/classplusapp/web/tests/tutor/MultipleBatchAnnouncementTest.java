@@ -79,7 +79,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testMultipleBatchAnnocumentByTutor method");
 	}
 
-	@Test(priority = 2, description = "Verify Search with Invalid Queries")
+	/*@Test(priority = 2, description = "Verify Search with Invalid Queries")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
@@ -265,7 +265,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testAnnouncementInBatchGroupAtStudentEnd method");
 	}
-
+*/
 	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
@@ -273,7 +273,8 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		try {
 			if (tutorDriver != null && stuDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(stuDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 				logger.info("Driver quit successfully");

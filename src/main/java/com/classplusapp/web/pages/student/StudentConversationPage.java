@@ -132,6 +132,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getAssignmentslabel() {
 		logger.info("Starting of getAssignmentslabel method");
 		logger.info("Ending of getAssignmentslabel method");
+		
+		this.explicitWait(lblAssignmentslabel);
 
 		return lblAssignmentslabel.getText();
 	}
@@ -139,6 +141,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getAssignmentsHeadinglabel() {
 		logger.info("Starting of getAssignmentsHeadinglabel method");
 		logger.info("Ending of getAssignmentsHeadinglabel method");
+		
+		this.explicitWait(lblAssignmentsHeadinglabel);
 
 		return lblAssignmentsHeadinglabel.getText();
 	}
@@ -393,6 +397,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getSearchBatchNameLabel() {
 		logger.info("Starting of getSearchBatchNameLabel method");
 		logger.info("Ending of getSearchBatchNameLabel method");
+		
+		this.explicitWait(lblSearchBatchName);
 
 		return lblSearchBatchName.getText();
 	}

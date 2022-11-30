@@ -146,8 +146,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchAndSelectRecipientByFaculty method");
 	}
 
-	// @Test(priority = 4, description = "Verify Add Document in Multiple batch
-	// announcement")
+	//@Test(priority = 5, description = "Verify Add Document in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -171,7 +170,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-//	@Test(priority = 5, description = "Verify Add Image in Multiple batch announcement")
+	//@Test(priority = 6, description = "Verify Add Image in Multiple batch announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -203,7 +202,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 5, description = "Make Announcement with attachments like Document,Image and Text", groups = "sanity")
+	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("Make Announcement with Attachments.")
@@ -228,7 +227,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testMakeAnnouncementByFaculty method");
 	}
 
-	@Test(priority = 6, description = "whether announcement which is made is displayed in the Announcement tab or not")
+	@Test(priority = 8, description = "whether announcement which is made is displayed in the Announcement tab or not")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
 	@Story("whether announcement which is made is displayed in the Announcement tab or not")
@@ -263,7 +262,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(driver);
 				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 				logger.info("Driver quit successfully");
 			}

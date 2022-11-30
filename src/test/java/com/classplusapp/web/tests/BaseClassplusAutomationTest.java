@@ -369,6 +369,14 @@ public class BaseClassplusAutomationTest {
 
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
+	public void initClassplusSiteLogout(WebDriver driver) throws Exception {
+		logger.info("Starting of initClassplusSiteLogin methond");
+
+		this.loginPage = new ClassplusLoginPage(driver);
+		loginPage.clickOnLogOut();
+		
+		logger.info("Ending of initClassplusSiteLogin method");
+	}
 
 	public void testLoginSiteUI(String orgCode, String mobileNumber, String emailAddress, WebDriver childDriver) {
 		logger.info("Starting of LoginToSite method");

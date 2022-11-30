@@ -410,7 +410,9 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 		try {
 			if (tutorDriver != null && studentDriver != null && facultyDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(studentDriver);
+				this.initClassplusSiteLogout(facultyDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentGroupsTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentGroupsTest);
 				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_StudentGroupsTest);

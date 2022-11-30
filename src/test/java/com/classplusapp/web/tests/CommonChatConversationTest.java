@@ -595,7 +595,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 	public void testReportConversation(ChatsPage tutorChatsPage) {
 		logger.info("Starting of testReportConversation method");
-
+		
 		tutorChatsPage.clickOnMenuVerticalIcon();
 		tutorChatsPage.clickOnReportConversation();
 
@@ -847,7 +847,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Starting of testLabelMuteAndUnmuteConversation method");
 	}
 
-	public void testMuteUnmuteConversation(ChatsPage tutorChatsPage,ChatsPage chatsPage, String userName) {
+	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 
 		if (chatsPage.isDisplayedImageMute()) {
@@ -903,7 +903,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 		logger.info("Ending of testMuteUnmuteConversation method");
 	}
 	
-	public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
+	/*public void testMuteUnmuteConversation(ChatsPage chatsPage, String userName) {
 		logger.info("Starting of testMuteUnmuteConversation method");
 
 		if (chatsPage.isDisplayedImageMute()) {
@@ -929,7 +929,7 @@ public class CommonChatConversationTest extends BaseClassplusAutomationTest {
 
 		logger.info("Ending of testMuteUnmuteConversation method");
 	}
-
+*/
 	public String testHowlongChatSaved(ChatsPage chatsPage) {
 		logger.info("Starting of testHowlongChatSaved method");
 

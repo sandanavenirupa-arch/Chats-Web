@@ -53,8 +53,8 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
 	@Story("Verify UI of the already created batches groups and the groups in which added when land on chat screen.")
-	public void testUIOfCreatedBatchGroupByStudent() {
-		logger.info("Starting of testUIOfCreatedBatchGroupByStudent method");
+	public void testUIOfTutorCreatedBatchGroupByStudent() {
+		logger.info("Starting of testUIOfTutorCreatedBatchGroupByStudent method");
 
 		try {
 			// Student End
@@ -83,10 +83,10 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 					e);
 		}
 
-		logger.info("Ending of testUIOfCreatedBatchGroupByStudent method");
+		logger.info("Ending of testUIOfTutorCreatedBatchGroupByStudent method");
 	}
 
-	@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start by Student")
+	//@Test(priority = 2, description = "Verify in chat search field by name or number but by putting space at the start by Student")
 	@Description("Test Description:Verify in chat search field by name or number but by putting space at the start by Student")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify in chat search field by name or number but by putting space at the start by Student")
@@ -109,7 +109,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchInChatByPuttingSpaceAtStart method");
 	}
 
-	@Test(priority = 3, description = "Verify Send Message With Blank Space By Student")
+	@Test(priority = 2, description = "Verify Send Message With Blank Space By Student")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message With Blank Space By Student")
 	@Story("Verify Send Message With Blank Space")
@@ -131,7 +131,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithBlankSpaceByStudent method");
 	}
 
-	@Test(priority = 4, description = "Verify Student can able to send message in Batch Group Chat Page", groups = "sanity")
+	@Test(priority = 3, description = "Verify Student can able to send message in Batch Group Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Student can able to send message in Batch Group Chat Page")
 	@Story("Verify Send Message By Student in Batch Group")
@@ -157,7 +157,7 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageAndTimeStampByStudentInBatchGroup method");
 	}
 
-	@Test(priority = 5, description = "Verify Send Short And Long Message")
+	@Test(priority = 4, description = "Verify Send Short And Long Message")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Short And Long Message")
 	@Story("Verify Send Short And Long Message")
@@ -186,6 +186,83 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendShortAndLongMessageByStudent method");
 	}
+	
+	@Test(priority = 5, description = "Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup", invocationCount = 2, groups = "sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to Mute and UnMute Conversation for a BatchChatGroup")
+	@Story("Verify Mute and Unmute Conversation for a BatchChatGroup")
+	public void testMuteOrUnmuteConversationByStudent() {
+		logger.info("Starting of testMuteOrUnmuteConversationByStudent method");
+
+		try {
+			studChatsPage.clickOnMenuVerticalIcon();
+
+			super.testMuteUnmuteConversation(studChatsPage, testDataProp.getProperty(SEARCH_FOR_BATCH));
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Mute and Unmute Conversation By Student for a Batch Group : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Mute and Unmute Conversation By Student for a Batch Group", e);
+		}
+
+		logger.info("Ending of testMuteOrUnmuteConversationByStudent method");
+	}
+	
+	@Test(priority = 6, description = "Verify Report Conversation in Batch Group", groups = "sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description:Verify Report Conversation in Batch Group")
+	@Story("Verify Report Conversation")
+	public void testReportConversationByStudent() {
+		logger.info("Starting of testReportConversationByStudent method");
+
+		try {
+			super.testReportConversation(studChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Report Conversation By Student : "
+					+ e.getMessage());
+			logger.error("Error occured while testing Repor Conversation By Student", e);
+		}
+
+		logger.info("Ending of testReportConversationByStudent method");
+	}
+	
+	@Test(priority = 7, description = "Verify Student can able to copy a message in a batch group", groups = "sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Student can able to copy a message in a batch group")
+	@Story("Verify Copy Message")
+	public void testCopyMessageByStudent() {
+		logger.info("Starting of testCopyMessageByStudent method");
+
+		try {
+			super.testCopyMessage(studChatsPage);
+
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Copy Single Message By Student : " + e.getMessage());
+			logger.error("Error occured while testing Copy Message By Student", e);
+		}
+
+		logger.info("Ending of testCopyMessageByStudent method");
+	}
+
+	@Test(priority = 8, description = "Verify Clear Conversation in Batch Group", groups = "sanity")
+	@Severity(SeverityLevel.MINOR)
+	@Description("Test Description: Verify Clear Conversation in Batch Group.")
+	@Story(" Verify Clear Conversation")
+	public void testClearConversationByStudent() {
+		logger.info("Starting of testClearConversationByStudent method");
+
+		try {
+			super.testClearConversation(studChatsPage);
+		
+		} catch (Exception e) {
+			Assert.fail("Exception occured while testing Clear Conversation By Student: "
+					+ e.getMessage());
+			logger.error("Error occured while testing Clear Conversation  By Student", e);
+		}
+
+		logger.info("Ending of testClearConversationByStudent method");
+	}
 
 	@AfterClass(groups = "sanity")
 	public void quitDriver() {
@@ -194,7 +271,8 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			if (tutorDriver != null && studentDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(studentDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
 				this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
 

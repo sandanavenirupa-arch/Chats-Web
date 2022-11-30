@@ -265,6 +265,8 @@ public class TutorConversationPage extends BaseClassplusAutomationPage {
 	public String getChatLabel() {
 		logger.info("Starting of getChatLabel method");
 		logger.info("Ending of getChatLabel method");
+		
+		this.explicitWait(lblChatLabel);
 
 		return lblChatLabel.getText();
 	}

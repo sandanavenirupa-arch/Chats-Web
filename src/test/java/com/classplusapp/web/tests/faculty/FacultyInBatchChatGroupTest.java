@@ -199,7 +199,8 @@ public class FacultyInBatchChatGroupTest extends CommonChatConversationTest {
 		try {
 			if (tutorDriver != null && facultyDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(facultyDriver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
 				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyInBatchChatGroupTest);
 

@@ -263,7 +263,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(driver);
 				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 				logger.info("Driver quit successfully");
 			}

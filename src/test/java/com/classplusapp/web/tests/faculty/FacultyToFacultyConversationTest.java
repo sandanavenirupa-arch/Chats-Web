@@ -446,7 +446,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 		try {
 			if (facultyOneDriver != null && facultyTwoDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
+				this.initClassplusSiteLogout(facultyOneDriver);
+				this.initClassplusSiteLogout(facultyTwoDriver);
 				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 				this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 				logger.info("Driver quit successfully");

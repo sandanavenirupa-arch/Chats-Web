@@ -1189,6 +1189,13 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 		
 		logger.info("Ending of clickOnMenuVerticalIcon method");
 	}
+	
+	public boolean isDisplayedMenuVerticalIcon() {
+		logger.info("Starting of isDisplayedMenuVerticalIcon method");
+		logger.info("Ending of isDisplayedMenuVerticalIcon method");
+		
+		return mnuThreeDotVerticalIcon.isDisplayed();
+	}
 
 	public void clickOutsideInUserPage() {
 		logger.info("Starting of clickOutsideInUserPage method");
