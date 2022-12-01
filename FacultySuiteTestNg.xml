@@ -24,6 +24,7 @@
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />  
 			<class
 				name="com.classplusapp.web.tests.faculty.StartBraodCastTest" />
+		
 		</classes>
 	</test>	
 </suite>
