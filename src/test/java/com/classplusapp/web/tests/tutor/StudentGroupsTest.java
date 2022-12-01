@@ -135,8 +135,8 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search Ounctionality On Student Groups Screen at faculty end")
 	@Story("Verify Search Ounctionality On Student Groups Screen at faculty end")
-	public void testSearchWithInvalidQueryInStudentvGroupsByFaculty() {
-		logger.info("Starting of testSearchWithInvalidQueryInStudentvGroupsByFaculty method");
+	public void testSearchWithInvalidQueryInStudentGroupsByFaculty() {
+		logger.info("Starting of testSearchWithInvalidQueryInStudentGroupsByFaculty method");
 
 		try {
 			facChatsPage.clickOnChatsTab();
@@ -160,7 +160,7 @@ public class StudentGroupsTest extends CommonChatConversationTest {
 	@Description("Test Description:Verify Search functionality On Student Groups Screen at Tutor end")
 	@Story("Verify Search functionality On Student Groups Screen at Tutor end")
 	public void testSearchWithInvalidQueryInStudentvGroupsByTutor() {
-		logger.info("Starting of testSearchWithInvalidQueryInStudentvGroupsByTutor method");
+		logger.info("Starting of testSearchWithInvalidQueryInStudentGroupsByTutor method");
 
 		try {
 			tutorChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));

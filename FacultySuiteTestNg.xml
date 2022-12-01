@@ -19,7 +19,7 @@
 			 <class
 				name="com.classplusapp.web.tests.faculty.FacultyCreatedNewGroupChatTest" />
 			<class
-				name="com.classplusapp.web.tests.faculty.FacultyInBatchChatGroupTest" />
+				name="com.classplusapp.web.tests.faculty.FacultyToFacultyConversationTest" />
 			<class
 				name="com.classplusapp.web.tests.faculty.MultipleBatchAnnouncementTest" />  
 			<class

@@ -1723,7 +1723,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	public String getSendMessageTxt() {
 		logger.info("Starting of getSendMessageTxt method");
 
-		this.hardWait(5);
+		this.explicitWait(lblSentMessage);
 		logger.info("Ending of getSendMessageTxt method");
 
 		return lblSentMessage.getText();

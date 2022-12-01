@@ -79,7 +79,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 		logger.info("Ending of testMultipleBatchAnnocumentByTutor method");
 	}
 
-	/*@Test(priority = 2, description = "Verify Search with Invalid Queries")
+	@Test(priority = 2, description = "Verify Search with Invalid Queries")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Search with Invalid Queries")
 	@Story("Verify Search with Invalid Queries")
@@ -265,7 +265,7 @@ public class MultipleBatchAnnouncementTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testAnnouncementInBatchGroupAtStudentEnd method");
 	}
-*/
+
 	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");

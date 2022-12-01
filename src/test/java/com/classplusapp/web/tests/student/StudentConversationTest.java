@@ -89,12 +89,12 @@ public class StudentConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testSearchInChatByPuttingSpaceAtStart method");
 
 		try {
-			studChatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
+			studChatsPage.clickOnSearchRecipientsForStudent(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
 			Assert.assertEquals(studChatsPage.getNoConversationTxt(),
 					expectedAssertionsProp.getProperty(NO_CONVERSATION_TXT));
 
-			studChatsPage.clickOnClearQuery();
+			studChatsPage.clickOnClearQueryAtStudentEnd();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search Chats Tab:" + e.getMessage());
