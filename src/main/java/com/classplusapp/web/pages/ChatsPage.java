@@ -210,7 +210,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Header_nameContainer__3MWIq']/span/span")
 	private WebElement lblHeaderName;
 
-	@FindBy(xpath = "//span/span[text()='parent']")
+	@FindBy(xpath = "//span/span[text()='Rupa']")
 	private WebElement lblProfileHeaderName;
 	
 	@FindBy(xpath = "//div[@class='input_SearchForm__2jrd5']")

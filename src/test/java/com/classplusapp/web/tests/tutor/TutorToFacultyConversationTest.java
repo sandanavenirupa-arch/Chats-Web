@@ -181,6 +181,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutorToFaculty method");
 	}
 
+	//need to cover
 	@Test(priority = 6, description = "Verify Faculty can able to send message to Tutor in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Faculty can able to send message to Tutor in Chat Page")
@@ -230,6 +231,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testNumberOfCharactersWhileSendingMessageByTutor method");
 	}
 
+	//need to cover
 	@Test(priority = 8, description = "Verify that how many number of words or characters can be send at a time by Faculty.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify that how many number of words or characters can be send at a time by Faculty.")
@@ -663,6 +665,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 	}
 
+	//need to cover
 	@Test(priority = 26, description = "Verify Send Message With Different Data In Chat Box By Faculty", dataProvider = "testDataForChat")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Send Message With Different Data In Chat Box By Faculty")
