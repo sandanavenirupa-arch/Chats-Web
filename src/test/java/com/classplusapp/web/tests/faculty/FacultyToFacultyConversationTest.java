@@ -453,6 +453,8 @@ public class FacultyToFacultyConversationTest extends CommonChatConversationTest
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
+			this.quitDriver(WEB_DRIVER.FACULTY_TWO_DRIVER_TEST_IN_FacultyToFacultyConversationTest);
 			logger.error(ex.getMessage());
 		}
 

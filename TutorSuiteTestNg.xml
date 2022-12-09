@@ -13,7 +13,7 @@
 
 	<test name="Tutor End Chats Automation">
 		<classes>
-		 
+	 	 
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorInBatchChatGroupTest" />
 			<class
@@ -26,8 +26,8 @@
 				name="com.classplusapp.web.tests.tutor.StudentGroupsTest" /> 
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />  
-			 <class 
-			 	name="com.classplusapp.web.tests.tutor.TutorConversationTest" /> 
+			<class
+				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" /> 
 
 		</classes>
 	</test>

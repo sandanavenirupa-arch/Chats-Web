@@ -207,7 +207,7 @@ public class StudentConversationTest extends CommonChatConversationTest {
 			} else {
 				logger.debug("There are no long days back chat conversations");
 			}
-
+			
 		} catch (Exception e) {
 			Assert.fail(
 					"Exception occured while testing that user is able to see the date if conversation happened long back in the chat list on LHS : "
@@ -236,10 +236,10 @@ public class StudentConversationTest extends CommonChatConversationTest {
 	public void testSendMessageWithDifferentDataInChatBoxByStudent(String testDataForChatBox) {
 		logger.info("Starting of testSendMessageWithDifferentDataInChatBoxByStudent method");
 
-		try {
+		try {	
 			studChatsPage.clickOnSearchRecipientsForStudent(SEARCH_FOR_TUTOR_RECEPIENT);
 			super.testSelectTutorRecepient(studChatsPage);
-
+			
 			super.testSendMessage(studChatsPage, testDataForChatBox);
 			super.testValidateSendMessage(studChatsPage, testDataForChatBox);
 
@@ -784,6 +784,8 @@ public class StudentConversationTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToStudentConversationTest);
+			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorToStudentConversationTest);
 			logger.error(ex.getMessage());
 		}
 

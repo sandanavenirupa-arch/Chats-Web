@@ -279,6 +279,9 @@ public class StudentInBatchChatGroupTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
+			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_StudentInBatchChatGroupTest);
+
 			logger.error(ex.getMessage());
 		}
 

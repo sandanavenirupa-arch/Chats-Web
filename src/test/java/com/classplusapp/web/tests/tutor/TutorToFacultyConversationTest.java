@@ -1023,6 +1023,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest);
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 			logger.error(ex.getMessage());
 		}
 

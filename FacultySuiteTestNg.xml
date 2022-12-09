@@ -11,7 +11,7 @@
 		</run>
 	</groups>
  -->
-	<test name="Faculty End Chats Automation">
+	<test name="Faculty End Chats Automation"> 
 		<classes>
 		
 			<class

@@ -177,7 +177,7 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//span[text()='Vijaya']")
 	private WebElement lblFacultyNameInChatPage;
 
-	@FindBy(xpath = "//*[contains(text(),'Gunjan')]")
+	@FindBy(xpath = "//*[contains(text(),'Goonjan')]")
 	private WebElement lblTutorName;
 
 	@FindBy(xpath = "//span[text()='Parent']")
@@ -920,16 +920,26 @@ public class ChatsPage extends BaseClassplusAutomationPage {
 	}
 
 	
-	public void clickOnRecipients() {
+	public void clickOnRecipients( ) {
 		logger.info("Starting of clickOnRecipients method");
 
-		/*
-		 * try { this.pickFromWebElemetList(lblListOfUnreadMessages, userName);
-		 * 
-		 * }catch(Exception e) { this.pickFromWebElemetList(lblListOfSenderNames,
-		 * userName); }
-		 */
+		
+		/*  try { 
+			hardWait(5);
+			
+			  this.pickFromWebElemetList(lblListOfUnreadMessages, tutorName);
+		  
+		  }catch(Exception e) {
+			 hardWait(5);
+			 
+			  this.pickFromWebElemetList(lblListOfSenderNames,
+				  tutorName); 
+			  
+		  }*/
+		 
 		this.fluentWait(lblTutorName);
+		
+		
 
 		logger.info("Ending of clickOnRecipients method");
 	}

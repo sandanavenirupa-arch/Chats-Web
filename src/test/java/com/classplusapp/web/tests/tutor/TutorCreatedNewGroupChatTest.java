@@ -1087,6 +1087,9 @@ public class TutorCreatedNewGroupChatTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
+			this.quitDriver(WEB_DRIVER.STUDENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
+			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorCreatedNewGroupChatTest);
 			logger.error(ex.getMessage());
 		}
 

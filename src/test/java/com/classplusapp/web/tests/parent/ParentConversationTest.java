@@ -654,6 +654,8 @@ public class ParentConversationTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToParentConversationTest);
+			this.quitDriver(WEB_DRIVER.PARENT_ONE_DRIVER_TEST_IN_TutorToParentConversationTest);
 			logger.error(ex.getMessage());
 		}
 

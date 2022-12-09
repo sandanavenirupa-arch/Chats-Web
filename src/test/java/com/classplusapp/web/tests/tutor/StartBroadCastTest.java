@@ -268,6 +268,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 			logger.error(ex.getMessage());
 		}
 
