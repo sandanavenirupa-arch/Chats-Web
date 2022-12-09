@@ -48,7 +48,7 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 
 		PageFactory.initElements(driver, this);
 
-		logger.info("Starting of MultiBatchAnnouncementPage method");
+		logger.info("Ending of MultiBatchAnnouncementPage method");
 	}
 
 	public void clickOnMultipleBatchAnnocument() {
@@ -118,11 +118,11 @@ public class MultipleBatchAnnouncementPage extends BaseClassplusAutomationPage {
 	}
 
 	public String getReceivedAnnouncementTxt() {
-		logger.info("Starting of getReceivedAnnouncement method");
+		logger.info("Starting of getReceivedAnnouncementTxt method");
 
 		this.explicitWait(lblReceivedAnnouncement);
 
-		logger.info("Ending of getReceivedAnnouncement method");
+		logger.info("Ending of getReceivedAnnouncementTxt method");
 
 		return lblReceivedAnnouncement.getText();
 	}

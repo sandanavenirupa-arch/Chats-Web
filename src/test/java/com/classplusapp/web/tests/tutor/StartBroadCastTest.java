@@ -13,7 +13,6 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
-
 import com.classplusapp.web.tests.CommonChatConversationTest;
 
 import io.qameta.allure.Description;
@@ -23,22 +22,21 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
-@Epic("Broadcast Message")
+@Epic("Tutor Send Broadcast Message")
 @Feature("Start a broadcast")
 public class StartBroadCastTest extends CommonChatConversationTest {
-
 	private WebDriver driver = null;
 	private StartBroadCastPage startBroadCastPage = null;
 	private ChatsPage chatsPage = null;
 	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
 		logger.info("Starting of initClassplusSiteLogin methond");
 
 		this.driver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 
 		this.chatsPage = new ChatsPage(this.driver);
 		this.startBroadCastPage = new StartBroadCastPage(this.driver);
@@ -46,7 +44,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method");
 	}
 
-	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions",groups="sanity")
+	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
@@ -58,9 +56,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnImgMoreOptions();
 			startBroadCastPage.clickOnStartBroadCast();
 
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+			Assert.assertEquals(chatsPage.getSelectRecipientsTxt(),
+					expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Start a broad cast: " + e.getMessage());
@@ -80,16 +77,15 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_BLANK_SPACE));
 
-			String lblErrorFetchingInConveration = chatsPage.getErrorFetchingConversationTxt();
-			Assert.assertEquals(lblErrorFetchingInConveration,
+			Assert.assertEquals(chatsPage.getErrorFetchingConversationTxt(),
 					expectedAssertionsProp.getProperty(ERROR_IN_FETCHING_ONVERSATION_TXT));
 
 			chatsPage.clickOnSearchRecipients(testDataProp.getProperty(SEND_MESSAGE_WITH_INVALID_QUERY));
 
-			String lblItsEmptyOUtHere = chatsPage.getItsEmptyOutHereTxt();
-			Assert.assertEquals(lblItsEmptyOUtHere, expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
+			Assert.assertEquals(chatsPage.getItsEmptyOutHereTxt(),
+					expectedAssertionsProp.getProperty(ITS_EMPTY_OUT_HERE_TXT));
 
-			chatsPage.clickOnClearQuery();
+			// chatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
@@ -100,7 +96,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
-	@Test(priority = 3, description = "Verify Filters in Start a broadcast Select Recipients",groups="sanity")
+	@Test(priority = 3, description = "Verify Filters in Start a broadcast Select Recipients", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters in Start a broadcast Select Recipients")
 	@Story("Verify Filters in Start a broadcast Select Recipients")
@@ -110,9 +106,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			chatsPage.clickOnFilters();
 
-			// Assertion for SelectRecipients
-			String lblFilters = startBroadCastPage.getFiltersTxt();
-			Assert.assertEquals(lblFilters, expectedAssertionsProp.getProperty(LABEL_FILTERS));
+			Assert.assertEquals(startBroadCastPage.getFiltersTxt(), expectedAssertionsProp.getProperty(LABEL_FILTERS));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -122,7 +116,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testFiltersByTutor method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Batches in Filter recipients",groups="sanity")
+	@Test(priority = 4, description = "Verify Select Batches in Filter recipients", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Select Batches in Filter recipients")
 	@Story("Verify Select Batches in Filter recipients")
@@ -134,9 +128,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			startBroadCastPage.clickOnSearchRecipientsInFilters(testDataProp.getProperty(Constants.SEARCH_FOR_BATCH));
 			startBroadCastPage.clickOnApplyFiltersButton();
 
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+			Assert.assertEquals(chatsPage.getSelectRecipientsTxt(),
+					expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Select Batches in filter recipients: " + e.getMessage());
@@ -146,7 +139,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectBatchesInFilters method");
 	}
 
-	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast",groups="sanity")
+	@Test(priority = 5, description = "Verify Select Recipients in Start a broadcast", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -156,9 +149,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		try {
 			startBroadCastPage.clickOnSelectLabel();
 
-			// Assertion for SelectRecipients
-			String lblSelectRecipients = chatsPage.getSelectRecipientsTxt();
-			Assert.assertEquals(lblSelectRecipients, expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
+			Assert.assertEquals(chatsPage.getSelectRecipientsTxt(),
+					expectedAssertionsProp.getProperty(LABEL_SELECT_RECIPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Select Batches in filter recipients: " + e.getMessage());
@@ -177,18 +169,22 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Starting of testGreenDotInStartBroadCastByTutor method");
 
 		try {
-			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
+			Assert.assertFalse(chatsPage.IsDisplayedNoGreenColor());
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing Tutor With Active Item Greed Dot By Parent: " + e.getMessage());
-			logger.error("Error occured while testing Tutor With Active Item Greed Dot By Parent", e);
+					"Exception occured while testing selected list  green dot or not if online in Start a broadcast Page: "
+							+ e.getMessage());
+			logger.error(
+					"Error occured while testing selected list  green dot or not if online in Start a broadcast Page",
+					e);
 		}
 
 		logger.info("Ending of testGreenDotInStartBroadCastByTutor method");
 	}
 
-	//@Test(priority = 8, description = "Verify Add Document in Multiple batch announcement")
+	// @Test(priority = 8, description = "Verify Add Document in Multiple batch
+	// announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Document in Multiple batch announcement")
 	@Story("Verify Add Document in Multiple batch announcement")
@@ -199,9 +195,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnImgAttachment();
 			chatsPage.clickOnDocumentLabel(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_DOC_FILE));
 
-			// Assertion for BroadCast Message Title
-			String lblBroadCastMessage = startBroadCastPage.getBroadCastMessageTxt();
-			Assert.assertEquals(lblBroadCastMessage, expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));
+			Assert.assertEquals(startBroadCastPage.getBroadCastMessageTxt(),
+					expectedAssertionsProp.getProperty(TITLE_BROADCAST_MESSAGE));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Add Document File : " + e.getMessage());
@@ -211,7 +206,8 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddDocumentFile method");
 	}
 
-	//@Test(priority = 9, description = "Verify Add Image in Multiple batch announcement")
+	// @Test(priority = 9, description = "Verify Add Image in Multiple batch
+	// announcement")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Add Image in Multiple batch announcement")
 	@Story("Verify Add Image in Multiple batch announcement")
@@ -238,10 +234,10 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 7, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
+	@Test(priority = 7, description = "Send Broadcast Message", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("Make Announcement with Attachments.")
+	@Description("Test Description: Send Broadcast Message")
+	@Story("Send Broadcast Message")
 	public void testSendBroadCastMessage() {
 		logger.info("Starting of testSendBroadCastMessage method");
 
@@ -249,9 +245,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnWriteSomeThingHereLabel(testDataProp.getProperty(Constants.SEND_MESSAGE));
 			chatsPage.clickOnSendButton();
 
-			// Assertion for Send BroadCast Message Sent
-			String lblBroadCastMessageSent = startBroadCastPage.getSendBroadCastMessageSentTxt();
-			Assert.assertEquals(lblBroadCastMessageSent,
+			Assert.assertEquals(startBroadCastPage.getSendBroadCastMessageSentTxt(),
 					expectedAssertionsProp.getProperty(LABEL_BROADCAST_MESSAGE_SENT));
 
 		} catch (Exception e) {
@@ -262,18 +256,19 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendBroadCastMessage method");
 	}
 
-	@AfterClass(groups="sanity")
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
 			if (driver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
+				this.initClassplusSiteLogout(driver);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_StartBroadCastTest);
 			logger.error(ex.getMessage());
 		}
 

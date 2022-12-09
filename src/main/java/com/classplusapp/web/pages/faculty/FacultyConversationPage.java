@@ -42,7 +42,7 @@ public class FacultyConversationPage extends ChatsPage {
 
 		PageFactory.initElements(driver, this);
 
-		logger.info("Starting of FacultyConversationPage method");
+		logger.info("Ending of FacultyConversationPage method");
 	}
 
 	private static final Logger logger = Logger.getLogger(FacultyConversationPage.class.getName());
@@ -101,6 +101,10 @@ public class FacultyConversationPage extends ChatsPage {
 		Collections.sort(strListYesterday);
 		Arrays.sort(date, Collections.reverseOrder());
 
+		for (String str : strListTimepm) {
+			listOfLHSDayStatus.add(str);
+		}
+
 		for (String str : strListTimeam) {
 			listOfLHSDayStatus.add(str);
 		}
@@ -124,7 +128,7 @@ public class FacultyConversationPage extends ChatsPage {
 
 	public String getAdminTagTxt() {
 		logger.info("Starting of getAdminTagTxt method");
-		logger.info("Starting of getAdminTagTxt method");
+		logger.info("Ending of getAdminTagTxt method");
 
 		return lblAdminTag.getText();
 	}
@@ -134,7 +138,7 @@ public class FacultyConversationPage extends ChatsPage {
 
 		this.imgHeaderBackButton.click();
 
-		logger.info("Starting of clickOnHeaderBackButton method");
+		logger.info("Ending of clickOnHeaderBackButton method");
 
 	}
 
@@ -147,20 +151,20 @@ public class FacultyConversationPage extends ChatsPage {
 
 		System.out.println("**********************************************" + hex);
 
-		logger.info("Starting of isDisplayedGreenColor method");
+		logger.info("Ending of isDisplayedGreenColor method");
 		return hex;
 	}
 
 	public boolean getFacultyTwoSenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
+		logger.info("Starting of getFacultyTwoSenderNameTxt method");
+		logger.info("Ending of getFacultyTwoSenderNameTxt method");
 
 		return txtFacultyTwoSenderName.isDisplayed();
 	}
 
 	public boolean getFacultyThreeSenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
+		logger.info("Starting of getFacultyThreeSenderNameTxt method");
+		logger.info("Ending of getFacultyThreeSenderNameTxt method");
 
 		return txtFacultyThreeSenderName.isDisplayed();
 	}

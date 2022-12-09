@@ -39,17 +39,18 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 	private FacultyConversationPage facultyConversationPage = null;
 	Long SystemTimeAtTutorEnd, SystemTimeAtFacultyEnd;
 
-	private static final Logger logger = Logger.getLogger(TutorToStudentConversationTest.class.getName());
+	private static final Logger logger = Logger.getLogger(TutorToFacultyConversationTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
+
 		logger.info("Starting of initClassplusSiteLogin method in TutorConversationTest");
 
 		this.tutorDriver = super.loginClassPlusSite(browser, ORG_CODE, TUTOR_MOBILENUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.TUTOR_DRIVER_TEST);
+				WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 		this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 
 		this.tutorChatsPage = new ChatsPage(this.tutorDriver);
 		this.facultyChatsPage = new ChatsPage(this.facultyDriver);
@@ -58,7 +59,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of initClassplusSiteLogin method in TutorConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Tutor and Faculty can able to click Chats Tab ",groups="sanity")
+	@Test(priority = 1, description = "Verify Tutor and Faculty can able to click Chats Tab ", groups = "sanity")
 	@Description("Test Description:Verify Tutor and Faculty can able to click Chats Tab")
 	@Severity(SeverityLevel.MINOR)
 	@Story("Verify Tutor and Faculty can able to click Chats Tab")
@@ -79,7 +80,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testChatsTabAtTutorAndFacultyEnd method");
 	}
 
-	@Test(priority = 2, description = "Verify Start a conversation in moreOptions",groups="sanity")
+	@Test(priority = 2, description = "Verify Start a conversation in moreOptions", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a conversation in moreOptions")
 	@Story("Verify Start a conversation in moreOptions")
@@ -102,7 +103,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStartConversationByTutor method");
 	}
 
-	//@Test(priority = 3, description = "Verify Filters for Faculty",groups="sanity")
+	@Test(priority = 3, description = "Verify Filters for Faculty", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Filters for Faculty")
 	@Story("Verify Filters for Faculty")
@@ -113,7 +114,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			// Filter and Select the Faculty list
 			super.testFilters(tutorChatsPage);
 			super.testSelectFacultyInFilters(tutorChatsPage);
-			super.testApplyButtonInFilters(facultyChatsPage);
+			super.testApplyButtonInFilters(tutorChatsPage);
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Filters: " + e.getMessage());
@@ -152,17 +153,15 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSearchWithInvalidQueryByTutor method");
 	}
 
-	@Parameters({ "browser" })
-	@Test(priority = 5, description = "Verify Tutor can able to send message to Faculty in Chat Page",groups="sanity")
+	@Test(priority = 5, description = "Verify Tutor can able to send message to Faculty in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
 	@Story("Verify Send Message By Tutor to Faculty")
-	public void testSendMessageByTutorToFaculty(String browser) {
+	public void testSendMessageByTutorToFaculty() {
 		logger.info("Starting of testSendMessageByTutorToFaculty method");
 
 		try {
 			// Search and select the faculty recepient
-			super.testSearchBar(tutorChatsPage);
 			super.testSearchRecepientForFaculty(tutorChatsPage);
 			super.testSelectFacultyRecepient(tutorChatsPage);
 			// Tutor sent message to Faculty
@@ -182,10 +181,11 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageByTutorToFaculty method");
 	}
 
-	@Test(priority = 6, description = "Verify Tutor can able to send message to Faculty in Chat Page",groups="sanity")
+	//need to cover
+	@Test(priority = 6, description = "Verify Faculty can able to send message to Tutor in Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify Tutor can able to send message to Faculty in Chat Page")
-	@Story("Verify Send Message By Tutor to Faculty")
+	@Description("Test Description: Verify Faculty can able to send message to Tutor in Chat Page")
+	@Story("Verify Send Message By Faculty to Tutors")
 	public void testSendMesageByFacultyToTutor() {
 		logger.info("Starting of testSendMesageByFacultyToTutor method");
 
@@ -196,17 +196,17 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			super.testValidateReceivedMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing  Send Message By Tutor to Faculty: " + e.getMessage());
-			logger.error("Error occured while testing Send Message By Tutor to Faculty", e);
+			Assert.fail("Exception occured while testing  Send Message By Faculty to Tutor: " + e.getMessage());
+			logger.error("Error occured while testing Send Message By Facultys to Tutor", e);
 		}
 
 		logger.info("Ending of testSendMesageByFacultyToTutor method");
 	}
 
-	@Test(priority = 7, description = "Verify that how many number of words or characters can be send at a time.")
+	@Test(priority = 7, description = "Verify that how many number of words or characters can be send at a time by Tutor.")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify that how many number of words or characters can be send at a time.")
-	@Story("Verify that how many number of words or characters can be send at a time.")
+	@Description("Test Description: Verify that how many number of words or characters can be send at a time by Tutor.")
+	@Story("Verify that how many number of words or characters can be send at a time by Tutor.")
 	public void testNumberOfCharactersWhileSendingMessageByTutor() {
 		logger.info("Starting of testNumberOfCharactersWhileSendingMessageByTutor method");
 
@@ -221,20 +221,21 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing that how many number of words or characters can be send at a time.: "
+					"Exception occured while testing that how many number of words or characters can be send at a time by Tutor.: "
 							+ e.getMessage());
 			logger.error(
-					"Error occured while testingVerify that how many number of words or characters can be send at a time.",
+					"Error occured while testingVerify that how many number of words or characters can be send at a time by Tutor.",
 					e);
 		}
 
 		logger.info("Ending of testNumberOfCharactersWhileSendingMessageByTutor method");
 	}
 
-	@Test(priority = 8, description = "Verify that how many number of words or characters can be send at a time.")
+	//need to cover
+	@Test(priority = 8, description = "Verify that how many number of words or characters can be send at a time by Faculty.")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Verify that how many number of words or characters can be send at a time.")
-	@Story("Verify that how many number of words or characters can be send at a time.")
+	@Description("Test Description: Verify that how many number of words or characters can be send at a time by Faculty.")
+	@Story("Verify that how many number of words or characters can be send at a time by Faculty.")
 	public void testNumberOfCharactersWhileSendingMessageByFaculty() {
 		logger.info("Starting of testNumberOfCharactersWhileSendingMessageByFaculty method");
 
@@ -251,10 +252,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		} catch (Exception e) {
 			Assert.fail(
-					"Exception occured while testing that how many number of words or characters can be send at a time.: "
+					"Exception occured while testing that how many number of words or characters can be send at a time by Faculty.: "
 							+ e.getMessage());
 			logger.error(
-					"Error occured while testingVerify that how many number of words or characters can be send at a time.",
+					"Error occured while testingVerify that how many number of words or characters can be send at a time by Faculty.",
 					e);
 		}
 
@@ -266,7 +267,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see     you" };
+				"someone@gmail.com", "@$%$##&*", "Good  to  see     you" };
 
 	}
 
@@ -299,12 +300,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
-
-			// Asserting status of day
-			Assert.assertTrue(tutorChatsPage.getChatHistoryTxt());
-			// asserting rhs time with system time
-			Assert.assertEquals(this.getCurrentSystemTime(), tutorChatsPage.getMessageTimeStampTxt());
-
+			
 			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
 			Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(),
@@ -326,12 +322,14 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testConversationTimePeriodForTutorToFaculty method");
 
 		try {
-			super.testSendMessage(tutorChatsPage, SEND_MESSAGE);
+			super.testSendMessage(tutorChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
+			Thread.sleep(2000);
 			// Validation for received text and timestamp
-			super.testValidateReceivedMessage(facultyChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateSendMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 
-			Assert.assertEquals(facultyChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
+			// Assert.assertEquals(tutorChatsPage.getMessageTimeStampTxt(),
+			// this.getCurrentSystemTime());
 
 			SystemTimeAtFacultyEnd = super.getConversationTimePeriod();
 			Long TimeDifference = SystemTimeAtTutorEnd - SystemTimeAtFacultyEnd;
@@ -364,7 +362,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			logger.debug("Last chat was on :" + testHowlongChatSaved(facultyChatsPage) + "Done");
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing how long a chat saved\" : " + e.getMessage());
+			Assert.fail("Exception occured while testifng how long a chat saved\" : " + e.getMessage());
 			logger.error("Error occured while testing how long a chat saved", e);
 		}
 
@@ -379,6 +377,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testFacultyWithActiveItemGreedDotByTutor method");
 
 		try {
+			Thread.sleep(3000);
 			Assert.assertTrue(tutorChatsPage.isDisplayedGreenColor(testDataProp.getProperty(FACULTY_RECEPIENT)));
 
 		} catch (Exception e) {
@@ -399,7 +398,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			Assert.assertTrue(
-					facultyChatsPage.isDisplayedGreenColor(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.isDisplayedGreenColor(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing  for Tutor Is With Active Green Color Displayed: "
@@ -478,7 +477,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			tutorChatsPage.setEmoticons("😄");
 
-			super.testValidateSendMessage(tutorChatsPage, "😄");
+			// super.testValidateSendMessage(tutorChatsPage, "😄");
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing that user is able to send any emoticons or not. \" : "
@@ -604,45 +603,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectWithTwentyDifferentImagesByFaculty method");
 	}
 
-	@Parameters({ "browser" })
-	@Test(priority = 24, description = "Verify Chat History When Application Is Closed By Faculty")
-	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description:Verify Chat History When Application Is Closed By Faculty")
-	@Story("Verify Chat History When Application Is Closed By Faculty")
-	public void testChatHistoryWhenApplicationIsClosedByFaculty(String browser) {
-		logger.info("Starting of testChatHistoryWhenApplicationIsClosedByFaculty method");
-
-		try {
-			// Asserting status of day
-			Assert.assertTrue(facultyChatsPage.getChatHistoryTxt());
-
-			// quiting the driver
-			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-			// initialising again the page objects
-			this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-					WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-			this.facultyChatsPage = new ChatsPage(this.facultyDriver);
-			this.facultyConversationPage = new FacultyConversationPage(this.facultyDriver);
-
-			// validation of chat history
-			super.testChatsTab(facultyChatsPage);
-			super.testSearchRecepientForTutor(facultyChatsPage);
-			super.testSelectTutorRecepient(facultyChatsPage);
-
-			// Asserting status of day
-			String chatHistoryTxt = facultyChatsPage.getDayTxt();
-			Assert.assertEquals(chatHistoryTxt, expectedAssertionsProp.getProperty(LABEL_TODAY_TXT));
-
-		} catch (Exception e) {
-			Assert.fail(
-					"Exception occured while testing Chat History When application is closed \" : " + e.getMessage());
-			logger.error("Error occured while testing Chat History When application is closed ", e);
-		}
-
-		logger.info("Ending of testChatHistoryWhenApplicationIsClosedByFaculty method");
-	}
-
-	@Test(priority = 25, description = "Verify clicking on  profile name should not navigate to profile screen ")
+	@Test(priority = 24, description = "Verify clicking on  profile name should not navigate to profile screen ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify clicking on  profile name should not navigate to profile screen ")
 	@Story("Verify clicking on  profile name should not navigate to profile screen ")
@@ -663,7 +624,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testProfileNameAtFacultyEnd method");
 	}
 
-	@Test(priority = 26, description = "Verify that how much time is it taking to send a message from Faculty to Tutor ")
+	@Test(priority = 25, description = "Verify that how much time is it taking to send a message from Faculty to Tutor ")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that how much time is it taking to send a message from Faculty to Tutor")
 	@Story("Verify that how much time is it taking to send a message from Parent to Tutor")
@@ -673,8 +634,9 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		try {
 			super.testSendMessage(facultyChatsPage, testDataProp.getProperty(SEND_MESSAGE));
 			SystemTimeAtTutorEnd = super.getConversationTimePeriod();
+			Thread.sleep(2000);
 			// Validation for received text
-			super.testValidateReceivedMessage(tutorChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
+			super.testValidateSendMessage(facultyChatsPage, expectedAssertionsProp.getProperty(SEND_MESSAGE));
 			Assert.assertEquals(facultyChatsPage.getMessageTimeStampTxt(), this.getCurrentSystemTime());
 			// time difference
 			SystemTimeAtFacultyEnd = super.getConversationTimePeriod();
@@ -682,6 +644,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			logger.debug(TimeDifference);
 
 		} catch (Exception e) {
+
 			Assert.fail(
 					"Exception occured while testing how much time is it taking to send a message from Parent to Tutor\" : "
 							+ e.getMessage());
@@ -698,11 +661,12 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		return new Object[] { "Hai1234Everyone", "123456789",
 				"https://webp-gcp.classplusapp.com/messages/details?convId=626f62e42cf76e001256a30f",
-				"someone@gmail.com", "@$%$##&*", "   Good  to  see                you" };
+				"someone@gmail.com", "@$%$##&*", "Good  to  see                you" };
 
 	}
 
-	@Test(priority = 27, description = "Verify Send Message With Different Data In Chat Box By Faculty", dataProvider = "testDataForChat")
+	//need to cover
+	@Test(priority = 26, description = "Verify Send Message With Different Data In Chat Box By Faculty", dataProvider = "testDataForChat")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Send Message With Different Data In Chat Box By Faculty")
 	@Story("Verify Send Message With Different Data In Chat Box By Student")
@@ -722,7 +686,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendMessageWithDifferentDataInChatBoxByFaculty method");
 	}
 
-	@Test(priority = 28, description = "Verify that user is able to send any emoticons or not.")
+	@Test(priority = 27, description = "Verify that user is able to send any emoticons or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to send any emoticons or not.")
 	@Story("Verify that user is able to send any emoticons or not.")
@@ -744,7 +708,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSendEmoticonsByFaculty method");
 	}
 
-	@Test(priority = 29, description = "Verify Send Message with Timestamp")
+	@Test(priority = 28, description = "Verify Send Message with Timestamp")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Send Message with Timestamp")
 	@Story("Verify Send Message with Timestamp")
@@ -759,7 +723,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 			// asserting the lhs time w.r.to rhs
 			Assert.assertEquals(facultyChatsPage.getMessageTimeStampTxt(),
-					facultyChatsPage.getLHSTimestamp(testDataProp.getProperty(SEARCH_FOR_TUTOR_RECEPIENT)));
+					facultyChatsPage.getLHSTimestamp(SEARCH_FOR_TUTOR_RECEPIENT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Validate Send Message With Time Stamp\" : " + e.getMessage());
@@ -769,7 +733,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testSentTimeStampWithLHSTimestampByFaculty method");
 	}
 
-	@Test(priority = 30, description = "Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
+	@Test(priority = 29, description = "Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
 	@Story("Verify that user is able to see YESTERDAY if conversation happened on the previous day in the chat list on LHS")
@@ -798,7 +762,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStatusOfChatWithYesterday method");
 	}
 
-	@Test(priority = 31, description = "Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 30, description = "Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to Mute and UnMute Conversation for a Faculty Conversation")
 	@Story("Verify Mute and Unmute Conversation At Tutor End")
@@ -807,7 +771,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			tutorChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(tutorChatsPage, expectedAssertionsProp.getProperty(STUDENT_RECEPIENT));
+			super.testMuteUnmuteConversation(tutorChatsPage,
+					expectedAssertionsProp.getProperty(LABEL_FACULTY_NAME_TXT));
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing Mute Or UnMute Conversation at Tutor End : " + e.getMessage());
@@ -817,7 +782,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByTutor method");
 	}
 
-	//@Test(priority = 32, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2,groups="sanity")
+	@Test(priority = 31, description = "Verify Faculty can able to Mute Conversation for a Tutor Conversation", invocationCount = 2, groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Faculty can able to Mute Conversation for a Tutor Conversation")
 	@Story("Verify Mute and Unmute Conversation At Student End")
@@ -826,7 +791,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		try {
 			facultyChatsPage.clickOnMenuVerticalIcon();
-			super.testMuteUnmuteConversation(tutorChatsPage, expectedAssertionsProp.getProperty(STUDENT_RECEPIENT));
+			super.testMuteUnmuteConversation(facultyChatsPage,
+					SEARCH_FOR_TUTOR_RECEPIENT);
 
 		} catch (Exception e) {
 			Assert.fail(
@@ -837,7 +803,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testMuteOrUnmuteConversationByFaculty method");
 	}
 
-	@Test(priority = 33, description = "Verify Report Conversation in  Chat Page",groups="sanity")
+	@Test(priority = 32, description = "Verify Report Conversation in  Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description:Verify Report Conversation in  Chat Page")
 	@Story("Verify Report Conversation")
@@ -857,7 +823,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testReportConversationByTutorAndFaculty method");
 	}
 
-	@Test(priority = 34, description = "Verify Clear Conversation in  Chat Page",groups="sanity")
+	@Test(priority = 33, description = "Verify Clear Conversation in  Chat Page", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Clear Conversation in Chat Page.")
 	@Story(" Verify Clear Conversation")
@@ -877,7 +843,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testClearConversationByTutorAndFaculty method");
 	}
 
-	@Test(priority = 35, description = "Verify Tutor can able to copy a message in a chat body",groups="sanity")
+	@Test(priority = 34, description = "Verify Tutor can able to copy a message in a chat body", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Tutor can able to copy a message in a chat body")
 	@Story("Verify Copy Message")
@@ -896,12 +862,12 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testCopyMessageByTutor method");
 	}
 
-	@Test(priority = 36, description = "Verify Delete Single Message",groups="sanity")
+	@Test(priority = 35, description = "Verify Delete Single Message", groups = "sanity")
 	@Severity(SeverityLevel.MINOR)
 	@Description("Test Description: Verify Delete Single Message")
 	@Story("Verify Delete Single Message")
-	public void testDeleteSingleMessageByTutor() {
-		logger.info("Starting of testDeleteSingleMessageByTutor method");
+	public void testDeleteSingleMessageByTutorAndFaculty() {
+		logger.info("Starting of testDeleteSingleMessageByTutorAndFaculty method");
 
 		try {
 			super.testDeleteSingleMessage(tutorChatsPage);
@@ -912,10 +878,10 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 			logger.error("Error occured while testing Delete Single Message By Tutor", e);
 		}
 
-		logger.info("Ending of testDeleteSingleMessageByTutor method");
+		logger.info("Ending of testDeleteSingleMessageByTutorAndFaculty method");
 	}
 
-	@Test(priority = 37, description = "Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
+	@Test(priority = 36, description = "Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
 	@Story("Verify that user is able to see the date if conversation happened long back in the chat list on LHS")
@@ -945,7 +911,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testStatusOfChatWithLHSDate method");
 	}
 
-	@Test(priority = 38, description = "Verify that time/date for chats is in decending order on LHS")
+	@Test(priority = 37, description = "Verify that time/date for chats is in decending order on LHS")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that time/date for chats is in decending order on LHS")
 	@Story("Verify that time/date for chats is in decending order on LHS")
@@ -953,6 +919,8 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Starting of testDayStatusInDescendingOrderOnLHS method");
 
 		try {
+			logger.debug(facultyConversationPage.getDescendingOrderDayStatusOfLHSTxt());
+			logger.debug(facultyConversationPage.getDescendingOrderOfLHSDayStatusTxt());
 			Assert.assertTrue(facultyConversationPage.getDescendingOrderDayStatusOfLHSTxt()
 					.equals(facultyConversationPage.getDescendingOrderOfLHSDayStatusTxt()));
 
@@ -965,7 +933,7 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 		logger.info("Ending of testDayStatusInDescendingOrderOnLHS method");
 	}
 
-	@Test(priority = 39, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
+	@Test(priority = 38, description = "Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
 	@Story("Verify that user is able to set its profile pic from account profile, which is visible to other users or not.")
@@ -980,8 +948,15 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 			BufferedImage expectedImage = ImageIO
 					.read(new File(BASE_DIR + FILE_SEPARATOR + testDataProp.getProperty(SELECT_IMAGE_FILE_PATH)));
+
+			logger.debug(tutorChatsPage.getProfileImage());
+			logger.debug(expectedImage);
+
 			ImageDiffer imgDiff = new ImageDiffer();
 			ImageDiff diff = imgDiff.makeDiff(tutorChatsPage.getProfileImage(), expectedImage);
+
+			logger.debug(diff);
+
 			Assert.assertFalse(diff.hasDiff());
 
 		} catch (Exception e) {
@@ -995,20 +970,61 @@ public class TutorToFacultyConversationTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSetProfileByTutor method");
 	}
+	
+	@Parameters({ "browser" })
+	@Test(priority = 39, description = "Verify Chat History When Application Is Closed By Faculty")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Test Description:Verify Chat History When Application Is Closed By Faculty")
+	@Story("Verify Chat History When Application Is Closed By Faculty")
+	public void testChatHistoryWhenApplicationIsClosedByFaculty(String browser) {
+		logger.info("Starting of testChatHistoryWhenApplicationIsClosedByFaculty method");
 
-	@AfterClass(groups="sanity")
+		try {
+			// Asserting status of day
+			Assert.assertTrue(facultyChatsPage.getChatHistoryTxt());
+
+			// quiting the driver
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
+			// initialising again the page objects
+			this.facultyDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+					WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
+			this.facultyChatsPage = new ChatsPage(this.facultyDriver);
+			this.facultyConversationPage = new FacultyConversationPage(this.facultyDriver);
+
+			// validation of chat history
+			super.testChatsTab(facultyChatsPage);
+			super.testSearchRecepientForTutor(facultyChatsPage);
+			super.testSelectTutorRecepient(facultyChatsPage);
+
+			// Asserting status of day
+			String chatHistoryTxt = facultyChatsPage.getDayTxt();
+			Assert.assertEquals(chatHistoryTxt, expectedAssertionsProp.getProperty(LABEL_TODAY_TXT));
+
+		} catch (Exception e) {
+			Assert.fail(
+					"Exception occured while testing Chat History When application is closed \" : " + e.getMessage());
+			logger.error("Error occured while testing Chat History When application is closed ", e);
+		}
+
+		logger.info("Ending of testChatHistoryWhenApplicationIsClosedByFaculty method");
+	}
+
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
 			if (tutorDriver != null && facultyDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST);
-				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+				this.initClassplusSiteLogout(tutorDriver);
+				this.initClassplusSiteLogout(facultyDriver);
+				this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.TUTOR_DRIVER_TEST_IN_TutorToFacultyConversationTest);
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_TutorToFacultyConversationTest);
 			logger.error(ex.getMessage());
 		}
 

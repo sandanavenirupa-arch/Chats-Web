@@ -79,7 +79,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 		PageFactory.initElements(driver, this);
 
-		logger.info("Starting of StartBroadCastPage method");
+		logger.info("Ending of StartBroadCastPage method");
 	}
 
 	public void clickOnStartBroadCast() {
@@ -88,7 +88,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.explicitWait(lblStartBroadCast);
 		this.clickOnWebElement(lblStartBroadCast);
 
-		logger.info("Starting of clickOnStartBroadCast method");
+		logger.info("Ending of clickOnStartBroadCast method");
 	}
 
 	public void clickOnFacultyRecipient() {
@@ -97,16 +97,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.explicitWait(chkFacultyRecipient);
 		this.clickOnWebElement(chkFacultyRecipient);
 
-		logger.info("Starting of clickOnFacultyRecipient method");
-	}
-
-	public void clickOnParentRecipient() {
-		logger.info("Starting of clickOnParentRecipient method");
-
-		this.explicitWait(chkParentRecipient);
-		this.clickOnWebElement(chkParentRecipient);
-
-		logger.info("Starting of clickOnParentRecipient method");
+		logger.info("Ending of clickOnFacultyRecipient method");
 	}
 
 	public void clickOnViewMore() {
@@ -115,7 +106,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.explicitWait(lblViewMore);
 		this.clickOnWebElement(lblViewMore);
 
-		logger.info("Starting of clickOnViewMore method");
+		logger.info("Ending of clickOnViewMore method");
 	}
 
 	public void clickOnSearchRecipientsInFilters(String batchName) throws InterruptedException {
@@ -140,7 +131,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 		}
 
-		logger.info("Starting of clickOnSearchRecipientsInFilters method");
+		logger.info("Ending of clickOnSearchRecipientsInFilters method");
 	}
 
 	public void clickOnRecipients() {
@@ -148,7 +139,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 
 		this.fluentWait(lblSelectRecepient);
 
-		logger.info("Starting of clickOnRecipients method");
+		logger.info("Ending of clickOnRecipients method");
 	}
 
 	public void clickOnApplyFiltersButton() {
@@ -157,7 +148,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.explicitWait(btnApplyFilters);
 		this.clickOnWebElement(btnApplyFilters);
 
-		logger.info("Starting of clickOnApplyFiltersButton method");
+		logger.info("Ending of clickOnApplyFiltersButton method");
 	}
 
 	public void clickOnSelectLabel() {
@@ -166,7 +157,7 @@ public class StartBroadCastPage extends BaseClassplusAutomationPage {
 		this.explicitWait(lblSelect);
 		this.clickOnWebElement(lblSelect);
 
-		logger.info("Starting of clickOnSelectLabel method");
+		logger.info("Ending of clickOnSelectLabel method");
 	}
 
 	public String getBroadCastMessageTxt() {

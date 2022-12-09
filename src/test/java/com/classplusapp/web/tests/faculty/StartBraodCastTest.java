@@ -1,7 +1,6 @@
 package com.classplusapp.web.tests.faculty;
 
 import static com.classplusapp.chat.util.Constants.*;
-import static org.testng.Assert.assertTrue;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -14,8 +13,8 @@ import org.testng.annotations.Test;
 import com.classplusapp.chat.util.Constants;
 import com.classplusapp.web.pages.ChatsPage;
 import com.classplusapp.web.pages.tutor.StartBroadCastPage;
-
 import com.classplusapp.web.tests.CommonChatConversationTest;
+import com.classplusapp.web.tests.BaseClassplusAutomationTest.WEB_DRIVER;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -24,31 +23,30 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 
+
 @Epic("Start a broadcast - Faculty End")
 @Feature("Start a broadcast")
-public class StartBroadCastTest extends CommonChatConversationTest {
-
-	private WebDriver driver = null;
-	private StartBroadCastPage startBroadCastPage = null;
+public class StartBraodCastTest extends CommonChatConversationTest {
+	private WebDriver facultyOneDriver = null;
 	private ChatsPage chatsPage = null;
+	private StartBroadCastPage startBroadCastPage = null;
 
-	private static final Logger logger = Logger.getLogger(StartBroadCastTest.class.getName());
+	private static final Logger logger = Logger.getLogger(StartBraodCastTest.class.getName());
 
-	@BeforeClass(groups="sanity")
+	@BeforeClass(groups = "sanity")
 	@Parameters({ "browser" })
 	public void initClassplusSiteLogin(String browser) throws Exception {
-		logger.info("Starting of initClassplusSiteLogin methond");
+		logger.info("Starting of initClassplusSiteLogin method in FacultyToFacultyConversationTest");
 
-		this.driver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
-				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
+		this.facultyOneDriver = super.loginClassPlusSite(browser, ORG_CODE, FACULTY_ONE_MOBILE_NUMBER, EMAIL_ADDRESS,
+				WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest);
+		this.chatsPage = new ChatsPage(this.facultyOneDriver);
+		this.startBroadCastPage = new StartBroadCastPage(this.facultyOneDriver);
 
-		this.chatsPage = new ChatsPage(this.driver);
-		this.startBroadCastPage = new StartBroadCastPage(this.driver);
-
-		logger.info("Ending of initClassplusSiteLogin method");
+		logger.info("Ending of initClassplusSiteLogin method in FacultyToFacultyConversationTest");
 	}
 
-	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions",groups="sanity")
+	@Test(priority = 1, description = "Verify Start a broadcast in moreOptions", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Start a broadcast in moreOptions")
 	@Story("Verify Start a broadcast in moreOptions")
@@ -94,9 +92,9 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 			chatsPage.clickOnClearQuery();
 
 		} catch (Exception e) {
-			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast  : "
+			Assert.fail("Exception occured while testing Search With Invalid Query In Start a broadcast: "
 					+ e.getMessage());
-			logger.error("Error occured while testing Search With Invalid Query In Start a broadcast ", e);
+			logger.error("Error occured while testing Search With Invalid Query In Start a broadcast", e);
 		}
 
 		logger.info("Ending of testSearchWithInvalidQueryByFaculty method");
@@ -120,7 +118,7 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testWithNoFilterOptionInStartBroadCast method");
 	}
 
-	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast",groups="sanity")
+	@Test(priority = 4, description = "Verify Select Recipients in Start a broadcast", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify Select Recipients in Start a broadcast")
 	@Story("Verify Select Recipients in Start a broadcast")
@@ -145,16 +143,15 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testSelectRecipientsStartBroadCast method");
 	}
 
-	@Parameters({ "browser" })
 	@Test(priority = 5, description = "Verify selected list  green dot or not if online in Start a broadcast Page")
 	@Severity(SeverityLevel.CRITICAL)
 	@Description("Test Description:Verify selected list  green dot or not if online in Start a broadcast Pagee")
 	@Story("Verify selected list  green dot or not if online in Start a broadcast Page")
-	public void testGreenDotInStartBroadCastByFaculty(String browser) {
+	public void testGreenDotInStartBroadCastByFaculty() {
 		logger.info("Starting of testGreenDotInStartBroadCastByFaculty method");
 
 		try {
-			Assert.assertFalse(chatsPage.getNoGreenColorDisplayed());
+			Assert.assertFalse(chatsPage.IsDisplayedNoGreenColor());
 
 		} catch (Exception e) {
 			Assert.fail("Exception occured while testing selected list With Active Item Greed Dot By Faculty: "
@@ -217,10 +214,10 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 		logger.info("Ending of testAddImageFile method");
 	}
 
-	@Test(priority = 6, description = "Make Announcement with attachments like Document,Image and Text",groups="sanity")
+	@Test(priority = 6, description = "Send Broadcast Message", groups = "sanity")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Test Description: Make Announcement with attachments like Document,Image and Text")
-	@Story("Make Announcement with Attachments.")
+	@Description("Test Description: Send Broadcast Message")
+	@Story("Send Broadcast Message")
 	public void testSendBroadCastMessage() {
 		logger.info("Starting of testSendBroadCastMessage method");
 
@@ -240,22 +237,24 @@ public class StartBroadCastTest extends CommonChatConversationTest {
 
 		logger.info("Ending of testSendBroadCastMessage method");
 	}
-
-	@AfterClass(groups="sanity")
+	
+	@AfterClass(groups = "sanity")
 	public void quitDriver() {
 		logger.info("Starting of quitDriver method");
 
 		try {
-			if (driver != null) {
+			if (facultyOneDriver != null) {
 				Thread.sleep(5000);
-				this.loginPage.clickOnLogOut();
-				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST);
-				logger.debug("Driver quit successfully");
+				this.initClassplusSiteLogout(facultyOneDriver);
+				this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_StartBroadCastTest);
+				logger.info("Driver quit successfully");
 			}
 		} catch (Exception ex) {
+			this.quitDriver(WEB_DRIVER.FACULTY_ONE_DRIVER_TEST_IN_MultipleBatchAnnouncementTest);
 			logger.error(ex.getMessage());
 		}
 
 		logger.info("Ending of quitDriver method");
 	}
+
 }

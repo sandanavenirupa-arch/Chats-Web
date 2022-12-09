@@ -135,13 +135,17 @@ public class BaseClassplusAutomationPage {
 
 		logger.info("Ending of pickFromWebElemetList method");
 	}
-	
+
 	public void hardWait(int seconds) {
+		logger.info("Staritng of hardWait method");
+
 		try {
 			Thread.sleep(seconds * 1000);
 		} catch (InterruptedException ex) {
 			ex.printStackTrace();
 		}
+
+		logger.info("Ending of hardWait method");
 	}
 
 	public void pickFromWebElemetList(List<WebElement> webElements, List<WebElement> textWebElements,
@@ -193,15 +197,6 @@ public class BaseClassplusAutomationPage {
 		logger.info("Ending of closeWindow method");
 	}
 
-	public void clickOutside() {
-		logger.info("Starting of clickOutside method");
-
-		Actions action = new Actions(driver);
-		action.moveByOffset(0, 0).click().build().perform();
-
-		logger.info("Ending of clickOutside method");
-	}
-
 	public void waitForElementVisibilty(WebElement element) {
 		logger.info("Starting of waitForElementVisibilty method");
 
@@ -245,7 +240,7 @@ public class BaseClassplusAutomationPage {
 			e.printStackTrace();
 		}
 
-		logger.info("Starting of closeOSWindow method");
+		logger.info("Ending of closeOSWindow method");
 	}
 
 	public Integer getCountText(WebElement lblCount) {

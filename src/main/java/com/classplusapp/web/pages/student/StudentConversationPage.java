@@ -39,10 +39,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[text()='Rajitha'] ")
 	private WebElement lblStudentSenderName;
 
-	@FindBy(xpath = "//div[text()='Mallesh'] ")
+	@FindBy(xpath = "//div[text()='prassana'] ")
 	private WebElement lblStudent2SenderName;
 
-	@FindBy(xpath = "//div[text()='Raghava'] ")
+	@FindBy(xpath = "//div[text()='Jyosthna'] ")
 	private WebElement lblStudent3SenderName;
 
 	@FindBy(xpath = "//li[text()='Leave Group']")
@@ -57,10 +57,10 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Rajitha']")
 	private WebElement txtStudent1SenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Mallesh']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='prassana']")
 	private WebElement txtStudent2SenderName;
 
-	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Raghava']")
+	@FindBy(xpath = "//div[@class='Item_item__1PDSu  item undefined ']/div/div/span[text()='Jyosthna']")
 	private WebElement txtStudent3SenderName;
 
 	@FindBy(xpath = "//div[@class='List_listContainer__1Rz3n']")
@@ -132,6 +132,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getAssignmentslabel() {
 		logger.info("Starting of getAssignmentslabel method");
 		logger.info("Ending of getAssignmentslabel method");
+		
+		this.explicitWait(lblAssignmentslabel);
 
 		return lblAssignmentslabel.getText();
 	}
@@ -139,6 +141,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getAssignmentsHeadinglabel() {
 		logger.info("Starting of getAssignmentsHeadinglabel method");
 		logger.info("Ending of getAssignmentsHeadinglabel method");
+		
+		this.explicitWait(lblAssignmentsHeadinglabel);
 
 		return lblAssignmentsHeadinglabel.getText();
 	}
@@ -160,8 +164,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnStudentRecipient method");
 	}
 
-	public void clickOnStudent2Recipient(String userName) {
-		logger.info("Starting of clickOnStudentRecipient method");
+	public void clickOnStudentTwoRecipient(String userName) {
+		logger.info("Starting of clickOnStudentTwoRecipient method");
 
 		// this.explicitWait(lblListOfSenderNames);
 		//this.pickFromWebElemetList(lblListOfSenderNames, userName);
@@ -169,11 +173,11 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		// this.lblStudent2SenderName.click();
 		this.fluentWait(lblStudent2SenderName);
 
-		logger.info("Ending of clickOnStudentRecipient method");
+		logger.info("Ending of clickOnStudentTwoRecipient method");
 	}
 
-	public void clickOnStudent3Recipient(String userName) {
-		logger.info("Starting of clickOnStudentRecipient method");
+	public void clickOnStudentThreeRecipient(String userName) {
+		logger.info("Starting of clickOnStudentThreeRecipient method");
 
 		// this.explicitWait(lblListOfSenderNames);
 		//this.pickFromWebElemetList(lblListOfSenderNames, userName);
@@ -182,7 +186,7 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		
 		this.fluentWait(lblStudent3SenderName);
 
-		logger.info("Ending of clickOnStudentRecipient method");
+		logger.info("Ending of clickOnStudentThreeRecipient method");
 	}
 
 	public void clickOnStudentGroup(String groupName) {
@@ -250,23 +254,23 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		logger.info("Ending of clickOnTalkToTutor method");
 	}
 
-	public String getStudent1SenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
+	public String getStudentOneSenderNameTxt() {
+		logger.info("Starting of getStudentOneSenderNameTxt method");
+		logger.info("Ending of getStudentOneSenderNameTxt method");
 
 		return txtStudent1SenderName.getText();
 	}
 
-	public String getStudent2SenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
+	public String getStudentTwoSenderNameTxt() {
+		logger.info("Starting of getStudentTwoSenderNameTxt method");
+		logger.info("Ending of getStudentTwoSenderNameTxt method");
 
 		return txtStudent2SenderName.getText();
 	}
 
-	public String getStudent3SenderNameTxt() {
-		logger.info("Starting of getStudentSenderNameTxt method");
-		logger.info("Ending of getStudentSenderNameTxt method");
+	public String getStudentThreeSenderNameTxt() {
+		logger.info("Starting of getStudentThreeSenderNameTxt method");
+		logger.info("Ending of getStudentThreeSenderNameTxt method");
 
 		return txtStudent3SenderName.getText();
 	}
@@ -323,7 +327,13 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public void clickOnTalkToTutorButton() {
 		logger.info("starting of clickOnTalkToTutorButton  method");
 
-		this.clickOnWebElement(btnTalkToTutor);
+		try {
+			hardWait(3);
+			this.btnTalkToTutor.click();
+		}catch(Exception e) {
+			hardWait(3);
+			this.clickOnWebElement(btnTalkToTutor);
+		}
 
 		logger.info("Ending of clickOnTalkToTutorButton method");
 	}
@@ -366,13 +376,13 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 		System.out.println("**********************************************" + hex);
 
-		logger.info("Starting of isGreenColorDisplayed method");
+		logger.info("Ending of isGreenColorDisplayed method");
 		return hex;
 	}
 
 	public boolean getSenderNameTxt() {
-		logger.info("Starting of getLblSenderNameTxt method");
-		logger.info("Ending of getLblSenderNameTxt method");
+		logger.info("Starting of getSenderNameTxt method");
+		logger.info("Ending of getSenderNameTxt method");
 
 		return lblSenderName.isDisplayed();
 	}
@@ -387,6 +397,8 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 	public String getSearchBatchNameLabel() {
 		logger.info("Starting of getSearchBatchNameLabel method");
 		logger.info("Ending of getSearchBatchNameLabel method");
+		
+		this.explicitWait(lblSearchBatchName);
 
 		return lblSearchBatchName.getText();
 	}
@@ -407,16 +419,21 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 
 		List<String> listOfLHSDayStatus = new ArrayList<String>();
 		List<String> strListTimeam = new ArrayList<String>();
+		List<String> strListTimetwelve = new ArrayList<String>();
 		List<String> strListTimepm = new ArrayList<String>();
 		List<String> strListYesterday = new ArrayList<String>();
 		List<String> strListDate = new ArrayList<String>();
 
 		// Condition for Different set of status of day chats
 		for (WebElement str : lblDateOrTimeTxt) {
-			if (str.getText().endsWith("am"))
+			if (str.getText().endsWith("am")) 
 				strListTimeam.add(str.getText());
-			else if (str.getText().endsWith("pm"))
+			else if (str.getText().endsWith("pm")) {
+				if(str.getText().contains("12:"))
+				strListTimetwelve.add(str.getText());
+					else
 				strListTimepm.add(str.getText());
+			}
 			else if (str.getText().endsWith("DAY"))
 				strListYesterday.add(str.getText());
 			else {
@@ -442,13 +459,17 @@ public class StudentConversationPage extends BaseClassplusAutomationPage {
 		Collections.sort(strListYesterday);
 		Arrays.sort(date, Collections.reverseOrder());
 
-		for (String str : strListTimeam) {
-			listOfLHSDayStatus.add(str);
-		}
-
 		for (String str : strListTimepm) {
 			listOfLHSDayStatus.add(str);
 		}
+		
+		for (String str : strListTimetwelve) {
+			listOfLHSDayStatus.add(str);
+		}
+		
+		for (String str : strListTimeam) {
+			listOfLHSDayStatus.add(str);
+		}	
 
 		for (String str : strListYesterday) {
 			listOfLHSDayStatus.add(str);
