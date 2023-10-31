@@ -27,7 +27,7 @@
 			<class
 				name="com.classplusapp.web.tests.tutor.TutorCreatedNewGroupChatTest" />  
 			<class
-				name="com.classplusapp.web.tests.tutor.VerifyStoriesTest" /> 
+				name="com.classplusapp.web.tests.tutor.TutorConversationTest" /> 
 
 		</classes>
 	</test>
